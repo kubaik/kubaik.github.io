@@ -1,9 +1,9 @@
-2026-11-28 06:58  posts=455
+2026-11-28 19:45  posts=456
 DELETE       0  0%
-IMPROVE    277  61%
+IMPROVE    278  61%
 KEEP       178  39%
 
 Top reasons:
-    277  Tags absent from body
+    278  Tags absent from body
       3  Unverifiable first-person experience claims
       1  Templated outline

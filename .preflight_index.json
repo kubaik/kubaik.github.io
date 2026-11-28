@@ -1,5 +1,5 @@
 {
-  "built_at": "2026-11-28T06:58:08.192611",
+  "built_at": "2026-11-28T19:45:07.087875",
   "entries": [
     {
       "slug": "merge-three-payment-apis-into-one-system",
@@ -5980,6 +5980,11 @@
       "slug": "internal-tools-why-devs-ignore-them",
       "title": "Internal tools: why devs ignore them",
       "summary": "Internal tools fail for a boring reason: they're built for the person who requested them, not the person who has to use them. The request usually arrives as a ticket — \"we need a dashboard for X\" — and gets built as a form with a submit button. Then the same team that asked for it keeps using curl a"
+    },
+    {
+      "slug": "normalize-vs-denormalize-the-readwrite-split",
+      "title": "Normalize vs Denormalize: The Read/Write Split",
+      "summary": "Every team that has shipped a relational schema has faced the same fork: keep the normalized design that makes writes correct, or copy a column or two into the hot read path so the query stops doing six joins. The argument usually gets framed as a matter of taste — \"we're a normalized shop\" versus \""
     }
   ]
 }

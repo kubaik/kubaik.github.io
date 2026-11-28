@@ -177,6 +177,7 @@ docs/negotiate-salaries-with-ai-skills-in-2026/	Tags absent from body: Engineeri
 docs/neon-vs-planetscale-vs-turso-which-broke-first/	Tags absent from body: Distributed Systems, PostgreSQL
 docs/nextjs-15-vs-remix-vs-sveltekit-2026-choices/	Tags absent from body: Performance
 docs/nodejs-memory-leak-find-it-in-10-min/	Tags absent from body: TypeScript, Containers, CI/CD
+docs/normalize-vs-denormalize-the-readwrite-split/	Tags absent from body: Databases, Payments
 docs/oauth-21-migration-what-breaks-in-existing-integrations/	Tags absent from body: Identity & Access
 docs/observability-2026-ditch-the-three-pillars/	Tags absent from body: Data Engineering, Messaging
 docs/observe-llm-features-90-faster/	Tags absent from body: LLMs, Vector Search

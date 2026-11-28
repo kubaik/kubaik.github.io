@@ -306,5 +306,9 @@
   "Designing tool-use boundaries for agents",
   "Caching strategies for LLM inference",
   "Writing design docs that influence decisions",
-  "Designing internal tools developers actually use"
+  "Designing internal tools developers actually use",
+  "Fine-tuning versus prompt engineering decisions",
+  "Blue-green versus canary deployments compared",
+  "Monitoring model quality in production",
+  "When to denormalize a relational schema"
 ]

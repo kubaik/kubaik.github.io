@@ -1784,6 +1784,13 @@
     ],
     "words": 2703
   },
+  "normalize-vs-denormalize-the-readwrite-split": {
+    "verdict": "IMPROVE",
+    "reasons": [
+      "Tags absent from body: Databases, Payments"
+    ],
+    "words": 2285
+  },
   "oauth-21-migration-what-breaks-in-existing-integrations": {
     "verdict": "IMPROVE",
     "reasons": [
