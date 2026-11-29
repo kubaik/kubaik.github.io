@@ -26,7 +26,6 @@ content_topics:
 - How AI changed what 'self-service' means for platform teams in 2026
 - Why most internal developer platforms fail at the adoption layer, not the technical
   one
-- Building a deployment platform that works for both senior engineers and new hires
 - Why GPU spot instances + smart retry logic beat reserved capacity for most AI workloads
 - 'FinOps for LLM-heavy teams: the levers that actually move the needle in 2026'
 - Cost attribution for AI features that product managers actually understand
@@ -49,21 +48,9 @@ content_topics:
   apps
 - The cost and reliability tradeoffs of running AI features for users paying in local
   currency
-- How AI changed what 'senior engineer' actually means in 2026 hiring rubrics
-- The skills that still command premium remote rates when AI can do the obvious parts
-- Building a personal brand as an engineer in a world where everyone has AI-assisted
-  portfolios
-- The compensation negotiation playbook that works when the market knows AI increased
-  your output
-- Why some engineers are getting promoted faster in the AI era while others are being
-  managed out
 - How to lead technical decisions when half your team is using tools you don't fully
   understand yet
-- The portfolio projects that actually get African engineers hired into senior remote
-  roles in 2026
-- Why most AI wrapper businesses died in 2026 and what the survivors have in common
 - Building in public as a solo developer without burning out on content performance
-- How AI changed the sales cycle for developer tools — and what still works
 - When to build vs when to buy the AI components of your SaaS in 2026
 - 'eBPF in 2026: the observability and security use cases that finally justified the
   complexity'
@@ -104,8 +91,6 @@ content_topics:
 - Building audit trails for agent decisions that satisfy both compliance and debugging
   needs
 - Data residency and sovereign AI constraints for African fintech using global models
-- The cost and reliability tradeoffs of running agents for users who pay in local
-  mobile money
 - Building AI features that work across M-Pesa, Paystack, and Flutterwave failure
   modes
 - Why global AI best practices often fail in markets with high mobile data costs and
@@ -118,13 +103,10 @@ content_topics:
 - The developer experience gaps that still exist when building and debugging multi-agent
   systems
 - Building internal tools that help non-AI engineers work safely with agents
-- The skills that became table stakes for senior engineers once agents were in production
 - Building healthy team norms around AI tool usage without creating two classes of
   engineers
 - The leadership challenges of managing teams where output velocity increased dramatically
   but ownership became blurrier
-- How African engineering teams are adapting hiring and onboarding for the agentic
-  era
 - 'Event-driven vs agent-driven architectures: when each wins in 2026'
 - The database and state management patterns that survived heavy agent usage
 - Designing systems that can gracefully degrade when an upstream agent or model is
@@ -213,14 +195,8 @@ content_topics:
 - Settlement and clearing systems explained for backend engineers who've never touched
   them
 - Currency conversion edge cases that quietly corrupt financial reports
-- Technical interview loops that actually predict on-the-job performance
 - Writing engineering documentation that survives the person who wrote it leaving
-- The code review habits that separate senior engineers from everyone else
-- Negotiating a remote engineering offer when the recruiter won't share a band
-- What actually gets a portfolio project noticed by hiring managers in 2026
 - 'Monolith to microservices: the signals that mean it''s actually time to split'
-- 'CQRS in practice: the projects where it earned its complexity and the ones where
-  it didn''t'
 - Feature flag systems that don't turn into unmanageable spaghetti after a year
 - Designing background job queues that handle poison messages gracefully
 - 'The outbox pattern explained: solving dual writes without distributed transactions'
@@ -293,16 +269,7 @@ content_topics:
 - Memory profiling and leak hunting in long-running backend services
 - 'Load testing methodology with k6 and Locust: realistic traffic models'
 - Capacity planning for backend systems using queueing theory basics
-- Technical debt prioritization frameworks engineering managers can defend to stakeholders
 - 'Architecture decision records: formats, workflows, and keeping them current'
-- 'Writing a staff engineer promotion packet: evidence, scope, and narrative'
-- 'Freelance versus full-time remote engineering careers: tradeoffs for African developers'
-- Mentoring junior engineers effectively when AI assistants answer their questions
-  first
-- 'Open source contribution as a career strategy: choosing projects and building credibility'
-- 'Engineering interview preparation for system design rounds: a structured approach'
-- 'Reducing meeting load on engineering teams: async communication practices that
-  work'
 - 'MCP in production: the operational costs and security gotchas most teams miss'
 - The token economics problem nobody has fully solved for always-on agent fleets
 - 'Security models for MCP servers in regulated environments: a fintech-relevant comparison'
@@ -368,21 +335,15 @@ content_topics:
 - Monitoring model quality in production
 - Handling context window limits in applications
 - Designing tool-use boundaries for agents
-- Career paths from backend to platform engineering
 - Building technical depth without title changes
 - How to evaluate a codebase before joining
 - Writing design docs that influence decisions
-- Mentoring without formal authority
-- Interviewing for distributed systems roles
 - Balancing on-call duties with project work
 - Learning cloud providers without certification chasing
 - Transitioning from frontend to backend engineering
 - Reading source code as a learning habit
 - Choosing specializations in a crowded market
-- Negotiating scope during performance reviews
 - Documentation habits that scale across teams
-- Understanding the security engineer career track
-- Building a portfolio that reflects systems thinking
 - Staying current without chasing every framework
 - Evaluating remote versus hybrid engineering roles
 - Handling legacy systems early in a new role
@@ -396,9 +357,12 @@ google_adsense_verification: ca-pub-4477679588953789
 google_analytics_id: G-DST4PJYK6V
 google_search_console_key: GAh_7S5n0fb7zkvYaKlkw_YS1PUDwCpOYs4E7-cZ4VI
 hook_style: auto
-site_description: Practical backend engineering, AI tooling, and developer career
-  advice by Kubai Kevin — a software developer with 10+ years building production
-  systems in fintech and AI.
+publishing:
+  hold: true
+  max_probation_ratio: 0.25
+  weekly_cap: 3
+site_description: Fintech and payments backends, Python and AWS, and production LLM
+  integration — written from Nairobi.
 site_name: Kubai Kevin
 social_accounts:
   facebook: your-facebook-page

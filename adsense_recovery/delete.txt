@@ -1,0 +1,193 @@
+docs/ai-reshaped-my-engineering-principles/	Misleading title/URL: unsupported first-person or numeric claim
+docs/circleci-still-beats-github-actions-at-50k-builds/	Misleading title/URL: unsupported first-person or numeric claim
+docs/cut-cold-starts-70-lambda-cost-hack/	Clickbait title with zero sources
+docs/save-12kmonth-cloud-egress-costs-in-2026/	Misleading title/URL: unsupported first-person or numeric claim
+docs/why-platform-metrics-lie/	Clickbait title with zero sources
+docs/small-language-models-the-classifier-trap/	Clickbait title with zero sources
+docs/cloud-agents-burned-18k-8-tools-that-didnt-work/	Misleading title/URL: unsupported first-person or numeric claim
+docs/tame-python-asyncs-hidden-traps/	Clickbait title with zero sources
+docs/2026-tech-salaries-where-cuts-stopped-where-raises/	Off-expertise YMYL/career advice with invented figures
+docs/2026-ai-stack-solo-saas-cost-showdown/	Clickbait title with zero sources
+docs/3-llm-context-techniques-when-each-fails/	Substance is invented scenarios (5 'illustrative' markers)
+docs/ship-logs-at-50k-eps-opentelemetry-fluent-bit-clickhouse/	Misleading title/URL: unsupported first-person or numeric claim
+docs/marketing-without-budget-5k-mrr-in-18-months/	Off-expertise YMYL/career advice with invented figures
+docs/technical-debt-defend-priorities-to-stakeholders/	Off-expertise YMYL/career advice with invented figures
+docs/agent-audit-trails-event-log-vs-state-snapshots/	Substance is invented scenarios (5 'illustrative' markers)
+docs/nigerias-2026-api-rules-broke-our-microservices/	Misleading title/URL: unsupported first-person or numeric claim
+docs/ai-static-analysis-vs-legacy-sast-5x-faster-scans/	Misleading title/URL: unsupported first-person or numeric claim
+docs/remote-premium-rates-skills-ai-cant-copy/	Off-expertise YMYL/career advice with invented figures
+docs/computer-use-agents-the-permission-trap/	Clickbait title with zero sources
+docs/open-banking-apis-the-integration-traps/	Clickbait title with zero sources
+docs/ai-code-traps-copilot-vs-cursor-smackdown/	Clickbait title with zero sources
+docs/choose-no-code-only-when/	Unsourced opinion: no primary sources, no code
+docs/observability-agents-lied-to-us/	Misleading title/URL: unsupported first-person or numeric claim
+docs/why-monoliths-die-slowly-in-2026/	Unsourced opinion: no primary sources, no code
+docs/ai-micro-saas-under-150month-the-real-infra-choices/	Misleading title/URL: unsupported first-person or numeric claim
+docs/ai-supply-chain-attacks-what-actually-broke/	Unsourced event claim in title (hallucination risk)
+docs/trim-llm-bills-3-finops-moves-that-work/	Misleading title/URL: unsupported first-person or numeric claim
+docs/multi-agent-handoffs-the-latency-tax-nobody-measures/	Clickbait title with zero sources
+docs/freelance-vs-full-time-african-devs-real-tradeoffs/	Off-expertise YMYL/career advice with invented figures
+docs/runbooks-vs-ai-which-cuts-outages-50/	Misleading title/URL: unsupported first-person or numeric claim
+docs/multi-agent-systems-when-they-quietly-degrade/	Substance is invented scenarios (5 'illustrative' markers)
+docs/why-ai-interviewers-failed-68-of-us-in-2026/	Off-expertise YMYL/career advice with invented figures
+docs/audit-logs-compliance-vs-performance/	Duplicate search intent (kept /audit-logs-ship-them-fast-keep-them-forever/)
+docs/spot-instances-vs-on-demand-for-ai-experiments/	Substance is invented scenarios (6 'illustrative' markers)
+docs/context-engineering-the-real-fix-for-agent-hallucinations/	Clickbait title with zero sources
+docs/llm-evals-skip-the-hype-track-these-4-metrics/	Substance is invented scenarios (5 'illustrative' markers)
+docs/build-in-public-without-burning-out/	Off-expertise YMYL/career advice with invented figures
+docs/7-async-practices-that-cut-meeting-load/	Off-expertise YMYL/career advice with invented figures
+docs/micro-saas-niches-eaten-by-ai-in-2026/	Off-expertise YMYL/career advice with invented figures
+docs/who-signs-off-on-ai-code/	Off-expertise YMYL/career advice with invented figures
+docs/aws-cost-levers-2026-the-3-that-cut-bills-30/	Misleading title/URL: unsupported first-person or numeric claim
+docs/ai-codebase-onboarding-2-paths-tested/	Unsourced opinion: no primary sources, no code
+docs/why-does-my-agent-version-break-clients/	Misleading title/URL: unsupported first-person or numeric claim
+docs/senior-engineer-the-bar-moved-nobody-updated-the-rubric/	Off-expertise YMYL/career advice with invented figures
+docs/fintech-features-break-in-ghana-the-real-fix/	Clickbait title with zero sources
+docs/nodejs-memory-leak-find-it-in-10-min/	Misleading title/URL: unsupported first-person or numeric claim
+docs/ai-apps-break-when-you-treat-them-like-regular-software/	Unsourced opinion: no primary sources, no code
+docs/ai-in-local-currency-costs-that-surprise/	Substance is invented scenarios (6 'illustrative' markers)
+docs/json-modes-silent-failures-exposed/	Duplicate search intent (kept /structured-outputs-schema-vs-reality/)
+docs/agent-compliance-in-african-fintech-the-cbn-gap/	Duplicate search intent (kept /african-fintech-agents-the-compliance-cliff-most-miss/)
+docs/why-scaling-agents-kills-plain-logs/	Clickbait title with zero sources
+docs/ai-burnout-why-output-pressure-rose-even-as-tools-got/	Off-expertise YMYL/career advice with invented figures
+docs/mentoring-without-formal-authority-the-invisible-mandate/	Off-expertise YMYL/career advice with invented figures
+docs/prompt-injection-got-the-hype-poison-data-ruined-us/	Misleading title/URL: unsupported first-person or numeric claim
+docs/json-modes-hidden-costs-revealed/	Clickbait title with zero sources
+docs/self-healing-ai-agents-vs-rule-based-ops-40-fewer/	Misleading title/URL: unsupported first-person or numeric claim
+docs/agent-code-review-gap-nobody-admits/	Clickbait title with zero sources
+docs/open-source-contributions-the-credibility-trap/	Clickbait title with zero sources
+docs/ai-steals-junior-tasks-3-skills-that-protect-pay/	Off-expertise YMYL/career advice with invented figures
+docs/self-service-ai-tooling-the-permission-trap/	Duplicate search intent (kept /self-service-ai-tooling-where-it-breaks-first/)
+docs/replace-managed-services-with-postgres-17/	Duplicate search intent (kept /postgres-17-swallowed-redis-kafka-timescale/)
+docs/ai-pair-prompts-9-setups-we-tried-in-2026/	Misleading title/URL: unsupported first-person or numeric claim
+docs/7-idp-shifts-for-ai-feature-delivery/	Duplicate search intent (kept /agent-code-review-7-traps-that-slip-through/)
+docs/offline-first-apps-what-3g-markets-taught-us/	Misleading title/URL: unsupported first-person or numeric claim
+docs/agent-reliability-7-metrics-users-trust/	Duplicate search intent (kept /agent-code-review-7-traps-that-slip-through/)
+docs/mcp-vs-a2a-pick-the-wrong-layer/	Duplicate search intent (kept /mcp-servers-the-3-hidden-costs-nobody-quotes/)
+docs/dependency-pinning-the-lockfile-lie/	Clickbait title with zero sources
+docs/ai-agent-postmortem-human-loop-vs-blind-replay/	Substance is invented scenarios (7 'illustrative' markers)
+docs/agent-architecture-the-new-model-trap/	Clickbait title with zero sources
+docs/two-engineer-classes-the-ai-tool-norm-trap/	Off-expertise YMYL/career advice with invented figures
+docs/promotions-in-the-ai-era-the-mechanism/	Off-expertise YMYL/career advice with invented figures
+docs/negotiate-2026-pay-when-ai-steals-40-of-your-job/	Off-expertise YMYL/career advice with invented figures
+docs/pr-checklists-are-dead-ai-agents-do-reviews-now/	Clickbait title with zero sources
+docs/3-ways-container-builds-got-3x-faster-in-2026/	Misleading title/URL: unsupported first-person or numeric claim
+docs/ai-ui-tools-broke-my-react-flow-heres-why/	Misleading title/URL: unsupported first-person or numeric claim
+docs/who-owns-ai-generated-code/	Off-expertise YMYL/career advice with invented figures
+docs/ai-ate-the-niches-first/	Off-expertise YMYL/career advice with invented figures
+docs/world-models-wont-replace-your-backend/	Substance is invented scenarios (5 'illustrative' markers)
+docs/llm-output-metrics-that-actually-move-the-needle/	Substance is invented scenarios (5 'illustrative' markers)
+docs/which-ai-wrappers-made-money-in-2026/	Off-expertise YMYL/career advice with invented figures
+docs/kubernetes-or-nomad-the-real-experiment-cost-split/	Duplicate search intent (kept /cicd-pipelines-stall-with-gpu-pods-2026-benchmarks/)
+docs/pypi-poisoned-models-hit-prod-in-2025/	Unsourced event claim in title (hallucination risk)
+docs/found-niche-in-2026-saas-that-ai-cant-copy/	Off-expertise YMYL/career advice with invented figures
+docs/cut-false-positives-85-with-this-ci-security-trick/	Duplicate search intent (kept /ai-scanners-overlook-real-vulns/)
+docs/ai-code-40-how-to-keep-it-from-rotting-your-repo/	Misleading title/URL: unsupported first-person or numeric claim
+docs/thundering-herd-the-hidden-scaling-trap/	Duplicate search intent (kept /tool-calls-why-retries-stampede/)
+docs/prompt-injections-hidden-aws-tax/	Clickbait title with zero sources
+docs/ai-native-apps-break-when-you-copy-old-rules/	Duplicate search intent (kept /ai-native-apps-forget-the-old-stack/)
+docs/bundle-size-70-lighter-with-server-components/	Misleading title/URL: unsupported first-person or numeric claim
+docs/cpu-based-autoscaling-is-mostly-wrong/	Duplicate search intent (kept /hpa-vs-keda-vs-karpenter-autoscaling-traps/)
+docs/ai-agent-postmortems-the-three-surprises/	Duplicate search intent (kept /debug-ai-agent-failures-differently/)
+docs/7-kubernetes-resource-traps-that-bite-in-prod/	Duplicate search intent (kept /cicd-pipelines-stall-with-gpu-pods-2026-benchmarks/)
+docs/7-skills-senior-engineers-need-now-agents-are-live/	Off-expertise YMYL/career advice with invented figures
+docs/ai-agents-killed-dev-tool-sales-cycles/	Off-expertise YMYL/career advice with invented figures
+docs/react-19-compiler-my-components-changed-how/	Misleading title/URL: unsupported first-person or numeric claim
+docs/senior-engineer-title-inflation-in-2026/	Off-expertise YMYL/career advice with invented figures
+docs/api-abuse-patterns-rising-in-2026/	Duplicate search intent (kept /waf-and-bot-management-what-they-miss/)
+docs/apm-lied-about-our-ai-incidents/	Misleading title/URL: unsupported first-person or numeric claim
+docs/ndpr-2026-broke-fintech-apis/	Unsourced event claim in title (hallucination risk)
+docs/rebalance-pay-when-ai-fills-half-your-role/	Off-expertise YMYL/career advice with invented figures
+docs/agent-versioning-the-contract-you-forgot/	Duplicate search intent (kept /agent-access-for-non-ai-engineers/)
+docs/security-engineering-isnt-a-ladder/	Off-expertise YMYL/career advice with invented figures
+docs/stop-false-positives-in-ci-scanning-now/	Duplicate search intent (kept /ai-scanners-overlook-real-vulns/)
+docs/velocity-up-ownership-down-team-scaling-trap/	Clickbait title with zero sources
+docs/ai-sales-cycles-3x-faster-40-less-talk/	Off-expertise YMYL/career advice with invented figures
+docs/7-code-review-traps-when-ai-writes-half-your-code/	Clickbait title with zero sources
+docs/5-ways-to-find-hidden-latency-before-production/	Clickbait title with zero sources
+docs/envelope-encryption-with-cloud-kms-key-rotation-traps/	Clickbait title with zero sources
+docs/ai-observability-the-metrics-that-matter/	Duplicate search intent (kept /ai-observability-isnt-monitoring-heres-why/)
+docs/feature-flags-became-ai-rollout-platforms/	Duplicate search intent (kept /use-feature-flags-to-deploy-ai-models-safely/)
+docs/bank-apis-broke-under-african-2g/	Unsourced event claim in title (hallucination risk)
+docs/tool-calling-patterns-patterns-that-survive-load-vs/	Duplicate search intent (kept /tool-calling-stateless-beats-stateful-under-load/)
+docs/40-ai-code-meant-60-more-alerts/	Misleading title/URL: unsupported first-person or numeric claim
+docs/5-ai-tools-that-let-us-ship-faster-than-sf-teams/	Misleading title/URL: unsupported first-person or numeric claim
+docs/stay-relevant-when-tools-change-faster-than-you-can/	Off-expertise YMYL/career advice with invented figures
+docs/cdc-pipeline-death-spiral-one-bad-llm-call-can-crash/	Unsourced event claim in title (hallucination risk)
+docs/agentic-finops-is-a-trap/	Duplicate search intent (kept /track-ai-agent-costs-in-fractal-workflows/)
+docs/multi-agent-systems-break-first/	Duplicate search intent (kept /memory-systems-for-production-agents/)
+docs/price-your-remote-job-like-a-new-york-dev/	Off-expertise YMYL/career advice with invented figures
+docs/agent-governance-opa-vs-kyverno-after-our-incident/	Misleading title/URL: unsupported first-person or numeric claim
+docs/ai-era-promotions-hinge-on-this-one-thing/	Off-expertise YMYL/career advice with invented figures
+docs/api-abuse-2026-5-attacks-we-missed-until-costs-spiked/	Misleading title/URL: unsupported first-person or numeric claim
+docs/migrations-stop-running-them-live/	Duplicate search intent (kept /stop-the-writes-zero-downtime-db-migrations/)
+docs/fix-ai-agent-failures-postmortem-guide/	Duplicate search intent (kept /debug-ai-agent-failures-differently/)
+docs/agent-systems-circuit-breakers-are-not-enough/	Duplicate search intent (kept /ai-agents-circuit-breakers-are-not-optional/)
+docs/ai-agent-postmortems-trace-vs-logs-vs-code/	Duplicate search intent (kept /debug-ai-agent-failures-differently/)
+docs/show-real-work-not-ai-clones/	Substance is invented scenarios (6 'illustrative' markers)
+docs/audit-trails-immutabledb-vs-dynamodb-streams/	Duplicate search intent (kept /audit-trails-for-ai-agents-what-breaks-first/)
+docs/negotiate-salaries-with-ai-skills-in-2026/	Off-expertise YMYL/career advice with invented figures
+docs/negotiate-pay-in-2026-with-ai-proof-points/	Off-expertise YMYL/career advice with invented figures
+docs/cqrs-when-it-pays-off-and-when-it-breaks/	Duplicate search intent (kept /event-sourcing-pay-the-complexity-tax-only-here/)
+docs/cicd-for-django-in-20ms-africa-networks/	Misleading title/URL: unsupported first-person or numeric claim
+docs/neon-vs-planetscale-vs-turso-which-broke-first/	Unsourced event claim in title (hallucination risk)
+docs/bm25-vs-dense-embeddings-hybrid-search-reality/	Duplicate search intent (kept /rag-is-not-enough-hybrid-search-reranking-in-2026/)
+docs/remote-salary-negotiate-without-sounding-cheap/	Off-expertise YMYL/career advice with invented figures
+docs/ai-proof-your-mid-level-salary/	Off-expertise YMYL/career advice with invented figures
+docs/ai-ui-generation-what-it-fixed-and-what-still-breaks/	Duplicate search intent (kept /ai-ui-tools-promise-vs-production/)
+docs/senior-without-the-title-what-stalls-engineers/	Off-expertise YMYL/career advice with invented figures
+docs/kill-noisy-alerts-the-triage-system-that-restored-sleep/	Clickbait title with zero sources
+docs/context-windows-live-longer-than-you-think/	Duplicate search intent (kept /context-windows-agents-that-run-for-days/)
+docs/offline-agent-workflows-for-last-mile-ops/	Duplicate search intent (kept /offline-first-agents-for-field-teams/)
+docs/why-our-schema-survived-ai-scaling/	Misleading title/URL: unsupported first-person or numeric claim
+docs/ai-interviews-4-questions-that-caught-80-of-weak/	Off-expertise YMYL/career advice with invented figures
+docs/one-payment-stack-for-kenya-nigeria-ghana/	Duplicate search intent (kept /merge-three-payment-apis-into-one-system/)
+docs/papss-and-mobile-money-where-integration-breaks/	Duplicate search intent (kept /mobile-money-agents-when-m-pesa-api-fails/)
+docs/ai-feature-drift-why-your-model-died-at-midnight/	Unsourced event claim in title (hallucination risk)
+docs/skip-m-pesa-build-one-api-for-3-african-markets/	Duplicate search intent (kept /merge-three-payment-apis-into-one-system/)
+docs/ai-on-slow-networks-nairobi-teams-2026-playbook/	Duplicate search intent (kept /ai-in-slow-networks-why-models-flop-where-data-costs-rise/)
+docs/slos-for-agentic-features-beyond-latency/	Duplicate search intent (kept /agent-slos-measure-what-agents-actually-do/)
+docs/double-the-price-double-the-revenue/	Off-expertise YMYL/career advice with invented figures
+docs/aws-costs-for-nairobi-saas-2026-bill-split/	Duplicate search intent (kept /store-data-once-serve-everywhere-cheaper/)
+docs/api-attacks-rising-40-the-3-patterns-to-block-now/	Misleading title/URL: unsupported first-person or numeric claim
+docs/why-does-my-model-drift-after-deploy/	Misleading title/URL: unsupported first-person or numeric claim
+docs/2026-alert-triage-when-opsgenie-slept-for-you/	Misleading title/URL: unsupported first-person or numeric claim
+docs/multi-agent-dx-langgraph-vs-crewai-gaps/	Duplicate search intent (kept /built-a-multi-agent-system-without-langgraph/)
+docs/ussd-fintech-in-2026-the-300m-user-channel-nobody/	Misleading title/URL: unsupported first-person or numeric claim
+docs/agents-247-vs-on-demand-42k-bill-shock/	Misleading title/URL: unsupported first-person or numeric claim
+docs/ai-freelance-rates-2026-which-stacks-still-pay/	Off-expertise YMYL/career advice with invented figures
+docs/ai-agents-vs-argo-tekton-which-pipeline-heals-itself/	Duplicate search intent (kept /self-healing-pipelines-argo-vs-crossplane-in-2026/)
+docs/ai-sales-cycles-why-dev-tools-now-need-3-demos/	Off-expertise YMYL/career advice with invented figures
+docs/m-pesa-failures-cost-us-40-hours/	Misleading title/URL: unsupported first-person or numeric claim
+docs/ai-features-m-pesa-paystack-flutterwave-traps/	Duplicate search intent (kept /stop-assuming-payment-apis-never-fail/)
+docs/rag-pipelines-4-silent-prod-killers/	Duplicate search intent (kept /rag-in-prod-what-tutorials-wont-tell-you/)
+docs/hire-for-agents-not-autocomplete/	Off-expertise YMYL/career advice with invented figures
+docs/price-ai-proof-skills-in-2026/	Off-expertise YMYL/career advice with invented figures
+docs/postgres-17-buried-redis-s3-cron/	Duplicate search intent (kept /postgres-17-swallowed-redis-kafka-timescale/)
+docs/stop-guessing-tech-stacks-validate-tools-in-2-hours/	Misleading title/URL: unsupported first-person or numeric claim
+docs/ship-1mb-pages-on-4g-starlink-africa-case-study/	Duplicate search intent (kept /serve-4g-as-baseline-apps-in-2026/)
+docs/ai-rollouts-live-or-die-by-flags/	Duplicate search intent (kept /use-feature-flags-to-deploy-ai-models-safely/)
+docs/ai-interviews-now-ask-for-this/	Off-expertise YMYL/career advice with invented figures
+docs/remote-work-in-2026-which-tools-survived/	Off-expertise YMYL/career advice with invented figures
+docs/move-images-50-faster-in-2026-with-starlink-cdn/	Misleading title/URL: unsupported first-person or numeric claim
+docs/deployment-platforms-senior-vs-new-hire/	Off-expertise YMYL/career advice with invented figures
+docs/starlink-4g-fallback-serve-pages-under-800ms/	Misleading title/URL: unsupported first-person or numeric claim
+docs/portfolio-projects-hiring-managers-skip/	Off-expertise YMYL/career advice with invented figures
+docs/one-misconfigured-vector-db-killed-our-rag-pipeline/	Misleading title/URL: unsupported first-person or numeric claim
+docs/price-saas-tools-in-2026-what-we-learned-pricing-a/	Off-expertise YMYL/career advice with invented figures
+docs/starlink-in-production-what-changed-in-our-stack/	Misleading title/URL: unsupported first-person or numeric claim
+docs/portfolio-that-hires-show-constraints-not-code/	Off-expertise YMYL/career advice with invented figures
+docs/ai-interviews-break-systems-5-real-mistakes-in-2026/	Off-expertise YMYL/career advice with invented figures
+docs/ship-a-solo-project-pipeline-under-20month/	Misleading title/URL: unsupported first-person or numeric claim
+docs/webhooks-2026-retries-idempotency-and-the-9995/	Misleading title/URL: unsupported first-person or numeric claim
+docs/observe-llm-features-90-faster/	Misleading title/URL: unsupported first-person or numeric claim
+docs/agent-flooded-our-api-with-bad-calls-overnight/	Misleading title/URL: unsupported first-person or numeric claim
+docs/keep-multi-model-systems-stable-6-rules-that-worked/	Misleading title/URL: unsupported first-person or numeric claim
+docs/ai-alert-triage-cut-pages-80-in-production/	Duplicate search intent (kept /alerts-2026-ai-turns-false-alarms-to-silence/)
+docs/meter-dev-tool-pricing-in-2026/	Off-expertise YMYL/career advice with invented figures
+docs/event-driven-beats-agent-driven-910-times/	Misleading title/URL: unsupported first-person or numeric claim
+docs/ai-interviews-broke-system-design-3-patterns-that/	Off-expertise YMYL/career advice with invented figures
+docs/agentic-workflows-how-we-kept-the-lights/	Misleading title/URL: unsupported first-person or numeric claim
+docs/temporal-changed-our-agent-retries-for-good/	Misleading title/URL: unsupported first-person or numeric claim
+docs/portfolio-projects-that-hire-remote-senior-devs/	Off-expertise YMYL/career advice with invented figures
+docs/senior-role-projects-3-real-paths/	Off-expertise YMYL/career advice with invented figures

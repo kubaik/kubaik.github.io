@@ -1,0 +1,447 @@
+verdict,path,title,score,words,source_domains,code_blocks,tables,illustrative,cluster,probation,reasons,fixes
+DELETE,docs/senior-role-projects-3-real-paths/,Senior role projects: 3 real paths,28.15,3151,5,17,1,1,49,,Off-expertise YMYL/career advice with invented figures,
+DELETE,docs/portfolio-projects-that-hire-remote-senior-devs/,Portfolio projects that hire remote senior devs,24.83,2834,4,18,1,1,49,,Off-expertise YMYL/career advice with invented figures,
+DELETE,docs/temporal-changed-our-agent-retries-for-good/,Temporal changed our agent retries for good,24.14,3139,5,13,1,1,74,,Misleading title/URL: unsupported first-person or numeric claim,
+DELETE,docs/agentic-workflows-how-we-kept-the-lights/,Agentic workflows: how we kept the lights on,23.87,2871,5,21,1,1,298,,Misleading title/URL: unsupported first-person or numeric claim,
+DELETE,docs/ai-interviews-broke-system-design-3-patterns-that/,AI interviews broke system design: 3 patterns that,22.0,2995,4,9,1,2,270,,Off-expertise YMYL/career advice with invented figures,
+DELETE,docs/event-driven-beats-agent-driven-910-times/,Event-driven systems avoid agent-driven contention,21.95,2948,5,10,1,2,265,,Misleading title/URL: unsupported first-person or numeric claim,
+DELETE,docs/meter-dev-tool-pricing-in-2026/,Meter dev-tool pricing in 2026,21.16,2157,3,11,1,1,38,,Off-expertise YMYL/career advice with invented figures,
+DELETE,docs/ai-alert-triage-cut-pages-80-in-production/,Designing an AI Alert Triage Layer That Reduces Pages,20.87,2868,4,11,1,3,7,,Duplicate search intent (kept /alerts-2026-ai-turns-false-alarms-to-silence/),
+DELETE,docs/keep-multi-model-systems-stable-6-rules-that-worked/,Keep multi-model systems stable: 6 rules that worked,20.03,3027,5,18,1,3,37,,Misleading title/URL: unsupported first-person or numeric claim,
+DELETE,docs/agent-flooded-our-api-with-bad-calls-overnight/,Agent flooded our API with bad calls overnight,19.93,2926,5,20,0,2,75,,Misleading title/URL: unsupported first-person or numeric claim,
+DELETE,docs/observe-llm-features-90-faster/,Observe LLM features 90% faster with this,19.73,2733,5,16,0,2,190,,Misleading title/URL: unsupported first-person or numeric claim,
+DELETE,docs/webhooks-2026-retries-idempotency-and-the-9995/,"Webhook Delivery: Retries, Idempotency, and Durability",19.26,2259,5,8,2,3,1,,Misleading title/URL: unsupported first-person or numeric claim,
+DELETE,docs/ship-a-solo-project-pipeline-under-20month/,A Solo-Project Deploy Pipeline That Stays Under $20/Month,19.16,3164,4,33,0,1,107,,Misleading title/URL: unsupported first-person or numeric claim,
+DELETE,docs/ai-interviews-break-systems-5-real-mistakes-in-2026/,AI interviews break systems: 5 real mistakes in 2026,18.84,2842,2,25,1,1,215,,Off-expertise YMYL/career advice with invented figures,
+DELETE,docs/portfolio-that-hires-show-constraints-not-code/,"Portfolio that hires: show constraints, not code",18.82,2823,4,4,2,2,301,,Off-expertise YMYL/career advice with invented figures,
+DELETE,docs/starlink-in-production-what-changed-in-our-stack/,Starlink in production: what changed in our stack,18.81,2812,4,12,1,2,4,,Misleading title/URL: unsupported first-person or numeric claim,
+DELETE,docs/price-saas-tools-in-2026-what-we-learned-pricing-a/,"Pricing SaaS tools by real cost, not seat count",18.64,2642,4,13,0,1,59,,Off-expertise YMYL/career advice with invented figures; Misleading title/URL: unsupported first-person or numeric claim,
+DELETE,docs/one-misconfigured-vector-db-killed-our-rag-pipeline/,One misconfigured vector DB killed our RAG pipeline,18.25,2255,4,13,1,2,70,,Misleading title/URL: unsupported first-person or numeric claim,
+DELETE,docs/portfolio-projects-hiring-managers-skip/,Portfolio projects hiring managers skip,17.89,3893,4,2,1,1,13,,Off-expertise YMYL/career advice with invented figures,
+DELETE,docs/starlink-4g-fallback-serve-pages-under-800ms/,Starlink 4G fallback: serve pages under 800ms,17.6,2597,3,15,1,1,4,,Misleading title/URL: unsupported first-person or numeric claim,
+DELETE,docs/deployment-platforms-senior-vs-new-hire/,Deployment platforms: senior vs new hire,17.38,3382,5,1,1,2,133,,Off-expertise YMYL/career advice with invented figures,
+DELETE,docs/move-images-50-faster-in-2026-with-starlink-cdn/,Resize Images at the Edge: A CloudFront and Lambda Guide,16.61,2612,4,11,0,2,37,,Misleading title/URL: unsupported first-person or numeric claim,
+DELETE,docs/remote-work-in-2026-which-tools-survived/,Remote work in 2026: which tools still hold up,16.19,2194,2,20,1,2,25,,Off-expertise YMYL/career advice with invented figures,
+DELETE,docs/ai-interviews-now-ask-for-this/,AI interviews now ask for this,16.15,3152,1,15,1,1,345,,Off-expertise YMYL/career advice with invented figures,
+DELETE,docs/ai-rollouts-live-or-die-by-flags/,AI rollouts live or die by flags,15.88,2881,1,12,2,2,22,,Duplicate search intent (kept /use-feature-flags-to-deploy-ai-models-safely/),
+DELETE,docs/ship-1mb-pages-on-4g-starlink-africa-case-study/,Ship 1MB pages on 4G: Starlink Africa case study,15.62,2617,3,18,0,3,4,,Duplicate search intent (kept /serve-4g-as-baseline-apps-in-2026/),
+DELETE,docs/stop-guessing-tech-stacks-validate-tools-in-2-hours/,Stop guessing tech stacks: validate tools in 2 hours,15.51,2509,5,4,1,2,140,,Misleading title/URL: unsupported first-person or numeric claim,
+DELETE,docs/postgres-17-buried-redis-s3-cron/,"Postgres 17 buried Redis, S3, cron",15.15,2153,3,6,0,1,20,,Duplicate search intent (kept /postgres-17-swallowed-redis-kafka-timescale/),
+DELETE,docs/price-ai-proof-skills-in-2026/,Price AI-proof skills in 2026,14.71,2706,0,10,2,1,108,,Off-expertise YMYL/career advice with invented figures,
+DELETE,docs/hire-for-agents-not-autocomplete/,"Hire for agents, not autocomplete",14.69,2690,4,6,1,4,132,,Off-expertise YMYL/career advice with invented figures,
+DELETE,docs/rag-pipelines-4-silent-prod-killers/,RAG pipelines: 4 silent prod killers,14.58,2576,2,6,1,1,8,,Duplicate search intent (kept /rag-in-prod-what-tutorials-wont-tell-you/),
+DELETE,docs/ai-features-m-pesa-paystack-flutterwave-traps/,"AI features: M-Pesa, Paystack, Flutterwave traps",14.42,2418,5,2,0,1,44,,Duplicate search intent (kept /stop-assuming-payment-apis-never-fail/),
+DELETE,docs/m-pesa-failures-cost-us-40-hours/,M-Pesa failures cost us 40 hours,14.41,2408,5,3,0,1,41,,Misleading title/URL: unsupported first-person or numeric claim,
+DELETE,docs/ai-sales-cycles-why-dev-tools-now-need-3-demos/,AI sales cycles: why dev tools now need 3 demos,14.17,2171,3,5,0,1,183,,Off-expertise YMYL/career advice with invented figures,
+DELETE,docs/ai-agents-vs-argo-tekton-which-pipeline-heals-itself/,"AI agents vs Argo, Tekton: which pipeline heals itself?",13.58,2584,2,5,1,1,15,,Duplicate search intent (kept /self-healing-pipelines-argo-vs-crossplane-in-2026/),
+DELETE,docs/ai-freelance-rates-2026-which-stacks-still-pay/,AI freelance rates 2026: which stacks still pay,13.5,2497,2,7,1,2,199,,Off-expertise YMYL/career advice with invented figures,
+DELETE,docs/agents-247-vs-on-demand-42k-bill-shock/,Agents 24/7 vs on-demand: $42k bill shock,13.48,2483,3,8,1,2,275,,Misleading title/URL: unsupported first-person or numeric claim,
+DELETE,docs/ussd-fintech-in-2026-the-300m-user-channel-nobody/,Designing USSD fintech flows that survive live networks,13.32,3325,3,13,0,1,79,,Misleading title/URL: unsupported first-person or numeric claim,
+DELETE,docs/multi-agent-dx-langgraph-vs-crewai-gaps/,Multi-agent DX: LangGraph vs CrewAI gaps,13.3,3300,2,4,1,1,89,,Duplicate search intent (kept /built-a-multi-agent-system-without-langgraph/),
+DELETE,docs/2026-alert-triage-when-opsgenie-slept-for-you/,2026 alert triage: when Opsgenie slept for you,13.19,3190,2,14,0,1,72,,Misleading title/URL: unsupported first-person or numeric claim,
+DELETE,docs/why-does-my-model-drift-after-deploy/,Why does my model drift after deploy?,13.13,3134,3,5,2,2,83,,Misleading title/URL: unsupported first-person or numeric claim,
+DELETE,docs/api-attacks-rising-40-the-3-patterns-to-block-now/,"Defending APIs Against Amplification, Stuffing and Smuggling",12.68,2683,3,5,1,1,17,,Misleading title/URL: unsupported first-person or numeric claim,
+DELETE,docs/aws-costs-for-nairobi-saas-2026-bill-split/,AWS costs for Nairobi SaaS: 2026 bill split,12.55,2546,2,8,0,2,30,,Duplicate search intent (kept /store-data-once-serve-everywhere-cheaper/),
+DELETE,docs/double-the-price-double-the-revenue/,"Double the price, double the revenue",12.54,2536,1,9,0,1,59,,Off-expertise YMYL/career advice with invented figures,
+DELETE,docs/slos-for-agentic-features-beyond-latency/,SLOs for agentic features: beyond latency,11.94,2936,2,7,1,3,39,,Duplicate search intent (kept /agent-slos-measure-what-agents-actually-do/),
+DELETE,docs/ai-on-slow-networks-nairobi-teams-2026-playbook/,AI on slow networks: Nairobi teams' 2026 playbook,11.52,2516,2,5,1,2,26,,Duplicate search intent (kept /ai-in-slow-networks-why-models-flop-where-data-costs-rise/),
+DELETE,docs/skip-m-pesa-build-one-api-for-3-african-markets/,Skip M-Pesa: build one API for 3 African markets,10.9,2901,3,1,0,1,217,,Duplicate search intent (kept /merge-three-payment-apis-into-one-system/),
+DELETE,docs/ai-feature-drift-why-your-model-died-at-midnight/,AI feature drift: why your model died at midnight,10.8,2805,1,7,1,2,188,,Unsourced event claim in title (hallucination risk),
+DELETE,docs/papss-and-mobile-money-where-integration-breaks/,PAPSS and mobile money: where integration breaks,10.74,3740,2,1,1,1,138,,Duplicate search intent (kept /mobile-money-agents-when-m-pesa-api-fails/),
+DELETE,docs/one-payment-stack-for-kenya-nigeria-ghana/,"One payment stack for Kenya, Nigeria, Ghana",10.7,2697,2,6,1,3,217,,Duplicate search intent (kept /merge-three-payment-apis-into-one-system/),
+DELETE,docs/ai-interviews-4-questions-that-caught-80-of-weak/,AI Interviews: Four Resilience Questions That Matter,10.55,2550,3,5,0,1,288,,Off-expertise YMYL/career advice with invented figures; Misleading title/URL: unsupported first-person or numeric claim,
+DELETE,docs/why-our-schema-survived-ai-scaling/,Why our schema survived AI scaling,10.17,2173,2,6,1,1,3,,Misleading title/URL: unsupported first-person or numeric claim,
+DELETE,docs/offline-agent-workflows-for-last-mile-ops/,Offline agent workflows for last-mile ops,10.02,3017,1,6,1,2,21,,Duplicate search intent (kept /offline-first-agents-for-field-teams/),
+DELETE,docs/context-windows-live-longer-than-you-think/,Context windows live longer than you think,9.61,2608,2,3,2,3,31,,Duplicate search intent (kept /context-windows-agents-that-run-for-days/),
+DELETE,docs/kill-noisy-alerts-the-triage-system-that-restored-sleep/,Kill noisy alerts: the triage system that restored sleep,9.45,2450,0,10,1,1,254,,Clickbait title with zero sources,
+DELETE,docs/senior-without-the-title-what-stalls-engineers/,Senior without the title: what stalls engineers,9.29,3291,3,1,0,2,158,,Off-expertise YMYL/career advice with invented figures,
+DELETE,docs/ai-ui-generation-what-it-fixed-and-what-still-breaks/,AI UI generation: what it fixed and what still breaks,9.27,2274,1,4,1,1,93,,Duplicate search intent (kept /ai-ui-tools-promise-vs-production/),
+DELETE,docs/ai-proof-your-mid-level-salary/,AI-proof your mid-level salary,8.96,2961,1,3,1,1,349,,Off-expertise YMYL/career advice with invented figures,
+DELETE,docs/remote-salary-negotiate-without-sounding-cheap/,Remote salary: negotiate without sounding cheap,8.81,2807,0,8,1,2,29,,Off-expertise YMYL/career advice with invented figures,
+DELETE,docs/bm25-vs-dense-embeddings-hybrid-search-reality/,BM25 vs dense embeddings: hybrid search reality,8.76,2760,1,3,1,1,54,,Duplicate search intent (kept /rag-is-not-enough-hybrid-search-reranking-in-2026/),
+DELETE,docs/neon-vs-planetscale-vs-turso-which-broke-first/,Neon vs PlanetScale vs Turso: which broke first?,8.65,2647,0,10,0,2,332,,Unsourced event claim in title (hallucination risk),
+DELETE,docs/cicd-for-django-in-20ms-africa-networks/,CI/CD for Django in 20ms Africa networks,8.5,2503,2,21,0,3,25,,Misleading title/URL: unsupported first-person or numeric claim,
+DELETE,docs/cqrs-when-it-pays-off-and-when-it-breaks/,CQRS: when it pays off and when it breaks,8.43,2430,3,1,1,3,55,,Duplicate search intent (kept /event-sourcing-pay-the-complexity-tax-only-here/),
+DELETE,docs/negotiate-pay-in-2026-with-ai-proof-points/,Negotiate pay in 2026 with AI proof points,8.27,2271,0,12,0,2,108,,Off-expertise YMYL/career advice with invented figures,
+DELETE,docs/negotiate-salaries-with-ai-skills-in-2026/,Negotiate salaries with AI skills in 2026,8.19,2192,0,14,1,3,108,,Off-expertise YMYL/career advice with invented figures,
+DELETE,docs/audit-trails-immutabledb-vs-dynamodb-streams/,Audit trails: ImmutableDB vs DynamoDB Streams,8.04,3036,2,1,1,2,34,,Duplicate search intent (kept /audit-trails-for-ai-agents-what-breaks-first/),
+DELETE,docs/show-real-work-not-ai-clones/,"Show real work, not AI clones",7.68,3679,2,8,1,6,112,,Substance is invented scenarios (6 'illustrative' markers),
+DELETE,docs/ai-agent-postmortems-trace-vs-logs-vs-code/,AI agent postmortems: trace vs logs vs code,7.59,2593,1,2,1,1,19,,Duplicate search intent (kept /debug-ai-agent-failures-differently/),
+DELETE,docs/agent-systems-circuit-breakers-are-not-enough/,Agent Systems: Circuit Breakers Are Not Enough,7.53,2528,1,4,0,1,145,,Duplicate search intent (kept /ai-agents-circuit-breakers-are-not-optional/),
+DELETE,docs/fix-ai-agent-failures-postmortem-guide/,"Postmortems for AI agents: drift, cost, replay",7.39,2390,2,1,1,2,19,,Duplicate search intent (kept /debug-ai-agent-failures-differently/),
+DELETE,docs/migrations-stop-running-them-live/,Migrations? Stop running them live,7.28,2276,1,2,1,1,33,,Duplicate search intent (kept /stop-the-writes-zero-downtime-db-migrations/),
+DELETE,docs/ai-era-promotions-hinge-on-this-one-thing/,AI-era promotions hinge on this one thing,7.24,2242,1,2,1,1,325,,Off-expertise YMYL/career advice with invented figures,
+DELETE,docs/api-abuse-2026-5-attacks-we-missed-until-costs-spiked/,Tiered API abuse defense: match cost to attacker economics,7.24,2236,3,4,1,3,17,,Misleading title/URL: unsupported first-person or numeric claim,
+DELETE,docs/agent-governance-opa-vs-kyverno-after-our-incident/,Agent governance: OPA vs Kyverno after our incident,7.2,2203,2,3,1,1,187,,Misleading title/URL: unsupported first-person or numeric claim,
+DELETE,docs/price-your-remote-job-like-a-new-york-dev/,Price your remote job like a New York dev,6.66,2660,0,14,2,5,29,,Off-expertise YMYL/career advice with invented figures; Substance is invented scenarios (5 'illustrative' markers),
+DELETE,docs/multi-agent-systems-break-first/,Multi-agent systems break first,6.64,2644,0,6,0,1,14,,Duplicate search intent (kept /memory-systems-for-production-agents/),
+DELETE,docs/agentic-finops-is-a-trap/,Agentic FinOps is a trap,6.37,2367,2,5,1,3,32,,Duplicate search intent (kept /track-ai-agent-costs-in-fractal-workflows/),
+DELETE,docs/cdc-pipeline-death-spiral-one-bad-llm-call-can-crash/,CDC pipeline death spiral: one bad LLM call can crash it,6.3,2303,0,8,0,2,178,,Unsourced event claim in title (hallucination risk),
+DELETE,docs/stay-relevant-when-tools-change-faster-than-you-can/,Stay relevant when tools change faster than you can,6.13,3127,0,3,1,1,229,,Off-expertise YMYL/career advice with invented figures,
+DELETE,docs/5-ai-tools-that-let-us-ship-faster-than-sf-teams/,Choosing AI Coding Assistants for Cloud-Heavy Stacks,6.11,2107,3,1,1,2,284,,Misleading title/URL: unsupported first-person or numeric claim,
+DELETE,docs/40-ai-code-meant-60-more-alerts/,40% AI code meant 60% more alerts,5.97,1973,2,4,0,1,263,,Misleading title/URL: unsupported first-person or numeric claim,
+DELETE,docs/tool-calling-patterns-patterns-that-survive-load-vs/,Tool calling patterns: patterns that survive load vs,5.85,2846,1,2,1,2,50,,Duplicate search intent (kept /tool-calling-stateless-beats-stateful-under-load/),
+DELETE,docs/bank-apis-broke-under-african-2g/,Bank APIs broke under African 2G,5.81,2813,0,3,1,1,18,,Unsourced event claim in title (hallucination risk),
+DELETE,docs/feature-flags-became-ai-rollout-platforms/,Feature flags became AI rollout platforms,5.6,3600,0,2,1,1,22,,Duplicate search intent (kept /use-feature-flags-to-deploy-ai-models-safely/),
+DELETE,docs/ai-observability-the-metrics-that-matter/,AI observability: the metrics that matter,5.59,2589,0,5,0,1,52,,Duplicate search intent (kept /ai-observability-isnt-monitoring-heres-why/),
+DELETE,docs/envelope-encryption-with-cloud-kms-key-rotation-traps/,Envelope encryption with cloud KMS: key rotation traps,5.46,2461,0,6,1,1,350,,Clickbait title with zero sources,
+DELETE,docs/5-ways-to-find-hidden-latency-before-production/,5 ways to find hidden latency before production,5.42,2422,0,6,1,1,239,,Clickbait title with zero sources,
+DELETE,docs/7-code-review-traps-when-ai-writes-half-your-code/,7 code review traps when AI writes half your code,5.3,2304,0,6,1,1,280,,Clickbait title with zero sources,
+DELETE,docs/ai-sales-cycles-3x-faster-40-less-talk/,"AI sales cycles: 3x faster, 40% less talk",5.12,3124,0,4,2,1,351,,Off-expertise YMYL/career advice with invented figures; Misleading title/URL: unsupported first-person or numeric claim,
+DELETE,docs/velocity-up-ownership-down-team-scaling-trap/,"Velocity Up, Ownership Down: Team Scaling Trap",4.82,2820,0,5,1,1,101,,Clickbait title with zero sources,
+DELETE,docs/stop-false-positives-in-ci-scanning-now/,Stop false positives in CI scanning now,4.81,2808,0,4,0,1,40,,Duplicate search intent (kept /ai-scanners-overlook-real-vulns/),
+DELETE,docs/security-engineering-isnt-a-ladder/,Security engineering isn't a ladder,4.69,2687,1,1,0,1,158,,Off-expertise YMYL/career advice with invented figures,
+DELETE,docs/agent-versioning-the-contract-you-forgot/,Agent versioning: the contract you forgot,4.65,2654,0,2,1,1,24,,Duplicate search intent (kept /agent-access-for-non-ai-engineers/),
+DELETE,docs/rebalance-pay-when-ai-fills-half-your-role/,Rebalance pay when AI fills half your role,4.59,2589,0,6,1,3,169,,Off-expertise YMYL/career advice with invented figures,
+DELETE,docs/ndpr-2026-broke-fintech-apis/,NDPR 2026 broke fintech APIs,4.48,2478,0,4,0,1,18,,Unsourced event claim in title (hallucination risk),
+DELETE,docs/api-abuse-patterns-rising-in-2026/,API abuse patterns rising in 2026,4.35,2348,2,2,1,4,17,,Duplicate search intent (kept /waf-and-bot-management-what-they-miss/),
+DELETE,docs/apm-lied-about-our-ai-incidents/,APM lied about our AI incidents,4.35,2353,2,2,1,2,204,,Misleading title/URL: unsupported first-person or numeric claim,
+DELETE,docs/senior-engineer-title-inflation-in-2026/,Senior engineer title inflation in 2026,4.17,2167,1,3,1,3,167,,Off-expertise YMYL/career advice with invented figures,
+DELETE,docs/react-19-compiler-my-components-changed-how/,React 19 Compiler: What It Rewrites and Where It Breaks,4.12,2121,1,3,1,1,151,,Misleading title/URL: unsupported first-person or numeric claim,
+DELETE,docs/ai-agents-killed-dev-tool-sales-cycles/,AI agents killed dev tool sales cycles,3.98,1978,0,6,0,2,296,,Off-expertise YMYL/career advice with invented figures; Unsourced event claim in title (hallucination risk),
+DELETE,docs/7-kubernetes-resource-traps-that-bite-in-prod/,7 Kubernetes resource traps that bite in prod,3.96,2961,2,2,0,2,27,,Duplicate search intent (kept /cicd-pipelines-stall-with-gpu-pods-2026-benchmarks/),
+DELETE,docs/7-skills-senior-engineers-need-now-agents-are-live/,7 skills senior engineers need now agents are live,3.96,2964,0,1,1,1,299,,Off-expertise YMYL/career advice with invented figures,
+DELETE,docs/ai-agent-postmortems-the-three-surprises/,AI agent postmortems: the three surprises,3.9,2895,1,2,1,3,19,,Duplicate search intent (kept /debug-ai-agent-failures-differently/),
+DELETE,docs/cpu-based-autoscaling-is-mostly-wrong/,CPU-based autoscaling is mostly wrong,3.84,2838,2,2,1,3,10,,Duplicate search intent (kept /hpa-vs-keda-vs-karpenter-autoscaling-traps/),
+DELETE,docs/bundle-size-70-lighter-with-server-components/,Cutting Client Bundle Size with React Server Components,3.68,2676,1,8,0,3,326,,Misleading title/URL: unsupported first-person or numeric claim,
+DELETE,docs/ai-native-apps-break-when-you-copy-old-rules/,AI-native apps break when you copy old rules,3.56,2559,1,2,1,3,0,,Duplicate search intent (kept /ai-native-apps-forget-the-old-stack/),
+DELETE,docs/prompt-injections-hidden-aws-tax/,Prompt injection’s hidden AWS tax,3.46,2459,0,10,0,3,23,,Clickbait title with zero sources,
+DELETE,docs/thundering-herd-the-hidden-scaling-trap/,Thundering Herd: The Hidden Scaling Trap,3.33,2334,2,2,0,2,36,,Duplicate search intent (kept /tool-calls-why-retries-stampede/),
+DELETE,docs/ai-code-40-how-to-keep-it-from-rotting-your-repo/,AI code 40% — how to keep it from rotting your repo,3.32,2322,1,4,0,1,324,,Misleading title/URL: unsupported first-person or numeric claim,
+DELETE,docs/cut-false-positives-85-with-this-ci-security-trick/,Context-aware security gates that cut CI alert noise,3.3,2302,0,3,0,1,40,,Duplicate search intent (kept /ai-scanners-overlook-real-vulns/),
+DELETE,docs/found-niche-in-2026-saas-that-ai-cant-copy/,Found niche in 2026: SaaS that AI can’t copy,3.25,2255,0,3,0,1,139,,Off-expertise YMYL/career advice with invented figures,
+DELETE,docs/pypi-poisoned-models-hit-prod-in-2025/,PyPI poisoned models hit prod in 2025,3.21,2215,0,7,0,3,338,,Unsourced event claim in title (hallucination risk),
+DELETE,docs/kubernetes-or-nomad-the-real-experiment-cost-split/,Kubernetes or Nomad: the real experiment cost split,3.12,2125,1,3,1,2,27,,Duplicate search intent (kept /cicd-pipelines-stall-with-gpu-pods-2026-benchmarks/),
+DELETE,docs/llm-output-metrics-that-actually-move-the-needle/,LLM output metrics that actually move the needle,3.09,2089,2,3,1,5,65,,Substance is invented scenarios (5 'illustrative' markers),
+DELETE,docs/which-ai-wrappers-made-money-in-2026/,Which AI wrappers made money in 2026,3.09,2089,0,5,1,3,85,,Off-expertise YMYL/career advice with invented figures,
+DELETE,docs/ai-ate-the-niches-first/,AI ate the niches first,2.98,1980,0,1,1,1,63,,Off-expertise YMYL/career advice with invented figures; Unsourced event claim in title (hallucination risk),
+DELETE,docs/world-models-wont-replace-your-backend/,World models won't replace your backend,2.98,2981,2,2,1,5,77,,Substance is invented scenarios (5 'illustrative' markers),
+DELETE,docs/who-owns-ai-generated-code/,Who owns AI-generated code?,2.94,1944,0,3,0,1,9,,Off-expertise YMYL/career advice with invented figures,
+DELETE,docs/ai-ui-tools-broke-my-react-flow-heres-why/,AI UI Generators: Production Constraints and Fixes,2.68,2679,1,3,0,1,93,,Misleading title/URL: unsupported first-person or numeric claim; Unsourced event claim in title (hallucination risk),
+DELETE,docs/3-ways-container-builds-got-3x-faster-in-2026/,Container Build Caching: What Actually Speeds Up CI,2.63,2630,2,3,1,2,222,,Misleading title/URL: unsupported first-person or numeric claim,
+DELETE,docs/pr-checklists-are-dead-ai-agents-do-reviews-now/,PR checklists are dead: AI agents do reviews now,2.44,2442,0,3,1,1,141,,Clickbait title with zero sources,
+DELETE,docs/negotiate-2026-pay-when-ai-steals-40-of-your-job/,Turn AI coding telemetry into a salary negotiation case,2.4,2396,0,10,0,3,283,,Off-expertise YMYL/career advice with invented figures; Misleading title/URL: unsupported first-person or numeric claim,
+DELETE,docs/promotions-in-the-ai-era-the-mechanism/,Promotions in the AI era: the mechanism,2.39,3391,0,1,0,1,193,,Off-expertise YMYL/career advice with invented figures,
+DELETE,docs/two-engineer-classes-the-ai-tool-norm-trap/,Two engineer classes: the AI tool norm trap,2.36,2361,0,3,1,1,129,,Off-expertise YMYL/career advice with invented figures; Clickbait title with zero sources,
+DELETE,docs/agent-architecture-the-new-model-trap/,Agent architecture: the new model trap,2.33,3331,0,2,1,1,68,,Clickbait title with zero sources,
+DELETE,docs/ai-agent-postmortem-human-loop-vs-blind-replay/,Postmortems for AI agents: human review vs blind replay,2.24,3242,3,2,1,7,19,,Substance is invented scenarios (7 'illustrative' markers),
+DELETE,docs/dependency-pinning-the-lockfile-lie/,Dependency pinning: the lockfile lie,2.18,3177,0,2,1,1,53,,Clickbait title with zero sources,
+DELETE,docs/mcp-vs-a2a-pick-the-wrong-layer/,MCP vs A2A: pick the wrong layer,2.15,3146,1,2,1,4,35,,Duplicate search intent (kept /mcp-servers-the-3-hidden-costs-nobody-quotes/),
+DELETE,docs/agent-reliability-7-metrics-users-trust/,Agent reliability: 7 metrics users trust,2.13,3132,0,1,1,2,5,,Duplicate search intent (kept /agent-code-review-7-traps-that-slip-through/),
+DELETE,docs/offline-first-apps-what-3g-markets-taught-us/,Designing Offline-First Apps for Unreliable Networks,2.02,3020,0,5,1,2,42,,Misleading title/URL: unsupported first-person or numeric claim,
+DELETE,docs/7-idp-shifts-for-ai-feature-delivery/,7 IDP shifts for AI feature delivery,1.99,2993,0,1,1,2,5,,Duplicate search intent (kept /agent-code-review-7-traps-that-slip-through/),
+DELETE,docs/ai-pair-prompts-9-setups-we-tried-in-2026/,Choosing an AI Pair Programming Setup: A Practical Guide,1.93,2927,3,2,0,4,276,,Misleading title/URL: unsupported first-person or numeric claim,
+DELETE,docs/replace-managed-services-with-postgres-17/,Replace managed services with Postgres 17,1.77,2773,0,3,0,2,20,,Duplicate search intent (kept /postgres-17-swallowed-redis-kafka-timescale/),
+DELETE,docs/self-service-ai-tooling-the-permission-trap/,Self-service AI tooling: the permission trap,1.75,2748,1,3,1,3,56,,Duplicate search intent (kept /self-service-ai-tooling-where-it-breaks-first/),
+DELETE,docs/ai-steals-junior-tasks-3-skills-that-protect-pay/,AI steals junior tasks: 3 skills that protect pay,1.64,2638,0,5,1,4,279,,Off-expertise YMYL/career advice with invented figures,
+DELETE,docs/open-source-contributions-the-credibility-trap/,Open source contributions: the credibility trap,1.56,3563,0,1,1,1,13,,Clickbait title with zero sources,
+DELETE,docs/agent-code-review-gap-nobody-admits/,agent code review gap nobody admits,1.53,2533,0,2,1,1,177,,Clickbait title with zero sources,
+DELETE,docs/self-healing-ai-agents-vs-rule-based-ops-40-fewer/,Self-healing agents vs rule-based deployment rollback,1.48,2479,0,5,0,1,15,,Misleading title/URL: unsupported first-person or numeric claim,
+DELETE,docs/json-modes-hidden-costs-revealed/,JSON mode's hidden costs revealed,1.47,2468,0,4,1,2,252,,Clickbait title with zero sources,
+DELETE,docs/prompt-injection-got-the-hype-poison-data-ruined-us/,Prompt injection got the hype — poison data ruined us,1.45,3453,1,1,0,1,6,,Misleading title/URL: unsupported first-person or numeric claim; Unsourced event claim in title (hallucination risk),
+DELETE,docs/mentoring-without-formal-authority-the-invisible-mandate/,Mentoring without formal authority: the invisible mandate,1.4,2400,0,1,0,1,328,,Off-expertise YMYL/career advice with invented figures,
+DELETE,docs/ai-burnout-why-output-pressure-rose-even-as-tools-got/,AI burnout: why output pressure rose even as tools got,1.3,2302,1,2,1,4,210,,Off-expertise YMYL/career advice with invented figures,
+DELETE,docs/why-scaling-agents-kills-plain-logs/,Why scaling agents kills plain logs,1.27,2275,0,2,1,1,114,,Clickbait title with zero sources,
+DELETE,docs/agent-compliance-in-african-fintech-the-cbn-gap/,Agent compliance in African fintech: the CBN gap,1.23,3230,0,2,0,2,46,,Duplicate search intent (kept /african-fintech-agents-the-compliance-cliff-most-miss/),
+DELETE,docs/json-modes-silent-failures-exposed/,JSON mode’s silent failures exposed,1.15,2148,1,5,0,3,11,,Duplicate search intent (kept /structured-outputs-schema-vs-reality/),
+DELETE,docs/ai-in-local-currency-costs-that-surprise/,AI in local currency: costs that surprise you,1.09,3087,1,5,1,6,47,,Substance is invented scenarios (6 'illustrative' markers),
+DELETE,docs/ai-apps-break-when-you-treat-them-like-regular-software/,AI apps break when you treat them like regular software,0.94,2939,0,0,1,2,0,,"Unsourced opinion: no primary sources, no code",
+DELETE,docs/nodejs-memory-leak-find-it-in-10-min/,Node.js memory leak: find it in 10 min,0.85,2850,0,4,2,3,119,,Misleading title/URL: unsupported first-person or numeric claim,
+DELETE,docs/fintech-features-break-in-ghana-the-real-fix/,Fintech features break in Ghana: the real fix,0.69,2686,0,7,1,4,12,,Clickbait title with zero sources,
+DELETE,docs/senior-engineer-the-bar-moved-nobody-updated-the-rubric/,"Senior engineer: the bar moved, nobody updated the rubric",0.57,2566,0,1,1,1,143,,Off-expertise YMYL/career advice with invented figures; Clickbait title with zero sources,
+DELETE,docs/why-does-my-agent-version-break-clients/,Why does my agent version break clients?,0.5,2495,0,4,0,1,84,,Misleading title/URL: unsupported first-person or numeric claim,
+DELETE,docs/ai-codebase-onboarding-2-paths-tested/,AI codebase onboarding: 2 paths compared,0.41,2409,0,0,1,2,78,,"Unsourced opinion: no primary sources, no code",
+DELETE,docs/aws-cost-levers-2026-the-3-that-cut-bills-30/,AWS Cost Levers: Savings Plans vs. Compute Optimizer,0.33,2332,1,1,1,2,241,,Misleading title/URL: unsupported first-person or numeric claim,
+DELETE,docs/who-signs-off-on-ai-code/,Who signs off on AI code?,0.31,2307,0,2,0,2,9,,Off-expertise YMYL/career advice with invented figures,
+DELETE,docs/micro-saas-niches-eaten-by-ai-in-2026/,Micro-SaaS niches eaten by AI in 2026,0.27,2266,0,0,0,1,63,,"Off-expertise YMYL/career advice with invented figures; Unsourced opinion: no primary sources, no code",
+DELETE,docs/7-async-practices-that-cut-meeting-load/,7 async practices that cut meeting load,0.22,3217,0,1,0,2,267,,Off-expertise YMYL/career advice with invented figures,
+DELETE,docs/build-in-public-without-burning-out/,Build in public without burning out,0.21,2213,0,0,1,2,180,,"Off-expertise YMYL/career advice with invented figures; Unsourced opinion: no primary sources, no code",
+DELETE,docs/llm-evals-skip-the-hype-track-these-4-metrics/,"LLM evals: skip the hype, track these 4 metrics",0.13,2127,0,6,1,5,65,,Substance is invented scenarios (5 'illustrative' markers),
+DELETE,docs/context-engineering-the-real-fix-for-agent-hallucinations/,Context engineering: the real fix for agent hallucinations,0.11,3109,0,2,0,1,245,,Clickbait title with zero sources,
+DELETE,docs/spot-instances-vs-on-demand-for-ai-experiments/,Spot instances vs on-demand for AI experiments,-0.41,2587,2,1,1,6,71,,Substance is invented scenarios (6 'illustrative' markers),
+DELETE,docs/audit-logs-compliance-vs-performance/,Audit logs: compliance vs performance,-0.45,2553,0,1,1,3,82,,Duplicate search intent (kept /audit-logs-ship-them-fast-keep-them-forever/),
+DELETE,docs/why-ai-interviewers-failed-68-of-us-in-2026/,Why AI Interview Graders Reward Keywords Over Correct Design,-0.56,2445,0,3,1,2,94,,Off-expertise YMYL/career advice with invented figures; Misleading title/URL: unsupported first-person or numeric claim,
+DELETE,docs/multi-agent-systems-when-they-quietly-degrade/,Multi-agent systems: when they quietly degrade,-0.59,2410,1,2,1,5,307,,Substance is invented scenarios (5 'illustrative' markers),
+DELETE,docs/freelance-vs-full-time-african-devs-real-tradeoffs/,Freelance vs full-time: African devs' real tradeoffs,-0.64,2361,0,1,0,2,236,,Off-expertise YMYL/career advice with invented figures,
+DELETE,docs/runbooks-vs-ai-which-cuts-outages-50/,Runbooks vs AI Runbooks: A Decision Framework,-0.64,2362,0,5,0,2,60,,Misleading title/URL: unsupported first-person or numeric claim,
+DELETE,docs/multi-agent-handoffs-the-latency-tax-nobody-measures/,Multi-agent handoffs: the latency tax nobody measures,-0.74,2259,0,2,1,2,200,,Clickbait title with zero sources,
+DELETE,docs/ai-supply-chain-attacks-what-actually-broke/,AI supply chain attacks: what actually broke,-0.86,3139,0,3,0,2,28,,Unsourced event claim in title (hallucination risk); Clickbait title with zero sources,
+DELETE,docs/trim-llm-bills-3-finops-moves-that-work/,Trim LLM bills: 3 FinOps moves that work,-0.86,2144,0,3,0,1,2,,Misleading title/URL: unsupported first-person or numeric claim,
+DELETE,docs/ai-micro-saas-under-150month-the-real-infra-choices/,Cost-Effective AI Infrastructure for Micro-SaaS,-1.0,3001,1,4,1,3,258,,Misleading title/URL: unsupported first-person or numeric claim,
+DELETE,docs/why-monoliths-die-slowly-in-2026/,Why monoliths die slowly in 2026,-1.34,2663,0,0,0,2,16,,"Unsourced opinion: no primary sources, no code",
+DELETE,docs/observability-agents-lied-to-us/,Observability agents lied to us,-1.37,2629,0,4,1,3,159,,Misleading title/URL: unsupported first-person or numeric claim; Unsourced event claim in title (hallucination risk),
+DELETE,docs/choose-no-code-only-when/,Choose no-code only when,-1.53,2466,0,0,1,3,88,,"Unsourced opinion: no primary sources, no code",
+DELETE,docs/ai-code-traps-copilot-vs-cursor-smackdown/,AI code traps: Copilot vs Cursor smackdown,-1.69,2306,0,1,0,1,198,,Clickbait title with zero sources,
+DELETE,docs/open-banking-apis-the-integration-traps/,Open banking APIs: the integration traps,-1.92,3083,0,2,0,2,126,,Clickbait title with zero sources,
+DELETE,docs/computer-use-agents-the-permission-trap/,Computer-use agents: the permission trap,-1.98,3021,0,2,1,3,146,,Clickbait title with zero sources,
+DELETE,docs/ai-static-analysis-vs-legacy-sast-5x-faster-scans/,AI Static Analysis vs Rule-Based SAST: A Practical Comparison,-2.27,2735,0,3,0,2,321,,Misleading title/URL: unsupported first-person or numeric claim,
+DELETE,docs/remote-premium-rates-skills-ai-cant-copy/,Remote premium rates: skills AI can't copy,-2.27,3733,0,4,1,6,124,,Off-expertise YMYL/career advice with invented figures; Substance is invented scenarios (6 'illustrative' markers),
+DELETE,docs/nigerias-2026-api-rules-broke-our-microservices/,Nigeria’s 2026 API rules broke our microservices,-2.31,2692,0,3,0,2,211,,Misleading title/URL: unsupported first-person or numeric claim; Unsourced event claim in title (hallucination risk),
+DELETE,docs/agent-audit-trails-event-log-vs-state-snapshots/,Agent audit trails: event log vs state snapshots,-2.34,2657,0,3,1,5,34,,Substance is invented scenarios (5 'illustrative' markers),
+DELETE,docs/technical-debt-defend-priorities-to-stakeholders/,Technical debt: defend priorities to stakeholders,-2.42,2579,0,1,2,5,61,,Off-expertise YMYL/career advice with invented figures; Substance is invented scenarios (5 'illustrative' markers),
+DELETE,docs/marketing-without-budget-5k-mrr-in-18-months/,Earning Developer Attention Without a Marketing Budget,-2.84,2160,0,1,1,2,237,,Off-expertise YMYL/career advice with invented figures; Misleading title/URL: unsupported first-person or numeric claim,
+DELETE,docs/ship-logs-at-50k-eps-opentelemetry-fluent-bit-clickhouse/,"Ship logs at 50k EPS: OpenTelemetry, Fluent Bit, ClickHouse",-2.85,2150,2,3,0,5,80,,Misleading title/URL: unsupported first-person or numeric claim; Substance is invented scenarios (5 'illustrative' markers),
+DELETE,docs/3-llm-context-techniques-when-each-fails/,3 LLM context techniques: when each fails,-2.9,3097,0,2,1,5,289,,Substance is invented scenarios (5 'illustrative' markers),
+DELETE,docs/2026-ai-stack-solo-saas-cost-showdown/,2026 AI stack: solo SaaS cost showdown,-3.37,2633,0,1,1,3,335,,Clickbait title with zero sources,
+DELETE,docs/2026-tech-salaries-where-cuts-stopped-where-raises/,"2026 tech salaries: where cuts stopped, where raises",-3.68,2321,0,0,0,3,253,,"Off-expertise YMYL/career advice with invented figures; Unsourced opinion: no primary sources, no code",
+DELETE,docs/tame-python-asyncs-hidden-traps/,Tame Python async’s hidden traps,-3.84,2163,0,3,0,3,62,,Clickbait title with zero sources,
+DELETE,docs/cloud-agents-burned-18k-8-tools-that-didnt-work/,Cloud agents burned $18k: 8 tools that didn't work,-4.6,2404,1,2,0,4,128,,Misleading title/URL: unsupported first-person or numeric claim; Unsourced event claim in title (hallucination risk),
+DELETE,docs/small-language-models-the-classifier-trap/,Small language models: the classifier trap,-4.97,3029,0,1,0,3,153,,Clickbait title with zero sources,
+DELETE,docs/why-platform-metrics-lie/,Why platform metrics lie,-5.56,2436,0,1,0,3,66,,Clickbait title with zero sources,
+DELETE,docs/save-12kmonth-cloud-egress-costs-in-2026/,Cutting cloud egress costs: architecture that works,-7.39,2606,0,2,0,4,99,,Misleading title/URL: unsupported first-person or numeric claim,
+DELETE,docs/cut-cold-starts-70-lambda-cost-hack/,Serverless Cold Starts: Cost Levers and How to Measure Them,-7.54,2461,0,1,0,4,302,,Clickbait title with zero sources,
+DELETE,docs/circleci-still-beats-github-actions-at-50k-builds/,When CircleCI's Concurrency Model Beats GitHub Actions,-7.73,2267,0,2,1,5,191,,Misleading title/URL: unsupported first-person or numeric claim; Substance is invented scenarios (5 'illustrative' markers),
+DELETE,docs/ai-reshaped-my-engineering-principles/,AI reshaped my engineering principles,-7.9,2103,0,8,1,8,242,,Misleading title/URL: unsupported first-person or numeric claim; Substance is invented scenarios (8 'illustrative' markers),
+IMPROVE,docs/m-pesa-daraja-20-your-2026-migration-checklist/,M-Pesa Daraja 2.0: your 2026 migration checklist,27.9,2900,5,12,1,1,228,False,,"retag,template_eeat_schema"
+IMPROVE,docs/built-a-multi-agent-system-without-langgraph/,Built a multi-agent system without LangGraph,27.68,2684,5,16,1,1,89,False,,"retag,template_eeat_schema"
+IMPROVE,docs/use-feature-flags-to-deploy-ai-models-safely/,Use feature flags to deploy AI models safely,25.95,2946,5,16,0,1,22,False,,"retag,template_eeat_schema"
+IMPROVE,docs/supervisor-vs-swarm-vs-debate-vs-pipeline/,Supervisor vs swarm vs debate vs pipeline,25.88,3877,5,7,2,2,67,False,,"retag,template_eeat_schema"
+IMPROVE,docs/unlock-python-313s-free-threaded-gil-for-web-apps/,Unlock Python 3.13's free-threaded GIL for web apps,25.76,2761,5,10,1,2,62,False,,"retag,template_eeat_schema"
+IMPROVE,docs/build-a-search-system-in-2026-semantic-keyword/,"Build a search system in 2026: semantic, keyword",25.67,2668,5,23,0,1,308,False,,"retag,template_eeat_schema"
+IMPROVE,docs/multi-agent-systems-why-failures-hide/,Multi-agent systems: why failures hide,25.59,2590,5,8,1,1,194,False,,"retag,template_eeat_schema"
+IMPROVE,docs/build-agent-workflows-that-survive-restarts/,Build agent workflows that survive restarts,25.35,2350,5,12,0,1,38,False,,"retag,template_eeat_schema"
+IMPROVE,docs/ship-evals-before-your-agent-ships/,Ship evals before your agent ships,25.15,3146,4,10,2,2,161,False,,"retag,template_eeat_schema"
+IMPROVE,docs/idp-for-ai-2026-stack-evolution/,IDP for AI: 2026 stack evolution,23.89,2887,5,6,1,1,3,False,,"retag,template_eeat_schema"
+IMPROVE,docs/observability-2026-ditch-the-three-pillars/,Observability 2026: ditch the three pillars,23.81,2814,5,10,1,3,117,True,,"retag,reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/serve-4g-as-baseline-apps-in-2026/,Serve 4G-as-baseline apps in 2026,23.77,2772,5,8,1,2,4,False,,"retag,template_eeat_schema"
+IMPROVE,docs/stop-assuming-payment-apis-never-fail/,Stop assuming payment APIs never fail,23.62,2623,5,12,0,2,44,False,,"retag,template_eeat_schema"
+IMPROVE,docs/offline-first-money-apps-with-dynamodb-streams/,Offline-first money apps with DynamoDB Streams,23.0,3000,4,12,0,1,113,False,,"retag,template_eeat_schema"
+IMPROVE,docs/alerts-2026-ai-turns-false-alarms-to-silence/,Alerts 2026: AI turns false alarms to silence,22.93,2925,4,15,0,1,7,False,,"retag,template_eeat_schema"
+IMPROVE,docs/edge-agents-vs-cloud-round-trips-in-2026/,Edge agents vs cloud round-trips in 2026,22.24,2244,4,19,0,1,238,False,,"retag,template_eeat_schema"
+IMPROVE,docs/ai-made-self-service-platforms-trivial-in-2026/,AI made self-service platforms trivial in 2026,21.96,1962,4,12,0,1,292,False,,"retag,template_eeat_schema"
+IMPROVE,docs/prevent-ownership-drift-when-velocity-explodes/,Prevent ownership drift when velocity explodes,21.96,2964,3,20,1,1,101,False,,"retag,template_eeat_schema"
+IMPROVE,docs/spot-ais-hidden-cost-spike-in-your-stack/,Spot AI’s hidden cost spike in your stack,21.73,2735,4,11,1,1,156,True,,"retag,retitle_descriptive,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/offline-first-agents-for-field-teams/,Offline-first agents for field teams,21.7,2705,3,16,1,1,21,False,,"retag,template_eeat_schema"
+IMPROVE,docs/agent-slos-measure-what-agents-actually-do/,Agent SLOs: measure what agents actually do,21.59,2591,4,9,0,1,39,False,,"retag,template_eeat_schema"
+IMPROVE,docs/platform-teams-in-2026-docs-vs-production-reality/,Platform teams in 2026: Docs vs. production reality,21.59,3593,2,14,2,1,197,False,,"retag,template_eeat_schema"
+IMPROVE,docs/backpressure-in-streaming-pipelines-the-silent-killer/,Backpressure in Streaming Pipelines: The Silent Killer,21.24,3236,5,4,2,1,278,True,,"retag,retitle_descriptive,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/only-boring-stacks-survive-ai-services/,Only boring stacks survive AI services,20.15,3147,5,4,1,2,290,False,,"retag,template_eeat_schema"
+IMPROVE,docs/merge-three-payment-apis-into-one-system/,Merge three payment APIs into one system,20.05,3048,3,15,0,1,217,False,,"retag,template_eeat_schema"
+IMPROVE,docs/agent-context-short-term-vs-long-term-memory/,Agent context: short-term vs long-term memory,20.03,3034,4,5,1,1,304,False,,"retag,template_eeat_schema"
+IMPROVE,docs/duckdb-in-production-when-it-replaces-a-warehouse/,DuckDB in production: when it replaces a warehouse,19.72,2723,3,11,1,2,95,False,,"retag,template_eeat_schema"
+IMPROVE,docs/reconciling-mobile-money-edge-cases-banks-ignore/,Reconciling mobile money: edge cases banks ignore,19.44,3444,4,4,1,1,249,False,,"retag,template_eeat_schema"
+IMPROVE,docs/agent-drift-why-it-hurts-ux/,Agent drift: why it hurts UX,19.41,2414,3,11,1,2,268,False,,"retag,template_eeat_schema"
+IMPROVE,docs/event-sourcing-pay-the-complexity-tax-only-here/,Event sourcing: pay the complexity tax only here,19.09,2091,4,5,1,1,55,False,,"retag,template_eeat_schema"
+IMPROVE,docs/evolve-your-monolith-without-rewriting-in-2026/,Evolve your monolith without rewriting in 2026,19.04,3035,2,17,1,1,250,False,,"retag,template_eeat_schema"
+IMPROVE,docs/monolith-to-services-without-a-rewrite/,Monolith to services without a rewrite,18.88,2878,3,9,1,2,16,False,,"retag,template_eeat_schema"
+IMPROVE,docs/mobile-money-agents-when-m-pesa-api-fails/,Mobile money agents: when M-Pesa API fails,18.84,2840,5,3,0,1,138,False,,"retag,template_eeat_schema"
+IMPROVE,docs/idempotency-keys-what-they-fix-what-they-dont/,"Idempotency keys: what they fix, what they don't",18.8,2797,4,4,1,1,136,False,,"retag,template_eeat_schema"
+IMPROVE,docs/ebpf-observability-in-2026-what-actually-works/,eBPF observability in 2026: what actually works,18.77,2772,3,21,1,1,347,True,,"retitle_descriptive,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/aws-cloudwatch-synthetics-for-ai-pipelines/,AWS CloudWatch Synthetics for AI pipelines,18.53,2527,2,14,1,1,175,False,,"retag,template_eeat_schema"
+IMPROVE,docs/distroless-images-smaller-attack-surface/,Distroless images: smaller attack surface,18.52,2522,3,7,1,1,340,False,,"retag,template_eeat_schema"
+IMPROVE,docs/ai-memory-systems-context-that-survives-sessions/,AI memory systems: context that survives sessions,18.49,2491,2,10,1,1,329,False,,"retag,template_eeat_schema"
+IMPROVE,docs/context-windows-agents-that-run-for-days/,Context windows: agents that run for days,18.44,3443,5,2,1,2,31,False,,"retag,template_eeat_schema"
+IMPROVE,docs/ai-fixes-legacy-code-nobody-owns/,AI fixes legacy code nobody owns,17.72,3722,5,8,1,4,312,True,,"retag,retitle_descriptive,reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/chaos-engineering-without-an-sre-team/,Chaos engineering without an SRE team,17.71,2713,5,2,1,2,218,False,,template_eeat_schema
+IMPROVE,docs/personal-ai-assistants-avoid-vendor-lock-in-traps/,Personal AI assistants: avoid vendor lock-in traps,17.07,3070,3,8,1,1,45,True,,"retag,retitle_descriptive,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/dead-letter-queues-stop-poison-messages/,Dead-letter queues: stop poison messages,16.98,2982,2,14,0,1,273,False,,"retag,template_eeat_schema"
+IMPROVE,docs/double-entry-ledger-concurrent-write-errors/,Double-entry ledger: concurrent write errors,16.92,2922,2,8,1,1,137,False,,"retag,template_eeat_schema"
+IMPROVE,docs/postgres-17-swallowed-redis-kafka-timescale/,"Postgres 17 swallowed Redis, Kafka, Timescale",16.88,2880,4,6,0,2,20,False,,"retag,template_eeat_schema"
+IMPROVE,docs/tech-debt-when-half-your-stack-is-unfamiliar/,Tech debt: when half your stack is unfamiliar,16.8,2800,5,3,1,3,165,True,,"reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/ai-wrote-the-docs-humans-wrote-the-gaps/,AI wrote the docs — humans wrote the gaps,16.68,2682,2,15,0,1,216,False,,"retag,template_eeat_schema"
+IMPROVE,docs/self-healing-pipelines-argo-vs-crossplane-in-2026/,Self-healing pipelines: Argo vs Crossplane in 2026,16.59,2592,4,2,1,1,15,False,,"retag,template_eeat_schema"
+IMPROVE,docs/why-your-routing-layer-will-collapse-at-scale/,Why your routing layer will collapse at scale,16.5,2499,3,5,1,1,48,False,,"retag,template_eeat_schema"
+IMPROVE,docs/hpa-vs-keda-vs-karpenter-autoscaling-traps/,HPA vs KEDA vs Karpenter: autoscaling traps,16.43,3432,3,7,1,1,10,True,,"retag,retitle_descriptive,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/python-deps-uv-vs-poetry-vs-pip-tools/,Python deps: uv vs Poetry vs pip-tools,16.33,2329,2,8,1,1,53,False,,"retag,template_eeat_schema"
+IMPROVE,docs/agent-drift-the-failure-mode-you-didnt-log/,Agent drift: the failure mode you didn't log,15.99,2994,4,3,1,2,260,False,,"retag,template_eeat_schema"
+IMPROVE,docs/prompt-injection-what-breaks-first-in-prod/,Prompt injection: what breaks first in prod,15.98,2978,2,7,1,1,23,False,,"retag,template_eeat_schema"
+IMPROVE,docs/ai-payments-break-in-m-pesa-first/,AI payments break in M-Pesa first,15.89,2895,4,7,0,3,41,True,,"retag,reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/rag-in-prod-what-tutorials-wont-tell-you/,RAG in prod: what tutorials won’t tell you,15.85,2854,4,7,1,4,8,True,,"retag,reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/vibe-code-works-great-fails-forever/,"Vibe code: works great, fails forever",15.66,2656,2,7,1,1,102,False,,"retag,template_eeat_schema"
+IMPROVE,docs/7-patterns-for-systems-that-wont-die-when-networks/,7 patterns for systems that won’t die when networks,15.57,3573,2,6,1,1,343,False,,"retag,template_eeat_schema"
+IMPROVE,docs/claude-code-after-a-year-daily-wins/,Claude Code after a year: daily wins,15.52,2524,1,14,1,1,201,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/store-data-once-serve-everywhere-cheaper/,"Store data once, serve everywhere: cheaper",15.4,2397,4,3,0,1,30,False,,"retag,template_eeat_schema"
+IMPROVE,docs/golden-paths-that-dont-handcuff/,Golden paths that don't handcuff,15.3,2301,2,7,1,1,327,False,,"retag,template_eeat_schema"
+IMPROVE,docs/cache-stampedes-the-patterns-that-scale-and-the-ones/,Cache stampedes: the patterns that scale and the ones that don’t,15.25,3254,2,6,1,1,243,False,,template_eeat_schema
+IMPROVE,docs/memory-systems-for-production-agents/,Memory Systems for Production Agents: Context Leaks Explained,15.2,2196,3,4,1,1,14,False,,"retag,template_eeat_schema"
+IMPROVE,docs/waf-and-bot-management-what-they-miss/,WAF and bot management: what they miss,15.17,3168,3,5,2,3,17,True,,"retag,reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/agent-access-for-non-ai-engineers/,Agent access for non-AI engineers,15.15,3147,4,2,2,3,24,True,,"retag,reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/agentic-ai-cost-control-7-tools-one-backfire/,"Agentic AI cost control: 7 tools, one backfire",14.98,2985,4,2,1,2,207,False,,"retag,template_eeat_schema"
+IMPROVE,docs/agent-drift-why-prod-breaks-without-human-checkpoints/,Agent drift: why prod breaks without human checkpoints,14.95,2949,3,7,0,2,309,False,,"retag,template_eeat_schema"
+IMPROVE,docs/scope-agent-permissions-per-task/,Scope agent permissions per task,14.91,3910,3,2,1,1,170,False,,"retag,template_eeat_schema"
+IMPROVE,docs/ai-in-slow-networks-why-models-flop-where-data-costs-rise/,AI in slow networks: why models flop where data costs rise,14.83,2827,2,6,1,1,26,False,,"retag,template_eeat_schema"
+IMPROVE,docs/graceful-shutdown-sigkill-is-not-the-enemy/,Graceful shutdown: SIGKILL is not the enemy,14.74,2737,5,1,1,3,271,True,,"reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/spot-evictions-the-retry-logic-that-holds-up/,Spot evictions: the retry logic that holds up,14.62,2625,4,4,0,2,168,False,,"retag,template_eeat_schema"
+IMPROVE,docs/retire-api-versions-before-they-pile-up/,Retire API versions before they pile up,14.47,2467,2,8,1,2,115,False,,"retag,template_eeat_schema"
+IMPROVE,docs/wasm-servers-beat-containers-here/,WASM servers beat containers here,14.42,2421,4,2,1,2,142,False,,"retag,template_eeat_schema"
+IMPROVE,docs/encryption-at-rest-vs-in-transit-the-gap/,Encryption at rest vs in transit: the gap,14.27,2269,2,6,1,1,293,False,,"retag,template_eeat_schema"
+IMPROVE,docs/replace-env-with-these-in-2026/,Replace .env with these in 2026,14.06,3061,2,7,1,2,100,False,,"retag,template_eeat_schema"
+IMPROVE,docs/always-on-agents-cost-more-than-you-think/,Always-on agents cost more than you think,13.9,2905,2,7,1,2,339,False,,"retag,template_eeat_schema"
+IMPROVE,docs/zero-trust-ai-skip-the-latency-tax/,Zero-trust AI: skip the latency tax,13.88,2878,3,4,1,2,76,False,,"retag,template_eeat_schema"
+IMPROVE,docs/stop-putting-llm-keys-in-env/,Stop Putting LLM Keys in .env,13.84,2840,3,2,1,1,125,False,,"retag,template_eeat_schema"
+IMPROVE,docs/ai-observability-isnt-monitoring-heres-why/,AI observability isn’t monitoring — here’s why,13.83,2830,3,4,0,1,52,False,,"retag,template_eeat_schema"
+IMPROVE,docs/ai-chats-hidden-wcag-fails/,AI chat's hidden WCAG fails,13.76,2763,2,14,0,1,264,True,,"retag,retitle_descriptive,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/cicd-pipelines-stall-with-gpu-pods-2026-benchmarks/,CI/CD pipelines stall with GPU pods: 2026 benchmarks,13.65,2646,1,15,1,2,27,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/agent-frameworks-stop-rewriting-the-same-glue-code/,Agent frameworks: stop rewriting the same glue code,13.63,2629,3,4,0,1,336,False,,"retag,template_eeat_schema"
+IMPROVE,docs/zig-vs-rust-vs-go-compile-errors-compared/,Zig vs Rust vs Go: compile errors compared,13.61,2606,1,15,0,1,291,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/cicd-for-ai-code-test-secure-rollback-fast/,"CI/CD for AI code: test, secure, rollback fast",13.51,2508,1,15,1,2,285,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/tool-calls-why-retries-stampede/,Tool calls: why retries stampede,13.5,2499,2,5,1,1,36,False,,"retag,template_eeat_schema"
+IMPROVE,docs/track-ai-agent-costs-in-fractal-workflows/,Track AI agent costs in fractal workflows,13.48,2481,4,1,1,2,32,False,,"retag,template_eeat_schema"
+IMPROVE,docs/ai-scanners-overlook-real-vulns/,AI scanners overlook real vulns,13.44,2437,1,6,2,1,40,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/boring-aws-lambda-layers-that-dont-lock/,Boring AWS Lambda layers that don’t lock you in,13.42,2422,1,16,0,1,37,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/test-ai-code-without-testing-the-ai/,Test AI code without testing the AI,13.17,3174,0,12,1,1,111,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/tool-calls-under-load-async-batch-vs-fire-and-forget/,Tool calls under load: async batch vs fire-and-forget,13.1,3101,3,5,0,2,103,False,,"retag,template_eeat_schema"
+IMPROVE,docs/llm-evals-langsmith-vs-promptfoo-in-prod/,LLM evals: LangSmith vs Promptfoo in prod,13.01,3011,3,1,1,1,172,False,,"retag,template_eeat_schema"
+IMPROVE,docs/ai-features-rot-faster-than-you-build-them/,AI features rot faster than you build them,12.9,2901,2,4,1,1,184,False,,"retag,template_eeat_schema"
+IMPROVE,docs/offline-agents-local-first-sync-patterns/,Offline Agents: Local-First Sync Patterns,12.44,2436,2,6,0,1,42,False,,"retag,template_eeat_schema"
+IMPROVE,docs/llm-eval-drift-that-users-notice-first/,LLM eval drift that users notice first,12.18,3176,1,4,2,1,173,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/detecting-silent-agent-failures/,Detecting silent agent failures,12.03,3026,2,7,1,3,231,True,,"retag,reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/pagination-for-large-datasets-offset-vs-cursor/,Pagination for large datasets: offset vs cursor,12.0,2996,1,6,1,1,233,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/websockets-vs-server-sent-events-latency-over-3g/,WebSockets vs Server-Sent Events: latency over 3G,11.79,2793,1,6,1,1,130,True,,"add_primary_sources,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/ai-glue-code-3-ways-to-avoid-duct-taping-models/,AI glue code: 3 ways to avoid duct-taping models,11.78,2777,1,6,1,1,149,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/webhook-delivery-that-survives-outages/,Webhook delivery that survives outages,11.7,2698,2,3,1,1,154,False,,"retag,template_eeat_schema"
+IMPROVE,docs/debug-ai-agent-failures-differently/,Debug AI agent failures differently,11.69,2689,2,3,1,1,19,False,,"retag,template_eeat_schema"
+IMPROVE,docs/currency-switch-fails-in-ghana-one-config-file-to-rule/,Currency switch fails in Ghana: one config file to rule them all,11.58,2579,1,17,0,2,248,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/when-your-agent-goes-silent-degrade-gracefully/,When your agent goes silent: degrade gracefully,11.5,2504,2,3,1,1,318,False,,"retag,template_eeat_schema"
+IMPROVE,docs/agent-code-review-7-traps-that-slip-through/,Agent code review: 7 traps that slip through,11.47,3466,1,10,1,2,5,True,,"add_primary_sources,retag,retitle_descriptive,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/distributed-locks-safe-only-with-fencing/,Distributed locks: safe only with fencing,11.39,3386,2,2,1,1,87,False,,"retag,template_eeat_schema"
+IMPROVE,docs/rag-is-not-enough-hybrid-search-reranking-in-2026/,RAG is not enough: hybrid search + reranking in 2026,11.31,2314,2,3,1,1,54,False,,"retag,template_eeat_schema"
+IMPROVE,docs/tool-calling-stateless-beats-stateful-under-load/,Tool calling: stateless beats stateful under load,11.27,2269,2,7,0,2,50,False,,"retag,template_eeat_schema"
+IMPROVE,docs/audit-trails-for-ai-agents-what-breaks-first/,Audit trails for AI agents: what breaks first,11.08,3080,3,3,0,2,34,False,,"retag,template_eeat_schema"
+IMPROVE,docs/agentic-systems-architecture-principles-that-hold/,Agentic systems: architecture principles that hold,10.98,2979,1,7,1,2,272,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/7-bundling-decisions-that-still-matter/,7 bundling decisions that still matter,10.86,2857,2,2,1,1,348,False,,"retag,template_eeat_schema"
+IMPROVE,docs/agents-keep-breaking-prod-3-boundary-rules-you-still-need/,Agents keep breaking prod: 3 boundary rules you still need,10.84,2843,2,4,0,1,240,False,,"retag,template_eeat_schema"
+IMPROVE,docs/agent-auth-where-the-docs-ended-up-lying/,Agent auth: where the docs ended up lying,10.75,2748,2,6,1,3,221,True,,"retag,reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/secure-file-uploads-where-pipelines-break/,Secure file uploads: where pipelines break,10.7,2697,2,2,1,1,134,False,,template_eeat_schema
+IMPROVE,docs/postgres-vector-search-what-breaks-first/,Postgres vector search: what breaks first,10.69,2688,3,3,0,2,162,False,,"retag,template_eeat_schema"
+IMPROVE,docs/gateway-api-wont-fix-your-ingress-mess/,Gateway API won't fix your Ingress mess,10.67,2669,1,5,1,1,251,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/7-guardrails-for-safer-llm-apps/,7 guardrails for safer LLM apps,10.66,3658,2,1,1,1,334,False,,"retag,template_eeat_schema"
+IMPROVE,docs/most-llm-cost-dashboards-lie/,Most LLM cost dashboards lie to you,10.61,2611,4,3,2,4,2,True,,"retag,retitle_descriptive,reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/mcp-hidden-cost-traps/,MCP hidden cost traps,10.57,2570,3,6,0,2,189,True,,"retag,retitle_descriptive,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/self-service-is-broken-without-ai-ops/,Self-service is broken without AI ops,10.49,2486,1,5,1,1,57,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/agents-create-incidents-at-2am/,Agents create incidents at 2am,10.38,2383,2,4,0,1,322,False,,"retag,template_eeat_schema"
+IMPROVE,docs/code-ai-wont-rewrite/,Code AI won’t rewrite,10.34,2339,0,10,0,1,225,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/ai-stole-system-design/,AI stole system design,10.19,2185,2,2,1,1,261,False,,"retag,template_eeat_schema"
+IMPROVE,docs/ai-ui-tools-promise-vs-production/,AI UI tools: promise vs. production,10.18,2181,1,7,0,1,93,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/agent-platform-abstractions-a-case-study/,Agent platform abstractions: a case study,10.16,2158,2,2,1,1,213,False,,"retag,template_eeat_schema"
+IMPROVE,docs/rust-sdk-vs-fastapi-for-llm-ops-trust-in-2026/,Rust SDK vs FastAPI for LLM ops: trust in 2026,10.06,2061,3,3,1,3,58,True,,"retag,reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/read-replicas-the-bug-factory-you-built/,Read replicas: the bug factory you built,10.04,3035,2,3,0,1,150,False,,"retag,template_eeat_schema"
+IMPROVE,docs/self-service-ai-tooling-where-it-breaks-first/,Self-service AI tooling: where it breaks first,9.99,2986,1,6,1,2,56,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/settlement-vs-clearing-backend-engineers-guide/,Settlement vs clearing: backend engineer's guide,9.93,2929,1,2,2,1,81,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/sandboxed-computer-use-agents-with-gvisor/,Sandboxed computer-use agents with gVisor,9.9,2898,3,2,1,3,146,True,,"retag,reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/object-storage-lifecycle-policies-explained/,Object storage lifecycle policies explained,9.81,2811,1,6,1,2,341,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/compare-kafka-redpanda-nats-for-event-driven-systems/,"Compare Kafka, Redpanda, NATS for event-driven systems",9.72,2724,1,4,1,1,185,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/ai-unit-costs-the-metric-both-teams-fight-over/,AI unit costs: the metric both teams fight over,9.7,2700,3,5,0,2,315,True,,"retag,retitle_descriptive,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/opentelemetry-collector-pipelines-sampling-batching/,"OpenTelemetry collector pipelines: sampling, batching, routing",9.67,2669,3,2,0,2,105,False,,"retag,template_eeat_schema"
+IMPROVE,docs/nextjs-15-vs-remix-vs-sveltekit-2026-choices/,Next.js 15 vs Remix vs SvelteKit: 2026 choices,9.65,2652,2,5,1,3,212,True,,"retag,reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/regulations-forced-better-apis-the-2026-fintech/,Regulations forced better APIs: the 2026 fintech,9.64,2638,3,2,0,2,286,False,,"retag,template_eeat_schema"
+IMPROVE,docs/ai-agents-circuit-breakers-are-not-optional/,AI agents: circuit breakers are not optional,9.62,2616,2,3,1,2,145,False,,"retag,template_eeat_schema"
+IMPROVE,docs/log-audit-costs-without-breaking-compliance/,Log audit costs without breaking compliance,9.56,2564,3,4,1,4,313,True,,"retag,reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/map-legacy-code-with-ai-before-it-breaks/,Map legacy code with AI before it breaks,9.54,2544,1,6,0,1,122,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/agent-followed-instructions-too-literally-the-cron-job-trap/,Agent followed instructions too literally: the cron job trap,9.49,2494,1,7,1,1,206,True,,"add_primary_sources,retag,retitle_descriptive,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/structured-outputs-schema-vs-reality/,Structured outputs: schema vs. reality,9.3,2297,2,3,1,2,11,False,,"retag,template_eeat_schema"
+IMPROVE,docs/webhooks-done-right-retries-that-dont-explode-in-2026/,Webhooks done right: retries that don’t explode in 2026,9.08,2082,2,5,0,2,1,False,,"retag,template_eeat_schema"
+IMPROVE,docs/when-flags-become-experiments/,When flags become experiments,9.02,3017,3,3,0,3,64,True,,"retag,reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/agent-tracing-when-logs-lie-and-metrics-mislead/,Agent tracing: when logs lie and metrics mislead,8.91,1909,3,3,1,2,297,True,,"retag,retitle_descriptive,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/why-your-multi-agent-system-degraded-slowly/,Why your multi-agent system degraded slowly,8.87,2869,1,5,1,2,43,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/on-call-without-derailing-projects/,On-call without derailing projects,8.63,2635,3,1,0,2,147,False,,"retag,template_eeat_schema"
+IMPROVE,docs/hybrid-cloud-routing-cost-speed-balance-for-sea/,Hybrid Cloud Routing: Cost-Speed Balance for SEA,8.61,2605,2,2,1,2,186,False,,"retag,template_eeat_schema"
+IMPROVE,docs/ai-codebases-two-onboarding-paths-that-actually-work/,AI codebases: two onboarding paths that actually work,8.6,2602,0,6,1,1,78,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/agentic-workflows-surviving-network-partitions/,Agentic workflows: surviving network partitions,8.59,3589,1,2,1,1,256,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/stop-the-writes-zero-downtime-db-migrations/,Stop the writes — zero-downtime DB migrations,8.52,2518,2,2,0,1,33,False,,"retag,template_eeat_schema"
+IMPROVE,docs/ai-agents-eat-your-budget-3-ways/,AI agents eat your budget 3 ways,8.48,2483,1,7,1,3,320,True,,"add_primary_sources,retag,reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/apm-is-blind-to-your-ai-agents/,APM is blind to your AI agents,8.41,2413,2,2,1,2,331,False,,"retag,template_eeat_schema"
+IMPROVE,docs/agent-permissions-the-mistake-that-breaks-production/,Agent permissions: the mistake that breaks production,8.4,3405,0,5,1,1,266,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/multi-region-active-active-the-hidden-costs/,Multi-region active-active: the hidden costs,8.4,3397,3,1,1,2,135,True,,"retitle_descriptive,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/cost-tools-fail-when-agents-scale-autonomously/,Cost tools fail when agents scale autonomously,8.23,2230,2,6,0,3,128,True,,"retag,reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/docs-that-survive-the-bus-factor-fix/,Docs that survive: the bus factor fix,8.09,3089,0,5,1,1,234,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/vibe-coding-mvp-gem-prod-albatross/,"Vibe coding: MVP gem, prod albatross",8.05,3053,0,7,0,1,69,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/ai-native-apps-forget-the-old-stack/,AI-native apps: forget the old stack,8.03,2028,1,5,0,1,0,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/human-in-the-loop-when-agents-need-a-human-veto/,Human-in-the-loop: when agents need a human veto,7.82,2824,1,2,1,1,97,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/ai-answers-first-judgment-later/,"AI answers first, judgment later",7.75,2751,1,2,1,1,235,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/csrf-and-samesite-cookies-what-breaks/,CSRF and SameSite cookies: what breaks,7.68,2677,1,2,1,1,195,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/sqlalchemy-vs-asyncpg-pooling-in-async-services/,SQLAlchemy vs asyncpg: pooling in async services,7.58,2578,1,4,1,2,96,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/mobile-first-ai-fails-you-didnt-plan/,Mobile-first AI fails you didn’t plan for,7.5,2502,0,7,1,2,182,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/redis-vs-valkey-vs-dragonfly-which-in-memory-store/,Redis vs Valkey vs Dragonfly: which in-memory store?,7.5,3496,2,2,2,4,73,True,,"retag,reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/fraud-detection-rules-vs-scoring-where-they-meet/,"Fraud detection: rules vs scoring, where they meet",7.37,3367,1,3,1,2,219,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/audit-logs-that-scale-skip-the-3am-fire-drills/,Audit logs that scale: skip the 3AM fire drills,7.15,3151,0,4,1,1,269,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/purpose-built-beats-general-ai-tools/,Purpose-built beats general AI tools,7.11,3110,1,3,1,2,110,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/contract-testing-is-not-optional/,Contract testing is not optional,7.07,3072,1,1,1,1,274,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/ai-revives-unloved-legacy-codebases/,AI revives unloved legacy codebases,7.0,3002,0,6,0,1,246,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/aws-local-zones-vs-localstack-ai-microservices-in/,AWS Local Zones vs LocalStack: AI microservices in,6.82,2819,0,4,2,2,176,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/rag-on-legacy-systems-vector-db-vs-full-text-sql/,RAG on legacy systems: vector DB vs. full-text SQL,6.77,2765,2,2,0,2,70,False,,template_eeat_schema
+IMPROVE,docs/istio-and-cilium-what-really-breaks-in-production/,Istio and Cilium: what really breaks in production,6.67,2675,2,0,0,1,344,False,,"retag,template_eeat_schema"
+IMPROVE,docs/mobile-money-agent-fees-why-your-bot-keeps-failing/,Mobile money agent fees: why your bot keeps failing,6.65,2654,1,5,0,2,342,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/your-platform-team-is-too-big/,Your platform team is too big,6.58,3577,2,1,0,2,90,False,,"retag,template_eeat_schema"
+IMPROVE,docs/canary-rollbacks-automate-the-decision-not-the-deploy/,"Canary rollbacks: automate the decision, not the deploy",6.56,2565,1,3,0,1,121,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/oauth-21-migration-what-breaks-in-existing-integrations/,OAuth 2.1 migration: what breaks in existing integrations,6.56,3560,1,2,1,2,232,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/which-agent-stack-survives-3g/,Which agent stack survives 3G?,6.53,2532,1,3,0,1,179,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/ai-ops-vs-human-ops-the-incidents-that-broke-them/,AI-First vs Human-First Incident Response,6.46,2458,2,2,0,2,247,False,,"retag,template_eeat_schema"
+IMPROVE,docs/ai-features-as-tech-debt-or-golden-paths/,AI features as tech debt or golden paths,6.4,2397,2,0,1,2,257,False,,"retag,template_eeat_schema"
+IMPROVE,docs/sbom-attestation-that-gets-used/,SBOM + attestation that gets used,6.4,3399,1,2,1,2,166,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/foreign-ai-models-vs-sovereign-fintech-stacks-2026-reality/,Foreign AI models vs sovereign fintech stacks: 2026 reality,6.33,2333,2,4,0,3,333,True,,"retag,reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/ai-code-in-prod-postmortems-still-work/,AI code in prod? Postmortems still work,6.26,2262,1,3,0,1,287,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/rate-limiters-burst-vs-abuse-two-designs/,"Rate limiters: burst vs abuse, two designs",6.06,3063,1,2,1,2,282,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/stride-is-a-checklist-not-a-threat-model/,"STRIDE is a checklist, not a threat model",6.05,3051,0,3,1,1,98,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/fastapi-vs-django-vs-flask-api-picks-for-2026/,FastAPI vs Django vs Flask: API picks for 2026,5.9,2904,2,1,1,3,174,True,,"retag,reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/7-ways-to-measure-prompt-platform-roi-in-2026/,7 ways to measure prompt platform ROI in 2026,5.86,2861,3,2,0,4,281,True,,"retag,reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/commit-ownership-in-ai-pair-coding/,Commit ownership in AI pair coding,5.85,2851,0,5,1,2,9,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/least-privilege-for-agents-the-config-line-nobody-writes/,Least privilege for agents: the config line nobody writes,5.77,2765,1,7,0,2,203,True,,"add_primary_sources,retag,retitle_descriptive,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/llm-metrics-that-stop-wasting-time/,LLM metrics that stop wasting time,5.61,2611,0,5,0,1,314,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/soft-deletes-fail-what-breaks-first/,Soft deletes fail: what breaks first,5.58,2575,0,7,0,2,171,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/platform-teams-agentic-world-struggle/,Platform Teams: Agentic World Struggle,5.57,2566,2,1,0,2,305,False,,"retag,template_eeat_schema"
+IMPROVE,docs/why-progressive-web-apps-fail-on-2g-and-how-to-fix/,Why progressive web apps fail on 2G and how to fix it,5.4,2402,1,2,1,2,152,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/run-apis-in-50-spots-what-breaks-first/,Run APIs in 50 spots: what breaks first,5.34,2344,1,4,1,3,205,True,,"add_primary_sources,retag,reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/rust-rewrites-where-they-pay-off-where-they-dont/,"Rust rewrites: where they pay off, where they don't",5.34,2341,1,2,0,1,109,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/rbac-vs-abac-pick-by-blast-radius/,RBAC vs ABAC: pick by blast radius,5.32,2320,0,3,1,1,230,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/mcp-servers-the-3-hidden-costs-nobody-quotes/,MCP servers: the 3 hidden costs nobody quotes,5.28,3284,2,5,0,3,35,True,,"retitle_descriptive,reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/9-vibe-coding-traps-that-break-production-code/,9 Vibe coding traps that break production code,5.21,2205,2,0,1,1,295,True,,"retag,retitle_descriptive,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/drift-detection-the-plan-that-lies/,Drift detection: the plan that lies,5.21,3215,1,2,1,1,181,True,,"add_primary_sources,retag,retitle_descriptive,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/flaky-tests-reliability-bug-not-test-noise/,"Flaky tests: reliability bug, not test noise",5.19,3189,0,4,1,2,91,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/debug-ai-agents-failures-arent-just-bugs/,Debug AI agents: failures aren't just bugs,5.17,2167,0,3,1,1,317,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/core-web-vitals-what-actually-moves-the-needle/,Core Web Vitals: what actually moves the needle,5.13,3127,2,1,1,2,277,True,,"retag,retitle_descriptive,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/llm-drift-the-silent-quality-drop-metrics-miss/,LLM drift: the silent quality drop metrics miss,5.12,2121,1,2,0,1,303,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/ai-model-poisoning-3-real-attacks-on-datasets/,AI model poisoning: 3 real attacks on datasets,5.06,3064,0,6,1,3,28,True,,"add_primary_sources,retag,reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/7-adr-traps-that-cause-stale-decisions/,7 ADR traps that cause stale decisions,4.93,2932,1,2,1,1,227,True,,"add_primary_sources,retag,retitle_descriptive,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/structured-logging-searchable-at-scale/,Structured logging: searchable at scale,4.93,3934,1,2,0,2,155,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/jwt-sessions-revocation-rotation-storage/,"JWT sessions: revocation, rotation, storage",4.76,2756,0,2,1,1,92,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/ai-ops-pagerduty-vs-opsgenie-which-burns-your-team/,AI ops: PagerDuty vs Opsgenie — which burns your team,4.65,2655,1,3,1,3,72,True,,"add_primary_sources,reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/cross-border-fintech-why-your-kyc-fails-in-dakar/,Cross-border fintech: why your KYC fails in Dakar,4.65,2653,0,4,0,1,12,True,,"add_primary_sources,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/orchestration-tax-kills-multi-agent-systems/,Orchestration tax kills multi-agent systems,4.64,2643,2,5,1,4,163,True,,"retag,retitle_descriptive,reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/llmops-2026-evaluation-stack-that-replaced-rag-dashboards/,LLMOps 2026: evaluation stack that replaced RAG dashboards,4.6,2601,0,4,1,2,86,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/http3-changes-less-than-the-demos-imply/,HTTP/3 changes less than the demos imply,4.58,2575,1,1,1,2,223,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/global-state-is-the-wrong-tool-for-ai-features/,Global state is the wrong tool for AI features,4.36,2357,0,4,0,1,208,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/african-devs-ai-tools-that-work-now-2026/,African devs: AI tools that work now (2026),4.35,2353,0,8,0,3,316,True,,"add_primary_sources,retag,reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/agent-compliance-the-layer-you-build-after-failure/,Agent compliance: the layer you build after failure,4.28,3281,0,3,1,2,68,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/stop-trusting-agents-for-core-logic/,Stop trusting agents for core logic,4.26,2260,0,2,1,1,120,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/ussdsms-fallback-the-session-trap/,USSD/SMS fallback: the session trap,4.22,3223,1,1,2,2,79,True,,"add_primary_sources,retag,retitle_descriptive,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/kyc-integrations-the-data-you-shouldnt-store/,KYC integrations: the data you shouldn't store,4.21,3205,1,2,1,3,157,True,,"add_primary_sources,retag,reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/local-llm-agents-vllm-vs-ollama-for-fintech/,Local LLM agents: vLLM vs Ollama for fintech,4.19,3190,2,3,0,4,259,True,,"retag,reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/database-restore-drills-that-mean-something/,Database restore drills that mean something,4.09,3089,1,6,0,4,255,True,,"add_primary_sources,retag,reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/ai-cost-attribution-without-the-spreadsheet-hell/,AI cost attribution without the spreadsheet hell,4.05,3050,0,1,2,2,192,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/model-evals-the-gaps-that-let-drift-slip-through/,Model evals: the gaps that let drift slip through,3.96,2956,0,1,1,1,224,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/rag-rots-if-you-dont-refresh-indexes/,RAG rots if you don’t refresh indexes,3.94,2945,0,3,2,3,164,True,,"add_primary_sources,retag,reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/llm-risks-underestimated-in-owasp-top-10/,LLM risks underestimated in OWASP Top 10,3.87,1866,1,1,0,1,6,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/agent-auth-the-silent-deployment-killer/,Agent auth: the silent deployment killer,3.66,2662,0,5,0,2,300,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/golden-paths-become-load-bearing-walls/,Golden paths become load-bearing walls,3.6,2601,0,3,1,2,319,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/why-do-production-agents-still-need-humans/,Why do production agents still need humans?,3.4,2396,0,7,1,4,131,True,,"add_primary_sources,retag,reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/debugging-techniques-that-outlast-any-framework/,Debugging techniques that outlast any framework,3.29,2286,0,1,1,1,323,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/rogue-agent-api-calls-stop-the-bleeding/,Rogue Agent API Calls: Stop the Bleeding,3.1,2098,0,3,0,1,75,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/virtual-threads-what-actually-changes/,Virtual threads: what actually changes,2.92,2920,1,4,1,3,310,True,,"add_primary_sources,retag,retitle_descriptive,reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/model-router-keep-it-simple-keep-it-local/,"Model router: keep it simple, keep it local",2.79,2795,0,6,0,3,47,True,,"add_primary_sources,retag,reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/poolers-wont-save-your-serverless-db/,Poolers won’t save your serverless DB,2.79,2791,0,4,0,2,202,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/property-based-testing-vs-example-tests-the-bug-gap/,Property-based testing vs example tests: the bug gap,2.69,3687,0,1,1,2,330,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/ai-experimentation-guardrails-not-gates/,"AI Experimentation: Guardrails, Not Gates",2.43,2429,0,2,1,2,214,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/evaluate-agents-with-spark-vs-custom-harness/,Evaluate agents with Spark vs custom harness: what fails first,2.43,2430,0,4,1,3,337,True,,"add_primary_sources,retag,reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/iso-20022-where-payment-rails-actually-break/,ISO 20022: where payment rails actually break,2.39,3389,0,1,0,1,209,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/llm-agents-why-monoliths-win/,LLM agents: why monoliths win,2.24,2239,0,2,1,2,226,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/saga-pattern-orchestration-vs-choreography-in-payments/,Saga pattern: orchestration vs choreography in payments,2.12,3116,0,1,1,2,311,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/african-fintech-agents-the-compliance-cliff-most-miss/,African fintech agents: the compliance cliff most miss,2.08,2075,0,2,0,1,46,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/big-model-api-vs-fine-tune-the-2026-math/,Big model API vs fine-tune: the 2026 math,2.08,3077,0,5,0,3,244,True,,"add_primary_sources,retag,reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/latency-trade-offs-nairobi-teams-beat-global-ai-providers/,Latency trade-offs: Nairobi teams beat global AI providers,1.84,2844,0,5,1,4,127,True,,"add_primary_sources,retag,reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/audit-logs-ship-them-fast-keep-them-forever/,"Audit logs: ship them fast, keep them forever",1.79,2793,1,2,1,4,82,True,,"add_primary_sources,retag,reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/prompts-are-code-how-to-measure-their-value/,Prompts are code: how to measure their value,1.79,3794,0,2,0,2,118,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/k6-vs-locust-traffic-models-that-lie/,k6 vs Locust: traffic models that lie,1.65,2653,1,3,1,3,220,True,,"add_primary_sources,retitle_descriptive,reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/why-leader-election-fails-on-cloud-networks/,Why leader election fails on cloud networks,1.64,2644,0,1,0,1,51,True,,"add_primary_sources,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/platform-engineering-roi-metrics-that-fund-teams/,Platform engineering ROI: metrics that fund teams,1.55,2549,0,1,1,2,116,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/buy-vs-build-ai-3-hard-rules-for-2026/,Buy vs build AI: 3 hard rules for 2026,1.07,3070,0,2,1,3,196,True,,"add_primary_sources,retag,reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/ai-tools-wont-help-if-everyone-writes-the-same-code/,AI tools won’t help if everyone writes the same code,0.7,2703,0,2,0,2,148,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/graphql-vs-rest-vs-trpc-2026s-api-fight/,GraphQL vs REST vs tRPC: 2026’s API fight,0.64,2644,1,0,1,2,123,True,,"add_primary_sources,retag,retitle_descriptive,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/staging-wont-catch-prod-bugs-make/,Staging won't catch prod bugs. Make it.,0.61,2613,0,2,1,3,306,True,,"add_primary_sources,retag,reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/red-teaming-agents-without-killing-velocity/,Red-teaming agents without killing velocity,0.25,2249,0,2,1,3,144,True,,"add_primary_sources,retag,reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/queueing-theory-for-backend-capacity/,Queueing theory for backend capacity: the p99 you didn't plan for,-0.14,2857,0,1,0,2,106,True,,"add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/pci-dss-architecture-12-requirements-that-matter/,PCI DSS architecture: 12 requirements that matter,-1.28,2724,0,2,0,3,104,True,,"add_primary_sources,retag,reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/when-velocity-is-hard-to-measure-evaluating-engineering/,When velocity is hard to measure: evaluating engineering output,-2.26,2741,0,1,1,4,160,True,,"add_primary_sources,retag,reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/ai-errors-hide-in-plain-latency/,AI errors hide in plain latency,-3.9,2096,0,2,0,4,262,True,,"add_primary_sources,retag,reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/detect-lazy-agents-without-false-alarms/,Detect lazy agents without false alarms,-4.11,2887,0,1,0,4,346,True,,"add_primary_sources,retag,reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema"
+IMPROVE,docs/pick-one-stripe-lemon-squeezy-paddle-in-2026/,"Pick one: Stripe, Lemon Squeezy, Paddle in 2026",-4.27,2733,0,1,0,4,294,True,,"add_primary_sources,retag,reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema"

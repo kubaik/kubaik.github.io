@@ -19,6 +19,7 @@ from adsense_fixes.canonical_guard import (
     get_redirect_target,
 )
 from adsense_fixes.queue_noindex_guard import get_quarantined_slugs
+from adsense_fixes import editorial_policy
 from adsense_fixes.ads_txt_sync import AdsTxtError, sync_ads_txt
 
 
@@ -388,14 +389,21 @@ class StaticSiteGenerator:
         fabrication_quarantine_slugs = get_quarantined_slugs(
             Path("./regeneration_queue.json")
         )
-        self._noindex_slugs = stub_slugs | fabrication_quarantine_slugs
+        # 3. editorial_policy probation: kept posts below the evidence bar
+        #    (< 2 primary-source domains, illustrative-heavy, clickbait title).
+        #    noindex,follow + excluded from sitemap/related links; ads_scope_gate
+        #    then strips ads from them. Leaves probation automatically once fixed.
+        probation = editorial_policy.probation_slugs(Path("./docs"))
+        self._probation_slugs = probation
+        self._noindex_slugs = stub_slugs | fabrication_quarantine_slugs | probation
         self._stub_redirect_targets = {
             p.slug: get_redirect_target(p) for p in posts if is_merge_stub(p)
         }
         if self._noindex_slugs:
             print(
                 f"  🔒 {len(stub_slugs)} merge-stub post(s), "
-                f"{len(fabrication_quarantine_slugs)} fabrication-quarantined post(s) "
+                f"{len(fabrication_quarantine_slugs)} fabrication-quarantined post(s), "
+                f"{len(probation)} editorial-probation post(s) "
                 f"→ {len(self._noindex_slugs)} total noindexed this build"
             )
 
@@ -1478,6 +1486,10 @@ Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' h
                 if post.slug in self._noindex_slugs
                 else "index, follow"
             )
+            # Facts for the per-post provenance note (no hard-coded claims).
+            post_dict["source_domain_count"] = len(
+                editorial_policy.source_domains(post.content)
+            )
 
             # FIX BUG-7: has_og_image was never set on post_dict, so the Jinja
             # template's {{ og_img_png if post.has_og_image else og_img_fallback }}
@@ -1517,10 +1529,16 @@ Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' h
                 "post": post_dict,
                 "related_posts": related,
                 "current_year": datetime.now().year,
+                # noindex posts (stubs/quarantine/probation) get no AdSense loader
+                # at render time, not only via the post-build ads_scope_gate.
                 "global_meta_tags": self.seo.generate_global_meta_tags(
                     page_type="article"
+                    if post_dict["robots_directive"].startswith("index")
+                    else "utility"
                 ),
-                "meta_tags": self.seo.generate_meta_tags(post),
+                "meta_tags": self.seo.generate_meta_tags(
+                    post, robots=post_dict["robots_directive"]
+                ),
                 # NOTE: seo.generate_structured_data() (BlogPosting) used to be
                 # emitted here alongside _generate_article_schema() (Article +
                 # BreadcrumbList). Both described the same URL with different
@@ -2289,14 +2307,16 @@ def _build_templates() -> dict:
                 color: #888; line-height: 1.6;
             ">
                 <p>
-                    <strong>How this article was made:</strong> This article was drafted with
-                    AI assistance and published through an automated pipeline. Before
-                    publishing, it passes automated checks for duplicate/near-duplicate
-                    content, minimum sourcing (external references to primary docs),
-                    keyword-stuffing thresholds, and — where the topic involves code —
-                    presence of runnable code samples. It has not been reviewed by a
-                    human editor. If you spot an error, <a href="{{ base_path }}/contact/">please let us know</a> —
-                    corrections are applied within 48 hours.
+                    <strong>How this article was made:</strong> Drafted with AI assistance
+                    under <a href="{{ base_path }}/about/#editorial">Kubai Kevin's editorial rules</a>
+                    and published by an automated pipeline without line-by-line human editing.
+                    It cites {{ post.source_domain_count }} primary-source
+                    domain{{ '' if post.source_domain_count == 1 else 's' }}; before publishing it passed
+                    automated checks for topical scope, near-duplicate content, unsupported
+                    claims and broken links. Verify figures against the linked sources before
+                    relying on them.
+                    <a href="{{ base_path }}/contact/">Report an error</a> ·
+                    <a href="{{ base_path }}/ai-content-policy/">AI content policy</a>
                 </p>
                 {% if post.affiliate_links %}
                 <p style="margin-top:0.5rem">
@@ -3213,10 +3233,11 @@ def _build_templates() -> dict:
                     <div class="step-num">1</div>
                     <div class="step-body">
                         <strong>Topic selection</strong>
-                        <p>Topics are drawn from a curated list of recurring themes in backend
-                        engineering, AI systems, and developer careers — areas I have direct
-                        interest and background in, covering patterns and trade-offs that are
-                        widely discussed in backend and AI engineering.</p>
+                        <p>Topics are limited to what I work on: fintech and payments backends
+                        (M-Pesa, Paystack, Flutterwave, ledgers), Python/Node.js on AWS, and
+                        integrating LLMs into production systems. Career, salary and business
+                        advice is out of scope. A topic that answers the same question as an
+                        existing article is rejected automatically.</p>
                     </div>
                 </div>
 
@@ -3224,25 +3245,23 @@ def _build_templates() -> dict:
                     <div class="step-num">2</div>
                     <div class="step-body">
                         <strong>Drafting</strong>
-                        <p>Articles are drafted with AI assistance, grounded in official
-                        documentation and established best practices. Some articles use a
-                        first-person "I" or "we" narrative with specific numbers or incidents
-                        to make trade-offs concrete — treat these as illustrative scenarios
-                        composed to reflect common real-world patterns, not as verified case
-                        studies from a specific company or system. Given the volume published
-                        here, not every article gets individual line-by-line review before it
-                        goes live — I rely on the correction process below to catch and fix
-                        mistakes.</p>
+                        <p>Articles are drafted with AI assistance and must cite primary
+                        sources — vendor documentation, RFCs, standards and regulator
+                        publications — from at least two different domains. Drafts never
+                        describe first-hand incidents or measurements, and articles are not
+                        edited line by line by a human before publishing.</p>
                     </div>
                 </div>
 
                 <div class="process-step">
                     <div class="step-num">3</div>
                     <div class="step-body">
-                        <strong>Spot checks and quality review</strong>
-                        <p>I periodically review published articles, particularly ones getting
-                        traffic or reader feedback, and update or remove anything that's wrong,
-                        outdated, or doesn't hold up.</p>
+                        <strong>Automated quality gates</strong>
+                        <p>Every build re-audits the whole archive. Articles with too few
+                        sources or vague, scenario-based content are hidden from search
+                        (noindex, no ads) until they meet the bar; articles that duplicate
+                        another, or make claims they cannot support, are removed. New
+                        articles are capped at a few per week.</p>
                     </div>
                 </div>
 

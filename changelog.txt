@@ -1,0 +1,95 @@
+AdSense "Low value content" remediation — 2026-11-29
+====================================================
+
+Diagnosis
+---------
+Per-post hygiene was already good (no fabricated anecdotes, 1.8k-3.9k words, schema
+valid). The rejection is site-level:
+  * Scale: 446 AI-drafted posts in 5 months (142 in June), 1-2/day, one author.
+  * Sprawl and overlap: 98 topic clusters with 2-6 posts answering the same query
+    (6x agent postmortems, 6x pay negotiation, 4x offline agents, 4x Starlink/4G ...).
+  * Off-expertise YMYL: 52 salary/career/pricing/hiring posts built on invented figures.
+  * Misleading titles/URLs: 49 slugs assert first-hand or numeric outcomes the body
+    never shows ("m-pesa-failures-cost-us-40-hours", "observe-llm-features-90-faster").
+  * Thin evidence: 115 of the remaining posts cite < 2 primary-source domains; the
+    per-post footer nevertheless claimed "minimum sourcing" checks.
+  * Contradictory robots meta on noindex pages (template noindex + seo_optimizer index).
+
+Content triage (scripts/adsense_recovery_triage.py -> adsense_recovery/)
+-----------------------------------------------------------------------
+  posts=446  DELETE=193  IMPROVE=253 (indexed now=102, noindex probation=151)
+  DELETE reasons: 52 career/money YMYL · 49 misleading title/URL · 47 duplicate intent ·
+                  24 clickbait + zero sources · 10 scenario-heavy · 7 unsourced event
+                  claim · 4 unsourced opinion
+  Files: verdicts.csv (every post, scores, cluster, reasons), delete.txt, improve.txt,
+         summary.txt
+
+Added
+-----
++ adsense_fixes/editorial_policy.py   One rule set for topic scope, honest titles,
+                                      primary-source count, illustrative-scenario cap,
+                                      duplicate search intent (TF-IDF), probation.
++ scripts/adsense_recovery_triage.py  Deterministic DELETE/IMPROVE for the corpus;
+                                      --apply hands delete.txt to delete_posts.py
+                                      (backup, remove, block topic, repair links).
++ tests/test_editorial_policy.py      Unit tests for the policy (run in CI).
++ adsense_recovery/                   Current verdict reports.
+
+Changed
+-------
+* blog_system.py
+  - filter_safe_topics() also applies editorial_policy.filter_topics (no career/money,
+    no first-person/numeric/incident topics) -> picker and init/expand both obey it.
+  - save_post(): new-post gate editorial_policy.publish_problem() after ensure_sources
+    (>=2 primary-source domains, <=2 illustrative scenarios, honest title, rejects
+    duplicate search intent vs. existing posts).
+  - System prompt: impersonal voice (no I/we), mandatory >=3 primary-source links from
+    >=2 domains, <=2 illustrative examples, banned clickbait title words; removed the
+    "Named trap" title template that produced 40+ "...traps" titles.
+  - expand_topics(): niche-only topic proposals.
+  - `auto`/`velocity status` print the real block reason.
+* velocity_controller.py (rewrite, same API)
+  - publishing.hold (default true during remediation) / PUBLISH_HOLD env.
+  - Blocks new posts while > 25% of kept posts are in probation (fix before adding).
+  - Rolling 7-day cap 3 (ceiling 5) + 1/day ceiling. Still derived from docs/.
+* static_site_generator.py
+  - Probation posts -> noindex,follow, out of sitemap, out of related links, no
+    AdSense loader at render time.
+  - Per-post provenance note is now factual and data-driven (actual source-domain
+    count); removed the unverified "corrections within 48 hours" promise.
+  - About > Editorial process rewritten to match the real pipeline (niche scope,
+    mandatory sources, no first-hand claims, automated gates, weekly cadence);
+    removed text admitting invented first-person scenarios.
+* seo_optimizer.py
+  - generate_meta_tags(post, robots): no second "index" robots tag on noindex pages.
+* config.yaml
+  - content_topics 320 -> 290 (30 career/money/claim topics removed).
+  - publishing: {hold: true, weekly_cap: 3, max_probation_ratio: 0.25}
+  - site_description narrowed to the actual niche.
+* improve_posts.py
+  - New --probation mode: targets noindexed probation posts (ignores llm_improved_at),
+    REQUIRES >= 2 primary-source domains inline, fetches every link (dead = reject),
+    caps illustrative scenarios, retitles clickbait. Default mode unchanged.
+  - Retitling now also updates full_title (the old title kept rendering before).
+  - Root cause noted: default mode forbids links and strips "Official documentation"
+    tails, while post_enhancer (which re-added links) is disabled -> rewrites left
+    most posts with 0-1 sources.
+* .github/workflows/blog-automation.yml
+  - Every run: editorial-policy tests + recovery triage report (artifact).
+  - destructive dispatch: bounded recovery deletions before final triage.
+  - scheduled runs: improve_posts.py --probation (5 posts/run; noindexed pages only).
+  - installs pytest.
+
+Rollout
+-------
+1. Commit; push (build applies probation/noindex immediately; 153 URLs in sitemap).
+2. Actions > AI Blog Automation > Run workflow: destructive=true,
+   triage_max_deletions=200  (or locally: python scripts/adsense_recovery_triage.py --apply)
+3. Every scheduled run rewrites 5 probation posts with live-verified inline sources
+   (improve_posts.py --probation); a post leaves probation on the next build.
+4. Keep publishing.hold=true until probation <= 25%, then set hold:false.
+5. Request AdSense review after Search Console shows the removed URLs dropped (2-4 weeks).
+
+Not automatable (needs a fact from the author)
+----------------------------------------------
+- config.author_career_start_year is empty -> About shows no years of experience.

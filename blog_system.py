@@ -36,6 +36,7 @@ from utils import dedup_similarity
 from adsense_fixes.internal_linker import build_posts_index, inject_internal_links
 
 from velocity_controller import VelocityController
+from adsense_fixes import editorial_policy
 import generation_guards as gg
 import entity_gate
 import quality_gate
@@ -59,7 +60,11 @@ from adsense_fixes.policy_risk import (
 
 def filter_safe_topics(topics):
     """policy_risk filter + first-person/numeric-claim topics + topics matching deleted posts (blocked_topics.json)."""
-    return quality_gate.filter_topics(_policy_filter_safe_topics(topics))
+    # editorial_policy.filter_topics: site scope (no career/money advice, no
+    # first-person / numeric / incident claims) — shared with the save gate.
+    return editorial_policy.filter_topics(
+        quality_gate.filter_topics(_policy_filter_safe_topics(topics))
+    )
 
 
 try:
@@ -1884,9 +1889,10 @@ def _build_system_prompt(
     return (
         f"{author_note}\n\n"
         f"{year_guidance}\n\n"
-        "VOICE: Write with a specific, opinionated voice. 'I' is fine for genuine "
-        "opinions and analysis ('I think X is overrated', 'the more interesting "
-        "question is...') — that's a real editorial stance, not a fabricated claim. "
+        "VOICE: Write with a specific, opinionated voice expressed impersonally "
+        "('X is usually overrated because...', 'the more interesting question "
+        "is...'). Do not write 'I', 'we', 'my' or 'our': the byline is a person "
+        "and the draft is machine-written, so first person misattributes it. "
         "Do NOT invent specific autobiographical incidents, specific personal "
         "metrics, or specific 'this happened to me' stories — an AI system has no "
         "such incidents, and presenting invented ones as real is a factual "
@@ -1923,13 +1929,19 @@ def _build_system_prompt(
         "counts, rankings of products by measured performance, or percentages "
         "attributed to anyone. Numbers are allowed only when (a) you show the "
         "arithmetic, (b) they are labelled assumptions ('assume 10k req/s'), or "
-        "(c) they are documented defaults (e.g. a documented timeout). Mark "
-        "illustrative figures as illustrative.\n"
+        "(c) they are documented defaults (e.g. a documented timeout). Use at "
+        "most TWO labelled illustrative examples; prefer documented behaviour, "
+        "spec text and runnable code over invented scenarios.\n"
         "3. NEVER write as if you personally ran, measured, shipped, joined or "
         "lost anything. Use impersonal framing ('teams commonly...', 'a typical "
         "failure mode is...').\n"
-        "4. Link to an official documentation URL only if you are certain it "
-        "exists; otherwise omit the link.\n"
+        "4. SOURCES ARE MANDATORY: cite at least THREE primary sources from at "
+        "least TWO different domains, as inline Markdown links at the sentence "
+        "they support — official vendor documentation, RFCs/specs, standards "
+        "bodies, regulator publications, or the project's own repository. Use "
+        "stable top-level documentation URLs you are certain exist (they are "
+        "verified automatically; dead links reject the draft). Blogs, Medium, "
+        "Reddit, Stack Overflow and Wikipedia do not count.\n"
         "5. STRUCTURE FOLLOWS THE TOPIC. Do not use a fixed template. Use only "
         "the sections this topic needs. A comparison table only if there is a "
         "genuine side-by-side comparison; an FAQ only if there are real "
@@ -1945,13 +1957,13 @@ def _build_system_prompt(
         "   - Narrative claim with a specific number: 'Burned $18k', "
         "'Cut latency 68%', 'Cost us 40 hours'\n"
         "Acceptable title shapes (pick one):\n"
-        "   - Topic + angle:      'Redis caching: what breaks first'\n"
-        "   - Named trap:         'TypeScript strict mode traps'\n"
-        "   - Question:           'Why does my p99 spike after deploy?'\n"
+        "   - Topic + angle:      'Redis cache invalidation: TTLs vs. events'\n"
+        "   - Question:           'Why does p99 latency spike after a deploy?'\n"
         "   - Verdict:            'Stop using cron for retries'\n"
-        "   - Quantified OUTCOME framed as a range or typical result, not a "
-        "personal one: 'AWS egress costs: where the bill actually comes from' "
-        "(NOT 'Saved $12k/month').\n\n"
+        "   - Descriptive how-to:  'AWS egress costs: where the bill comes from'\n"
+        "   Never use: trap, nobody, silent killer, the real, lie/lies, kill(s), "
+        "ranked, showdown, hidden, exposed, secret, truth, 'what actually', "
+        "numbers or dollar amounts, or 'we/our/my/I'.\n\n"
         "CREDIBILITY: Name actual tools. Name actual AWS services. Name real, "
         "well-documented error messages and failure modes. Be willing to say "
         "something is hard, or that a common approach is wrong. Generic advice "
@@ -4280,8 +4292,8 @@ class BlogSystem:
             {
                 "role": "user",
                 "content": (
-                    f"Propose {n} NEW blog topics for backend, cloud, security, AI-engineering and developer-career "
-                    "readers. Rules: each topic is a neutral subject or reader question (6-14 words) that can carry "
+                    f"Propose {n} NEW blog topics for backend, payments/fintech, cloud, security and AI-engineering "
+                    "readers (no career, salary, hiring, pricing or business advice). Rules: each topic is a neutral subject or reader question (6-14 words) that can carry "
                     "2000 words of evergreen, documentation-grounded content; NO first-person wording (we/our/I/my); "
                     "NO numeric outcome claims (percent, dollars, 'cut X by'); NO incidents or war stories; NO invented "
                     "product names; spread across different technologies. Must differ from these existing titles:\n- "
@@ -5177,6 +5189,21 @@ Return ONLY the JSON object.""",
         ):
             post.monetization_data = dict(post.monetization_data or {})
             post.monetization_data["needs_source_review"] = True
+
+        # Site-level value gate for NEW posts (topical scope, honest title, >=2
+        # primary-source domains, few invented scenarios, no duplicate search
+        # intent). Runs after ensure_sources so verified links count. Re-saves of
+        # existing posts are governed by build-time probation instead.
+        if not (Path(self.output_dir) / post.slug / "post.json").exists():
+            _policy_problem = editorial_policy.publish_problem(
+                post.full_title or post.title, post.slug, post.content,
+                Path(self.output_dir),
+            )
+            if _policy_problem:
+                raise ValueError(
+                    f"Refusing to save '{post.title}': {_policy_problem} "
+                    "(adsense_fixes/editorial_policy.py)."
+                )
 
         is_dup, dup_slug, dup_title, dup_score = self.content_duplicate_gate.check(
             title=post.title,
@@ -6083,14 +6110,13 @@ if __name__ == "__main__":
             vc = VelocityController()
             if not vc.can_publish():
                 print("\n" + "═" * 68)
-                print("🛑  VELOCITY LIMIT REACHED — NO POST PUBLISHED")
+                print("🛑  PUBLISHING BLOCKED — NO POST PUBLISHED")
                 print("═" * 68)
-                print(f"  {vc.domain_age_summary()}")
+                print(f"  Reason : {vc.block_reason()}")
+                print(vc.domain_age_summary())
                 print(
-                    "  Action : This is expected — the daily cap protects against\n"
-                    "           publishing-velocity spam signals. It will reset\n"
-                    "           tomorrow. Run 'python blog_system.py velocity status'\n"
-                    "           for details, or set PUBLISH_DAILY_LIMIT to override."
+                    "  Action : Expected. Hold/weekly/probation caps protect against\n"
+                    "           scaled-content signals. See velocity_controller.py."
                 )
                 print("═" * 68 + "\n")
                 sys.exit(0)
@@ -6797,9 +6823,7 @@ if __name__ == "__main__":
             vc = VelocityController()
             subcmd = sys.argv[2] if len(sys.argv) > 2 else "status"
             if subcmd == "status":
-                print(
-                    f"Today: {vc.today_count()}/{vc.effective_limit()} posts published"
-                )
+                print(vc.domain_age_summary())
             elif subcmd == "reset":
                 print(
                     "Nothing to reset: the publish count is derived live from "

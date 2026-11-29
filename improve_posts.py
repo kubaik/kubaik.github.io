@@ -38,6 +38,44 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import entity_gate
 import quality_gate
 import triage
+from adsense_fixes import editorial_policy
+
+# --probation: rewrite posts that editorial_policy keeps noindexed (too few
+# primary sources / scenario-heavy / clickbait title). In this mode the LLM MUST
+# cite sources inline and every link is verified live; default mode is unchanged.
+PROBATION_MODE = False
+
+SOURCES_RULE_DEFAULT = (
+    'Do NOT add links, "Related reading", "Sources" or author/footer text.'
+)
+SOURCES_RULE_PROBATION = (
+    "SOURCES ARE REQUIRED: cite at least THREE primary sources from at least TWO different domains as "
+    "inline Markdown links at the sentence they support - official vendor documentation, RFCs/specs, "
+    "standards bodies, regulator publications, or the project's own repository. Use stable top-level "
+    "documentation URLs you are certain exist; every link is fetched and a dead link rejects the rewrite. "
+    "Blogs, Medium, Reddit, Stack Overflow and Wikipedia do not count. Use at most TWO labelled "
+    "illustrative examples. Title: descriptive, no trap/nobody/hidden/real/lie/kill/secret/truth wording. "
+    'Do NOT add "Related reading", "Sources" or author/footer text.'
+)
+
+
+def _dead_links(body: str, timeout: float = 8.0):
+    """External links in body that do not resolve (HEAD, then GET fallback)."""
+    import requests
+
+    dead = []
+    for url in sorted(set(re.findall(r"\]\((https?://[^)\s]+)\)", body))):
+        try:
+            r = requests.head(url, allow_redirects=True, timeout=timeout,
+                              headers={"User-Agent": "kubailabs-linkcheck/1.0"})
+            if r.status_code >= 400:
+                r = requests.get(url, allow_redirects=True, timeout=timeout, stream=True,
+                                 headers={"User-Agent": "kubailabs-linkcheck/1.0"})
+            if r.status_code >= 400:
+                dead.append(url)
+        except requests.RequestException:
+            dead.append(url)
+    return dead
 
 FOOTER_SPLIT = "\n---\n\n### About this article"
 TAIL_RX = re.compile(
@@ -73,7 +111,7 @@ REMOVE OR REPLACE:
 
 STRUCTURE: ## headings only (no # H1, no title heading). Fit the sections to the topic. Add a table only for a
 real comparison; add an FAQ only if there are real follow-up questions. End with ONE specific action the reader
-can take in the next 30 minutes. Do NOT add links, "Related reading", "Sources" or author/footer text.
+can take in the next 30 minutes. {sources_rule}
 
 {feedback}Sentences the checker flagged as invented first-hand evidence (rewrite or delete them):
 {flagged}
@@ -151,7 +189,18 @@ def validate(
         errs.append("dropped too many code examples")
     if re.search(r"^# [^#]", CODE_RX.sub("", body), re.M):
         errs.append("contains an H1 heading")
-    if re.search(r"\]\(https?://", body):
+    if PROBATION_MODE:
+        n_dom = len(editorial_policy.source_domains(body))
+        if n_dom < editorial_policy.MIN_SOURCE_DOMAINS:
+            errs.append(f"only {n_dom} primary-source domain(s); need {editorial_policy.MIN_SOURCE_DOMAINS}")
+        if editorial_policy.illustrative_count(body) > editorial_policy.MAX_ILLUSTRATIVE_INDEX:
+            errs.append("too many 'illustrative' scenarios (max 2)")
+        if editorial_policy.CLICKBAIT.search(title):
+            errs.append("clickbait title")
+        dead = _dead_links(body)
+        if dead:
+            errs.append("dead/unverifiable links: " + ", ".join(dead[:5]))
+    elif re.search(r"\]\(https?://", body):
         errs.append("contains links (code adds links)")
     sc = triage.score({"title": title, "content": body})
     if sc["fab_density"] >= 0.06:
@@ -193,6 +242,7 @@ async def improve_one(bs, d: dict, attempts: int, verify_online: bool):
             feedback=feedback,
             title=d["title"],
             body=body,
+            sources_rule=SOURCES_RULE_PROBATION if PROBATION_MODE else SOURCES_RULE_DEFAULT,
         )
         raw = await bs._call_api_with_fallback(
             [
@@ -225,6 +275,31 @@ async def improve_one(bs, d: dict, attempts: int, verify_online: bool):
             + "\n\n"
         )
     return None, None, None, attempts, last_errs
+
+
+def load_probation_candidates(docs: Path, slugs):
+    """Kept-but-noindexed posts (editorial_policy.probation_slugs), fewest sources first.
+    llm_improved_at is ignored: an earlier rewrite is exactly what removed the links."""
+    out = []
+    for slug in sorted(editorial_policy.probation_slugs(docs)):
+        if slugs and slug not in set(slugs):
+            continue
+        pj = docs / slug / "post.json"
+        try:
+            d = json.loads(pj.read_text("utf-8"))
+        except (OSError, ValueError):
+            continue
+        # Career/money scope or a misleading title/URL is a DELETE verdict in
+        # scripts/adsense_recovery_triage.py: never spend LLM calls on those
+        # (clickbait alone is fixable by retitling, so it stays eligible).
+        tp = editorial_policy.title_problem(d.get("full_title") or d.get("title", ""), slug)
+        if tp and tp != "clickbait title":
+            continue
+        n = len(editorial_policy.source_domains(d.get("content", "")))
+        r = {"slug": slug, "fab_density": 0, "fixes": "add_primary_sources", "_n": n}
+        out.append((r, d, pj))
+    out.sort(key=lambda t: t[0]["_n"])
+    return out
 
 
 def load_candidates(verdicts, docs: Path, slugs):
@@ -303,11 +378,22 @@ def main():
         help="run post_enhancer.py afterwards. OFF by default: it appends keyword-mapped "
         "'Official documentation' links that triage found irrelevant on 99+ posts.",
     )
+    ap.add_argument(
+        "--probation",
+        action="store_true",
+        help="rewrite editorial-probation posts (noindexed) WITH verified primary-source links",
+    )
     ap.add_argument("--confirm", action="store_true")
     a = ap.parse_args()
 
+    global PROBATION_MODE
+    PROBATION_MODE = a.probation
     docs = Path(a.docs)
-    cands = load_candidates(Path(a.verdicts) if a.verdicts else None, docs, a.slug)
+    cands = (
+        load_probation_candidates(docs, a.slug)
+        if a.probation
+        else load_candidates(Path(a.verdicts) if a.verdicts else None, docs, a.slug)
+    )
     total_pending = len(cands)
     if a.limit and not a.all:
         cands = cands[: a.limit]
@@ -352,10 +438,12 @@ def main():
         bk.mkdir(parents=True, exist_ok=True)
         shutil.copy2(pj, bk / "post.json.pre_llm")
         old_title = d["title"]
-        if quality_gate.topic_problem(
-            old_title, []
-        ):  # first-person / numeric-outcome title
+        if quality_gate.topic_problem(old_title, []) or (
+            PROBATION_MODE and editorial_policy.CLICKBAIT.search(old_title)
+        ):  # first-person / numeric-outcome / clickbait title
             d["title"] = title  # only retitle posts whose title was the problem
+            # BlogPost renders full_title first; without this the old title survived.
+            d["full_title"] = title
         d["content"] = body
         d["meta_description"] = meta
         now = datetime.now(timezone.utc).isoformat()

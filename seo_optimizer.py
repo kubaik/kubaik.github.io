@@ -112,41 +112,25 @@ class SEOOptimizer:
     #  PER-POST META TAGS                                                  #
     # ------------------------------------------------------------------ #
 
-    def generate_meta_tags(self, post) -> str:
+    def generate_meta_tags(self, post, robots: str = "index, follow") -> str:
         """
-        Return ONLY tags that the post template does NOT already emit.
+        Return ONLY tags that POST_TMPL does NOT already emit.
 
-        The POST_TMPL in static_site_generator already emits:
-          - <meta name="description">
-          - og:title, og:description, og:url, og:site_name, og:locale,
-            og:type, og:image, og:image:alt, og:image:width/height
-          - twitter:card, twitter:title, twitter:description, twitter:image,
-            twitter:site
-          - <link rel="canonical">
-          - article:author, article:published_time, article:modified_time,
-            article:section
-          - <meta name="author">
+        POST_TMPL already emits description, og:*, twitter:*, canonical,
+        article:*, author, keywords and <meta name="robots" content="{robots_directive}">.
 
-        This method adds ONLY the tags that template does NOT emit to avoid
-        duplicates that confuse crawlers and break Google's structured data
-        validator.
+        FIX (2026-11): this method used to append a second, unconditional
+        `robots: index, follow, max-image-preview...` tag. On noindex pages
+        (merge stubs, quarantined and probation posts) that produced two
+        contradictory robots directives on the same page. Now the snippet/
+        image-preview hints are emitted only when the page is indexable.
         """
-        parts: list[str] = []
-
-        # robots directive (not in template)
-        parts.append(
-            '    <meta name="robots" content="index, follow, '
-            'max-image-preview:large, max-snippet:-1, max-video-preview:-1">'
+        if not str(robots).lower().startswith("index"):
+            return ""
+        return (
+            '    <meta name="robots" content="max-image-preview:large, '
+            'max-snippet:-1, max-video-preview:-1">\n'
         )
-
-        # keywords (template emits this tag, but only when seo_keywords is
-        # truthy on the dict — generate_meta_tags is called independently and
-        # its output is appended *after* the template block, so we skip here
-        # to avoid the double-emit confirmed in the audit).
-        # The template already handles keywords via:
-        #   {% if post.seo_keywords %}<meta name="keywords" ...>{% endif %}
-
-        return "\n".join(parts) + "\n" if parts else ""
 
     # ------------------------------------------------------------------ #
     #  HOMEPAGE META TAGS                                                  #

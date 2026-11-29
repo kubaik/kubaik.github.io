@@ -78,7 +78,7 @@ jobs:
               run: |
                   python -m pip install --upgrade pip
                   pip install -r requirements.txt
-                  pip install --quiet scikit-learn numpy
+                  pip install --quiet scikit-learn numpy pytest
 
             - name: Pull latest changes
               run: |
@@ -234,6 +234,22 @@ jobs:
                   retention-days: 30
                   path: ${{ runner.temp }}/triage_verdicts
 
+            # Site-level triage (scope, misleading titles, duplicate intent, evidence).
+            # Shares its rules with the publish gate and build-time probation
+            # (adsense_fixes/editorial_policy.py). Report-only here.
+            - name: 🧪 Editorial-policy unit tests
+              run: python -m pytest -q tests/test_editorial_policy.py
+
+            - name: 🧭 AdSense recovery triage (report only)
+              run: python scripts/adsense_recovery_triage.py --docs ./docs --out "$RUNNER_TEMP/adsense_recovery"
+
+            - name: Upload AdSense recovery report
+              uses: actions/upload-artifact@v4
+              with:
+                  name: adsense-recovery-${{ github.run_id }}
+                  retention-days: 30
+                  path: ${{ runner.temp }}/adsense_recovery
+
             # ── DESTRUCTIVE / REWRITE STEPS: manual dispatch with destructive=true ─
             - name: 🧹 Auto-retire confirmed duplicate posts (bounded)
               if: env.DESTRUCTIVE == 'true'
@@ -274,6 +290,13 @@ jobs:
                     --max "${{ github.event.inputs.triage_max_deletions || '10' }}" \
                     --backup-dir ./.triage_backups --confirm
 
+            - name: 🗑️ Apply AdSense recovery deletions (bounded)
+              if: env.DESTRUCTIVE == 'true'
+              run: |
+                  python scripts/adsense_recovery_triage.py --docs ./docs \
+                    --out "$RUNNER_TEMP/adsense_recovery_apply" --apply \
+                    --max "${{ github.event.inputs.triage_max_deletions || '10' }}"
+
             - name: 🧮 Final triage (report only)
               if: env.DESTRUCTIVE == 'true'
               run: python scripts/final_triage.py --docs ./docs --queue ./regeneration_queue.json --out ./triage_final
@@ -307,6 +330,29 @@ jobs:
                   python improve_posts.py --docs ./docs \
                     --limit "${{ github.event.inputs.improve_limit || '5' }}" --verify-online --confirm || \
                     echo "WARNING: improve_posts.py failed — continuing with the build"
+
+            # Rewrites noindexed probation posts WITH inline primary sources (every
+            # link fetched live). Posts leave probation automatically on the next build.
+            # Runs on schedule too: it only touches pages that are already noindexed,
+            # so it cannot churn indexed content.
+            - name: ✨ LLM-improve editorial-probation posts (sources required)
+              if: github.event_name != 'push'
+              env:
+                  GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+                  GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+                  OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+                  CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
+                  MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+                  NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+                  HF_TOKEN: ${{ secrets.HF_TOKEN }}
+                  ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+                  LLM7_API_KEY: ${{ secrets.LLM7_API_KEY }}
+                  DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+                  ENTITY_VERIFY_ONLINE: "1"
+              run: |
+                  python improve_posts.py --docs ./docs --probation \
+                    --limit "${{ github.event.inputs.improve_limit || '5' }}" --verify-online --confirm || \
+                    echo "WARNING: probation improve failed — continuing with the build"
 
             - name: 🧮 Stricter AdSense compliance audit (v3)
               if: env.DESTRUCTIVE == 'true'
