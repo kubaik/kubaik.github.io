@@ -29,16 +29,12 @@
         <meta name="twitter:site" content="@KubaiKevin">
 
         <link rel="canonical" href="https://kubailabs.com/hpa-vs-keda-vs-karpenter-autoscaling-traps/">
-        <meta name="robots" content="index, follow">
-
-        <link rel="preconnect" href="https://pagead2.googlesyndication.com">
+        <meta name="robots" content="noindex, follow">
         <link rel="preconnect" href="https://googleads.g.doubleclick.net">
         <link rel="preconnect" href="https://www.google-analytics.com">
 
         <script>window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}window.gtag=window.gtag||gtag;(function(){var EU_EEA_UK=['AT','BE','BG','CY','CZ','DE','DK','EE','ES','FI','FR','GB','GR','HR','HU','IE','IS','IT','LI','LT','LU','LV','MT','NL','NO','PL','PT','RO','SE','SI','SK'];var mm=document.cookie.match(/(?:^|;) *cookie_consent_v1=([^;]*)/);var g=mm&&decodeURIComponent(mm[1])==='accepted';var s=g?'granted':'denied';gtag('consent','default',{region:EU_EEA_UK,ad_storage:s,ad_user_data:s,ad_personalization:s,analytics_storage:s,functionality_storage:s,personalization_storage:s,wait_for_update:g?0:500});})();</script>
         <script src="/static/consent.js" defer></script>
-
-            <meta name="google-adsense-account" content="ca-pub-4477679588953789">
     <meta name="google-site-verification" content="GAh_7S5n0fb7zkvYaKlkw_YS1PUDwCpOYs4E7-cZ4VI">
     <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DST4PJYK6V"></script>
@@ -48,11 +44,8 @@
     gtag('js', new Date());
     gtag('config', 'G-DST4PJYK6V', {anonymize_ip: true});
     </script>
-    <!-- Google AdSense -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4477679588953789" crossorigin="anonymous"></script>
 
-            <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-
+        
         <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -516,14 +509,16 @@ Check PDBs first: an eviction that violates a PDB blocks consolidation. Second, 
                 color: #888; line-height: 1.6;
             ">
                 <p>
-                    <strong>How this article was made:</strong> This article was drafted with
-                    AI assistance and published through an automated pipeline. Before
-                    publishing, it passes automated checks for duplicate/near-duplicate
-                    content, minimum sourcing (external references to primary docs),
-                    keyword-stuffing thresholds, and — where the topic involves code —
-                    presence of runnable code samples. It has not been reviewed by a
-                    human editor. If you spot an error, <a href="/contact/">please let us know</a> —
-                    corrections are applied within 48 hours.
+                    <strong>How this article was made:</strong> Drafted with AI assistance
+                    under <a href="/about/#editorial">Kubai Kevin's editorial rules</a>
+                    and published by an automated pipeline without line-by-line human editing.
+                    It cites 3 primary-source
+                    domains; before publishing it passed
+                    automated checks for topical scope, near-duplicate content, unsupported
+                    claims and broken links. Verify figures against the linked sources before
+                    relying on them.
+                    <a href="/contact/">Report an error</a> ·
+                    <a href="/ai-content-policy/">AI content policy</a>
                 </p>
                 
             </div>
@@ -532,22 +527,16 @@ Check PDBs first: an eviction that violates a PDB blocks consolidation. Second, 
                 <h2>Related Articles</h2>
                 <div class="related-grid">
                     
-                    <a class="related-card" href="/cpu-based-autoscaling-is-mostly-wrong/">
-                        <h3>CPU-based autoscaling is mostly wrong</h3>
-                        <p>CPU-based autoscaling under-provisions when work is blocked, not computing.</p>
-                        <span class="related-meta">14 min read · 20 November 2026</span>
+                    <a class="related-card" href="/spot-evictions-the-retry-logic-that-holds-up/">
+                        <h3>Spot evictions: the retry logic that holds up</h3>
+                        <p>Spot evictions break naive retry logic. Learn how to decouple retries from instance lifecycle, add jitter, and avoid coordinated retry storms.</p>
+                        <span class="related-meta">13 min read · 12 August 2026</span>
                     </a>
                     
-                    <a class="related-card" href="/cicd-pipelines-stall-with-gpu-pods-2026-benchmarks/">
-                        <h3>CI/CD pipelines stall with GPU pods: 2026 benchmarks</h3>
-                        <p>GPU pods stuck Pending are usually a scheduling or quota problem, not a broken container. Learn how to diagnose node selectors, device plugins and quotas.</p>
-                        <span class="related-meta">13 min read · 28 June 2026</span>
-                    </a>
-                    
-                    <a class="related-card" href="/7-kubernetes-resource-traps-that-bite-in-prod/">
-                        <h3>7 Kubernetes resource traps that bite in prod</h3>
-                        <p>Why pods get OOMKilled, throttled, or evicted: seven common requests-and-limits mistakes, how to detect each with real metrics, and which to fix first.</p>
-                        <span class="related-meta">15 min read · 16 November 2026</span>
+                    <a class="related-card" href="/event-driven-beats-agent-driven-910-times/">
+                        <h3>Event-driven systems avoid agent-driven contention</h3>
+                        <p>How to tell when scheduled jobs and polling loops quietly turn an event-driven system into an agent-driven one, and how to fix it without a rewrite.</p>
+                        <span class="related-meta">15 min read · 30 July 2026</span>
                     </a>
                     
                 </div>

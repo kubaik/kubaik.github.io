@@ -51,7 +51,7 @@
     <!-- Google AdSense -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4477679588953789" crossorigin="anonymous"></script>
 
-            <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+            <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
         <script type="application/ld+json">
 {
@@ -497,14 +497,16 @@ async def sync_data(request: SyncRequest):
                 color: #888; line-height: 1.6;
             ">
                 <p>
-                    <strong>How this article was made:</strong> This article was drafted with
-                    AI assistance and published through an automated pipeline. Before
-                    publishing, it passes automated checks for duplicate/near-duplicate
-                    content, minimum sourcing (external references to primary docs),
-                    keyword-stuffing thresholds, and — where the topic involves code —
-                    presence of runnable code samples. It has not been reviewed by a
-                    human editor. If you spot an error, <a href="/contact/">please let us know</a> —
-                    corrections are applied within 48 hours.
+                    <strong>How this article was made:</strong> Drafted with AI assistance
+                    under <a href="/about/#editorial">Kubai Kevin's editorial rules</a>
+                    and published by an automated pipeline without line-by-line human editing.
+                    It cites 2 primary-source
+                    domains; before publishing it passed
+                    automated checks for topical scope, near-duplicate content, unsupported
+                    claims and broken links. Verify figures against the linked sources before
+                    relying on them.
+                    <a href="/contact/">Report an error</a> ·
+                    <a href="/ai-content-policy/">AI content policy</a>
                 </p>
                 
             </div>
@@ -519,16 +521,16 @@ async def sync_data(request: SyncRequest):
                         <span class="related-meta">14 min read · 16 July 2026</span>
                     </a>
                     
-                    <a class="related-card" href="/offline-agent-workflows-for-last-mile-ops/">
-                        <h3>Offline agent workflows for last-mile ops</h3>
-                        <p>How to build an offline-first field agent client: IndexedDB schema, UUIDv7 identity, background sync, idempotent batch upload, and clock-drift handling.</p>
-                        <span class="related-meta">15 min read · 21 September 2026</span>
+                    <a class="related-card" href="/audit-trails-for-ai-agents-what-breaks-first/">
+                        <h3>Audit trails for AI agents: what breaks first</h3>
+                        <p>Design append-only decision records for AI agents: write-ahead ordering, policy snapshots, idempotency keys, and reconstruction drills that expose gaps.</p>
+                        <span class="related-meta">15 min read · 5 November 2026</span>
                     </a>
                     
-                    <a class="related-card" href="/offline-first-apps-what-3g-markets-taught-us/">
-                        <h3>Designing Offline-First Apps for Unreliable Networks</h3>
-                        <p>Offline-first architecture for metered, low-signal networks: storage, encryption, sync scheduling, conflict resolution, and how to measure each.</p>
-                        <span class="related-meta">15 min read · 21 June 2026</span>
+                    <a class="related-card" href="/offline-first-money-apps-with-dynamodb-streams/">
+                        <h3>Offline-first money apps with DynamoDB Streams</h3>
+                        <p>Design an offline-first mobile-money sync pipeline on DynamoDB Streams: idempotency keys, conditional balance writes, DLQ handling, and how to measure it.</p>
+                        <span class="related-meta">15 min read · 8 August 2026</span>
                     </a>
                     
                 </div>

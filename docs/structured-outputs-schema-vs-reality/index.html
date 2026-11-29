@@ -51,7 +51,7 @@
     <!-- Google AdSense -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4477679588953789" crossorigin="anonymous"></script>
 
-            <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+            <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
         <script type="application/ld+json">
 {
@@ -403,14 +403,16 @@ def parse_ticket(raw: str) -&gt; Ticket:
                 color: #888; line-height: 1.6;
             ">
                 <p>
-                    <strong>How this article was made:</strong> This article was drafted with
-                    AI assistance and published through an automated pipeline. Before
-                    publishing, it passes automated checks for duplicate/near-duplicate
-                    content, minimum sourcing (external references to primary docs),
-                    keyword-stuffing thresholds, and — where the topic involves code —
-                    presence of runnable code samples. It has not been reviewed by a
-                    human editor. If you spot an error, <a href="/contact/">please let us know</a> —
-                    corrections are applied within 48 hours.
+                    <strong>How this article was made:</strong> Drafted with AI assistance
+                    under <a href="/about/#editorial">Kubai Kevin's editorial rules</a>
+                    and published by an automated pipeline without line-by-line human editing.
+                    It cites 2 primary-source
+                    domains; before publishing it passed
+                    automated checks for topical scope, near-duplicate content, unsupported
+                    claims and broken links. Verify figures against the linked sources before
+                    relying on them.
+                    <a href="/contact/">Report an error</a> ·
+                    <a href="/ai-content-policy/">AI content policy</a>
                 </p>
                 
             </div>
@@ -419,22 +421,22 @@ def parse_ticket(raw: str) -&gt; Ticket:
                 <h2>Related Articles</h2>
                 <div class="related-grid">
                     
-                    <a class="related-card" href="/json-modes-silent-failures-exposed/">
-                        <h3>JSON mode’s silent failures exposed</h3>
-                        <p>JSON mode enforces grammar, not your contract. Here is how to build a schema-validated envelope pipeline with deterministic repair and quarantine.</p>
-                        <span class="related-meta">11 min read · 21 June 2026</span>
-                    </a>
-                    
-                    <a class="related-card" href="/json-modes-hidden-costs-revealed/">
-                        <h3>JSON mode&#39;s hidden costs revealed</h3>
-                        <p>LLM JSON mode guarantees syntax, not usable data. A two-stage extraction-plus-correction pipeline makes parsing reliable and cheap without fine-tuning.</p>
-                        <span class="related-meta">12 min read · 3 July 2026</span>
-                    </a>
-                    
                     <a class="related-card" href="/7-guardrails-for-safer-llm-apps/">
                         <h3>7 guardrails for safer LLM apps</h3>
                         <p>A practical review of seven guardrail layers for LLM applications: what each catches, where it fails, and which to build first.</p>
                         <span class="related-meta">18 min read · 25 October 2026</span>
+                    </a>
+                    
+                    <a class="related-card" href="/ai-features-rot-faster-than-you-build-them/">
+                        <h3>AI features rot faster than you build them</h3>
+                        <p>Model APIs, prompts and schemas change under you. Here is how to make AI feature contracts explicit, versioned and reversible without a rewrite.</p>
+                        <span class="related-meta">15 min read · 27 August 2026</span>
+                    </a>
+                    
+                    <a class="related-card" href="/prompt-injection-what-breaks-first-in-prod/">
+                        <h3>Prompt injection: what breaks first in prod</h3>
+                        <p>Why prompt injection defeats prompt-level defenses, and how to bound the blast radius with tool allowlists, argument scoping, URL filtering and confirmation gates.</p>
+                        <span class="related-meta">15 min read · 27 September 2026</span>
                     </a>
                     
                 </div>

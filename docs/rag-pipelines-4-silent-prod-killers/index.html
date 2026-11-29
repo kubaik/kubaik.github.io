@@ -51,7 +51,7 @@
     <!-- Google AdSense -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4477679588953789" crossorigin="anonymous"></script>
 
-            <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+            <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
         <script type="application/ld+json">
 {
@@ -516,14 +516,16 @@ curl -s localhost:9090/api/v1/query?query=scrape_duration_seconds | jq
                 color: #888; line-height: 1.6;
             ">
                 <p>
-                    <strong>How this article was made:</strong> This article was drafted with
-                    AI assistance and published through an automated pipeline. Before
-                    publishing, it passes automated checks for duplicate/near-duplicate
-                    content, minimum sourcing (external references to primary docs),
-                    keyword-stuffing thresholds, and — where the topic involves code —
-                    presence of runnable code samples. It has not been reviewed by a
-                    human editor. If you spot an error, <a href="/contact/">please let us know</a> —
-                    corrections are applied within 48 hours.
+                    <strong>How this article was made:</strong> Drafted with AI assistance
+                    under <a href="/about/#editorial">Kubai Kevin's editorial rules</a>
+                    and published by an automated pipeline without line-by-line human editing.
+                    It cites 2 primary-source
+                    domains; before publishing it passed
+                    automated checks for topical scope, near-duplicate content, unsupported
+                    claims and broken links. Verify figures against the linked sources before
+                    relying on them.
+                    <a href="/contact/">Report an error</a> ·
+                    <a href="/ai-content-policy/">AI content policy</a>
                 </p>
                 
             </div>
@@ -538,16 +540,16 @@ curl -s localhost:9090/api/v1/query?query=scrape_duration_seconds | jq
                         <span class="related-meta">12 min read · 27 June 2026</span>
                     </a>
                     
-                    <a class="related-card" href="/bm25-vs-dense-embeddings-hybrid-search-reality/">
-                        <h3>BM25 vs dense embeddings: hybrid search reality</h3>
-                        <p>How BM25 and dense retrieval fail differently, why score fusion is not free, and how to choose RRF, weighted fusion, or a cascade for your corpus.</p>
-                        <span class="related-meta">14 min read · 3 November 2026</span>
-                    </a>
-                    
                     <a class="related-card" href="/postgres-vector-search-what-breaks-first/">
                         <h3>Postgres vector search: what breaks first</h3>
                         <p>pgvector works until load grows. Here is what fails first, how to measure it, and when a dedicated ANN service earns its operational cost.</p>
                         <span class="related-meta">13 min read · 24 July 2026</span>
+                    </a>
+                    
+                    <a class="related-card" href="/rag-on-legacy-systems-vector-db-vs-full-text-sql/">
+                        <h3>RAG on legacy systems: vector DB vs. full-text SQL</h3>
+                        <p>Compare vector databases and in-database vector search for adding RAG to legacy systems, with latency, cost, and operational trade-offs.</p>
+                        <span class="related-meta">14 min read · 30 June 2026</span>
                     </a>
                     
                 </div>

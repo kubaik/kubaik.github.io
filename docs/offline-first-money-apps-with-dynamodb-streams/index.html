@@ -51,7 +51,7 @@
     <!-- Google AdSense -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4477679588953789" crossorigin="anonymous"></script>
 
-            <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+            <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
         <script type="application/ld+json">
 {
@@ -701,14 +701,16 @@ module.exports.handler = async (event) =&gt; {
                 color: #888; line-height: 1.6;
             ">
                 <p>
-                    <strong>How this article was made:</strong> This article was drafted with
-                    AI assistance and published through an automated pipeline. Before
-                    publishing, it passes automated checks for duplicate/near-duplicate
-                    content, minimum sourcing (external references to primary docs),
-                    keyword-stuffing thresholds, and — where the topic involves code —
-                    presence of runnable code samples. It has not been reviewed by a
-                    human editor. If you spot an error, <a href="/contact/">please let us know</a> —
-                    corrections are applied within 48 hours.
+                    <strong>How this article was made:</strong> Drafted with AI assistance
+                    under <a href="/about/#editorial">Kubai Kevin's editorial rules</a>
+                    and published by an automated pipeline without line-by-line human editing.
+                    It cites 4 primary-source
+                    domains; before publishing it passed
+                    automated checks for topical scope, near-duplicate content, unsupported
+                    claims and broken links. Verify figures against the linked sources before
+                    relying on them.
+                    <a href="/contact/">Report an error</a> ·
+                    <a href="/ai-content-policy/">AI content policy</a>
                 </p>
                 
             </div>
@@ -716,12 +718,6 @@ module.exports.handler = async (event) =&gt; {
             <section class="related-posts">
                 <h2>Related Articles</h2>
                 <div class="related-grid">
-                    
-                    <a class="related-card" href="/ussdsms-fallback-the-session-trap/">
-                        <h3>USSD/SMS fallback: the session trap</h3>
-                        <p>Why USSD sessions and SMS receipts mislead fallback designs, and how to make the ledger the source of truth with idempotent state transitions.</p>
-                        <span class="related-meta">16 min read · 6 November 2026</span>
-                    </a>
                     
                     <a class="related-card" href="/double-entry-ledger-concurrent-write-errors/">
                         <h3>Double-entry ledger: concurrent write errors</h3>
@@ -733,6 +729,12 @@ module.exports.handler = async (event) =&gt; {
                         <h3>Offline-first agents for field teams</h3>
                         <p>Design an offline-first field agent: local state machine, durable sync queue, conflict resolution, and honest ways to measure latency and battery.</p>
                         <span class="related-meta">14 min read · 16 July 2026</span>
+                    </a>
+                    
+                    <a class="related-card" href="/reconciling-mobile-money-edge-cases-banks-ignore/">
+                        <h3>Reconciling mobile money: edge cases banks ignore</h3>
+                        <p>Why provider webhooks are only approximate signals, and how to reconcile them against MNO ledgers with tolerance windows, dedup keys and batch jobs.</p>
+                        <span class="related-meta">17 min read · 12 June 2026</span>
                     </a>
                     
                 </div>

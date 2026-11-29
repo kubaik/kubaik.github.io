@@ -292,10 +292,11 @@
                     <div class="step-num">1</div>
                     <div class="step-body">
                         <strong>Topic selection</strong>
-                        <p>Topics are drawn from a curated list of recurring themes in backend
-                        engineering, AI systems, and developer careers — areas I have direct
-                        interest and background in, covering patterns and trade-offs that are
-                        widely discussed in backend and AI engineering.</p>
+                        <p>Topics are limited to what I work on: fintech and payments backends
+                        (M-Pesa, Paystack, Flutterwave, ledgers), Python/Node.js on AWS, and
+                        integrating LLMs into production systems. Career, salary and business
+                        advice is out of scope. A topic that answers the same question as an
+                        existing article is rejected automatically.</p>
                     </div>
                 </div>
 
@@ -303,25 +304,23 @@
                     <div class="step-num">2</div>
                     <div class="step-body">
                         <strong>Drafting</strong>
-                        <p>Articles are drafted with AI assistance, grounded in official
-                        documentation and established best practices. Some articles use a
-                        first-person "I" or "we" narrative with specific numbers or incidents
-                        to make trade-offs concrete — treat these as illustrative scenarios
-                        composed to reflect common real-world patterns, not as verified case
-                        studies from a specific company or system. Given the volume published
-                        here, not every article gets individual line-by-line review before it
-                        goes live — I rely on the correction process below to catch and fix
-                        mistakes.</p>
+                        <p>Articles are drafted with AI assistance and must cite primary
+                        sources — vendor documentation, RFCs, standards and regulator
+                        publications — from at least two different domains. Drafts never
+                        describe first-hand incidents or measurements, and articles are not
+                        edited line by line by a human before publishing.</p>
                     </div>
                 </div>
 
                 <div class="process-step">
                     <div class="step-num">3</div>
                     <div class="step-body">
-                        <strong>Spot checks and quality review</strong>
-                        <p>I periodically review published articles, particularly ones getting
-                        traffic or reader feedback, and update or remove anything that's wrong,
-                        outdated, or doesn't hold up.</p>
+                        <strong>Automated quality gates</strong>
+                        <p>Every build re-audits the whole archive. Articles with too few
+                        sources or vague, scenario-based content are hidden from search
+                        (noindex, no ads) until they meet the bar; articles that duplicate
+                        another, or make claims they cannot support, are removed. New
+                        articles are capped at a few per week.</p>
                     </div>
                 </div>
 
