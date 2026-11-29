@@ -1,4 +1,4 @@
-# 7 code review traps when AI writes half your code
+# Reviewing AI-generated code: seven recurring failure modes
 
 AI coding assistants change the failure modes that code review is meant to catch. Reviewers who are good at spotting human mistakes — copy-paste errors, inconsistent naming, missing null checks — often miss the failure modes that language models produce instead. This article describes seven of those traps, how to detect each one, and a lightweight checklist that addresses all of them.
 
@@ -27,13 +27,13 @@ python -c "import your_module"
 
 Better, run it inside the same container image or virtualenv your CI uses. A local shell with a dozen globally installed packages will hide the problem.
 
-For Node projects, `npm ls <package>` confirms the resolved version, and `node -e "require('your-module')"` confirms it loads under your Node version. The point is to test the dependency resolution your production environment will actually perform, not the one your laptop has accumulated.
+For Node projects, `npm ls <package>` confirms the resolved version, and `node -e "require('your-module')"` confirms it loads under your Node version. The point is to test the dependency resolution your production environment will actually perform, not the one your laptop has accumulated. The `npm ls` behavior of reading the installed tree and reporting missing or extraneous packages is documented in the [npm CLI reference](https://docs.npmjs.com/cli/v10/commands/npm-ls).
 
 ## Trap 2: Prompt leakage into code and logs
 
 If a prompt contains a credential, an internal URL, or a customer identifier, the model may reproduce it in a docstring, a debug log line, a comment, or a test fixture. This is not the model being malicious; it is the model being helpful with the context it was given.
 
-Once committed, the value lives in Git history. Rotating the credential fixes the immediate exposure but not the historical record.
+Once committed, the value lives in Git history. Rotating the credential fixes the immediate exposure but not the historical record. This is why secret-scanning tooling is usually run as a pre-commit hook and again on the server side; GitHub's documentation describes how push protection blocks a commit that contains a recognized secret pattern before it lands in the repository ([GitHub Docs: push protection](https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection)).
 
 Detection: scan the diff, not just the final file. A grep for common credential shapes over the added lines catches most cases:
 
@@ -49,7 +49,7 @@ Prevention is more reliable than detection. Keep secrets out of prompts entirely
 
 Ask for a token validation function and you will usually get one that validates a well-formed, unexpired, correctly signed token. Ask for tests and you will usually get tests that cover exactly that case.
 
-The missing cases are predictable: expired tokens, tokens with a `nbf` (not before) claim in the future, tokens signed with the wrong algorithm, malformed base64, missing claims, clock skew, and revoked tokens. These are the cases that matter in production and the cases the model did not think to write.
+The missing cases are predictable: expired tokens, tokens with a `nbf` (not before) claim in the future, tokens signed with the wrong algorithm, malformed base64, missing claims, clock skew, and revoked tokens. These are the cases that matter in production and the cases the model did not think to write. The registered claim semantics for `exp` and `nbf` — including that they are NumericDate values and that processing requires a small leeway for clock skew — are specified in [RFC 7519, Section 4.1](https://www.rfc-editor.org/rfc/rfc7519#section-4.1).
 
 Detection: enumerate the error branches in the generated code and check that a test exists for each. A quick way is to list the `raise` and `return` statements in the function and confirm each has a corresponding test:
 
@@ -71,7 +71,7 @@ Detection: after each AI-generated change, inspect what the diff does to your de
 git diff -- requirements.txt requirements/*.txt pyproject.toml package.json package-lock.json
 ```
 
-If the diff adds or bumps a dependency, treat that as a separate review item. Read the changelog for the affected range. Check whether the bump crosses a major version. Check whether the project's own release notes flag behavior changes.
+If the diff adds or bumps a dependency, treat that as a separate review item. Read the changelog for the affected range. Check whether the bump crosses a major version. Check whether the project's own release notes flag behavior changes. For Python packages, the `Requires-Python` and dependency specifiers in the project metadata are what the resolver actually honors, so a version that "works" on the author's interpreter may be excluded by the pin ([Python Packaging User Guide: pyproject.toml](https://packaging.python.org/en/latest/specifications/pyproject-toml/)).
 
 A subtle version of this trap is an upgrade that fixes a security issue but introduces a performance regression. The security fix is visible in the advisory; the performance change is not. If you have latency monitoring in CI, compare the p95 of the affected code path before and after. If you do not, this is a good reason to add it.
 
@@ -91,7 +91,7 @@ Generated tests tend to assert the behavior of the generated implementation, inc
 
 Detection: for each generated test, ask what it would take to make the test fail. If the answer is "the code would have to be deleted," the test is not testing anything useful.
 
-A more systematic check: mutate the implementation deliberately — flip a comparison operator, change a constant, remove a bounds check — and confirm the test suite fails. If a mutation survives, the test suite has a gap. This is mutation testing, and it is a well-established technique, though running it on every PR is usually too slow. Running it periodically on the modules that AI generates most often is a reasonable compromise.
+A more systematic check: mutate the implementation deliberately — flip a comparison operator, change a constant, remove a bounds check — and confirm the test suite fails. If a mutation survives, the test suite has a gap. This is mutation testing, a well-established technique, though running it on every PR is usually too slow. Running it periodically on the modules that AI generates most often is a reasonable compromise. The concept and its standard mutation operators are described in the [PIT mutation-testing documentation](https://pitest.org/quickstart/mutators/).
 
 ## Trap 7: Review comments generated by a model
 
@@ -127,6 +127,19 @@ Walking the traps:
 
 The function is not wrong. It is incomplete in ways that a human reviewer focused on syntax and structure will not notice.
 
+## Measuring whether the checks work
+
+The checklist below is only useful if it catches things. A cheap way to measure that is to record, per pull request, which checklist items were ticked as "found something" versus "clean." Over a sample of twenty to thirty PRs, an item that never fires is either redundant or not being applied seriously; an item that fires on most PRs is probably too coarse and should be split.
+
+For the automated checks, the instrumentation is straightforward:
+
+- **Import check:** run it as a CI step against the built artifact, and fail the build on a non-zero exit. Compare the failure rate before and after adding the step.
+- **Secret scan:** count findings per hundred commits. A rate that drops to zero after a pre-commit hook is added is the expected result; a rate that stays flat means the hook is being bypassed.
+- **Mutation testing:** record the mutation score (killed mutants divided by total mutants) for the modules in scope. Track it per release rather than per commit. A score that falls after a large AI-assisted change is a signal to look at the new tests.
+- **Snapshot diff:** count how often a regenerated file differs in control flow or imports. That number is the practical rate of model drift for your workload.
+
+None of these require a benchmark table; they require that the check runs and that its output is recorded somewhere a reviewer can see.
+
 ## A checklist that fits in a PR template
 
 The checklist below is deliberately short. Long checklists get skipped; short ones get used.
@@ -141,11 +154,11 @@ The checklist below is deliberately short. Long checklists get skipped; short on
 - [ ] Model-generated review comments have been verified against documentation
 ```
 
-Store it where reviewers will see it: a pull request template, a required status check, or a comment on the PR. The location matters less than the fact that it appears before approval.
+Store it where reviewers will see it: a pull request template, a required status check, or a comment on the PR. The location matters less than the fact that it appears before approval. The mechanics of a default template are documented in [GitHub Docs: creating a pull request template](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/creating-a-pull-request-template-for-your-repository).
 
 ## Choosing what to adopt first
 
-Not every team needs all seven checks. A rough prioritization:
+Not every team needs all seven checks. The table below is a rough prioritization based on where each failure mode does the most damage.
 
 | Situation | Start with | Why |
 |---|---|---|
@@ -173,4 +186,4 @@ Start with the pull request template. It is a single file and requires no CI cha
 
 ## Do this in the next 30 minutes
 
-Create `.github/pull_request_template.md` in your repository and paste the checklist above into it. Commit and push. The next pull request opened in that repository will show the checklist, and reviewers will see it before they approve anything. Measure how often a checklist item catches something over the next twenty pull requests; if an item never fires, remove it, and if a new failure mode appears that no item covers, add one.
+Create `.github/pull_request_template.md` in your repository and paste the checklist above into it. Commit and push. The next pull request opened in that repository will show the checklist, and reviewers will see it before they approve anything. Over the following twenty pull requests, note which items catch something; drop any item that never fires, and add one when a new failure mode appears that no item covers.

@@ -3,38 +3,42 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>7 code review traps when AI writes half your code - Kubai Kevin</title>
-        <meta name="description" content="Seven review traps AI-generated code creates, how to detect each one, and a checklist you can add to your repo today.">
+        <title>Reviewing AI-generated code: seven recurring failure modes - Kubai Kevin</title>
+        <meta name="description" content="AI coding assistants fail in predictable ways that standard review misses. Seven traps, detection commands, a worked example, and a PR checklist.">
         <meta name="keywords" content="CodeReviewChecklist, Ai, Artificialintelligence">
         <meta name="author" content="Kubai Kevin">
         <meta name="base-path" content="">
         <meta property="article:author" content="Kubai Kevin">
         <meta property="article:published_time" content="2026-06-11T05:25:07.580197">
-        <meta property="article:modified_time" content="2026-10-03T10:56:55.934352+00:00">
+        <meta property="article:modified_time" content="2026-11-29T20:09:49.461891+00:00">
         <meta property="article:section" content="Technology">
         <meta property="og:type" content="article">
-        <meta property="og:title" content="7 code review traps when AI writes half your code">
-        <meta property="og:description" content="Seven review traps AI-generated code creates, how to detect each one, and a checklist you can add to your repo today.">
+        <meta property="og:title" content="Reviewing AI-generated code: seven recurring failure modes">
+        <meta property="og:description" content="AI coding assistants fail in predictable ways that standard review misses. Seven traps, detection commands, a worked example, and a PR checklist.">
         <meta property="og:url" content="https://kubailabs.com/7-code-review-traps-when-ai-writes-half-your-code/">
         <meta property="og:site_name" content="Kubai Kevin">
         <meta property="og:locale" content="en_US">
         <meta property="og:image" content="https://kubailabs.com/static/og/7-code-review-traps-when-ai-writes-half-your-code.png">
-        <meta property="og:image:alt" content="7 code review traps when AI writes half your code">
+        <meta property="og:image:alt" content="Reviewing AI-generated code: seven recurring failure modes">
         <meta property="og:image:width" content="1200">
         <meta property="og:image:height" content="630">
         <meta name="twitter:card" content="summary_large_image">
-        <meta name="twitter:title" content="7 code review traps when AI writes half your code">
-        <meta name="twitter:description" content="Seven review traps AI-generated code creates, how to detect each one, and a checklist you can add to your repo today.">
+        <meta name="twitter:title" content="Reviewing AI-generated code: seven recurring failure modes">
+        <meta name="twitter:description" content="AI coding assistants fail in predictable ways that standard review misses. Seven traps, detection commands, a worked example, and a PR checklist.">
         <meta name="twitter:image" content="https://kubailabs.com/static/og/7-code-review-traps-when-ai-writes-half-your-code.png">
         <meta name="twitter:site" content="@KubaiKevin">
 
         <link rel="canonical" href="https://kubailabs.com/7-code-review-traps-when-ai-writes-half-your-code/">
-        <meta name="robots" content="noindex, follow">
+        <meta name="robots" content="index, follow">
+
+        <link rel="preconnect" href="https://pagead2.googlesyndication.com">
         <link rel="preconnect" href="https://googleads.g.doubleclick.net">
         <link rel="preconnect" href="https://www.google-analytics.com">
 
         <script>window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}window.gtag=window.gtag||gtag;(function(){var EU_EEA_UK=['AT','BE','BG','CY','CZ','DE','DK','EE','ES','FI','FR','GB','GR','HR','HU','IE','IS','IT','LI','LT','LU','LV','MT','NL','NO','PL','PT','RO','SE','SI','SK'];var mm=document.cookie.match(/(?:^|;) *cookie_consent_v1=([^;]*)/);var g=mm&&decodeURIComponent(mm[1])==='accepted';var s=g?'granted':'denied';gtag('consent','default',{region:EU_EEA_UK,ad_storage:s,ad_user_data:s,ad_personalization:s,analytics_storage:s,functionality_storage:s,personalization_storage:s,wait_for_update:g?0:500});})();</script>
         <script src="/static/consent.js" defer></script>
+
+            <meta name="google-adsense-account" content="ca-pub-4477679588953789">
     <meta name="google-site-verification" content="GAh_7S5n0fb7zkvYaKlkw_YS1PUDwCpOYs4E7-cZ4VI">
     <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DST4PJYK6V"></script>
@@ -44,8 +48,11 @@
     gtag('js', new Date());
     gtag('config', 'G-DST4PJYK6V', {anonymize_ip: true});
     </script>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4477679588953789" crossorigin="anonymous"></script>
 
-        
+            <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
         <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -53,12 +60,12 @@
     {
       "@type": "Article",
       "@id": "https://kubailabs.com/7-code-review-traps-when-ai-writes-half-your-code/#article",
-      "headline": "7 code review traps when AI writes half your code",
-      "description": "Seven review traps AI-generated code creates, how to detect each one, and a checklist you can add to your repo today.",
+      "headline": "Reviewing AI-generated code: seven recurring failure modes",
+      "description": "AI coding assistants fail in predictable ways that standard review misses. Seven traps, detection commands, a worked example, and a PR checklist.",
       "datePublished": "2026-06-11T05:25:07+00:00",
-      "dateModified": "2026-10-03T10:56:55+00:00",
-      "wordCount": 2304,
-      "timeRequired": "PT12M",
+      "dateModified": "2026-11-29T20:09:49+00:00",
+      "wordCount": 2597,
+      "timeRequired": "PT13M",
       "articleSection": "Technology",
       "inLanguage": "en-US",
       "author": {
@@ -112,7 +119,7 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "7 code review traps when AI writes half your code",
+          "name": "Reviewing AI-generated code: seven recurring failure modes",
           "item": "https://kubailabs.com/7-code-review-traps-when-ai-writes-half-your-code/"
         }
       ]
@@ -199,13 +206,13 @@
         <nav class="breadcrumb" aria-label="Breadcrumb">
             <a href="/">Home</a>
             <span>›</span>
-            <span>7 code review traps when AI writes half your code</span>
+            <span>Reviewing AI-generated code: seven recurring failure modes</span>
         </nav>
         <article class="blog-post" itemscope itemtype="https://schema.org/Article">
             <header class="post-header">
-                <h1 itemprop="headline">7 code review traps when AI writes half your code</h1>
+                <h1 itemprop="headline">Reviewing AI-generated code: seven recurring failure modes</h1>
                 
-                <p class="post-lead">Seven review traps AI-generated code creates, how to detect each one, and a checklist you can add to your repo today.</p>
+                <p class="post-lead">AI coding assistants fail in predictable ways that standard review misses. Seven traps, detection commands, a worked example, and a PR checklist.</p>
                 
                 
                 <div class="tags">
@@ -245,10 +252,10 @@
                         <a href="/about/">More about the author →</a>
                     </p>
                     <p class="author-meta" style="margin:0.4rem 0 0;font-size:0.82rem;color:#888;">
-                        12 min read
-                        &nbsp;·&nbsp; 2304 words
+                        13 min read
+                        &nbsp;·&nbsp; 2597 words
                         
-                        &nbsp;·&nbsp; Updated 2026-10-03
+                        &nbsp;·&nbsp; Updated 2026-11-29
                         
                         &nbsp;·&nbsp; <span title="Drafted by AI, topic-selected by the author — see the AI content policy">AI-assisted</span>
                     </p>
@@ -272,10 +279,10 @@
 <pre><code>python -c &quot;import your_module&quot;
 </code></pre>
 <p>Better, run it inside the same container image or virtualenv your CI uses. A local shell with a dozen globally installed packages will hide the problem.</p>
-<p>For Node projects, <code>npm ls &lt;package&gt;</code> confirms the resolved version, and <code>node -e "require('your-module')"</code> confirms it loads under your Node version. The point is to test the dependency resolution your production environment will actually perform, not the one your laptop has accumulated.</p>
+<p>For Node projects, <code>npm ls &lt;package&gt;</code> confirms the resolved version, and <code>node -e "require('your-module')"</code> confirms it loads under your Node version. The point is to test the dependency resolution your production environment will actually perform, not the one your laptop has accumulated. The <code>npm ls</code> behavior of reading the installed tree and reporting missing or extraneous packages is documented in the <a href="https://docs.npmjs.com/cli/v10/commands/npm-ls">npm CLI reference</a>.</p>
 <h2 id="trap-2-prompt-leakage-into-code-and-logs">Trap 2: Prompt leakage into code and logs</h2>
 <p>If a prompt contains a credential, an internal URL, or a customer identifier, the model may reproduce it in a docstring, a debug log line, a comment, or a test fixture. This is not the model being malicious; it is the model being helpful with the context it was given.</p>
-<p>Once committed, the value lives in Git history. Rotating the credential fixes the immediate exposure but not the historical record.</p>
+<p>Once committed, the value lives in Git history. Rotating the credential fixes the immediate exposure but not the historical record. This is why secret-scanning tooling is usually run as a pre-commit hook and again on the server side; GitHub's documentation describes how push protection blocks a commit that contains a recognized secret pattern before it lands in the repository (<a href="https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection">GitHub Docs: push protection</a>).</p>
 <p>Detection: scan the diff, not just the final file. A grep for common credential shapes over the added lines catches most cases:</p>
 <pre><code>git diff --cached -U0 | grep -E '^\+' | grep -Ei 'api[_-]?key|secret|token|password|bearer'
 </code></pre>
@@ -283,7 +290,7 @@
 <p>Prevention is more reliable than detection. Keep secrets out of prompts entirely. Reference environment variable names, not values. If your tooling supports it, redact known secret patterns before the prompt leaves your machine.</p>
 <h2 id="trap-3-golden-path-bias">Trap 3: Golden path bias</h2>
 <p>Ask for a token validation function and you will usually get one that validates a well-formed, unexpired, correctly signed token. Ask for tests and you will usually get tests that cover exactly that case.</p>
-<p>The missing cases are predictable: expired tokens, tokens with a <code>nbf</code> (not before) claim in the future, tokens signed with the wrong algorithm, malformed base64, missing claims, clock skew, and revoked tokens. These are the cases that matter in production and the cases the model did not think to write.</p>
+<p>The missing cases are predictable: expired tokens, tokens with a <code>nbf</code> (not before) claim in the future, tokens signed with the wrong algorithm, malformed base64, missing claims, clock skew, and revoked tokens. These are the cases that matter in production and the cases the model did not think to write. The registered claim semantics for <code>exp</code> and <code>nbf</code> — including that they are NumericDate values and that processing requires a small leeway for clock skew — are specified in <a href="https://www.rfc-editor.org/rfc/rfc7519#section-4.1">RFC 7519, Section 4.1</a>.</p>
 <p>Detection: enumerate the error branches in the generated code and check that a test exists for each. A quick way is to list the <code>raise</code> and <code>return</code> statements in the function and confirm each has a corresponding test:</p>
 <pre><code>grep -nE 'raise |return ' path/to/module.py
 </code></pre>
@@ -294,7 +301,7 @@
 <p>Detection: after each AI-generated change, inspect what the diff does to your dependency manifests.</p>
 <pre><code>git diff -- requirements.txt requirements/*.txt pyproject.toml package.json package-lock.json
 </code></pre>
-<p>If the diff adds or bumps a dependency, treat that as a separate review item. Read the changelog for the affected range. Check whether the bump crosses a major version. Check whether the project's own release notes flag behavior changes.</p>
+<p>If the diff adds or bumps a dependency, treat that as a separate review item. Read the changelog for the affected range. Check whether the bump crosses a major version. Check whether the project's own release notes flag behavior changes. For Python packages, the <code>Requires-Python</code> and dependency specifiers in the project metadata are what the resolver actually honors, so a version that "works" on the author's interpreter may be excluded by the pin (<a href="https://packaging.python.org/en/latest/specifications/pyproject-toml/">Python Packaging User Guide: pyproject.toml</a>).</p>
 <p>A subtle version of this trap is an upgrade that fixes a security issue but introduces a performance regression. The security fix is visible in the advisory; the performance change is not. If you have latency monitoring in CI, compare the p95 of the affected code path before and after. If you do not, this is a good reason to add it.</p>
 <h2 id="trap-5-model-drift-across-runs">Trap 5: Model drift across runs</h2>
 <p>The same prompt does not always produce the same code. Model versions change, sampling parameters change, and provider-side updates happen without notice. A prompt that produced acceptable code last month may produce subtly different code today.</p>
@@ -304,7 +311,7 @@
 <h2 id="trap-6-tests-that-only-test-what-the-model-wrote">Trap 6: Tests that only test what the model wrote</h2>
 <p>Generated tests tend to assert the behavior of the generated implementation, including its bugs. If the implementation has an off-by-one in a boundary check, the test will happily assert the off-by-one behavior and pass.</p>
 <p>Detection: for each generated test, ask what it would take to make the test fail. If the answer is "the code would have to be deleted," the test is not testing anything useful.</p>
-<p>A more systematic check: mutate the implementation deliberately — flip a comparison operator, change a constant, remove a bounds check — and confirm the test suite fails. If a mutation survives, the test suite has a gap. This is mutation testing, and it is a well-established technique, though running it on every PR is usually too slow. Running it periodically on the modules that AI generates most often is a reasonable compromise.</p>
+<p>A more systematic check: mutate the implementation deliberately — flip a comparison operator, change a constant, remove a bounds check — and confirm the test suite fails. If a mutation survives, the test suite has a gap. This is mutation testing, a well-established technique, though running it on every PR is usually too slow. Running it periodically on the modules that AI generates most often is a reasonable compromise. The concept and its standard mutation operators are described in the <a href="https://pitest.org/quickstart/mutators/">PIT mutation-testing documentation</a>.</p>
 <h2 id="trap-7-review-comments-generated-by-a-model">Trap 7: Review comments generated by a model</h2>
 <p>Using a model to draft review comments is tempting when review capacity is the bottleneck. The failure mode is that the comments read as authoritative while being wrong. A model that suggests <code>os.environ['SECRET_KEY']</code> without mentioning key-length validation, or that recommends a library function with different semantics than the one already in use, produces a comment that a tired reviewer will approve.</p>
 <p>Detection: treat model-generated review comments as suggestions requiring verification, never as findings. Any comment that asserts a fact about a library's behavior should be checked against that library's documentation before it is acted on.</p>
@@ -330,6 +337,16 @@ def validate_token(token: str) -&gt; dict:
 <li><strong>Review comments.</strong> If a model drafted the review, verify any claim it makes about the library's default behavior.</li>
 </ol>
 <p>The function is not wrong. It is incomplete in ways that a human reviewer focused on syntax and structure will not notice.</p>
+<h2 id="measuring-whether-the-checks-work">Measuring whether the checks work</h2>
+<p>The checklist below is only useful if it catches things. A cheap way to measure that is to record, per pull request, which checklist items were ticked as "found something" versus "clean." Over a sample of twenty to thirty PRs, an item that never fires is either redundant or not being applied seriously; an item that fires on most PRs is probably too coarse and should be split.</p>
+<p>For the automated checks, the instrumentation is straightforward:</p>
+<ul>
+<li><strong>Import check:</strong> run it as a CI step against the built artifact, and fail the build on a non-zero exit. Compare the failure rate before and after adding the step.</li>
+<li><strong>Secret scan:</strong> count findings per hundred commits. A rate that drops to zero after a pre-commit hook is added is the expected result; a rate that stays flat means the hook is being bypassed.</li>
+<li><strong>Mutation testing:</strong> record the mutation score (killed mutants divided by total mutants) for the modules in scope. Track it per release rather than per commit. A score that falls after a large AI-assisted change is a signal to look at the new tests.</li>
+<li><strong>Snapshot diff:</strong> count how often a regenerated file differs in control flow or imports. That number is the practical rate of model drift for your workload.</li>
+</ul>
+<p>None of these require a benchmark table; they require that the check runs and that its output is recorded somewhere a reviewer can see.</p>
 <h2 id="a-checklist-that-fits-in-a-pr-template">A checklist that fits in a PR template</h2>
 <p>The checklist below is deliberately short. Long checklists get skipped; short ones get used.</p>
 <pre><code class="language-markdown">- [ ] No secrets, keys, or internal hostnames in the diff (including comments and logs)
@@ -340,9 +357,9 @@ def validate_token(token: str) -&gt; dict:
 - [ ] Tests would fail if the implementation were mutated
 - [ ] Model-generated review comments have been verified against documentation
 </code></pre>
-<p>Store it where reviewers will see it: a pull request template, a required status check, or a comment on the PR. The location matters less than the fact that it appears before approval.</p>
+<p>Store it where reviewers will see it: a pull request template, a required status check, or a comment on the PR. The location matters less than the fact that it appears before approval. The mechanics of a default template are documented in <a href="https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/creating-a-pull-request-template-for-your-repository">GitHub Docs: creating a pull request template</a>.</p>
 <h2 id="choosing-what-to-adopt-first">Choosing what to adopt first</h2>
-<p>Not every team needs all seven checks. A rough prioritization:</p>
+<p>Not every team needs all seven checks. The table below is a rough prioritization based on where each failure mode does the most damage.</p>
 <table>
 <thead>
 <tr>
@@ -390,13 +407,7 @@ It can produce useful comments, but the comments need verification. The failure 
 <p><strong>What if the team has no time to add process?</strong>
 Start with the pull request template. It is a single file and requires no CI changes. Add the other checks when a specific failure mode actually bites.</p>
 <h2 id="do-this-in-the-next-30-minutes">Do this in the next 30 minutes</h2>
-<p>Create <code>.github/pull_request_template.md</code> in your repository and paste the checklist above into it. Commit and push. The next pull request opened in that repository will show the checklist, and reviewers will see it before they approve anything. Measure how often a checklist item catches something over the next twenty pull requests; if an item never fires, remove it, and if a new failure mode appears that no item covers, add one.</p>
-<h2 id="related-reading">Related reading</h2>
-<ul>
-<li><a href="https://kubailabs.com/ai-code-40-how-to-keep-it-from-rotting-your-repo/">Keeping AI-Generated Code from Rotting Your Repository</a></li>
-<li><a href="https://kubailabs.com/ai-freelance-rates-2026-which-stacks-still-pay/">AI freelance rates 2026: which stacks still pay</a></li>
-<li><a href="https://kubailabs.com/40-ai-code-meant-60-more-alerts/">Validating AI-Generated Code Before It Reaches Production</a></li>
-</ul>
+<p>Create <code>.github/pull_request_template.md</code> in your repository and paste the checklist above into it. Commit and push. The next pull request opened in that repository will show the checklist, and reviewers will see it before they approve anything. Over the following twenty pull requests, note which items catch something; drop any item that never fires, and add one when a new failure mode appears that no item covers.</p>
                 
                 
             </div>
@@ -410,7 +421,7 @@ Start with the pull request template. It is a single file and requires no CI cha
                     <strong>How this article was made:</strong> Drafted with AI assistance
                     under <a href="/about/#editorial">Kubai Kevin's editorial rules</a>
                     and published by an automated pipeline without line-by-line human editing.
-                    It cites 0 primary-source
+                    It cites 5 primary-source
                     domains; before publishing it passed
                     automated checks for topical scope, near-duplicate content, unsupported
                     claims and broken links. Verify figures against the linked sources before

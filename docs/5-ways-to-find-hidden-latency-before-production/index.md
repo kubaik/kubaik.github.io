@@ -1,36 +1,36 @@
-# 5 ways to find hidden latency before production
+# Finding Latency Regressions Before They Reach Production
 
 ## What "hidden latency" actually means
 
-Most latency that reaches production is not invisible to tooling. It is invisible to *load*. A service that responds in 40ms at 100 requests per second can respond in 400ms at 2,000 requests per second because of connection pool exhaustion, lock contention, garbage collection, or a query plan that changes shape once a table grows. None of these show up in a functional test suite, and most of them do not show up in a staging environment that runs at 1% of production volume.
+Most latency that reaches production is not invisible to tooling. It is invisible to *load*. A service that responds in 40ms at 100 requests per second can respond in 400ms at 2,000 requests per second because of connection pool exhaustion, lock contention, garbage collection, or a query plan that changes shape once a table grows. None of these show up in a functional test suite, and most of them do not show up in a staging environment that runs at a fraction of production volume.
 
 There is a second category: latency that is visible in aggregate but not attributable. A p99 graph climbing from 80ms to 130ms tells you something changed, but not what. Without per-dependency or per-function breakdown, the only way to find the cause is to guess and bisect.
 
-The five approaches below target different parts of that problem. They are complements, not substitutes. The goal of this article is to describe what each one actually does, where it fails, and how to measure whether it is working for you.
+The five approaches below target different parts of that problem. They are complements, not substitutes. Each section describes what the technique actually does, where it fails, and how to measure whether it is working.
 
 ## A note on measurement
 
-Every claim about "this caught a regression" is only meaningful alongside a measurement method. Throughout this article, when a technique is described as effective, the implied measurement is:
+Every claim that a technique "caught a regression" is only meaningful alongside a measurement method. Throughout this article, when a technique is described as effective, the implied measurement is:
 
 - **Detection latency**: time from deploying a change that introduces a known regression to the pipeline failing or alerting. Measure it by injecting a synthetic regression (for example, a deliberate `sleep(50ms)` behind a feature flag) and timing the alert.
 - **False positive rate**: fraction of pipeline runs that fail without a real regression present, over a representative window (a few weeks of normal commit traffic).
 - **Added CI time**: wall-clock seconds added to the median pipeline run, measured before and after enabling the check.
 - **Coverage**: which latency sources the technique can see (CPU, I/O, network, database, cross-service) and which it structurally cannot.
 
-Without those four numbers, "we added latency testing" is not a claim you can act on.
+Without those four numbers, "we added latency testing" is not a claim anyone can act on.
 
 ## 1. Traffic replay with latency injection
 
-**What it does.** Capture real request traffic at a boundary (a load balancer, a sidecar proxy, or a host interface), then replay it against a staging deployment while injecting delay into specific dependencies. The delay injection is usually done with `tc` on Linux, which adds delay at the network interface, or with a TCP proxy that sits between the service and its dependency.
+**What it does.** Capture real request traffic at a boundary (a load balancer, a sidecar proxy, or a host interface), then replay it against a staging deployment while injecting delay into specific dependencies. Delay injection is usually done with `tc` on Linux, which adds delay at the network interface, or with a TCP proxy that sits between the service and its dependency.
 
 **Why it works.** Replay reproduces the request *mix*, which is the part synthetic tests almost always get wrong. A benchmark that sends uniform requests will never exercise the one endpoint that fans out to nine downstream calls. Replay does.
 
 **Where it fails.**
 - If you replay a small fraction of traffic, you replay a small fraction of the request mix. Rare paths stay rare and stay untested.
 - If the staging data volume is smaller than production, queries behave differently. A query that does a sequential scan over 100 rows in staging may use an index in production, or vice versa. Replay does not fix that; you need comparable data volume.
-- Latency injection with `tc` is applied at the interface, so it delays *all* traffic on that interface, not one dependency. Per-dependency delay requires a proxy in the path.
+- Latency injection with `tc` is applied at the interface, so it delays *all* traffic on that interface, not one dependency. Per-dependency delay requires a proxy in the path. The `netem` qdisc documentation is explicit that delay is applied to packets leaving the interface it is attached to ([Linux `tc-netem` manual page](https://man7.org/linux/man-pages/man8/tc-netem.8.html)).
 
-**How to measure it.** Record a fixed window of traffic, note the request count and the distinct endpoint distribution, then replay. Compare the endpoint distribution in the replay against the recorded distribution; if they diverge, your replay is not representative.
+**How to measure it.** Record a fixed window of traffic, note the request count and the distinct endpoint distribution, then replay. Compare the endpoint distribution in the replay against the recorded distribution; if they diverge, the replay is not representative.
 
 ```bash
 # Record 60 seconds of TLS traffic on any interface
@@ -48,13 +48,13 @@ sudo tc qdisc add dev eth0 root netem delay 100ms
 sudo tc qdisc del dev eth0 root netem
 ```
 
-Note that `tc` delay is applied in both directions only if you configure both sides; a single `qdisc` on one interface delays egress only. Verify with a `ping` or a simple request before trusting the number.
+A single `qdisc` on one interface delays egress only. Verify the actual delay with a `ping` or a single request before trusting the number.
 
-**Best fit.** Teams that already have a staging environment close enough to production that replay results transfer. If staging and production differ substantially in instance type, data volume, or dependency versions, replay results will mislead you.
+**Best fit.** Teams that already have a staging environment close enough to production that replay results transfer. If staging and production differ substantially in instance type, data volume, or dependency versions, replay results will mislead.
 
 ## 2. Synthetic probing from multiple regions
 
-**What it does.** Deploy a small probe (a Lambda, a container, or a managed synthetic monitoring service) in each region you serve, hitting a known endpoint on a fixed interval and asserting on status, latency, and payload.
+**What it does.** Deploy a small probe (a function, a container, or a managed synthetic monitoring service) in each region you serve, hitting a known endpoint on a fixed interval and asserting on status, latency, and payload.
 
 **Why it works.** It is the cheapest way to detect regional or edge-level problems: DNS resolution differences, TLS handshake latency, CDN misconfiguration, a load balancer in one region routing to a degraded backend.
 
@@ -103,7 +103,7 @@ exports.handler = async () => {
 
 **Why it works.** It attributes latency to a function. When p99 rises and the cause is a hot loop or an inefficient serialization path, a profile diff points at the line. Aggregate metrics cannot do that.
 
-**Where it fails.** It only sees CPU time. If the regression is waiting on a socket, a lock, or a disk, the profile will show the waiting function with roughly the same CPU time as before, and the diff will be clean while latency increases. Profiling also requires a workload that exercises the changed code; a profile of a startup path will not show a regression in a request handler.
+**Where it fails.** It only sees CPU time. If the regression is waiting on a socket, a lock, or a disk, the profile will show the waiting function with roughly the same CPU time as before, and the diff will be clean while latency increases. A sampling profiler also only observes threads it can interrupt; the documented behavior of sampling profilers is that they reconstruct time from periodic samples, so short-lived functions can be under-represented ([Python `cProfile` documentation](https://docs.python.org/3/library/profile.html) describes the deterministic alternative and its overhead trade-off). Profiling also requires a workload that exercises the changed code; a profile of a startup path will not show a regression in a request handler.
 
 **How to measure it.** Run the same workload against both builds with the same input, capture profiles for the same wall-clock duration, and compare cumulative time per function. Report the delta in absolute milliseconds, not just percentage, because a 3% increase in a function called 200,000 times per request is a different problem from a 3% increase in a function called once.
 
@@ -125,7 +125,7 @@ Comparing two profiles is a diff of the aggregated stacks. A rough approach is t
 
 **Where it fails.** Plans depend on data distribution and statistics, so a plan captured on a small test dataset may not match the plan production will choose. Plans also change for reasons unrelated to your commit: autovacuum, statistics updates, or a different parameter value. Diffing plans without controlling for those produces noise.
 
-**How to measure it.** Capture plans with `EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON)` on a dataset with realistic row counts and distribution, and compare the estimated cost *and* the actual rows read. A plan that looks the same but reads ten times as many buffers is a regression.
+**How to measure it.** Capture plans with `EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON)` on a dataset with realistic row counts and distribution, and compare the estimated cost *and* the actual rows read. The PostgreSQL documentation states that `ANALYZE` actually executes the statement and therefore adds real execution cost, while `BUFFERS` adds buffer usage information — both are prerequisites for comparing actual against estimated work ([PostgreSQL `EXPLAIN` documentation](https://www.postgresql.org/docs/current/sql-explain.html)). A plan that looks the same but reads ten times as many buffers is a regression.
 
 ```sql
 -- Capture a plan with actual execution statistics and buffer usage.
@@ -163,6 +163,18 @@ services:
 
 **Best fit.** Microservice architectures where latency is dominated by a small number of shared dependencies and where the team owns the instrumentation.
 
+## Worked example: deciding whether a budget threshold is safe
+
+Budget thresholds are where most of these techniques fail in practice, so it is worth working through the arithmetic rather than picking a number.
+
+Assume, as an illustrative example, that a dependency's latency has been sampled for two weeks at peak traffic and the observed p99 is 40ms, with a p50 of 12ms. Two questions follow.
+
+*Is the sample large enough to trust p99?* A p99 is the 99th percentile, so roughly one request in a hundred lands above it. To observe 100 samples above the threshold — enough to estimate the tail with any stability — you need on the order of 10,000 requests in the measurement window. At 50 requests per second, that is 200 seconds. A budget calibrated from a 60-second window at that rate contains only about 3,000 requests, so the p99 is estimated from roughly 30 tail samples and will move substantially between windows. Widen the window or lower the target percentile before trusting the number.
+
+*How much margin does a threshold need?* If the observed p99 varies by ±15% between comparable windows, a threshold set exactly at 40ms will fire on roughly half of all normal windows. Setting the threshold at the upper edge of observed variation — here 46ms — reduces false positives but delays detection of real regressions until they exceed 15%. That trade-off is a decision, not a default: pick the false positive rate you can tolerate, then read the threshold off the observed distribution at that point.
+
+The general procedure is the same for any budget: measure the distribution over a window long enough to estimate the percentile you care about, quantify the window-to-window variation, and set the threshold at a stated quantile of that variation. Write the window length and the tolerated false positive rate next to the threshold in the config file, so the next person to change it knows what they are changing.
+
 ## Choosing between them
 
 | Situation | First choice | Second choice | Notes |
@@ -183,9 +195,11 @@ The honest summary: no single technique covers all latency sources. Dependency b
 
 **Trusting a single profile.** A single profile is a sample. Compare distributions across multiple runs before concluding a function regressed.
 
-**Setting budgets from intuition.** A budget chosen without a baseline will either fail constantly or never fire. Baseline first, then set the threshold.
+**Setting budgets from intuition.** A budget chosen without a baseline will either fail constantly or never fire. Baseline first, then set the threshold, and record the window length used.
 
-**Ignoring the cost of the check itself.** Every added CI step has a cost in time and maintenance. A check that adds 30 seconds and fails once a quarter may not be worth it; one that adds 3 seconds and catches a regression per month usually is.
+**Comparing plans across different data.** A plan diff between a 1,000-row test fixture and a production-shaped table compares two different systems. Either populate the test dataset to a realistic size or treat the diff as advisory only.
+
+**Ignoring the cost of the check itself.** Every added CI step has a cost in time and maintenance. A check that adds 30 seconds and fails once a quarter may not be worth it; one that adds 3 seconds and catches a regression per month usually is. Measure both numbers rather than assuming them.
 
 ## What to do in the next 30 minutes
 

@@ -1,27 +1,27 @@
-# 2026 AI stack: solo SaaS cost showdown
+# Choosing an AI-first or hand-written SaaS stack
 
 ## What this comparison is actually about
 
-Solo SaaS builders in 2026 face a choice that is less about code than about where their time goes. Two broad approaches dominate:
+Two broad approaches dominate small-team SaaS development:
 
-- **AI-first:** a code-generating agent is the primary engineer. A specification (often YAML) describes endpoints, auth and rate limits; the agent emits handlers, infrastructure-as-code, tests and migrations; the human reviews diffs.
-- **Hand-written:** the founder writes every handler, IAM policy and pipeline stage, optionally assisted by an autocomplete-style copilot.
+- **AI-first:** a code-generating agent is the primary author. A specification (often YAML) describes endpoints, auth and rate limits; the agent emits handlers, infrastructure-as-code, tests and migrations; a human reviews diffs.
+- **Hand-written:** the developer writes every handler, IAM policy and pipeline stage, optionally assisted by an autocomplete-style copilot.
 
-The trade-off is not "fast versus slow." It is a shift in where cost and risk accumulate. AI-first front-loads velocity and back-loads debugging, audit and lock-in. Hand-written front-loads labour and back-loads nothing in particular — it just stays expensive in hours.
+The trade-off is not "fast versus slow." It is a shift in where cost and risk accumulate. AI-first front-loads velocity and back-loads debugging, audit and lock-in. Hand-written front-loads labour and keeps accruing it in hours.
 
-This article compares the two approaches on four axes that actually decide the outcome for a small team: runtime performance, developer experience, operational cost, and compliance/auditability. Every number below is either a documented cloud default, arithmetic from stated assumptions, or explicitly labelled illustrative. Where a measurement is claimed, the instrumentation needed to reproduce it is described instead of asserted.
+This article compares the two approaches on four axes that decide outcomes for a small team: runtime performance, developer experience, operational cost, and compliance/auditability. Every number below is either a documented cloud default, arithmetic from stated assumptions, or explicitly labelled illustrative. Where a measurement is claimed, the instrumentation needed to reproduce it is described rather than asserted.
 
 ## Cost model: build it from first principles
 
-Published benchmark tables comparing "AI-first" and "hand-written" stacks are almost always fabricated, because the variables are personal: hourly rate, traffic, endpoint shape. Build your own model instead. Four inputs are enough.
+Published benchmark tables comparing "AI-first" and "hand-written" stacks are rarely trustworthy, because the variables are personal: hourly rate, traffic, endpoint shape. Build your own model instead. Four inputs are enough.
 
-**1. Delivery time.** Estimate the calendar days to a working MVP for each path. This is the single hardest number to estimate honestly; the failure mode is anchoring on a demo. A reasonable discipline is to count only endpoints that have an integration test, a migration and a deploy pipeline entry.
+**1. Delivery time.** Estimate the calendar days to a working MVP for each path. This is the hardest number to estimate honestly; the failure mode is anchoring on a demo. A reasonable discipline is to count only endpoints that have an integration test, a migration and a deploy pipeline entry.
 
 **2. Loaded hourly rate.** For a solo founder, this is opportunity cost, not salary. If a contracting rate of $100/hour is plausible, use that; otherwise use the rate at which you would genuinely take contract work.
 
 **3. Fixed monthly tooling.** Managed model access is billed per token or per seat. The relevant question is not the sticker price but the ratio of prompt tokens to shipped code. Instrument this by logging token usage per pull request and dividing by lines merged.
 
-**4. Variable runtime cost.** Compute, database, cache, storage and observability. These scale with traffic and with the defaults your generator chose.
+**4. Variable runtime cost.** Compute, database, cache, storage and observability. These scale with traffic and with the defaults the generator chose.
 
 A worked arithmetic example, using illustrative assumptions clearly stated:
 
@@ -30,15 +30,15 @@ A worked arithmetic example, using illustrative assumptions clearly stated:
 - Opportunity cost of that delta at $100/hour, 6 productive hours/day = 30 × 6 × $100 = $18,000.
 - Runtime premium of AI-first defaults, before tuning: $60/month = $720/year.
 
-Under these assumptions the AI-first path is ahead by roughly $18,000 − $4,800 − $720 = $12,480 in year one. Change the hourly rate to $30 and the same model flips: the 30-day delta is worth $5,400, less than the $4,800 tooling bill plus the runtime premium. **The decision is dominated by the value of your time, not by infrastructure cost.** That is the honest headline, and it is why generic "AI saves 35%" claims are useless.
+Under these assumptions the AI-first path is ahead by roughly $18,000 − $4,800 − $720 = $12,480 in year one. Change the hourly rate to $30 and the same model flips: the 30-day delta is worth $5,400, less than the $4,800 tooling bill plus the runtime premium. **The decision is dominated by the value of your time, not by infrastructure cost.** That is why generic "AI saves X%" claims are useless.
 
-To measure the runtime premium rather than assume it, tag every resource the generator creates and compare against a baseline deployment of the same API. In AWS, cost allocation tags plus a monthly Cost Explorer grouping by tag gives you the delta directly. If you cannot attribute cost per environment, you cannot evaluate either stack.
+To measure the runtime premium rather than assume it, tag every resource the generator creates and compare against a baseline deployment of the same API. On AWS, cost allocation tags plus a monthly Cost Explorer grouping by tag give you the delta directly ([AWS cost allocation tags](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html)). If you cannot attribute cost per environment, you cannot evaluate either stack.
 
 ## Option A: the AI-first stack
 
 The architecture is unremarkable: an HTTP API gateway in front of serverless compute, a managed relational database, a managed cache, object storage with a CDN, and a managed identity provider. What differs is who wrote it.
 
-A typical loop looks like this:
+A typical loop:
 
 1. A specification file declares endpoints, auth scheme and rate limits.
 2. The agent generates handlers, schema migrations, unit tests and infrastructure-as-code.
@@ -47,7 +47,7 @@ A typical loop looks like this:
 
 Two properties of this workflow matter more than the tooling brand.
 
-**The generator optimises for plausibility, not for your bill.** A common failure mode is a generated configuration that is correct but expensive: every function provisioned for concurrency, every memory limit set to a round number like 1024 MB, every cache entry given a fixed TTL with no eviction policy. None of these break tests. All of them show up on the invoice and in latency percentiles.
+**The generator optimises for plausibility, not for your bill.** A common failure mode is a generated configuration that is correct but expensive: every function provisioned for concurrency, every memory limit set to a round number, every cache entry given a fixed TTL with no eviction policy. None of these break tests. All of them show up on the invoice and in latency percentiles.
 
 **The dependency graph is opaque.** Generated infrastructure often includes custom resources — CloudFormation custom resources, Terraform provisioners, or provider-specific escape hatches — that exist only to make the generated configuration valid. Grepping the repository does not reveal them, because they are synthesised at deploy time. Before committing to this path, run the synthesis step and count the resources the template actually creates. If that count is far above what you would write by hand, you have found your migration cost.
 
@@ -87,7 +87,7 @@ The maintainability claim also needs qualification. Hand-written infrastructure-
 
 Latency and cost comparisons between the two stacks are dominated by three variables, none of which are inherent to "AI" or "hand-written":
 
-1. **Cold start sensitivity.** Function bundles that pull in a large ORM or utility library start slower. Measure with a synthetic canary that invokes each endpoint on a cold container and records the init duration separately from the handler duration.
+1. **Cold start sensitivity.** Function bundles that pull in a large ORM or utility library start slower. Measure with a synthetic canary that invokes each endpoint on a cold container and records the init duration separately from the handler duration. AWS documents how init duration is reported in Lambda logs and CloudWatch ([AWS Lambda runtime metrics](https://docs.aws.amazon.com/lambda/latest/dg/monitoring-metrics.html)).
 2. **Memory configuration.** Cost and latency both move with the memory setting, and the relationship is not linear. Sweep the setting per function and plot cost against p95 latency; the knee of that curve is your answer.
 3. **Gateway and throttling configuration.** A richer gateway configuration adds a small fixed latency but enables per-key rate limiting. Whether that trade is worth it depends on whether you have abusive clients, which is a product question, not a stack question.
 
@@ -122,7 +122,7 @@ const rateLimiter = new RateLimiterRedis({
 await client.connect();
 ```
 
-Two things to note. First, connect the client once at module scope and reuse it; a client created per invocation exhausts connections under load. Second, set an explicit eviction policy on the cache cluster. A cache with no eviction policy and aggressive TTLs produces exactly the low hit rate that generated configurations are prone to, and the fix is a configuration change, not a rewrite.
+Two things to note. First, connect the client once at module scope and reuse it; a client created per invocation exhausts connections under load. Second, set an explicit eviction policy on the cache cluster. A cache with no eviction policy and aggressive TTLs produces exactly the low hit rate that generated configurations are prone to, and the fix is a configuration change, not a rewrite. Redis documents the available eviction policies and their trade-offs ([Redis key eviction](https://redis.io/docs/latest/develop/reference/eviction/)).
 
 ## Developer experience and failure modes
 
@@ -132,9 +132,9 @@ Generated changes arrive in large batches: a specification edit can regenerate t
 
 Three failure modes appear repeatedly in generated stacks:
 
-**Destructive migrations.** A generated migration that drops a non-null column without a default will fail or corrupt data during deploy. Guard against it by requiring that every migration be reviewed as a separate pull request and by running migrations against a restored snapshot before production.
+**Destructive migrations.** A generated migration that drops a non-null column without a default will fail or corrupt data during deploy. Guard against it by requiring that every migration be reviewed as a separate pull request and by running migrations against a restored snapshot before production. PostgreSQL documents the locking and rewrite behaviour of `ALTER TABLE` variants, which is what makes some migrations safe and others not ([PostgreSQL ALTER TABLE](https://www.postgresql.org/docs/current/sql-altertable.html)).
 
-**Over-permissive IAM.** Generators under time pressure widen permissions to make the deployment succeed. Detect this with a policy linter in CI and a config rule that flags wildcard actions; treat a failing rule as a build failure, not an alert.
+**Over-permissive IAM.** Generators under time pressure widen permissions to make the deployment succeed. Detect this with a policy linter in CI and a config rule that flags wildcard actions; treat a failing rule as a build failure, not an alert. AWS documents the wildcard semantics that make this checkable ([IAM policy elements](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements.html)).
 
 **Unbounded prompt state.** If the agent persists task state to a database, that store grows with usage. Instrument it: log item count and consumed capacity weekly, and set a TTL on every item. The cost is small at low volume and grows linearly with prompt steps, so it belongs in your cost model from day one.
 
