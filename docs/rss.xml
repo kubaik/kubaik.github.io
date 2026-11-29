@@ -5,7 +5,14 @@
     <link>https://kubailabs.com</link>
     <description>Practical backend engineering, AI tooling, and developer career advice by Kubai Kevin — a software developer with 10+ years building production systems in fintech and AI.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 28 Nov 2026 19:45:39 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 06:23:01 +0000</lastBuildDate>
+    <item>
+      <title>Dependency confusion: npm vs PyPI defenses</title>
+      <link>https://kubailabs.com/dependency-confusion-npm-vs-pypi-defenses/</link>
+      <description>Dependency confusion: npm scopes vs PyPI&apos;s flat namespace.</description>
+      <pubDate>Sun, 29 Nov 2026 06:22:32 +0000</pubDate>
+      <guid>https://kubailabs.com/dependency-confusion-npm-vs-pypi-defenses/</guid>
+    </item>
     <item>
       <title>Normalize vs Denormalize: The Read/Write Split</title>
       <link>https://kubailabs.com/normalize-vs-denormalize-the-readwrite-split/</link>
@@ -138,13 +145,6 @@
       <description>On-call rotations erode project delivery when alerts are noisy and capacity isn&apos;t planned.</description>
       <pubDate>Thu, 19 Nov 2026 06:34:43 +0000</pubDate>
       <guid>https://kubailabs.com/on-call-without-derailing-projects/</guid>
-    </item>
-    <item>
-      <title>Object storage lifecycle policies explained</title>
-      <link>https://kubailabs.com/object-storage-lifecycle-policies-explained/</link>
-      <description>Object storage lifecycle policies: avoid early deletion fees, orphaned uploads, and silent data loss.</description>
-      <pubDate>Wed, 18 Nov 2026 20:12:15 +0000</pubDate>
-      <guid>https://kubailabs.com/object-storage-lifecycle-policies-explained/</guid>
     </item>
   </channel>
 </rss>

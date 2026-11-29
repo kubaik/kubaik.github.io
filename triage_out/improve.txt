@@ -112,6 +112,7 @@ docs/database-restore-drills-that-mean-something/	Tags absent from body: Databas
 docs/debug-ai-agent-failures-differently/	Tags absent from body: LLMs, Reliability, Observability
 docs/debug-ai-agents-failures-arent-just-bugs/	Tags absent from body: LLMs, Reliability, Vector Search
 docs/debugging-techniques-that-outlast-any-framework/	Tags absent from body: Backend Engineering
+docs/dependency-confusion-npm-vs-pypi-defenses/	Tags absent from body: Distributed Systems, Security, Containers
 docs/dependency-pinning-the-lockfile-lie/	Tags absent from body: Distributed Systems, TypeScript
 docs/detect-lazy-agents-without-false-alarms/	Tags absent from body: LLMs, Serverless
 docs/detecting-silent-agent-failures/	Tags absent from body: LLMs, Observability

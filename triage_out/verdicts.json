@@ -1128,6 +1128,13 @@
     ],
     "words": 2253
   },
+  "dependency-confusion-npm-vs-pypi-defenses": {
+    "verdict": "IMPROVE",
+    "reasons": [
+      "Tags absent from body: Distributed Systems, Security, Containers"
+    ],
+    "words": 2543
+  },
   "dependency-pinning-the-lockfile-lie": {
     "verdict": "IMPROVE",
     "reasons": [

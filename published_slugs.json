@@ -590,6 +590,9 @@
   "debugging-techniques-that-outlast-any-framework": {
     "first_seen": "2026-10-21T08:41:23.461513+00:00"
   },
+  "dependency-confusion-npm-vs-pypi-defenses": {
+    "first_seen": "2026-11-29T06:22:41.111432+00:00"
+  },
   "dependency-pinning-the-lockfile-lie": {
     "first_seen": "2026-10-31T04:44:01.622786+00:00"
   },

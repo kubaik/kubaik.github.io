@@ -1,0 +1,464 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Dependency confusion: npm vs PyPI defenses - Kubai Kevin</title>
+        <meta name="description" content="Dependency confusion: npm scopes vs PyPI&#39;s flat namespace.">
+        <meta name="keywords" content="dependency confusion, npm, PyPI, package registry security, npm scoped packages, pip extra-index-url, lockfile security, how does dependency confusion work">
+        <meta name="author" content="Kubai Kevin">
+        <meta name="base-path" content="">
+        <meta property="article:author" content="Kubai Kevin">
+        <meta property="article:published_time" content="2026-11-29T06:22:32.851458">
+        <meta property="article:modified_time" content="2026-11-29T06:22:32.851471">
+        <meta property="article:section" content="Technology">
+        <meta property="og:type" content="article">
+        <meta property="og:title" content="Dependency confusion: npm vs PyPI defenses">
+        <meta property="og:description" content="Dependency confusion: npm scopes vs PyPI&#39;s flat namespace.">
+        <meta property="og:url" content="https://kubailabs.com/dependency-confusion-npm-vs-pypi-defenses/">
+        <meta property="og:site_name" content="Kubai Kevin">
+        <meta property="og:locale" content="en_US">
+        <meta property="og:image" content="https://kubailabs.com/static/og/dependency-confusion-npm-vs-pypi-defenses.png">
+        <meta property="og:image:alt" content="Dependency confusion: npm vs PyPI defenses">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="Dependency confusion: npm vs PyPI defenses">
+        <meta name="twitter:description" content="Dependency confusion: npm scopes vs PyPI&#39;s flat namespace.">
+        <meta name="twitter:image" content="https://kubailabs.com/static/og/dependency-confusion-npm-vs-pypi-defenses.png">
+        <meta name="twitter:site" content="@KubaiKevin">
+
+        <link rel="canonical" href="https://kubailabs.com/dependency-confusion-npm-vs-pypi-defenses/">
+        <meta name="robots" content="index, follow">
+
+        <link rel="preconnect" href="https://pagead2.googlesyndication.com">
+        <link rel="preconnect" href="https://googleads.g.doubleclick.net">
+        <link rel="preconnect" href="https://www.google-analytics.com">
+
+        <script>window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}window.gtag=window.gtag||gtag;(function(){var EU_EEA_UK=['AT','BE','BG','CY','CZ','DE','DK','EE','ES','FI','FR','GB','GR','HR','HU','IE','IS','IT','LI','LT','LU','LV','MT','NL','NO','PL','PT','RO','SE','SI','SK'];var mm=document.cookie.match(/(?:^|;) *cookie_consent_v1=([^;]*)/);var g=mm&&decodeURIComponent(mm[1])==='accepted';var s=g?'granted':'denied';gtag('consent','default',{region:EU_EEA_UK,ad_storage:s,ad_user_data:s,ad_personalization:s,analytics_storage:s,functionality_storage:s,personalization_storage:s,wait_for_update:g?0:500});})();</script>
+        <script src="/static/consent.js" defer></script>
+
+            <meta name="google-adsense-account" content="ca-pub-4477679588953789">
+    <meta name="google-site-verification" content="GAh_7S5n0fb7zkvYaKlkw_YS1PUDwCpOYs4E7-cZ4VI">
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-DST4PJYK6V"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-DST4PJYK6V', {anonymize_ip: true});
+    </script>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4477679588953789" crossorigin="anonymous"></script>
+
+            <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
+        <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://kubailabs.com/dependency-confusion-npm-vs-pypi-defenses/#article",
+      "headline": "Dependency confusion: npm vs PyPI defenses",
+      "description": "Dependency confusion: npm scopes vs PyPI's flat namespace.",
+      "datePublished": "2026-11-29T06:22:32+00:00",
+      "dateModified": "2026-11-29T06:22:32+00:00",
+      "wordCount": 2618,
+      "timeRequired": "PT13M",
+      "articleSection": "Technology",
+      "inLanguage": "en-US",
+      "author": {
+        "@type": "Person",
+        "@id": "https://kubailabs.com/about/#author",
+        "name": "Kubai Kevin",
+        "jobTitle": "Software Developer",
+        "url": "https://kubailabs.com/about/",
+        "sameAs": [
+          "https://www.linkedin.com/in/kevin-kubai-22b61b37/",
+          "https://twitter.com/KubaiKevin",
+          "https://github.com/kubaik"
+        ],
+        "knowsAbout": [
+          "Python",
+          "Node.js",
+          "TypeScript",
+          "AWS",
+          "Backend Systems",
+          "AI",
+          "Machine Learning"
+        ]
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://kubailabs.com/#organization",
+        "name": "Kubai Kevin",
+        "url": "https://kubailabs.com"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://kubailabs.com/dependency-confusion-npm-vs-pypi-defenses/"
+      },
+      "keywords": "dependency confusion, npm, PyPI, package registry security, npm scoped packages, pip extra-index-url, lockfile security, how does dependency confusion work"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://kubailabs.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Dependency confusion: npm vs PyPI defenses",
+          "item": "https://kubailabs.com/dependency-confusion-npm-vs-pypi-defenses/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+        <link rel="stylesheet" href="/static/style.css">
+        <link rel="stylesheet" href="/static/enhanced-blog-post-styles.css">
+        <script defer src="/static/code_runner.js"></script>
+        <link rel="manifest" href="/manifest.json">
+        <meta name="theme-color" content="#6366f1">
+        <meta name="mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-status-bar-style" content="default">
+        <meta name="apple-mobile-web-app-title" content="Kubai Kevin">
+        <link rel="apple-touch-icon" href="/static/icons/icon-192x192.png">
+        <style>
+            #reading-progress {
+                position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+                background: linear-gradient(90deg, #667eea, #764ba2);
+                z-index: 9999; transition: width 0.1s linear;
+            }
+            .post-content img { max-width: 100%; height: auto; border-radius: 6px; }
+            .post-content table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+            /* CLS prevention: always reserve space for ad slots.
+               The <ins> itself also carries min-height (see seo_optimizer).
+               Do NOT set min-height:0 here — that defeats the reservation
+               and causes layout shift when AdSense fills the unit. */
+            .ad-inline,
+            .ad-header,
+            .ad-footer,
+            .ad-middle {
+                overflow: hidden;
+                text-align: center;
+            }
+            .ad-header {
+                min-height: 90px;   /* leaderboard reservation */
+            }
+            .ad-inline,
+            .ad-middle,
+            .ad-footer {
+                min-height: 250px;  /* medium-rectangle / responsive floor */
+            }
+            .ad-inline:not(:empty),
+            .ad-header:not(:empty),
+            .ad-footer:not(:empty),
+            .ad-middle:not(:empty) {
+                margin: 1.5rem 0;
+            }
+            /* Collapse unfilled units so empty reserved space is reclaimed */
+            .ad-inline ins[data-ad-status="unfilled"],
+            .ad-middle ins[data-ad-status="unfilled"],
+            .ad-footer ins[data-ad-status="unfilled"],
+            .ad-header ins[data-ad-status="unfilled"] {
+                display: none !important;
+            }
+            .ad-inline:has(ins[data-ad-status="unfilled"]),
+            .ad-middle:has(ins[data-ad-status="unfilled"]),
+            .ad-footer:has(ins[data-ad-status="unfilled"]),
+            .ad-header:has(ins[data-ad-status="unfilled"]) {
+                min-height: 0;
+                margin: 0;
+            }
+        </style>
+    </head>
+<body>
+    <div id="reading-progress" role="progressbar" aria-label="Reading progress"></div>
+    <header>
+        <div class="container">
+            <h1><a href="/">Kubai Kevin</a></h1>
+            <nav>
+                <a href="/">Home</a>
+                <a href="/about/">About</a>
+                <a href="/contact/">Contact</a>
+                <a href="/privacy-policy/">Privacy Policy</a>
+                <a href="/terms-of-service/">Terms of Service</a>
+            </nav>
+        </div>
+    </header>
+    
+    <main class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span>›</span>
+            <span>Dependency confusion: npm vs PyPI defenses</span>
+        </nav>
+        <article class="blog-post" itemscope itemtype="https://schema.org/Article">
+            <header class="post-header">
+                <h1 itemprop="headline">Dependency confusion: npm vs PyPI defenses</h1>
+                
+                <p class="post-lead">Dependency confusion: npm scopes vs PyPI&#39;s flat namespace.</p>
+                
+                
+                <div class="tags">
+                    
+                    
+                    <a class="tag" href="/tag/python/"
+                       style="text-decoration:none;">Python</a>
+                    
+                    
+                    
+                    <a class="tag" href="/tag/distributed-systems/"
+                       style="text-decoration:none;">Distributed Systems</a>
+                    
+                    
+                    
+                    <a class="tag" href="/tag/security/"
+                       style="text-decoration:none;">Security</a>
+                    
+                    
+                    
+                    <a class="tag" href="/tag/containers/"
+                       style="text-decoration:none;">Containers</a>
+                    
+                    
+                </div>
+                
+            </header>
+            <div class="author-block" itemprop="author" itemscope itemtype="https://schema.org/Person">
+                <div class="author-avatar" aria-hidden="true">KK</div>
+                <div class="author-info">
+                    <p class="author-name" itemprop="name">
+                        <a href="/about/">Kubai Kevin</a>
+                    </p>
+                    <p class="author-bio">
+                        Software developer based in Nairobi, Kenya. Writing about AI,
+                        backend systems, and developer tooling. Articles are LLM-drafted under the author's editorial direction.
+                        <a href="/about/">More about the author →</a>
+                    </p>
+                    <p class="author-meta" style="margin:0.4rem 0 0;font-size:0.82rem;color:#888;">
+                        13 min read
+                        &nbsp;·&nbsp; 2618 words
+                        
+                        &nbsp;·&nbsp; Updated 2026-11-29
+                        
+                        &nbsp;·&nbsp; <span title="Drafted by AI, topic-selected by the author — see the AI content policy">AI-assisted</span>
+                    </p>
+                </div>
+            </div>
+            <div class="post-content" itemprop="articleBody">
+                <p>The first time a package called <code>internal-utils</code> appeared on the public npm registry, it wasn't a mistake. It was a probe. The name matched a private package used inside a company's build pipeline, and the attacker was betting that some CI job would resolve the public version before the private one. This is dependency confusion, and the bet pays off more often than it should because the default configuration of most package managers treats public and private registries as interchangeable sources for the same name. The fix isn't a single setting; it's a combination of registry-side controls, client-side resolution rules, and a shift in how teams think about namespace ownership. This post compares the two dominant ecosystems — npm and PyPI — on the axes that actually determine whether you're exposed: how each resolves a package name when multiple sources are configured, what tooling exists to lock resolution to a trusted source, and what the registry itself does to prevent namespace squatting. It ends with a concrete step you can take in the next 30 minutes to audit your own exposure.</p>
+<h2 id="why-the-npmpypi-split-is-the-wrong-frame">Why the npm/PyPI split is the wrong frame</h2>
+<p>Most write-ups frame dependency confusion as a package-manager problem: "npm is vulnerable, use scoped packages" or "PyPI doesn't support namespaces, so you're stuck." That framing misses the point. The vulnerability lives in the gap between how a client resolves a name and how a registry assigns ownership. npm and PyPI made different trade-offs there, and those trade-offs shape what defenses are available to you. Comparing them head-to-head is useful not because one is "safer" in the abstract, but because the failure modes differ enough that a mitigation that works on one ecosystem can give you false confidence on the other.</p>
+<p>The comparison matters most for teams running polyglot builds — a Node service and a Python data pipeline in the same monorepo, sharing an internal artifact registry. If you assume the npm scoping model applies to Python, you'll leave a hole. If you assume PyPI's flat namespace means you can't defend at all, you'll over-invest in network controls and under-invest in the resolution rules that actually stop the attack.</p>
+<h2 id="how-npm-resolves-a-name-when-two-registries-answer">How npm resolves a name when two registries answer</h2>
+<p>npm's client resolves a package by name and version against a configured registry. The default registry is the public npm registry. When you configure a private registry — via <code>.npmrc</code> or a scoped registry — you can tell npm to send requests for a given scope (e.g. <code>@mycompany</code>) to a specific URL. The key detail: scoped packages are resolved by scope, and unscoped packages fall through to whatever the default registry is. If your private packages are unscoped, and your <code>.npmrc</code> sets a private registry as default but doesn't prevent fallback, a missing private package can resolve from the public registry.</p>
+<p>Here's the minimal <code>.npmrc</code> that pins a scope to a private registry:</p>
+<pre><code class="language-ini">@mycompany:registry=https://npm.internal.example.com/
+//npm.internal.example.com/:_authToken=${NPM_TOKEN}
+registry=https://registry.npmjs.org/
+</code></pre>
+<p>This configuration sends <code>@mycompany/*</code> requests only to the internal registry. Unscoped packages still go to the public registry. That's the intended model: scope your internal packages, and the client will never ask the public registry for them. The failure mode is when a team publishes an internal package unscoped — say <code>mycompany-utils</code> — and relies on the private registry being the default. If the default is ever the public registry (a fresh CI container without the <code>.npmrc</code>, a developer's laptop, a Docker build that copies the wrong config), the package resolves publicly. An attacker who registers <code>mycompany-utils</code> on npm wins.</p>
+<p>npm's defense is therefore structural: use scopes, and make the scope mandatory in your build. That's enforceable with a preinstall script or a CI check that fails if any dependency outside <code>@mycompany</code> resolves to a non-public registry, or vice versa. It's not automatic, but the mechanism exists and is well-documented.</p>
+<h2 id="how-pypi-resolves-a-name-when-there-is-no-namespace">How PyPI resolves a name when there is no namespace</h2>
+<p>PyPI has no concept of scopes. A package name is global and flat. <code>requests</code> is <code>requests</code>; there is no <code>@mycompany/requests</code>. This is a deliberate design choice with a long history, and it means the npm-style mitigation — pin a scope to a private registry — has no direct equivalent. When you configure pip to use an internal index (via <code>--index-url</code> or <code>--extra-index-url</code>), pip will query the configured index or indexes for a package name. If you use <code>--extra-index-url</code> to add a private index alongside PyPI, pip will consider candidates from both. The resolver picks the highest version that satisfies the requirement, regardless of which index it came from.</p>
+<p>That behavior is the core of the PyPI dependency confusion risk. If an attacker publishes a package on PyPI with the same name as your internal package and a higher version number, pip can prefer the public one. The <code>--extra-index-url</code> flag is the usual culprit because it's additive: it tells pip "also look here," not "only look here." The safer configuration is <code>--index-url</code> pointing at a single index that proxies PyPI, so there is one source of truth. But many internal setups use <code>--extra-index-url</code> because it's simpler to bolt onto an existing PyPI workflow.</p>
+<pre><code class="language-bash"># Risky: pip may resolve from either index
+pip install --index-url https://pypi.org/simple \
+            --extra-index-url https://pypi.internal.example.com/simple mypackage
+
+# Safer: one index that proxies both, with internal packages taking precedence
+pip install --index-url https://pypi.internal.example.com/simple mypackage
+</code></pre>
+<p>The second form requires your internal index to proxy PyPI and to serve internal packages under the same namespace. Tools like Artifactory, Nexus, and devpi can do this, but the precedence rules differ. The point is that on PyPI the defense is architectural — you control the index and its resolution order — rather than syntactic. There is no scope to pin.</p>
+<h2 id="head-to-head-where-each-ecosystem-gives-you-leverage">Head-to-head: where each ecosystem gives you leverage</h2>
+<p>The axes that matter for dependency confusion are: namespace ownership, client-side resolution control, registry-side namespace protection, and the maturity of tooling to enforce a single source of truth.</p>
+<table>
+<thead>
+<tr>
+<th>Axis</th>
+<th>npm</th>
+<th>PyPI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Namespace model</td>
+<td>Scoped (<code>@scope/name</code>) and unscoped</td>
+<td>Flat, no namespaces</td>
+</tr>
+<tr>
+<td>Client resolution control</td>
+<td>Scope-to-registry mapping in <code>.npmrc</code></td>
+<td>Index URL configuration; <code>--extra-index-url</code> is additive</td>
+</tr>
+<tr>
+<td>Registry-side namespace protection</td>
+<td>Scope ownership is tied to the npm org; unscoped names are first-come</td>
+<td>No namespace reservation; name squatting is possible</td>
+</tr>
+<tr>
+<td>Enforcement tooling</td>
+<td>Lockfiles pin resolved URLs; CI can check registry host per package</td>
+<td>Lockfiles (<code>requirements.txt</code> with hashes, <code>poetry.lock</code>, <code>pip-tools</code>) pin versions and hashes, not index origin by default</td>
+</tr>
+<tr>
+<td>Typical failure mode</td>
+<td>Unscoped internal package resolved from public registry in a fresh environment</td>
+<td><code>--extra-index-url</code> lets a higher public version win</td>
+</tr>
+</tbody>
+</table>
+<p>The table shows the asymmetry clearly. npm gives you a syntactic handle — the scope — that maps directly to a registry URL. PyPI gives you no such handle; you have to control the index itself. That doesn't make PyPI less secure in practice, but it does mean the mitigation is different and easier to get wrong if you're porting an npm mental model.</p>
+<h2 id="the-lockfile-question-does-pinning-actually-help">The lockfile question: does pinning actually help?</h2>
+<p>Lockfiles are often presented as the answer to dependency confusion. They help, but not in the way teams assume. A lockfile records the exact version and, in npm's case, the resolved URL for each dependency. If your lockfile says <code>mycompany-utils</code> resolved from <code>https://npm.internal.example.com/</code>, then a fresh <code>npm ci</code> will fetch from that URL. That's a real defense: it prevents a silent switch to the public registry as long as the lockfile is committed and CI uses <code>npm ci</code> rather than <code>npm install</code>.</p>
+<p>But lockfiles don't help when the package isn't in the lockfile yet. The attack often happens during the first install of a new internal package, or when a developer adds a dependency without a lockfile update. And in Python, <code>requirements.txt</code> with pinned versions and hashes (via <code>pip-compile --generate-hashes</code>) protects against tampering with a known package, but it doesn't record which index a package came from. If an attacker publishes a higher version of an internal package on PyPI, and your requirements file pins the internal version, you're safe. If it pins a range or the internal version isn't available, you're not.</p>
+<p>The more interesting question is whether lockfiles should record index origin as a first-class field. npm's <code>package-lock.json</code> does include a <code>resolved</code> URL, which is a de facto origin record. Python's lockfile formats vary; <code>poetry.lock</code> records the source repository for each package, which is closer to what you want. If you're on pip-tools, you get hashes but not origin. That's a gap worth knowing about when you choose tooling.</p>
+<h2 id="registry-side-controls-what-each-registry-actually-offers">Registry-side controls: what each registry actually offers</h2>
+<p>On the npm side, scope ownership is tied to an npm organization. If you own <code>@mycompany</code> on npm, no one else can publish under that scope. That's a strong guarantee, and it's the reason scoped packages are the recommended pattern for internal code. Unscoped names have no such protection: the first publisher wins, and npm's dispute process is reactive.</p>
+<p>PyPI has no equivalent reservation. Anyone can register any unused name. There have been proposals and community discussions about namespace support, but as of the current PyPI model, the flat namespace is the reality. The practical implication: if your internal package name is guessable and not already taken on PyPI, an attacker can take it. Defending on PyPI means either (a) registering your internal names on PyPI defensively (a practice sometimes called "name squatting your own packages") or (b) ensuring your builds never consult PyPI for those names. Option (b) is more reliable; option (a) is a stopgap that costs you maintenance overhead and doesn't scale past a handful of names.</p>
+<p>A private index that proxies PyPI and applies an allowlist or a precedence rule is the robust answer. The registry-side control isn't on PyPI; it's on your proxy. That's a meaningful difference from npm, where the registry itself enforces scope ownership.</p>
+<h2 id="a-detection-script-you-can-run-today">A detection script you can run today</h2>
+<p>The most useful thing you can do in the next 30 minutes is audit which of your dependencies resolve from a public registry when they shouldn't. Here's a small Node script that reads <code>package-lock.json</code> and flags any package whose <code>resolved</code> URL is not your internal registry, grouped by scope. It's not a complete defense, but it surfaces the packages that are one misconfiguration away from being hijacked.</p>
+<pre><code class="language-javascript">// audit-lockfile.js — run with: node audit-lockfile.js
+const fs = require('fs');
+
+const INTERNAL_HOST = 'npm.internal.example.com';
+const lock = JSON.parse(fs.readFileSync('package-lock.json', 'utf8'));
+
+const offenders = [];
+for (const [name, info] of Object.entries(lock.packages || {})) {
+  if (!name || name === '') continue; // root
+  const resolved = info.resolved || '';
+  const isScoped = name.startsWith('@');
+  const isInternalHost = resolved.includes(INTERNAL_HOST);
+  // Flag scoped packages not on internal host, and unscoped packages that look internal
+  if (isScoped &amp;&amp; !isInternalHost) {
+    offenders.push({ name, resolved, reason: 'scoped but not internal' });
+  }
+  if (!isScoped &amp;&amp; /mycompany|internal/i.test(name) &amp;&amp; !isInternalHost) {
+    offenders.push({ name, resolved, reason: 'unscoped internal-looking name' });
+  }
+}
+
+if (offenders.length) {
+  console.error('Potential dependency confusion risks:');
+  for (const o of offenders) console.error(`- ${o.name} -&gt; ${o.resolved} (${o.reason})`);
+  process.exit(1);
+} else {
+  console.log('No obvious risks found in lockfile.');
+}
+</code></pre>
+<p>For Python, the equivalent check is to inspect <code>poetry.lock</code> for the <code>source</code> field, or to run <code>pip download --no-deps -d /tmp/pkg &lt;name&gt;</code> against your configured index and inspect the URL. Neither is as clean as the npm lockfile, which is itself a signal about the relative maturity of origin-tracking in the two ecosystems.</p>
+<h2 id="who-should-pick-which-mitigation">Who should pick which mitigation</h2>
+<p>The recommendation is conditional, and it depends on which ecosystem dominates your build and how much control you have over the registry layer.</p>
+<p>Use npm's scoping model as your primary defense if you're a Node-first team and you can enforce scoped internal packages across all repos. The scope-to-registry mapping in <code>.npmrc</code> plus a CI check on the lockfile's <code>resolved</code> URLs gives you a strong, low-overhead posture. The weakness: it relies on discipline. An unscoped internal package or a missing <code>.npmrc</code> in a Docker build reopens the hole. Pair it with a preinstall check that fails if any <code>@mycompany/*</code> package resolves outside the internal host.</p>
+<p>Use a proxying private index as your primary defense if you're Python-first or polyglot. On PyPI there is no scope to pin, so the index is the control point. Configure pip with a single <code>--index-url</code> pointing at a proxy that serves both internal and public packages with a defined precedence rule, and avoid <code>--extra-index-url</code> in CI. This is more infrastructure work than the npm approach, but it's the only reliable option on a flat namespace. The weakness: proxy misconfiguration can silently fall back to PyPI, so you need monitoring on the proxy's resolution logs, not just on the client config.</p>
+<p>If you're on both ecosystems, do both. The npm scope model and the Python proxy model are complementary, and a polyglot monorepo that applies only one is exposed on the other side. The shared principle: make the source of truth singular and enforce it at build time, not at review time.</p>
+<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+<p><strong>How does dependency confusion actually work in npm?</strong>
+An attacker publishes a package to the public npm registry with the same name as an internal package. If a build environment resolves that name from the public registry — because the internal package is unscoped and the default registry is public, or because a <code>.npmrc</code> is missing — the attacker's code runs in your build. The defense is scoping internal packages and pinning the scope to a private registry.</p>
+<p><strong>Why is <code>--extra-index-url</code> dangerous in pip?</strong>
+Because it adds a second index without changing the precedence rules. pip considers candidates from both indexes and picks the highest version that satisfies the requirement. If an attacker publishes a higher version of your internal package on PyPI, pip can prefer it. Using a single <code>--index-url</code> that points at a proxy with defined precedence avoids this.</p>
+<p><strong>Can I just register my internal package names on PyPI to block attackers?</strong>
+You can, and some teams do, but it doesn't scale and it's reactive. You'd have to register every internal name, keep them updated, and hope you never miss one. A private index that controls resolution is a more durable fix because it doesn't depend on owning names on a public registry.</p>
+<p><strong>Do lockfiles prevent dependency confusion?</strong>
+They help for packages already in the lockfile, because npm records the resolved URL and <code>npm ci</code> honors it. They don't help for new packages or for Python lockfiles that record versions and hashes but not index origin. Lockfiles are a useful layer, not a complete defense.</p>
+<h2 id="the-30-minute-audit">The 30-minute audit</h2>
+<p>Open your repository's <code>.npmrc</code> and <code>package-lock.json</code> (or <code>pyproject.toml</code> and <code>poetry.lock</code> for Python). Search the lockfile for <code>resolved</code> URLs (npm) or <code>source</code> entries (poetry) and count how many point at a public registry for packages you believe are internal. If the count is greater than zero, you have a configuration gap to close before the next deploy — and the audit script above will tell you exactly which packages are exposed.</p>
+<h2 id="official-documentation">Official documentation</h2>
+<ul>
+<li><a href="https://docs.docker.com/">Docker documentation</a></li>
+</ul>
+                
+                
+            </div>
+            
+            <div class="content-policy-footer" style="
+                margin-top: 3rem; padding-top: 1.5rem;
+                border-top: 1px solid #e0e0e0; font-size: 0.8rem;
+                color: #888; line-height: 1.6;
+            ">
+                <p>
+                    <strong>How this article was made:</strong> This article was drafted with
+                    AI assistance and published through an automated pipeline. Before
+                    publishing, it passes automated checks for duplicate/near-duplicate
+                    content, minimum sourcing (external references to primary docs),
+                    keyword-stuffing thresholds, and — where the topic involves code —
+                    presence of runnable code samples. It has not been reviewed by a
+                    human editor. If you spot an error, <a href="/contact/">please let us know</a> —
+                    corrections are applied within 48 hours.
+                </p>
+                
+            </div>
+            
+            <section class="related-posts">
+                <h2>Related Articles</h2>
+                <div class="related-grid">
+                    
+                    <a class="related-card" href="/dependency-pinning-the-lockfile-lie/">
+                        <h3>Dependency pinning: the lockfile lie</h3>
+                        <p>A lockfile records a resolution, not a guarantee. Learn where determinism breaks, how to enforce lockfiles in CI, and how pinning interacts with SCA.</p>
+                        <span class="related-meta">16 min read · 31 October 2026</span>
+                    </a>
+                    
+                    <a class="related-card" href="/python-deps-uv-vs-poetry-vs-pip-tools/">
+                        <h3>Python deps: uv vs Poetry vs pip-tools</h3>
+                        <p>Compare uv, Poetry and pip-tools by resolver, lockfile and environment model, with a worked example, failure modes and a decision checklist.</p>
+                        <span class="related-meta">12 min read · 15 November 2026</span>
+                    </a>
+                    
+                    <a class="related-card" href="/ai-supply-chain-attacks-what-actually-broke/">
+                        <h3>AI supply chain attacks: what actually broke</h3>
+                        <p>How to reason about trust boundaries for AI artifacts when pickle, torch.load and remote code execution are the format, plus a practical detection stack.</p>
+                        <span class="related-meta">16 min read · 19 September 2026</span>
+                    </a>
+                    
+                </div>
+            </section>
+            
+        </article>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Kubai Kevin. Written by
+               <a href="/about/">Kubai Kevin</a> with AI assistance.
+               See our <a href="/ai-content-policy/">AI content policy</a>.</p>
+        </div>
+    </footer>
+    <script src="/static/navigation.js"></script>
+    <script defer src="/static/pwa.js"></script>
+    <script>
+    (function(){
+        var bar = document.getElementById('reading-progress');
+        if (!bar) return;
+        function update() {
+            var el = document.documentElement;
+            var scrolled = el.scrollTop || document.body.scrollTop;
+            var total = (el.scrollHeight || document.body.scrollHeight) - el.clientHeight;
+            bar.style.width = total > 0 ? (scrolled / total * 100) + '%' : '0%';
+        }
+        window.addEventListener('scroll', update, { passive: true });
+        update();
+    })();
+    </script>
+    <script>
+    (function(){
+        if (!('loading' in HTMLImageElement.prototype)) return;
+        document.querySelectorAll('.post-content img').forEach(function(img){
+            if (!img.getAttribute('loading')) img.setAttribute('loading', 'lazy');
+        });
+    })();
+    </script>
+</body>
+</html>

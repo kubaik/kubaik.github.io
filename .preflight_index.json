@@ -1,5 +1,5 @@
 {
-  "built_at": "2026-11-28T19:45:07.087875",
+  "built_at": "2026-11-29T06:22:35.010940",
   "entries": [
     {
       "slug": "merge-three-payment-apis-into-one-system",
@@ -5985,6 +5985,11 @@
       "slug": "normalize-vs-denormalize-the-readwrite-split",
       "title": "Normalize vs Denormalize: The Read/Write Split",
       "summary": "Every team that has shipped a relational schema has faced the same fork: keep the normalized design that makes writes correct, or copy a column or two into the hot read path so the query stops doing six joins. The argument usually gets framed as a matter of taste — \"we're a normalized shop\" versus \""
+    },
+    {
+      "slug": "dependency-confusion-npm-vs-pypi-defenses",
+      "title": "Dependency confusion: npm vs PyPI defenses",
+      "summary": "The first time a package called appeared on the public npm registry, it wasn't a mistake. It was a probe. The name matched a private package used inside a company's build pipeline, and the attacker was betting that some CI job would resolve the public version before the private one. This is dependen"
     }
   ]
 }

@@ -310,5 +310,10 @@
   "Fine-tuning versus prompt engineering decisions",
   "Blue-green versus canary deployments compared",
   "Monitoring model quality in production",
-  "When to denormalize a relational schema"
+  "When to denormalize a relational schema",
+  "Chunking strategies for document retrieval",
+  "OAuth token lifetimes and rotation strategies",
+  "Evaluating remote versus hybrid engineering roles",
+  "Designing audit logs that hold up over time",
+  "Dependency confusion and package registry risks"
 ]
