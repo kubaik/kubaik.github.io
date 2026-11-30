@@ -3,38 +3,42 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Agent code review: 7 traps that slip through - Kubai Kevin</title>
-        <meta name="description" content="Agent-written code passes its own tests and reads as deliberate. Here are seven recurring traps, the mechanical checks that catch them, and how to measure.">
+        <title>Seven recurring defects in AI-generated code - Kubai Kevin</title>
+        <meta name="description" content="A field guide to the failure modes that survive agent-written tests, with concrete checks, corrected code, and ways to measure whether review catches them.">
         <meta name="keywords" content="AgentCodeReview, AiGeneratedCode, CodeReviewChecklist, Ai, Generativeai">
         <meta name="author" content="Kubai Kevin">
         <meta name="base-path" content="">
         <meta property="article:author" content="Kubai Kevin">
         <meta property="article:published_time" content="2026-10-23T03:59:36.221011">
-        <meta property="article:modified_time" content="2026-10-23T04:00:23.358597+00:00">
+        <meta property="article:modified_time" content="2026-11-30T17:46:27.866486+00:00">
         <meta property="article:section" content="Technology">
         <meta property="og:type" content="article">
-        <meta property="og:title" content="Agent code review: 7 traps that slip through">
-        <meta property="og:description" content="Agent-written code passes its own tests and reads as deliberate. Here are seven recurring traps, the mechanical checks that catch them, and how to measure.">
+        <meta property="og:title" content="Seven recurring defects in AI-generated code">
+        <meta property="og:description" content="A field guide to the failure modes that survive agent-written tests, with concrete checks, corrected code, and ways to measure whether review catches them.">
         <meta property="og:url" content="https://kubailabs.com/agent-code-review-7-traps-that-slip-through/">
         <meta property="og:site_name" content="Kubai Kevin">
         <meta property="og:locale" content="en_US">
         <meta property="og:image" content="https://kubailabs.com/static/og/agent-code-review-7-traps-that-slip-through.png">
-        <meta property="og:image:alt" content="Agent code review: 7 traps that slip through">
+        <meta property="og:image:alt" content="Seven recurring defects in AI-generated code">
         <meta property="og:image:width" content="1200">
         <meta property="og:image:height" content="630">
         <meta name="twitter:card" content="summary_large_image">
-        <meta name="twitter:title" content="Agent code review: 7 traps that slip through">
-        <meta name="twitter:description" content="Agent-written code passes its own tests and reads as deliberate. Here are seven recurring traps, the mechanical checks that catch them, and how to measure.">
+        <meta name="twitter:title" content="Seven recurring defects in AI-generated code">
+        <meta name="twitter:description" content="A field guide to the failure modes that survive agent-written tests, with concrete checks, corrected code, and ways to measure whether review catches them.">
         <meta name="twitter:image" content="https://kubailabs.com/static/og/agent-code-review-7-traps-that-slip-through.png">
         <meta name="twitter:site" content="@KubaiKevin">
 
         <link rel="canonical" href="https://kubailabs.com/agent-code-review-7-traps-that-slip-through/">
-        <meta name="robots" content="noindex, follow">
+        <meta name="robots" content="index, follow">
+
+        <link rel="preconnect" href="https://pagead2.googlesyndication.com">
         <link rel="preconnect" href="https://googleads.g.doubleclick.net">
         <link rel="preconnect" href="https://www.google-analytics.com">
 
         <script>window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}window.gtag=window.gtag||gtag;(function(){var EU_EEA_UK=['AT','BE','BG','CY','CZ','DE','DK','EE','ES','FI','FR','GB','GR','HR','HU','IE','IS','IT','LI','LT','LU','LV','MT','NL','NO','PL','PT','RO','SE','SI','SK'];var mm=document.cookie.match(/(?:^|;) *cookie_consent_v1=([^;]*)/);var g=mm&&decodeURIComponent(mm[1])==='accepted';var s=g?'granted':'denied';gtag('consent','default',{region:EU_EEA_UK,ad_storage:s,ad_user_data:s,ad_personalization:s,analytics_storage:s,functionality_storage:s,personalization_storage:s,wait_for_update:g?0:500});})();</script>
         <script src="/static/consent.js" defer></script>
+
+            <meta name="google-adsense-account" content="ca-pub-4477679588953789">
     <meta name="google-site-verification" content="GAh_7S5n0fb7zkvYaKlkw_YS1PUDwCpOYs4E7-cZ4VI">
     <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DST4PJYK6V"></script>
@@ -44,8 +48,11 @@
     gtag('js', new Date());
     gtag('config', 'G-DST4PJYK6V', {anonymize_ip: true});
     </script>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4477679588953789" crossorigin="anonymous"></script>
 
-        
+            <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
         <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -53,12 +60,12 @@
     {
       "@type": "Article",
       "@id": "https://kubailabs.com/agent-code-review-7-traps-that-slip-through/#article",
-      "headline": "Agent code review: 7 traps that slip through",
-      "description": "Agent-written code passes its own tests and reads as deliberate. Here are seven recurring traps, the mechanical checks that catch them, and how to measure.",
+      "headline": "Seven recurring defects in AI-generated code",
+      "description": "A field guide to the failure modes that survive agent-written tests, with concrete checks, corrected code, and ways to measure whether review catches them.",
       "datePublished": "2026-10-23T03:59:36+00:00",
-      "dateModified": "2026-10-23T04:00:23+00:00",
-      "wordCount": 3466,
-      "timeRequired": "PT17M",
+      "dateModified": "2026-11-30T17:46:27+00:00",
+      "wordCount": 3560,
+      "timeRequired": "PT18M",
       "articleSection": "Technology",
       "inLanguage": "en-US",
       "author": {
@@ -112,7 +119,7 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Agent code review: 7 traps that slip through",
+          "name": "Seven recurring defects in AI-generated code",
           "item": "https://kubailabs.com/agent-code-review-7-traps-that-slip-through/"
         }
       ]
@@ -199,13 +206,13 @@
         <nav class="breadcrumb" aria-label="Breadcrumb">
             <a href="/">Home</a>
             <span>›</span>
-            <span>Agent code review: 7 traps that slip through</span>
+            <span>Seven recurring defects in AI-generated code</span>
         </nav>
         <article class="blog-post" itemscope itemtype="https://schema.org/Article">
             <header class="post-header">
-                <h1 itemprop="headline">Agent code review: 7 traps that slip through</h1>
+                <h1 itemprop="headline">Seven recurring defects in AI-generated code</h1>
                 
-                <p class="post-lead">Agent-written code passes its own tests and reads as deliberate. Here are seven recurring traps, the mechanical checks that catch them, and how to measure.</p>
+                <p class="post-lead">A field guide to the failure modes that survive agent-written tests, with concrete checks, corrected code, and ways to measure whether review catches them.</p>
                 
                 
                 <div class="tags">
@@ -240,10 +247,10 @@
                         <a href="/about/">More about the author →</a>
                     </p>
                     <p class="author-meta" style="margin:0.4rem 0 0;font-size:0.82rem;color:#888;">
-                        17 min read
-                        &nbsp;·&nbsp; 3466 words
+                        18 min read
+                        &nbsp;·&nbsp; 3560 words
                         
-                        &nbsp;·&nbsp; Updated 2026-10-23
+                        &nbsp;·&nbsp; Updated 2026-11-30
                         
                         &nbsp;·&nbsp; <span title="Drafted by AI, topic-selected by the author — see the AI content policy">AI-assisted</span>
                     </p>
@@ -278,7 +285,7 @@ def fetch_with_retry(url, max_retries=5):
 </code></pre>
 <p><strong>Strength:</strong> Exponential backoff is the right idea, and the agent gets the shape right almost every time. It is genuinely better than the naive <code>while True: try: ... except: pass</code> found in older code.</p>
 <p><strong>Weakness:</strong> There is no jitter, so every client hitting the same failing endpoint retries in lockstep. There is no cap on the backoff: with <code>max_retries=5</code> the sleeps are 1, 2, 4, 8 and 16 seconds, and raising the cap to 10 would put the last sleep at 512 seconds. There is also no distinction between retryable and non-retryable errors — a 400 gets retried like a 503. The pattern comes from tutorials that predate the widespread adoption of jittered backoff, and the agent reproduces it faithfully.</p>
-<p><strong>Check:</strong> Every agent-generated retry loop should be reviewed against three questions: is there jitter, is there a cap, and does it distinguish error classes? The documented AWS guidance on exponential backoff and jitter describes the full pattern; the agent usually implements the first third of it. A corrected version:</p>
+<p><strong>Check:</strong> Every agent-generated retry loop should be reviewed against three questions: is there jitter, is there a cap, and does it distinguish error classes? The <a href="https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/">AWS guidance on exponential backoff and jitter</a> describes the full pattern; the agent usually implements the first third of it. A corrected version:</p>
 <pre><code class="language-python">import random
 import time
 import requests
@@ -317,12 +324,12 @@ def test_process_order():
     row = db.query(&quot;SELECT id, total, status FROM orders WHERE id = 1&quot;).one()
     assert row == (1, 100, &quot;pending&quot;)
 </code></pre>
-<p>If the test can't express an observable outcome, the code under test is probably too coupled to its collaborators.</p>
+<p>If the test can't express an observable outcome, the code under test is probably too coupled to its collaborators. The Python standard library documentation for <a href="https://docs.python.org/3/library/unittest.mock.html"><code>unittest.mock</code></a> describes the patching mechanism but is explicit that mocks are a substitute for real collaborators, not a substitute for assertions about results.</p>
 <h2 id="3-the-dependency-pinned-to-a-version-that-no-longer-exists">3. The dependency pinned to a version that no longer exists</h2>
 <p><strong>What it does:</strong> The agent adds a dependency to <code>package.json</code>, <code>requirements.txt</code>, or <code>go.mod</code>, and the version it picks is whatever was current in its training data. Sometimes that version has been yanked. Sometimes the API has changed. Sometimes the package has been renamed.</p>
 <p><strong>Strength:</strong> The dependency is usually real and the version was usually valid when it was written into the model's weights. The agent is not hallucinating a package from nothing — it is reproducing a real historical state.</p>
 <p><strong>Weakness:</strong> The lockfile resolves, the install succeeds, and then a transitive dependency has a CVE that was patched two minor versions later. Or the agent uses an API removed in a major version bump, and the code fails at runtime with a <code>TypeError</code> the test suite doesn't catch because the suite was written against the same stale API. This is where the outdated-tutorial origin is most visible: the code targets a version of the library that no longer exists.</p>
-<p><strong>Check:</strong> Require that every new dependency in an agent PR comes with a lockfile diff and a note on which version the agent targeted. Compare that target against the current release, and if it is more than one major version behind, treat the PR as needing a manual upgrade pass before merge. In CI, run the dependency audit tool for your ecosystem against the lockfile and fail on known advisories rather than reviewing versions by eye.</p>
+<p><strong>Check:</strong> Require that every new dependency in an agent PR comes with a lockfile diff and a note on which version the agent targeted. Compare that target against the current release, and if it is more than one major version behind, treat the PR as needing a manual upgrade pass before merge. In CI, run the dependency audit tool for your ecosystem against the lockfile and fail on known advisories rather than reviewing versions by eye. For Python, the <a href="https://github.com/pypa/advisory-database">PyPA advisory database</a> is the upstream data source that tools such as <code>pip-audit</code> consume; for Node, <a href="https://docs.npmjs.com/cli/commands/npm-audit">npm audit</a> reads the registry's advisory feed.</p>
 <h2 id="4-the-async-function-that-is-secretly-synchronous">4. The async function that is secretly synchronous</h2>
 <p><strong>What it does:</strong> The agent writes <code>async def</code> functions that call blocking I/O inside them — <code>requests.get</code>, <code>time.sleep</code>, a synchronous database driver — under the assumption that <code>async</code> makes code concurrent:</p>
 <pre><code class="language-python">import asyncio
@@ -335,7 +342,7 @@ async def fetch_all(urls):
     return results
 </code></pre>
 <p><strong>Strength:</strong> The function signature is correct, the call site is correct, and the code runs. In a single-request test it behaves exactly as expected.</p>
-<p><strong>Weakness:</strong> The event loop is blocked for the duration of every request. Under concurrency this is worse than plain synchronous code, because the caller believes it has concurrency and allocates resources accordingly. The failure mode is a p99 latency spike that looks like a downstream problem until someone profiles the event loop. The pattern appears because a large amount of tutorial code uses <code>requests</code> inside <code>async def</code> without explanation.</p>
+<p><strong>Weakness:</strong> The event loop is blocked for the duration of every request. Under concurrency this is worse than plain synchronous code, because the caller believes it has concurrency and allocates resources accordingly. The failure mode is a p99 latency spike that looks like a downstream problem until someone profiles the event loop. The pattern appears because a large amount of tutorial code uses <code>requests</code> inside <code>async def</code> without explanation. The <a href="https://docs.python.org/3/library/asyncio-dev.html">Python <code>asyncio</code> documentation</a> warns specifically about calling blocking code from a coroutine and points at <code>asyncio.to_thread</code> and <code>loop.run_in_executor</code> as escape hatches when no async-native client exists.</p>
 <p><strong>Check:</strong> Search the diff for <code>requests.</code>, <code>time.sleep</code>, and synchronous database drivers inside any <code>async def</code>, and require an async-native equivalent. A corrected version:</p>
 <pre><code class="language-python">import asyncio
 import httpx
@@ -362,18 +369,20 @@ except SomeOperationalError:
     logger.exception(&quot;operation failed&quot;)
     raise
 </code></pre>
+<p>The standard library's <a href="https://docs.python.org/3/library/logging.html#logging.Logger.exception">logging documentation</a> describes <code>Logger.exception</code> as equivalent to <code>Logger.error</code> with <code>exc_info=True</code>, which is what attaches the traceback to the record.</p>
 <h2 id="6-the-workflow-that-assumes-idempotency-it-doesnt-have">6. The workflow that assumes idempotency it doesn't have</h2>
 <p><strong>What it does:</strong> The agent generates a multi-step workflow — charge a card, send an email, update a record — and wires it together without considering what happens when step 2 fails after step 1 succeeded. Retries at the workflow level then double-charge or double-send.</p>
 <p><strong>Strength:</strong> The happy path is correct and readable. Each step is individually well written.</p>
 <p><strong>Weakness:</strong> The workflow has no idempotency key, no compensation step, and no dead-letter path. When the retry logic from trap #1 kicks in, the first step runs again. This is the trap most expensive to discover in production, because the failure is a business-logic failure (a duplicate charge) rather than a technical one.</p>
-<p><strong>Check:</strong> For every step that causes an external side effect, ask what happens if the step before it retries. If the answer is "it runs twice," the workflow needs an idempotency key or an outbox pattern before merge. A worked example, reasoning shown:</p>
+<p><strong>Check:</strong> For every step that causes an external side effect, ask what happens if the step before it retries. If the answer is "it runs twice," the workflow needs an idempotency key or an outbox pattern before merge.</p>
+<p><em>Illustrative example, reasoning shown:</em></p>
 <ul>
 <li>Step 1: <code>POST /charges</code> with body <code>{"amount": 100}</code>.</li>
 <li>Step 2: <code>POST /emails</code> with the receipt.</li>
 <li>Step 2 times out and the workflow retries from step 1.</li>
 <li>The charge endpoint has no idempotency key, so it creates a second charge.</li>
 </ul>
-<p>The fix is to generate one idempotency key per logical workflow run and send it with every attempt of step 1. The payment provider then returns the original charge on the second attempt instead of creating a new one. The key must be generated once per run and persisted, not regenerated inside the retry loop — regenerating it reproduces the bug.</p>
+<p>The fix is to generate one idempotency key per logical workflow run and send it with every attempt of step 1. The payment provider then returns the original charge on the second attempt instead of creating a new one. The key must be generated once per run and persisted, not regenerated inside the retry loop — regenerating it reproduces the bug. Stripe's <a href="https://docs.stripe.com/api/idempotent_requests">idempotent request documentation</a> is a concrete public description of the server-side contract: a repeated request with the same key returns the original response rather than performing the side effect again.</p>
 <h2 id="7-the-configuration-that-hardcodes-a-value-the-environment-should-provide">7. The configuration that hardcodes a value the environment should provide</h2>
 <p><strong>What it does:</strong> The agent writes a connection string, a timeout, a feature flag, or a model name directly into the code, often with a comment like <code># adjust as needed</code>.</p>
 <p><strong>Strength:</strong> The code runs immediately in the environment the agent was targeting. No setup required.</p>
@@ -384,6 +393,7 @@ except SomeOperationalError:
 PAYMENTS_BASE_URL = os.environ.get(&quot;PAYMENTS_BASE_URL&quot;, &quot;http://localhost:8080&quot;)
 REQUEST_TIMEOUT_SECONDS = float(os.environ.get(&quot;REQUEST_TIMEOUT_SECONDS&quot;, &quot;10&quot;))
 </code></pre>
+<p>A useful refinement is to fail fast when a required variable is missing rather than defaulting silently, and to validate the parsed value at startup. The <a href="https://12factor.net/config">twelve-factor app config section</a> remains the clearest statement of why configuration belongs in the environment rather than in code.</p>
 <h2 id="the-strongest-default-and-why">The strongest default, and why</h2>
 <p>If a team can adopt only one practice, it should be the <strong>behavioral review checklist</strong> — a short, mechanical set of greps and questions applied to every agent PR before a human reads it for intent. Six of the seven traps above are detectable without understanding the code's purpose. You don't need to know what the service does to notice a missing jitter, a <code>requests.get</code> inside <code>async def</code>, or a bare <code>return None</code> in an <code>except</code> block.</p>
 <p>A minimal version, runnable as a CI step:</p>
@@ -417,18 +427,18 @@ fi
 <li><strong>Escape rate.</strong> Count defects that reached production and would have been caught by a check that exists. This is the number that justifies the process; it is also the slowest to move.</li>
 <li><strong>Review time.</strong> Time from PR open to first substantive human comment. A useful mechanical pass should reduce this, because the reviewer no longer spends the first ten minutes on missing jitter and hardcoded URLs.</li>
 </ul>
-<p>A simple way to start: add a label to agent-authored PRs, log every check warning and its resolution in the PR thread, and review the counts monthly. Compare a few weeks before and after adding a check rather than assuming it helped.</p>
+<p>A simple way to start: add a label to agent-authored PRs, log every check warning and its resolution in the PR thread, and review the counts monthly. Compare a few weeks before and after adding a check rather than assuming it helped. If the CI system exposes timing data per job, that gives the review-time metric for free.</p>
 <h2 id="honorable-mentions-worth-knowing-about">Honorable mentions worth knowing about</h2>
 <p>A few more patterns that don't quite make the top seven but show up often enough to recognize:</p>
 <ul>
-<li><strong>The <code>datetime.utcnow()</code> call.</strong> Documented as deprecated in modern Python in favor of timezone-aware <code>datetime.now(timezone.utc)</code>, but present in a large amount of tutorial code. The failure is subtle: comparing naive and aware datetimes raises <code>TypeError</code>, usually in a test path that wasn't exercised.</li>
+<li><strong>The <code>datetime.utcnow()</code> call.</strong> The <a href="https://docs.python.org/3/library/datetime.html#datetime.datetime.utcnow"><code>datetime</code> documentation</a> marks it as deprecated in favor of timezone-aware <code>datetime.now(timezone.utc)</code>, but it is present in a large amount of tutorial code. The failure is subtle: comparing naive and aware datetimes raises <code>TypeError</code>, usually in a test path that wasn't exercised.</li>
 <li><strong>The <code>SELECT *</code> in an ORM query.</strong> Fine for a demo, expensive when a column is added to a wide table. Agents generate it because it is shorter and reads as simpler.</li>
 <li><strong>The <code>console.log</code> left in a production path.</strong> Not a correctness bug, but a signal that the agent was iterating without a debugger and the reviewer should check what else was left behind.</li>
 </ul>
 <h2 id="options-that-look-appealing-but-fail-in-practice">Options that look appealing but fail in practice</h2>
 <p>Two approaches to agent code review are popular and don't hold up at team scale:</p>
 <p><strong>"Let the agent review the agent."</strong> Running a second model over the first model's output catches some surface issues but shares the same training-data biases. If the first agent learned the un-jittered retry pattern, the second is likely to consider it correct. It is useful as a first pass for style and obvious bugs, not as a substitute for the mechanical checks above.</p>
-<p><strong>"Require 100% test coverage for agent PRs."</strong> Coverage measures which lines executed, not which behaviors were verified. Trap #2 — the mock-heavy test — produces high coverage and verifies almost nothing. A coverage gate on agent PRs tends to produce more tests of the same shape, not better ones.</p>
+<p><strong>"Require 100% test coverage for agent PRs."</strong> Coverage measures which lines executed, not which behaviors were verified. Trap #2 — the mock-heavy test — produces high coverage and verifies almost nothing. A coverage gate on agent PRs tends to produce more tests of the same shape, not better ones. Mutation testing is a better signal where it is affordable, because it asks whether the suite detects a deliberately introduced defect rather than whether it touched the line.</p>
 <h2 id="how-to-choose-based-on-your-situation">How to choose based on your situation</h2>
 <table>
 <thead>
@@ -473,16 +483,6 @@ fi
 <h2 id="final-recommendation">Final recommendation</h2>
 <p>Start with the mechanical checks. Open the file that defines your CI pipeline (<code>.github/workflows/</code>, <code>.gitlab-ci.yml</code>, <code>Jenkinsfile</code>) and add a step that runs the grep checks against the diff of any PR labeled as agent-generated. It will produce false positives and miss traps, and that's fine: the goal is to move the first pass of review from a human reading for intent to a script checking for behavior. Once that step is in place, human review can focus on the two traps no grep can catch — the mock-heavy test and the non-idempotent workflow — because those are the ones that cost the most to discover late.</p>
 <p><strong>Do this in the next 30 minutes:</strong> add the three grep checks above to your CI pipeline as a non-blocking warning step, open a test PR, and confirm each warning fires on a deliberately bad snippet and stays silent on a clean one.</p>
-<h2 id="related-reading">Related reading</h2>
-<ul>
-<li><a href="https://kubailabs.com/7-code-review-traps-when-ai-writes-half-your-code/">7 code review traps when AI writes half your code</a></li>
-<li>3 mistakes that break deployments for everyone</li>
-<li>Who signs off on AI code?</li>
-</ul>
-<h2 id="official-documentation">Official documentation</h2>
-<ul>
-<li><a href="https://docs.stripe.com/api/idempotent_requests">Stripe: idempotent requests</a></li>
-</ul>
                 
                 
             </div>
@@ -496,8 +496,8 @@ fi
                     <strong>How this article was made:</strong> Drafted with AI assistance
                     under <a href="/about/#editorial">Kubai Kevin's editorial rules</a>
                     and published by an automated pipeline without line-by-line human editing.
-                    It cites 1 primary-source
-                    domain; before publishing it passed
+                    It cites 6 primary-source
+                    domains; before publishing it passed
                     automated checks for topical scope, near-duplicate content, unsupported
                     claims and broken links. Verify figures against the linked sources before
                     relying on them.
@@ -517,10 +517,10 @@ fi
                         <span class="related-meta">13 min read · 11 June 2026</span>
                     </a>
                     
-                    <a class="related-card" href="/7-guardrails-for-safer-llm-apps/">
-                        <h3>7 guardrails for safer LLM apps</h3>
-                        <p>A practical review of seven guardrail layers for LLM applications: what each catches, where it fails, and which to build first.</p>
-                        <span class="related-meta">18 min read · 25 October 2026</span>
+                    <a class="related-card" href="/agentic-systems-architecture-principles-that-hold/">
+                        <h3>Agentic systems: architecture principles that hold</h3>
+                        <p>Build agentic systems with per-run deadlines, token budgets, stable idempotency keys, and bounded fan-out. Includes Python patterns and tests.</p>
+                        <span class="related-meta">15 min read · 23 October 2026</span>
                     </a>
                     
                     <a class="related-card" href="/commit-ownership-in-ai-pair-coding/">

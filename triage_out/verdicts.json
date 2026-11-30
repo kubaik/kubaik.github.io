@@ -106,7 +106,7 @@
     "reasons": [
       "Tags absent from body: Engineering Management, Distributed Systems"
     ],
-    "words": 3150
+    "words": 3317
   },
   "agent-compliance-the-layer-you-build-after-failure": {
     "verdict": "IMPROVE",
@@ -156,7 +156,7 @@
   "agent-permissions-the-mistake-that-breaks-production": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 3029
+    "words": 3073
   },
   "agent-platform-abstractions-a-case-study": {
     "verdict": "IMPROVE",
@@ -944,7 +944,7 @@
     "reasons": [
       "Tags absent from body: LLMs, Vector Search, MLOps"
     ],
-    "words": 2430
+    "words": 2587
   },
   "local-llm-agents-vllm-vs-ollama-for-fintech": {
     "verdict": "IMPROVE",
@@ -1074,7 +1074,7 @@
     "reasons": [
       "Tags absent from body: Data Engineering, Messaging"
     ],
-    "words": 2448
+    "words": 2385
   },
   "offline-agents-local-first-sync-patterns": {
     "verdict": "KEEP",
@@ -1267,7 +1267,7 @@
     "reasons": [
       "Tags absent from body: AI Agents, LLMs, CI/CD, Messaging"
     ],
-    "words": 2145
+    "words": 2749
   },
   "redis-vs-valkey-vs-dragonfly-which-in-memory-store": {
     "verdict": "IMPROVE",
@@ -1472,7 +1472,7 @@
   "tech-debt-when-half-your-stack-is-unfamiliar": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2675
+    "words": 2813
   },
   "test-ai-code-without-testing-the-ai": {
     "verdict": "IMPROVE",

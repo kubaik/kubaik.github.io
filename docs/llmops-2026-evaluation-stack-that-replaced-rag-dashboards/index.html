@@ -4,17 +4,17 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>LLMOps 2026: evaluation stack that replaced RAG dashboards - Kubai Kevin</title>
-        <meta name="description" content="Why RAG dashboards miss real failures, and how to build an evaluation stack around task resolution, dataset rotation, prompt versioning, and drift checks.">
+        <meta name="description" content="Replace retrieval dashboards with task-resolution evaluation: rotating golden sets, versioned prompts, CI gates and drift checks.">
         <meta name="keywords" content="LlmopsEvaluation2026, Rag, PromptTemplateRot, LlmEvaluationStack, Llm, Generativeai, Vectorsearch">
         <meta name="author" content="Kubai Kevin">
         <meta name="base-path" content="">
         <meta property="article:author" content="Kubai Kevin">
         <meta property="article:published_time" content="2026-07-05T12:37:15.024662">
-        <meta property="article:modified_time" content="2026-10-04T04:59:02.919236+00:00">
+        <meta property="article:modified_time" content="2026-11-30T17:36:49.035584+00:00">
         <meta property="article:section" content="Technology">
         <meta property="og:type" content="article">
         <meta property="og:title" content="LLMOps 2026: evaluation stack that replaced RAG dashboards">
-        <meta property="og:description" content="Why RAG dashboards miss real failures, and how to build an evaluation stack around task resolution, dataset rotation, prompt versioning, and drift checks.">
+        <meta property="og:description" content="Replace retrieval dashboards with task-resolution evaluation: rotating golden sets, versioned prompts, CI gates and drift checks.">
         <meta property="og:url" content="https://kubailabs.com/llmops-2026-evaluation-stack-that-replaced-rag-dashboards/">
         <meta property="og:site_name" content="Kubai Kevin">
         <meta property="og:locale" content="en_US">
@@ -24,17 +24,21 @@
         <meta property="og:image:height" content="630">
         <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:title" content="LLMOps 2026: evaluation stack that replaced RAG dashboards">
-        <meta name="twitter:description" content="Why RAG dashboards miss real failures, and how to build an evaluation stack around task resolution, dataset rotation, prompt versioning, and drift checks.">
+        <meta name="twitter:description" content="Replace retrieval dashboards with task-resolution evaluation: rotating golden sets, versioned prompts, CI gates and drift checks.">
         <meta name="twitter:image" content="https://kubailabs.com/static/og/llmops-2026-evaluation-stack-that-replaced-rag-dashboards.png">
         <meta name="twitter:site" content="@KubaiKevin">
 
         <link rel="canonical" href="https://kubailabs.com/llmops-2026-evaluation-stack-that-replaced-rag-dashboards/">
-        <meta name="robots" content="noindex, follow">
+        <meta name="robots" content="index, follow">
+
+        <link rel="preconnect" href="https://pagead2.googlesyndication.com">
         <link rel="preconnect" href="https://googleads.g.doubleclick.net">
         <link rel="preconnect" href="https://www.google-analytics.com">
 
         <script>window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}window.gtag=window.gtag||gtag;(function(){var EU_EEA_UK=['AT','BE','BG','CY','CZ','DE','DK','EE','ES','FI','FR','GB','GR','HR','HU','IE','IS','IT','LI','LT','LU','LV','MT','NL','NO','PL','PT','RO','SE','SI','SK'];var mm=document.cookie.match(/(?:^|;) *cookie_consent_v1=([^;]*)/);var g=mm&&decodeURIComponent(mm[1])==='accepted';var s=g?'granted':'denied';gtag('consent','default',{region:EU_EEA_UK,ad_storage:s,ad_user_data:s,ad_personalization:s,analytics_storage:s,functionality_storage:s,personalization_storage:s,wait_for_update:g?0:500});})();</script>
         <script src="/static/consent.js" defer></script>
+
+            <meta name="google-adsense-account" content="ca-pub-4477679588953789">
     <meta name="google-site-verification" content="GAh_7S5n0fb7zkvYaKlkw_YS1PUDwCpOYs4E7-cZ4VI">
     <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DST4PJYK6V"></script>
@@ -44,8 +48,11 @@
     gtag('js', new Date());
     gtag('config', 'G-DST4PJYK6V', {anonymize_ip: true});
     </script>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4477679588953789" crossorigin="anonymous"></script>
 
-        
+            <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
         <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -54,11 +61,11 @@
       "@type": "Article",
       "@id": "https://kubailabs.com/llmops-2026-evaluation-stack-that-replaced-rag-dashboards/#article",
       "headline": "LLMOps 2026: evaluation stack that replaced RAG dashboards",
-      "description": "Why RAG dashboards miss real failures, and how to build an evaluation stack around task resolution, dataset rotation, prompt versioning, and drift checks.",
+      "description": "Replace retrieval dashboards with task-resolution evaluation: rotating golden sets, versioned prompts, CI gates and drift checks.",
       "datePublished": "2026-07-05T12:37:15+00:00",
-      "dateModified": "2026-10-04T04:59:02+00:00",
-      "wordCount": 2601,
-      "timeRequired": "PT13M",
+      "dateModified": "2026-11-30T17:36:49+00:00",
+      "wordCount": 2715,
+      "timeRequired": "PT14M",
       "articleSection": "Technology",
       "inLanguage": "en-US",
       "author": {
@@ -205,7 +212,7 @@
             <header class="post-header">
                 <h1 itemprop="headline">LLMOps 2026: evaluation stack that replaced RAG dashboards</h1>
                 
-                <p class="post-lead">Why RAG dashboards miss real failures, and how to build an evaluation stack around task resolution, dataset rotation, prompt versioning, and drift checks.</p>
+                <p class="post-lead">Replace retrieval dashboards with task-resolution evaluation: rotating golden sets, versioned prompts, CI gates and drift checks.</p>
                 
                 
                 <div class="tags">
@@ -245,17 +252,17 @@
                         <a href="/about/">More about the author →</a>
                     </p>
                     <p class="author-meta" style="margin:0.4rem 0 0;font-size:0.82rem;color:#888;">
-                        13 min read
-                        &nbsp;·&nbsp; 2601 words
+                        14 min read
+                        &nbsp;·&nbsp; 2715 words
                         
-                        &nbsp;·&nbsp; Updated 2026-10-04
+                        &nbsp;·&nbsp; Updated 2026-11-30
                         
                         &nbsp;·&nbsp; <span title="Drafted by AI, topic-selected by the author — see the AI content policy">AI-assisted</span>
                     </p>
                 </div>
             </div>
             <div class="post-content" itemprop="articleBody">
-                <h2 id="why-rag-dashboards-stop-being-useful">Why RAG dashboards stop being useful</h2>
+                <h2 id="why-retrieval-dashboards-stop-being-useful">Why retrieval dashboards stop being useful</h2>
 <p>A common pattern in LLM application teams: the retrieval dashboard looks healthy, but users report that answers are wrong. Retrieval precision, citation count, and answer relevance scores can all be green while the product fails the task the user actually wanted done.</p>
 <p>The reason is that retrieval metrics are proxies. They describe the retriever's behavior on a fixed corpus, not whether the end-to-end system solved a user problem. A system can retrieve the correct passage and still produce a wrong answer if the prompt template doesn't instruct the model to use that passage, if the model has changed its instruction-following behavior, or if the passage itself is stale.</p>
 <p>The typical failure mode is silent. Nothing crashes. Latency stays flat. Error rates stay flat. The only signal is in support tickets, thumbs-down feedback, or manual review of sampled outputs. By the time the signal is loud enough to notice, several model or prompt changes may have shipped on top of the regression, making the root cause harder to isolate.</p>
@@ -287,6 +294,8 @@
 <li>Version the resulting dataset so you can compare runs across time.</li>
 </ol>
 <p>The labeling step is where most teams underinvest. A golden set with wrong labels is worse than no golden set, because it produces confident, misleading scores. Budget review time for the labels themselves, not just for running the evaluation.</p>
+<h3 id="deciding-how-many-examples-to-label">Deciding how many examples to label</h3>
+<p>There is a simple arithmetic way to size the set before committing to a labeling budget. If the current resolution rate is around 0.80 and you want to detect a drop of 0.03 with reasonable confidence, the standard error of a proportion is <code>sqrt(p(1-p)/n)</code>. With <code>p = 0.8</code> and <code>n = 400</code>, the standard error is <code>sqrt(0.16/400) = 0.02</code>. A 0.03 drop is then about 1.5 standard errors — detectable, but noisy. Doubling to <code>n = 1600</code> halves the standard error to <code>0.01</code>, making the same drop three standard errors. These figures are illustrative arithmetic from the stated assumptions; run the same calculation with your own baseline before deciding how many labels to buy.</p>
 <h3 id="running-the-evaluation">Running the evaluation</h3>
 <p>The evaluation itself is a loop over the golden set, comparing model output to the labeled outcome. A minimal Python example:</p>
 <pre><code class="language-python">from datasets import load_dataset
@@ -308,7 +317,7 @@ golden_set = load_dataset(&quot;your-org/golden-set&quot;, split=&quot;train&quo
 resolution_rate, details = evaluate(model_fn, golden_set, judge)
 print(f&quot;Resolution rate: {resolution_rate:.2%}&quot;)
 </code></pre>
-<p>The judge function is the part that needs the most care. For a first pass, a rules-based checker (does the output contain the required step, does it avoid the deprecated step) is more predictable than an LLM judge. If you use an LLM judge, calibrate it against a human-labeled subset before trusting its scores.</p>
+<p>The judge function is the part that needs the most care. For a first pass, a rules-based checker (does the output contain the required step, does it avoid the deprecated step) is more predictable than an LLM judge. If you use an LLM judge, calibrate it against a human-labeled subset before trusting its scores. The Hugging Face <code>datasets</code> library documents loading and versioning datasets from the Hub in its <a href="https://huggingface.co/docs/datasets/loading">loading guide</a>.</p>
 <h3 id="what-to-instrument">What to instrument</h3>
 <ul>
 <li>Resolution rate on the golden set, tracked per model version and per prompt version.</li>
@@ -336,6 +345,7 @@ Answer:
 &quot;&quot;&quot;
 </code></pre>
 <p>The value of the explicit steps is not that they guarantee better answers. It is that when the answer is wrong, you can see which step failed. If the intent is misidentified, the problem is upstream of the answer. If the intent is correct but the answer is wrong, the problem is in the extraction step.</p>
+<p>When choosing how to structure the request, follow the provider's documented message format rather than inventing one. For chat-style APIs, roles and ordering are specified in the vendor's API reference; for example, Anthropic documents the messages format and system prompt handling in its <a href="https://docs.anthropic.com/en/api/messages">API reference</a>, and OpenAI documents the equivalent chat completions format in its <a href="https://platform.openai.com/docs/api-reference/chat">API reference</a>.</p>
 <h3 id="smoke-tests-in-ci">Smoke tests in CI</h3>
 <p>Every prompt change should be tested against a fixed subset of the golden set before merge. A CI job that runs the changed prompt against a few hundred labeled queries and fails the build if resolution drops below a threshold catches most regressions before they reach production.</p>
 <pre><code class="language-yaml"># .github/workflows/evaluate.yml
@@ -353,7 +363,7 @@ jobs:
       - run: python evaluate.py --prompt-version ${{ github.sha }} --dataset golden-subset
       - run: python check_threshold.py --min-resolution 0.80
 </code></pre>
-<p>The threshold is a policy decision. Setting it too high blocks legitimate improvements that trade a small resolution drop for a large latency or cost win. Setting it too low lets regressions through. A reasonable starting point is to set it at the current production resolution rate minus a small margin, and tighten it once the pipeline is stable.</p>
+<p>The threshold is a policy decision. Setting it too high blocks legitimate improvements that trade a small resolution drop for a large latency or cost win. Setting it too low lets regressions through. A reasonable starting point is to set it at the current production resolution rate minus a small margin, and tighten it once the pipeline is stable. GitHub documents the workflow syntax used above in its <a href="https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions">workflow reference</a>.</p>
 <h3 id="what-to-instrument_1">What to instrument</h3>
 <ul>
 <li>Resolution rate per prompt version, so you can attribute changes.</li>
@@ -376,7 +386,7 @@ current_embeddings = model.encode(current_queries)
 similarity = np.mean(cosine_similarity(reference_embeddings, current_embeddings))
 print(f&quot;Mean similarity to reference: {similarity:.3f}&quot;)
 </code></pre>
-<p>This measures how far the query distribution has moved, not how good retrieval is. Both matter. Pair it with a retrieval-quality check: for a labeled set of query-document pairs, measure whether the correct document appears in the top-k results.</p>
+<p>This measures how far the query distribution has moved, not how good retrieval is. Both matter. Pair it with a retrieval-quality check: for a labeled set of query-document pairs, measure whether the correct document appears in the top-k results. The <code>sentence-transformers</code> library documents its encoding API in its <a href="https://sbert.net/docs/quickstart.html">usage documentation</a>, and scikit-learn documents <code>cosine_similarity</code> in its <a href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.pairwise.cosine_similarity.html">metrics reference</a>.</p>
 <h3 id="what-to-instrument_2">What to instrument</h3>
 <ul>
 <li>Mean embedding similarity between a fixed reference query set and the current production query sample.</li>
@@ -437,7 +447,7 @@ print(f&quot;Mean similarity to reference: {similarity:.3f}&quot;)
 <h2 id="related-failure-modes">Related failure modes</h2>
 <ul>
 <li><strong>Judge inflation.</strong> An LLM judge that is too lenient will report high resolution on outputs that users reject. Calibrate the judge against human labels on a subset, and re-calibrate when the judge model changes.</li>
-<li><strong>Context window overflow.</strong> If the prompt exceeds the model's context window, the output may be truncated or the model may ignore the earliest content. Check the total token count of the assembled prompt, including retrieved context, and add a hard limit with a warning.</li>
+<li><strong>Context window overflow.</strong> If the prompt exceeds the model's context window, the output may be truncated or the model may ignore the earliest content. Check the total token count of the assembled prompt, including retrieved context, and add a hard limit with a warning. Provider limits are documented per model; OpenAI publishes them in its <a href="https://platform.openai.com/docs/models">models documentation</a>.</li>
 <li><strong>Tokenizer mismatch.</strong> If the chunker and the model use different tokenizers, chunk boundaries may split key phrases. Verify that the chunker's tokenizer matches the model's, or that the chunking is tokenizer-agnostic.</li>
 <li><strong>Citation hallucination.</strong> The model may cite sources that are not in the retrieved context. Add a validation step that checks each cited span against the retrieved chunks before returning the answer.</li>
 <li><strong>Latency regression.</strong> A more accurate model may be slower. Measure latency alongside resolution, and consider caching frequent queries or routing simple queries to a smaller model.</li>
@@ -464,12 +474,6 @@ print(f&quot;Mean similarity to reference: {similarity:.3f}&quot;)
 <p>The failure mode is silent. Nothing crashes, latency stays flat, and the dashboard stays green while users get wrong answers. The fix is unglamorous: a rotating golden set, versioned prompts with CI gates, and drift monitoring on the retrieval layer.</p>
 <h2 id="do-this-in-the-next-30-minutes">Do this in the next 30 minutes</h2>
 <p>Open your evaluation dataset and check its creation date. If it predates your last significant product or model change, sample 50 recent production queries, label their expected outcomes, and run your current model against them. Compare the resolution rate to your dashboard's score. The size of the gap tells you how much the dashboard is hiding.</p>
-<h2 id="related-reading">Related reading</h2>
-<ul>
-<li><a href="https://kubailabs.com/llm-eval-drift-that-users-notice-first/">LLM eval drift that users notice first</a></li>
-<li><a href="https://kubailabs.com/llm-metrics-that-stop-wasting-time/">LLM metrics that stop wasting time</a></li>
-<li><a href="https://kubailabs.com/rag-is-not-enough-hybrid-search-reranking-in-2026/">RAG is not enough: hybrid search + reranking in 2026</a></li>
-</ul>
                 
                 
             </div>
@@ -483,7 +487,7 @@ print(f&quot;Mean similarity to reference: {similarity:.3f}&quot;)
                     <strong>How this article was made:</strong> Drafted with AI assistance
                     under <a href="/about/#editorial">Kubai Kevin's editorial rules</a>
                     and published by an automated pipeline without line-by-line human editing.
-                    It cites 0 primary-source
+                    It cites 6 primary-source
                     domains; before publishing it passed
                     automated checks for topical scope, near-duplicate content, unsupported
                     claims and broken links. Verify figures against the linked sources before
