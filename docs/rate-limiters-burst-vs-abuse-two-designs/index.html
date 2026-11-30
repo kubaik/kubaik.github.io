@@ -4,17 +4,17 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Rate limiters: burst vs abuse, two designs - Kubai Kevin</title>
-        <meta name="description" content="Two rate limiter designs compared: token bucket with concurrency cap versus sliding window with penalty box, plus how to tune and measure each.">
+        <meta name="description" content="Two rate limiter designs compared: token bucket with concurrency cap versus sliding window with penalty box, including tuning and failure modes.">
         <meta name="keywords" content="RateLimiting, TokenBucket, RedisRateLimiting, Apis, Redis">
         <meta name="author" content="Kubai Kevin">
         <meta name="base-path" content="">
         <meta property="article:author" content="Kubai Kevin">
         <meta property="article:published_time" content="2026-10-11T17:33:14.037221">
-        <meta property="article:modified_time" content="2026-10-11T17:33:56.843495+00:00">
+        <meta property="article:modified_time" content="2026-11-30T12:40:04.876473+00:00">
         <meta property="article:section" content="Technology">
         <meta property="og:type" content="article">
         <meta property="og:title" content="Rate limiters: burst vs abuse, two designs">
-        <meta property="og:description" content="Two rate limiter designs compared: token bucket with concurrency cap versus sliding window with penalty box, plus how to tune and measure each.">
+        <meta property="og:description" content="Two rate limiter designs compared: token bucket with concurrency cap versus sliding window with penalty box, including tuning and failure modes.">
         <meta property="og:url" content="https://kubailabs.com/rate-limiters-burst-vs-abuse-two-designs/">
         <meta property="og:site_name" content="Kubai Kevin">
         <meta property="og:locale" content="en_US">
@@ -24,17 +24,21 @@
         <meta property="og:image:height" content="630">
         <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:title" content="Rate limiters: burst vs abuse, two designs">
-        <meta name="twitter:description" content="Two rate limiter designs compared: token bucket with concurrency cap versus sliding window with penalty box, plus how to tune and measure each.">
+        <meta name="twitter:description" content="Two rate limiter designs compared: token bucket with concurrency cap versus sliding window with penalty box, including tuning and failure modes.">
         <meta name="twitter:image" content="https://kubailabs.com/static/og/rate-limiters-burst-vs-abuse-two-designs.png">
         <meta name="twitter:site" content="@KubaiKevin">
 
         <link rel="canonical" href="https://kubailabs.com/rate-limiters-burst-vs-abuse-two-designs/">
-        <meta name="robots" content="noindex, follow">
+        <meta name="robots" content="index, follow">
+
+        <link rel="preconnect" href="https://pagead2.googlesyndication.com">
         <link rel="preconnect" href="https://googleads.g.doubleclick.net">
         <link rel="preconnect" href="https://www.google-analytics.com">
 
         <script>window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}window.gtag=window.gtag||gtag;(function(){var EU_EEA_UK=['AT','BE','BG','CY','CZ','DE','DK','EE','ES','FI','FR','GB','GR','HR','HU','IE','IS','IT','LI','LT','LU','LV','MT','NL','NO','PL','PT','RO','SE','SI','SK'];var mm=document.cookie.match(/(?:^|;) *cookie_consent_v1=([^;]*)/);var g=mm&&decodeURIComponent(mm[1])==='accepted';var s=g?'granted':'denied';gtag('consent','default',{region:EU_EEA_UK,ad_storage:s,ad_user_data:s,ad_personalization:s,analytics_storage:s,functionality_storage:s,personalization_storage:s,wait_for_update:g?0:500});})();</script>
         <script src="/static/consent.js" defer></script>
+
+            <meta name="google-adsense-account" content="ca-pub-4477679588953789">
     <meta name="google-site-verification" content="GAh_7S5n0fb7zkvYaKlkw_YS1PUDwCpOYs4E7-cZ4VI">
     <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DST4PJYK6V"></script>
@@ -44,8 +48,11 @@
     gtag('js', new Date());
     gtag('config', 'G-DST4PJYK6V', {anonymize_ip: true});
     </script>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4477679588953789" crossorigin="anonymous"></script>
 
-        
+            <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
         <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -54,10 +61,10 @@
       "@type": "Article",
       "@id": "https://kubailabs.com/rate-limiters-burst-vs-abuse-two-designs/#article",
       "headline": "Rate limiters: burst vs abuse, two designs",
-      "description": "Two rate limiter designs compared: token bucket with concurrency cap versus sliding window with penalty box, plus how to tune and measure each.",
+      "description": "Two rate limiter designs compared: token bucket with concurrency cap versus sliding window with penalty box, including tuning and failure modes.",
       "datePublished": "2026-10-11T17:33:14+00:00",
-      "dateModified": "2026-10-11T17:33:56+00:00",
-      "wordCount": 3063,
+      "dateModified": "2026-11-30T12:40:04+00:00",
+      "wordCount": 2967,
       "timeRequired": "PT15M",
       "articleSection": "Technology",
       "inLanguage": "en-US",
@@ -205,7 +212,7 @@
             <header class="post-header">
                 <h1 itemprop="headline">Rate limiters: burst vs abuse, two designs</h1>
                 
-                <p class="post-lead">Two rate limiter designs compared: token bucket with concurrency cap versus sliding window with penalty box, plus how to tune and measure each.</p>
+                <p class="post-lead">Two rate limiter designs compared: token bucket with concurrency cap versus sliding window with penalty box, including tuning and failure modes.</p>
                 
                 
                 <div class="tags">
@@ -241,24 +248,30 @@
                     </p>
                     <p class="author-meta" style="margin:0.4rem 0 0;font-size:0.82rem;color:#888;">
                         15 min read
-                        &nbsp;·&nbsp; 3063 words
+                        &nbsp;·&nbsp; 2967 words
                         
-                        &nbsp;·&nbsp; Updated 2026-10-11
+                        &nbsp;·&nbsp; Updated 2026-11-30
                         
                         &nbsp;·&nbsp; <span title="Drafted by AI, topic-selected by the author — see the AI content policy">AI-assisted</span>
                     </p>
                 </div>
             </div>
             <div class="post-content" itemprop="articleBody">
-                <p>The default configuration is fine right up until it isn't. Code review was never the hard part; knowing when a limiter is about to fail under real traffic is. This article skips the happy-path tutorial and goes straight to the design question that matters.</p>
+                <p>A rate limiter that is never exercised under real traffic tells you nothing about whether it was tuned correctly. The hard part of rate limiting is not the algorithm; it is deciding which signal separates a legitimate burst from abuse, and what the system does with that signal once it is detected.</p>
 <h2 id="the-problem-with-one-bucket">The problem with one bucket</h2>
-<p>Most rate limiter designs collapse two very different things into one number: a user's legitimate burst and an attacker's abuse. A mobile client reconnecting after a subway ride fires 40 requests in two seconds. A scraper fires 40 requests in two seconds. If the limiter is a single fixed window of 100 requests per minute, both get the same treatment — one gets throttled unfairly, the other gets a free pass until the window rolls over. The interesting engineering question is not "what limit should I set" but "what signal distinguishes a burst from an attack, and what do I do with it."</p>
-<p>This article compares two common approaches: a <strong>token bucket with a separate concurrency cap</strong> (the layered limiter) and a <strong>sliding-window counter with a penalty box</strong> (the reputation limiter). They are not mutually exclusive, and most production systems end up with pieces of both. But the design philosophies are different enough that picking one first changes everything downstream — the Redis schema, the error responses, the observability, and how a 429 gets explained to a support ticket.</p>
-<p>The layered limiter is usually the better default for a new API, because its guarantees are stronger. But it has a real weakness around distributed state that the reputation limiter handles more gracefully, and pretending otherwise would make this comparison useless.</p>
+<p>Most rate limiter designs collapse two different concerns into a single number: a client's legitimate burst and an attacker's abuse. A mobile client reconnecting after a network dropout may fire 40 requests in two seconds. A scraper also fires 40 requests in two seconds. If the limiter is a single fixed window of 100 requests per minute, both receive the same treatment: one is throttled unfairly, the other gets a free pass until the window rolls over.</p>
+<p>The design question is therefore not "what limit should be set" but "what signal distinguishes a burst from an attack, and what does the system do with that signal."</p>
+<p>Two common approaches are compared below:</p>
+<ul>
+<li>A <strong>token bucket with a separate concurrency cap</strong> (the layered limiter).</li>
+<li>A <strong>sliding-window counter with a penalty box</strong> (the reputation limiter).</li>
+</ul>
+<p>They are not mutually exclusive, and many production systems end up with pieces of both. The design philosophies are different enough that choosing one first shapes everything downstream: the Redis schema, the error responses, the observability, and how a 429 is explained in a support ticket.</p>
+<p>The layered limiter is usually the better default for a new API because its guarantees are stronger. It has a real weakness around distributed state that the reputation limiter handles more gracefully.</p>
 <h2 id="option-a-token-bucket-concurrency-cap">Option A: token bucket + concurrency cap</h2>
-<p>The token bucket is one of the most widely deployed rate limiting algorithms, and for good reason: it has two parameters that map cleanly onto two different concepts. The <strong>refill rate</strong> (tokens per second) governs sustained throughput. The <strong>bucket size</strong> (maximum tokens) governs how much burst is tolerated. A bucket of 100 tokens refilling at 10/s means a client can burst to 100, then is held to 10/s afterward.</p>
-<p>That already separates burst from sustained abuse. But it does not separate burst from <em>parallelism</em>, which is where the second layer comes in. A concurrency cap limits how many requests a single client can have in flight simultaneously. This matters because a burst of 40 requests fired in parallel is a different signal than 40 requests fired over two seconds. The first can exhaust a database connection pool; the second usually cannot.</p>
-<p>A minimal implementation using a Redis-backed token bucket looks like this. The Lua script runs atomically on the server, which avoids the read-modify-write race that plagues naive implementations:</p>
+<p>The token bucket is one of the most widely deployed rate limiting algorithms. It has two parameters that map cleanly onto two concepts. The <strong>refill rate</strong> (tokens per second) governs sustained throughput. The <strong>bucket size</strong> (maximum tokens) governs how much burst is tolerated. A bucket of 100 tokens refilling at 10/s means a client can burst to 100, then is held to 10/s afterward.</p>
+<p>That separates burst from sustained abuse. It does not separate burst from <em>parallelism</em>, which is where the second layer comes in. A concurrency cap limits how many requests a single client can have in flight simultaneously. A burst of 40 requests fired in parallel is a different signal than 40 requests fired over two seconds: the first can exhaust a database connection pool; the second usually cannot.</p>
+<p>A minimal implementation using a Redis-backed token bucket runs the state transition as a Lua script on the server, which avoids the read-modify-write race that plagues naive implementations. Redis documents that scripts execute atomically and that <code>EVAL</code>/<code>EVALSHA</code> are the entry points (<a href="https://redis.io/docs/latest/develop/interact/programmability/eval-intro/">Redis scripting documentation</a>):</p>
 <pre><code class="language-lua">-- token_bucket.lua
 -- KEYS[1] = bucket key
 -- ARGV[1] = capacity, ARGV[2] = refill_per_sec, ARGV[3] = now_ms, ARGV[4] = cost
@@ -285,12 +298,12 @@ if tokens &gt;= cost then
   allowed = 1
 end
 
-redis.call('HMSET', KEYS[1], 'tokens', tokens, 'ts', now)
+redis.call('HSET', KEYS[1], 'tokens', tokens, 'ts', now)
 redis.call('PEXPIRE', KEYS[1], math.ceil(capacity / refill * 1000) + 1000)
 
 return {allowed, math.floor(tokens)}
 </code></pre>
-<p>Calling it from a request handler (Python, using a Redis client that supports <code>EVALSHA</code>):</p>
+<p>Calling it from a request handler (Python, using a Redis client that supports <code>EVALSHA</code> via <code>register_script</code>):</p>
 <pre><code class="language-python">import time
 import redis
 
@@ -313,19 +326,19 @@ def allow(user_id: str, cost: int = 1) -&gt; tuple[bool, int]:
 <li>Refill rate = 50 tokens/s (matches the sustained capacity of the dependency).</li>
 <li>Bucket capacity = 50 tokens (one second of headroom, comfortably above the observed 30-request burst).</li>
 </ul>
-<p>Check the bound: over any interval of length T, allowed requests are at most <code>capacity + refill × T</code>. Over one second that is 100; over ten seconds, 550. If the downstream service can only absorb 50/s sustained, the bucket size is what allows a momentary overshoot, so keep it proportional to the largest burst the dependency can survive, not to the largest burst a client might send.</p>
-<p>For the concurrency cap, instrument in-flight request counts per client and take a p99 over a week. Set the cap above that p99 — for example, if p99 in-flight is 12, start at 20 and tighten only if the dependency shows contention. Setting the cap from intuition is how false positives get introduced.</p>
+<p>Check the bound. The token bucket guarantees that over any interval of length T, allowed requests are at most <code>capacity + refill × T</code>. With capacity 50 and refill 50/s, that is 100 over one second and 550 over ten seconds. If the downstream service can only absorb 50/s sustained, the bucket size is what allows a momentary overshoot, so keep it proportional to the largest burst the dependency can survive, not to the largest burst a client might send.</p>
+<p>For the concurrency cap, instrument in-flight request counts per client and take a p99 over a week. Set the cap above that p99. For example, if p99 in-flight is 12, start at 20 and tighten only if the dependency shows contention. Setting the cap from intuition is how false positives get introduced.</p>
 <h2 id="option-b-sliding-window-counter-penalty-box">Option B: sliding-window counter + penalty box</h2>
-<p>The reputation limiter takes a different stance. Instead of trying to model the shape of traffic, it counts requests in a sliding window and escalates consequences for clients that repeatedly hit the limit. The window is precise (no fixed-window boundary burst), and the penalty box is the innovation: a client that trips the limit multiple times in a short period gets progressively longer cooldowns, rather than a simple 429 that resets the moment the window rolls.</p>
-<p>A sliding-window counter is typically implemented with two Redis keys — the current window and the previous window — and a weighted sum. The math, assuming a 60-second window and a request arriving 15 seconds into the current window:</p>
+<p>The reputation limiter takes a different stance. Instead of modelling the shape of traffic, it counts requests in a sliding window and escalates consequences for clients that repeatedly hit the limit. The window is more precise than a fixed window (no boundary burst), and the penalty box is the distinguishing feature: a client that trips the limit multiple times in a short period gets progressively longer cooldowns, rather than a simple 429 that resets the moment the window rolls.</p>
+<p>A sliding-window counter is typically implemented with two Redis keys, the current window and the previous window, and a weighted sum. The arithmetic, assuming a 60-second window and a request arriving 15 seconds into the current window:</p>
 <ul>
 <li>Previous window count: 80</li>
 <li>Current window count: 20</li>
 <li>Weight on previous = (60 - 15) / 60 = 0.75</li>
 <li>Estimated count = 20 + 80 × 0.75 = 80</li>
 </ul>
-<p>That estimate is compared against the limit. The approximation is well-documented and is what many "sliding window" implementations actually do; the exact sliding log is more accurate but stores one entry per request, which is expensive at scale.</p>
-<p>The penalty box is where the reputation limiter earns its name. A typical policy:</p>
+<p>That estimate is compared against the limit. The approximation is well documented and is what many "sliding window" implementations actually do; an exact sliding log is more accurate but stores one entry per request, which is expensive at scale.</p>
+<p>The penalty box is where the reputation limiter earns its name. An illustrative escalation policy:</p>
 <table>
 <thead>
 <tr>
@@ -352,66 +365,56 @@ def allow(user_id: str, cost: int = 1) -&gt; tuple[bool, int]:
 </tr>
 </tbody>
 </table>
-<p>Those numbers are illustrative — the point is the shape, not the specific values. The escalation is stored alongside the client identity, often with a longer TTL than the rate limit key itself.</p>
-<p>Where the reputation limiter shines: it handles distributed clients gracefully (each request is just a count), it produces a clear audit trail for abuse investigations, and the penalty escalation is a genuine deterrent against scrapers that would otherwise just retry after every 429. Where it struggles: the sliding window is an approximation, and the penalty box can misfire on legitimate clients that happen to have a bad deploy — a retry storm from your own mobile app can look exactly like an attack.</p>
-<h2 id="head-to-head-what-the-algorithms-actually-guarantee">Head-to-head: what the algorithms actually guarantee</h2>
+<p>Those numbers are illustrative; the shape of the escalation matters more than the specific values. The trip count is stored alongside the client identity, often with a longer TTL than the rate limit key itself.</p>
+<p>Where the reputation limiter shines: it handles distributed clients gracefully (each request is just a count), it produces a clear audit trail for abuse investigations, and penalty escalation deters scrapers that would otherwise retry after every 429. Where it struggles: the sliding window is an approximation, and the penalty box can misfire on legitimate clients that happen to have a bad deploy. A retry storm from a first-party mobile app can look exactly like an attack.</p>
+<h2 id="what-the-algorithms-actually-guarantee">What the algorithms actually guarantee</h2>
 <p>The token bucket's guarantee is stated in the algorithm itself: over any interval of length T, the number of requests allowed is at most <code>capacity + refill × T</code>. That is a hard bound, and it holds regardless of how requests are distributed. This is why token buckets are the standard choice when a downstream resource with a known capacity needs protection.</p>
-<p>The sliding-window counter's guarantee is weaker: it bounds requests per window, but the weighted approximation can allow slightly more than the limit at window boundaries. The error is bounded by the weight on the previous window, so the worst case is roughly <code>limit × (1 + (W-1)/W)</code> where W is the window length in seconds — for a 60-second window that is under 2× the nominal limit at the boundary, though in practice the approximation is much tighter. Teams that need an exact bound use a sliding log or a token bucket instead.</p>
-<p>What neither algorithm does on its own is distinguish a burst from an attack. That distinction comes from the <em>second</em> layer in each design: the concurrency cap in Option A, the penalty box in Option B. This is the part most tutorials skip, and it is the part that actually matters.</p>
-<h2 id="head-to-head-developer-experience-and-operational-cost">Head-to-head: developer experience and operational cost</h2>
-<p>The layered limiter is easier to tune because its parameters are physical: "this endpoint can sustain 50 rps and tolerate a 200-request burst." Those can be derived from load testing the downstream service. The concurrency cap is harder — it requires knowing the connection pool size, typical request latency, and how much headroom to leave. But once set, the behavior is predictable.</p>
-<p>The reputation limiter is easier to <em>deploy</em> because there is only one counter to maintain per client, and the penalty box is just another key. But it is harder to <em>reason about</em> in an incident: when a customer complains about being blocked for an hour, the trip history has to be reconstructed, which means the penalty state has to be durable and queryable. If it lives only in Redis with a short TTL, the audit trail is lost.</p>
-<p>Both designs share the same distributed-state problem: the limiter state must be consistent across all instances handling a given client. Sticky routing by client ID solves this but breaks when instances scale or restart. A centralized store (Redis, or a purpose-built service) is the usual answer, and it introduces a new failure mode — if the store is unavailable, do you fail open (allow everything) or fail closed (block everything)? Failing open for availability and accepting the risk is the common choice, and it is worth writing down explicitly as a decision.</p>
+<p>The sliding-window counter's guarantee is weaker: it bounds requests per window, but the weighted approximation can allow slightly more than the limit at window boundaries. The error is bounded by the weight on the previous window, so the worst case is roughly <code>limit × (1 + (W-1)/W)</code> where W is the window length in seconds. For a 60-second window, that is under 2× the nominal limit at the boundary, though in practice the approximation is much tighter. Teams that need an exact bound use a sliding log or a token bucket instead.</p>
+<p>What neither algorithm does on its own is distinguish a burst from an attack. That distinction comes from the <em>second</em> layer in each design: the concurrency cap in Option A, the penalty box in Option B. That second layer is the part most tutorials skip, and it is the part that actually matters.</p>
+<h2 id="developer-experience-and-operational-cost">Developer experience and operational cost</h2>
+<p>The layered limiter is easier to tune because its parameters are physical: "this endpoint can sustain 50 rps and tolerate a 200-request burst." Those can be derived from load testing the downstream service. The concurrency cap is harder: it requires knowing the connection pool size, typical request latency, and how much headroom to leave. Once set, however, the behaviour is predictable.</p>
+<p>The reputation limiter is easier to <em>deploy</em> because there is only one counter to maintain per client, and the penalty box is just another key. It is harder to <em>reason about</em> in an incident: when a customer complains about being blocked for an hour, the trip history has to be reconstructed, which means the penalty state has to be durable and queryable. If it lives only in Redis with a short TTL, the audit trail is lost.</p>
+<p>Both designs share the same distributed-state problem: the limiter state must be consistent across all instances handling a given client. Sticky routing by client ID solves this but breaks when instances scale or restart. A centralized store (Redis, or a purpose-built service) is the usual answer, and it introduces a new failure mode: if the store is unavailable, does the limiter fail open (allow everything) or fail closed (block everything)? Failing open for availability and accepting the risk is the common choice, and it is worth writing down explicitly as a decision.</p>
 <h3 id="failure-modes-to-plan-for">Failure modes to plan for</h3>
 <p>Three failure modes recur across both designs:</p>
 <ol>
 <li><strong>Store unavailability.</strong> If the shared counter store is down, the limiter has no state. Fail-open means an outage in the store becomes an outage in the protected dependency; fail-closed means the store is now a single point of failure for all traffic. Either way, log the condition loudly and alert on it, because a silent fail-open is indistinguishable from a working limiter until the dependency falls over.</li>
-<li><strong>Key collision or key exhaustion.</strong> If limiter keys are derived from user input without normalization, two clients can share a bucket, or one client can create unbounded keys. Namespace keys with a prefix, normalize the identity, and set a TTL on every key.</li>
-<li><strong>Clock skew.</strong> Both algorithms depend on timestamps. If the Lua script uses the Redis server's clock rather than the caller's, skew between application hosts does not matter. Passing <code>now_ms</code> from the application, as above, is simpler but reintroduces skew — prefer server-side time where the client clock is not trustworthy.</li>
+<li><strong>Key collision or key exhaustion.</strong> If limiter keys are derived from user input without normalization, two clients can share a bucket, or one client can create unbounded keys. Namespace keys with a prefix, normalize the identity, and set a TTL on every key. Redis documents that keys can be given an expiry and that <code>PEXPIRE</code> sets it in milliseconds (<a href="https://redis.io/docs/latest/commands/pexpire/">Redis key expiration</a>).</li>
+<li><strong>Clock skew.</strong> Both algorithms depend on timestamps. If the Lua script uses the Redis server's clock rather than the caller's, skew between application hosts does not matter. Passing <code>now_ms</code> from the application, as above, is simpler but reintroduces skew; prefer server-side time where the client clock is not trustworthy.</li>
 </ol>
 <h3 id="key-derivation-and-security">Key derivation and security</h3>
-<p>Rate limit keys are usually derived from client identity — an API key, a user ID, an IP address. If those keys are guessable or spoofable, an attacker can either exhaust another user's bucket (denial of service against a specific account) or evade their own limit by rotating keys. IP-based limiting is especially fragile behind shared NATs and corporate proxies, where many legitimate users share one address. API-key-based limiting is better but only if the key itself is treated as a secret — which means the same discipline applied to database credentials applies here: no keys in client-side code, no keys in public repositories, rotation on suspected exposure. Secrets committed to public repositories is a well-documented and common way rate limit keys leak, and once a key is public, the limiter is protecting the wrong identity.</p>
+<p>Rate limit keys are usually derived from client identity: an API key, a user ID, an IP address. If those keys are guessable or spoofable, an attacker can either exhaust another user's bucket (denial of service against a specific account) or evade their own limit by rotating keys. IP-based limiting is especially fragile behind shared NATs and corporate proxies, where many legitimate users share one address. API-key-based limiting is better, but only if the key itself is treated as a secret, which means the same discipline applied to database credentials applies here: no keys in client-side code, no keys in public repositories, rotation on suspected exposure. Committed secrets are a well-documented way rate limit keys leak, and once a key is public, the limiter is protecting the wrong identity. The Open Worldwide Application Security Project catalogues this class of failure under identification and authentication failures (<a href="https://owasp.org/www-project-top-ten/">OWASP Top 10</a>).</p>
 <h2 id="a-decision-framework">A decision framework</h2>
 <p>Use the layered limiter (token bucket + concurrency cap) when:</p>
 <ul>
-<li>Clients are mostly interactive — mobile apps, browsers, CLI tools — where bursts are natural and expected.</li>
+<li>Clients are mostly interactive (mobile apps, browsers, CLI tools) where bursts are natural and expected.</li>
 <li>A downstream resource has a known capacity that needs protection (a database, a third-party API with its own limits).</li>
 <li>Per-endpoint tuning work is affordable and predictable, provable bounds are wanted.</li>
 </ul>
 <p>Use the reputation limiter (sliding window + penalty box) when:</p>
 <ul>
-<li>Clients are mostly machine-to-machine — integrations, batch jobs, partner systems — where sustained rate matters more than burst shape.</li>
+<li>Clients are mostly machine-to-machine (integrations, batch jobs, partner systems) where sustained rate matters more than burst shape.</li>
 <li>Abuse is a real, ongoing concern and escalation should be automatic and auditable.</li>
 <li>Approximation at window boundaries is acceptable in exchange for simpler state.</li>
 </ul>
-<p>Use both when: the API is public with mixed client types, which describes most public APIs. The layered limiter handles the interactive clients; the penalty box handles the repeat offenders. The two can share the same Redis instance but should use separate key namespaces so a bug in one does not corrupt the other.</p>
+<p>Use both when the API is public with mixed client types, which describes most public APIs. The layered limiter handles the interactive clients; the penalty box handles the repeat offenders. The two can share the same Redis instance but should use separate key namespaces so a bug in one does not corrupt the other.</p>
 <h2 id="recommendation-and-caveats">Recommendation and caveats</h2>
-<p>Starting with the layered limiter for a new API is usually the right call, because its guarantees are stronger and its parameters are easier to justify in a design review. Add a penalty box later, once there is data on which clients actually abuse the system — building the escalation policy before that data exists means guessing at thresholds, and guessed thresholds are how a legitimate customer gets blocked during their biggest traffic day.</p>
-<p>The weakness of the layered limiter is real: the concurrency cap is hard to tune correctly, and getting it wrong produces either false positives (throttling users who are not actually a problem) or false negatives (letting a parallel flood through). The mitigation is to make the cap configurable per API key and to start it high, then tighten based on observed p99 in-flight counts. Do not set it from a guess.</p>
-<p>The weakness of the reputation limiter is that the penalty box is a policy decision disguised as a technical one. How long is the punishment? Does a trip during a known outage count? Can a customer appeal? These are product questions, and they need product answers, not just code.</p>
+<p>Starting with the layered limiter for a new API is usually the right call, because its guarantees are stronger and its parameters are easier to justify in a design review. Add a penalty box later, once there is data on which clients actually abuse the system. Building the escalation policy before that data exists means guessing at thresholds, and guessed thresholds are how a legitimate customer gets blocked during their biggest traffic day.</p>
+<p>The weakness of the layered limiter is real: the concurrency cap is hard to tune correctly, and getting it wrong produces either false positives (throttling users who are not actually a problem) or false negatives (letting a parallel flood through). The mitigation is to make the cap configurable per API key, start it high, and tighten based on observed p99 in-flight counts. Do not set it from a guess.</p>
+<p>The weakness of the reputation limiter is that the penalty box is a policy decision disguised as a technical one. How long is the punishment? Does a trip during a known outage count? Can a customer appeal? These are product questions and need product answers, not just code.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
 <p><strong>How do I choose between token bucket and sliding window?</strong></p>
-<p>If a provable upper bound on request rate over any interval is required, use a token bucket — the bound is <code>capacity + refill × T</code> and it holds exactly. If a simple counter that is cheap to store is enough and a small approximation at window boundaries is tolerable, a sliding-window counter is fine. The choice is about which guarantee is actually needed, not which algorithm is more modern.</p>
+<p>If a provable upper bound on request rate over any interval is required, use a token bucket: the bound is <code>capacity + refill × T</code> and it holds exactly. If a simple counter that is cheap to store is enough and a small approximation at window boundaries is tolerable, a sliding-window counter is fine. The choice is about which guarantee is needed, not which algorithm is more modern.</p>
 <p><strong>Why does a rate limiter block legitimate users after a deploy?</strong></p>
-<p>A common cause is a retry storm: when a client deploy goes wrong, the client retries failed requests aggressively, and the retry traffic looks identical to an attack. The fix is not to loosen the limiter but to add a retry budget on the client side (exponential backoff with jitter, capped total retries) and to distinguish retried requests from new ones, for example with a header. Without that, any limiter will eventually misfire on your own traffic.</p>
+<p>A common cause is a retry storm: when a client deploy goes wrong, the client retries failed requests aggressively, and the retry traffic looks identical to an attack. The fix is not to loosen the limiter but to add a retry budget on the client side (exponential backoff with jitter, capped total retries) and to distinguish retried requests from new ones, for example with a header. Without that, any limiter will eventually misfire on first-party traffic.</p>
 <p><strong>Should rate limit state live in Redis or in-process?</strong></p>
-<p>In-process is faster and has no network failure mode, but it only works if a given client always hits the same instance, which is rarely true behind a load balancer. Redis (or another shared store) makes the state consistent across instances but introduces a dependency: if Redis is down, the choice is fail-open or fail-closed. Failing open and logging loudly is the common pattern; the alternative is an outage caused by your own protection mechanism.</p>
+<p>In-process is faster and has no network failure mode, but it only works if a given client always hits the same instance, which is rarely true behind a load balancer. Redis (or another shared store) makes the state consistent across instances but introduces a dependency: if Redis is down, the choice is fail-open or fail-closed. Failing open and logging loudly is the common pattern; the alternative is an outage caused by the protection mechanism itself.</p>
 <p><strong>How do I rate limit without breaking shared-IP users?</strong></p>
-<p>Do not rate limit on IP alone for authenticated endpoints. Use the authenticated identity (API key, user ID) as the primary key and treat IP as a secondary signal for unauthenticated traffic. If limiting by IP is unavoidable, set the limit high enough that a large corporate NAT does not trip it, and monitor the distribution of requests per IP so anomalous behavior from a single address is visible.</p>
+<p>Do not rate limit on IP alone for authenticated endpoints. Use the authenticated identity (API key, user ID) as the primary key and treat IP as a secondary signal for unauthenticated traffic. If limiting by IP is unavoidable, set the limit high enough that a large corporate NAT does not trip it, and monitor the distribution of requests per IP so anomalous behaviour from a single address is visible.</p>
 <p><strong>How do I measure whether a limiter is tuned correctly?</strong></p>
 <p>Instrument four things: the allowed/blocked ratio per client, the p99 in-flight request count per client, the number of distinct clients that trip the limit in a rolling hour, and the retry rate of blocked requests. A limiter that is too tight shows a rising blocked ratio among clients that never retry; one that is too loose shows the protected dependency's p99 latency climbing without any corresponding limit trips. Compare before and after a limit change rather than trusting the absolute numbers.</p>
 <h2 id="the-one-thing-to-check-first">The one thing to check first</h2>
-<p>Open the rate limiter configuration right now and find the single number that governs burst tolerance — the bucket capacity or the window limit. Then ask: is that number derived from a measurement of downstream capacity, or was it copied from an example? If it was copied, the next step is a tuning task, not a design task, and it is the highest-leverage 30 minutes available on this today. Write down the number, the reason, and the date next to it in the config file.</p>
-<h2 id="related-reading">Related reading</h2>
-<ul>
-<li>API abuse patterns rising in 2026</li>
-<li>Tiered API abuse defense: match cost to attacker economics</li>
-<li><a href="https://kubailabs.com/ai-agents-eat-your-budget-3-ways/">AI agents eat your budget 3 ways</a></li>
-</ul>
-<h2 id="official-documentation">Official documentation</h2>
-<ul>
-<li><a href="https://redis.io/docs/">Redis documentation</a></li>
-</ul>
+<p>Open the rate limiter configuration right now and find the single number that governs burst tolerance: the bucket capacity or the window limit. Then ask whether that number was derived from a measurement of downstream capacity or was copied from an example. If it was copied, the next step is a tuning task, not a design task, and it is the highest-leverage 30 minutes available on this today. Write down the number, the reason, and the date next to it in the config file.</p>
                 
                 
             </div>
@@ -425,8 +428,8 @@ def allow(user_id: str, cost: int = 1) -&gt; tuple[bool, int]:
                     <strong>How this article was made:</strong> Drafted with AI assistance
                     under <a href="/about/#editorial">Kubai Kevin's editorial rules</a>
                     and published by an automated pipeline without line-by-line human editing.
-                    It cites 1 primary-source
-                    domain; before publishing it passed
+                    It cites 2 primary-source
+                    domains; before publishing it passed
                     automated checks for topical scope, near-duplicate content, unsupported
                     claims and broken links. Verify figures against the linked sources before
                     relying on them.
@@ -452,10 +455,10 @@ def allow(user_id: str, cost: int = 1) -&gt; tuple[bool, int]:
                         <span class="related-meta">13 min read · 3 July 2026</span>
                     </a>
                     
-                    <a class="related-card" href="/supervisor-vs-swarm-vs-debate-vs-pipeline/">
-                        <h3>Supervisor vs swarm vs debate vs pipeline</h3>
-                        <p>Compare four multi-agent orchestration patterns: supervisor, swarm, debate, and pipeline. Covers failure modes, backpressure, retries, and how to measure each.</p>
-                        <span class="related-meta">19 min read · 3 August 2026</span>
+                    <a class="related-card" href="/self-service-ai-tooling-where-it-breaks-first/">
+                        <h3>Self-service AI tooling: where it breaks first</h3>
+                        <p>Why self-service AI platforms fail on shared keys, missing budgets and unpinned models, and how to add per-key limits, spend caps and version pins.</p>
+                        <span class="related-meta">15 min read · 16 September 2026</span>
                     </a>
                     
                 </div>

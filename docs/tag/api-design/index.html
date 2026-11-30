@@ -64,7 +64,7 @@
       </a>
       <a class="post-card" href="/pagination-for-large-datasets-offset-vs-cursor/">
         <h3>Pagination for large datasets: offset vs cursor</h3>
-        <p class="post-excerpt">How offset and keyset pagination behave on large datasets, where each fails, and how to ship signed cursors that stay correct under writes.</p>
+        <p class="post-excerpt">How offset and keyset (cursor) pagination differ in cost, correctness and security, with SQL, signed cursors and a verification checklist.</p>
         <p class="post-reading-time">15 min read · 8 November 2026</p>
       </a>
       <a class="post-card" href="/gateway-api-wont-fix-your-ingress-mess/">
@@ -84,7 +84,7 @@
       </a>
       <a class="post-card" href="/rate-limiters-burst-vs-abuse-two-designs/">
         <h3>Rate limiters: burst vs abuse, two designs</h3>
-        <p class="post-excerpt">Two rate limiter designs compared: token bucket with concurrency cap versus sliding window with penalty box, plus how to tune and measure each.</p>
+        <p class="post-excerpt">Two rate limiter designs compared: token bucket with concurrency cap versus sliding window with penalty box, including tuning and failure modes.</p>
         <p class="post-reading-time">15 min read · 11 October 2026</p>
       </a>
       <a class="post-card" href="/idempotency-keys-what-they-fix-what-they-dont/">
@@ -114,8 +114,8 @@
       </a>
       <a class="post-card" href="/mobile-money-agent-fees-why-your-bot-keeps-failing/">
         <h3>Mobile money agent fees: why your bot keeps failing</h3>
-        <p class="post-excerpt">USSD session timeouts, not payment errors, break mobile money bots in production. Diagnose the session contract mismatch and fix it with per-request clients.</p>
-        <p class="post-reading-time">13 min read · 5 August 2026</p>
+        <p class="post-excerpt">Why payment agents fail after idle periods: socket-to-session binding, keep-alive traps, and egress timers, with diagnostics and fixes.</p>
+        <p class="post-reading-time">14 min read · 5 August 2026</p>
       </a>
       <a class="post-card" href="/big-model-api-vs-fine-tune-the-2026-math/">
         <h3>Big model API vs fine-tune: the 2026 math</h3>
@@ -144,7 +144,7 @@
       </a>
       <a class="post-card" href="/run-apis-in-50-spots-what-breaks-first/">
         <h3>Run APIs in 50 spots: what breaks first</h3>
-        <p class="post-excerpt">Edge APIs fail at the data layer, not the network. Covers sharding, bounded staleness, cache invalidation, clock drift, and how to measure each.</p>
+        <p class="post-excerpt">A data-model, not network, problem: commit lag, connection multiplication, invalidation races, clock drift, and how to measure each.</p>
         <p class="post-reading-time">12 min read · 19 June 2026</p>
       </a>
       <a class="post-card" href="/tool-calls-under-load-async-batch-vs-fire-and-forget/">

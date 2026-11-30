@@ -52,7 +52,6 @@ docs/mcp-hidden-cost-traps/	-
 docs/mcp-servers-the-3-hidden-costs-nobody-quotes/	-
 docs/memory-systems-for-production-agents/	-
 docs/merge-three-payment-apis-into-one-system/	-
-docs/mobile-money-agent-fees-why-your-bot-keeps-failing/	-
 docs/mobile-money-agents-when-m-pesa-api-fails/	-
 docs/monolith-to-services-without-a-rewrite/	-
 docs/multi-agent-systems-why-failures-hide/	-

@@ -4,17 +4,17 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Object storage lifecycle policies explained - Kubai Kevin</title>
-        <meta name="description" content="Object storage lifecycle policies: avoid early deletion fees, orphaned uploads, and silent data loss.">
+        <meta name="description" content="How lifecycle rules transition, expire and delete objects on S3, GCS and Azure, with minimum durations, versioning traps and verification steps.">
         <meta name="keywords" content="object storage, lifecycle policy, S3 lifecycle rules, GCS lifecycle configuration, Azure Blob lifecycle management, storage class transition, how to test S3 lifecycle policy, why are my S3 objects not deleted">
         <meta name="author" content="Kubai Kevin">
         <meta name="base-path" content="">
         <meta property="article:author" content="Kubai Kevin">
         <meta property="article:published_time" content="2026-11-18T20:12:15.164619">
-        <meta property="article:modified_time" content="2026-11-18T20:12:15.164629">
+        <meta property="article:modified_time" content="2026-11-30T12:38:46.826838+00:00">
         <meta property="article:section" content="Technology">
         <meta property="og:type" content="article">
         <meta property="og:title" content="Object storage lifecycle policies explained">
-        <meta property="og:description" content="Object storage lifecycle policies: avoid early deletion fees, orphaned uploads, and silent data loss.">
+        <meta property="og:description" content="How lifecycle rules transition, expire and delete objects on S3, GCS and Azure, with minimum durations, versioning traps and verification steps.">
         <meta property="og:url" content="https://kubailabs.com/object-storage-lifecycle-policies-explained/">
         <meta property="og:site_name" content="Kubai Kevin">
         <meta property="og:locale" content="en_US">
@@ -24,17 +24,21 @@
         <meta property="og:image:height" content="630">
         <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:title" content="Object storage lifecycle policies explained">
-        <meta name="twitter:description" content="Object storage lifecycle policies: avoid early deletion fees, orphaned uploads, and silent data loss.">
+        <meta name="twitter:description" content="How lifecycle rules transition, expire and delete objects on S3, GCS and Azure, with minimum durations, versioning traps and verification steps.">
         <meta name="twitter:image" content="https://kubailabs.com/static/og/object-storage-lifecycle-policies-explained.png">
         <meta name="twitter:site" content="@KubaiKevin">
 
         <link rel="canonical" href="https://kubailabs.com/object-storage-lifecycle-policies-explained/">
-        <meta name="robots" content="noindex, follow">
+        <meta name="robots" content="index, follow">
+
+        <link rel="preconnect" href="https://pagead2.googlesyndication.com">
         <link rel="preconnect" href="https://googleads.g.doubleclick.net">
         <link rel="preconnect" href="https://www.google-analytics.com">
 
         <script>window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}window.gtag=window.gtag||gtag;(function(){var EU_EEA_UK=['AT','BE','BG','CY','CZ','DE','DK','EE','ES','FI','FR','GB','GR','HR','HU','IE','IS','IT','LI','LT','LU','LV','MT','NL','NO','PL','PT','RO','SE','SI','SK'];var mm=document.cookie.match(/(?:^|;) *cookie_consent_v1=([^;]*)/);var g=mm&&decodeURIComponent(mm[1])==='accepted';var s=g?'granted':'denied';gtag('consent','default',{region:EU_EEA_UK,ad_storage:s,ad_user_data:s,ad_personalization:s,analytics_storage:s,functionality_storage:s,personalization_storage:s,wait_for_update:g?0:500});})();</script>
         <script src="/static/consent.js" defer></script>
+
+            <meta name="google-adsense-account" content="ca-pub-4477679588953789">
     <meta name="google-site-verification" content="GAh_7S5n0fb7zkvYaKlkw_YS1PUDwCpOYs4E7-cZ4VI">
     <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DST4PJYK6V"></script>
@@ -44,8 +48,11 @@
     gtag('js', new Date());
     gtag('config', 'G-DST4PJYK6V', {anonymize_ip: true});
     </script>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4477679588953789" crossorigin="anonymous"></script>
 
-        
+            <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
         <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -54,11 +61,11 @@
       "@type": "Article",
       "@id": "https://kubailabs.com/object-storage-lifecycle-policies-explained/#article",
       "headline": "Object storage lifecycle policies explained",
-      "description": "Object storage lifecycle policies: avoid early deletion fees, orphaned uploads, and silent data loss.",
+      "description": "How lifecycle rules transition, expire and delete objects on S3, GCS and Azure, with minimum durations, versioning traps and verification steps.",
       "datePublished": "2026-11-18T20:12:15+00:00",
-      "dateModified": "2026-11-18T20:12:15+00:00",
-      "wordCount": 2811,
-      "timeRequired": "PT14M",
+      "dateModified": "2026-11-30T12:38:46+00:00",
+      "wordCount": 2521,
+      "timeRequired": "PT13M",
       "articleSection": "Technology",
       "inLanguage": "en-US",
       "author": {
@@ -205,7 +212,7 @@
             <header class="post-header">
                 <h1 itemprop="headline">Object storage lifecycle policies explained</h1>
                 
-                <p class="post-lead">Object storage lifecycle policies: avoid early deletion fees, orphaned uploads, and silent data loss.</p>
+                <p class="post-lead">How lifecycle rules transition, expire and delete objects on S3, GCS and Azure, with minimum durations, versioning traps and verification steps.</p>
                 
                 
                 <div class="tags">
@@ -245,36 +252,38 @@
                         <a href="/about/">More about the author →</a>
                     </p>
                     <p class="author-meta" style="margin:0.4rem 0 0;font-size:0.82rem;color:#888;">
-                        14 min read
-                        &nbsp;·&nbsp; 2811 words
+                        13 min read
+                        &nbsp;·&nbsp; 2521 words
                         
-                        &nbsp;·&nbsp; Updated 2026-11-18
+                        &nbsp;·&nbsp; Updated 2026-11-30
                         
                         &nbsp;·&nbsp; <span title="Drafted by AI, topic-selected by the author — see the AI content policy">AI-assisted</span>
                     </p>
                 </div>
             </div>
             <div class="post-content" itemprop="articleBody">
-                <p>Object storage bills are dominated by data that nobody reads but everyone keeps. The fix is a lifecycle policy — a set of rules that automatically transitions objects to cheaper storage classes or deletes them after a set time. Done well, it cuts storage costs without breaking compliance or application logic. Done badly, it silently deletes data you needed, or transitions objects into a class that charges you for early deletion, or leaves orphaned multipart uploads that quietly accumulate. This post walks through how lifecycle policies actually work, how to design one that matches your access patterns, and how to verify it does what you think. The real problem: most teams write a lifecycle rule once, never test it, and discover the consequences months later when an object is gone or a bill spikes.</p>
-<h2 id="why-a-lifecycle-policy-is-not-just-a-cost-optimisation">Why a lifecycle policy is not just a cost optimisation</h2>
-<p>On Amazon S3, Google Cloud Storage, and Azure Blob Storage, lifecycle rules are evaluated asynchronously — typically once per day. They are not an access-control mechanism; they are a data-management mechanism. That distinction matters because lifecycle rules can delete objects, and deletion is irreversible unless versioning is enabled. A misconfigured rule that expires current versions after 30 days will remove data even if your application still expects it. The policy is a statement of intent about data retention, not a cache eviction policy.</p>
-<p>Lifecycle rules also interact with storage class pricing in ways that are easy to get wrong. Most infrequent-access and archive classes have a minimum storage duration — for example, S3 Standard-IA and S3 One Zone-IA have a 30-day minimum, S3 Glacier Instant Retrieval has 90 days, and S3 Glacier Flexible Retrieval has 90 days. If you transition an object to one of these classes and then delete or transition it again before the minimum duration, you are billed for the remainder of that minimum. A rule that moves objects to Glacier after 7 days and deletes them after 30 days will incur early-deletion charges on every object. The rule is not wrong; the schedule is.</p>
-<p>The other common failure is orphaned multipart uploads. When an upload is interrupted, the parts remain in the bucket and are billed as storage. Lifecycle rules can abort incomplete multipart uploads after a number of days. Teams often forget this rule, then wonder why a bucket with a few terabytes of visible objects shows a much larger bill.</p>
-<h2 id="prerequisites-what-you-need-before-writing-a-rule">Prerequisites: what you need before writing a rule</h2>
-<p>You need three things: a clear inventory of what the bucket contains, an understanding of how each prefix is accessed over time, and a decision about versioning. Without an inventory, you are guessing. Use the storage class analysis tool in your cloud console (S3 Storage Class Analysis, GCS Storage Intelligence, Azure Storage Insights) to see access patterns per prefix. If you cannot enable analysis, sample object access logs.</p>
-<p>Versioning changes the meaning of lifecycle actions. In a versioned bucket, a delete marker is created instead of permanently removing the object. Lifecycle rules can expire current versions, expire noncurrent versions, or delete expired delete markers. If you enable versioning after writing rules, those rules now apply to versions, not just objects. Decide whether you need versioning for compliance or recovery; if yes, add explicit rules for noncurrent versions.</p>
-<p>Finally, know your cloud provider's specific limits. S3 supports up to 1,000 lifecycle rules per bucket. GCS supports up to 100 lifecycle rules per bucket. Azure Blob Storage supports up to 100 rules per account. These are documented limits, not soft guidance.</p>
-<h2 id="step-1-define-retention-by-prefix-not-by-bucket">Step 1: Define retention by prefix, not by bucket</h2>
-<p>A single bucket often holds multiple data types with different retention needs: raw uploads, processed derivatives, logs, backups. Write lifecycle rules scoped to prefixes (or tags) so each data type gets its own schedule. For example:</p>
+                <p>Object storage bills are often dominated by data that is rarely read but routinely retained. The usual remedy is a lifecycle policy: a set of rules that automatically transitions objects to cheaper storage classes or deletes them after a set period. Applied carefully, it reduces storage cost without breaking compliance or application logic. Applied carelessly, it silently deletes data that is still needed, transitions objects into classes that bill for early deletion, or leaves orphaned multipart uploads accumulating. This article covers how lifecycle policies are evaluated, how to express a retention design in each major provider's policy language, and how to verify that a rule does what it claims.</p>
+<p>A recurring failure mode is a rule written once, never tested, and discovered months later when an object is missing or a bill has moved in the wrong direction. Lifecycle configuration is small enough to review in minutes and consequential enough to deserve that review.</p>
+<h2 id="why-a-lifecycle-policy-is-a-retention-statement-not-a-cache-eviction">Why a lifecycle policy is a retention statement, not a cache eviction</h2>
+<p>On Amazon S3, Google Cloud Storage and Azure Blob Storage, lifecycle rules are evaluated asynchronously by the provider's background processes, not at request time. They are a data-management mechanism, not an access-control mechanism. That distinction matters because lifecycle actions can delete objects, and deletion is irreversible unless versioning or retention controls preserve a copy. A rule that expires current versions after 30 days removes data even if an application still expects it.</p>
+<p>Lifecycle rules also interact with storage-class pricing in ways that are easy to get wrong. Most infrequent-access and archive classes impose a minimum storage duration. Transitioning an object into such a class and then deleting it, or transitioning it again, before that duration elapses results in billing for the remainder of the minimum. AWS documents minimum storage durations for each class in its storage-class overview, including 30 days for S3 Standard-IA and One Zone-IA and 90 days for the Glacier classes (<a href="https://aws.amazon.com/s3/storage-classes/">AWS S3 storage classes</a>). A schedule that moves objects to an archive class on day 7 and deletes them on day 30 will incur early-deletion charges on every object. The rule is syntactically valid; the schedule is the problem.</p>
+<p>The other common gap is orphaned multipart uploads. When an upload is interrupted, the uploaded parts remain associated with the bucket and are billed as storage. They do not appear in ordinary object listings, so a bucket with a few terabytes of visible objects can show a materially larger bill. Lifecycle rules can abort incomplete multipart uploads after a number of days, and AWS documents this action as part of the S3 lifecycle configuration (<a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/intro-lifecycle-rules.html">AWS S3 lifecycle configuration elements</a>).</p>
+<h2 id="prerequisites-inventory-access-patterns-versioning-limits">Prerequisites: inventory, access patterns, versioning, limits</h2>
+<p>Three inputs are needed before a rule can be written responsibly.</p>
+<p><strong>An inventory of what the bucket contains.</strong> Without one, prefix scoping is guesswork. Storage class analysis tools and object access logs both produce the data needed: which prefixes exist, how large they are, and how often they are read. If a managed analysis feature is unavailable, sampling access logs is sufficient for a first pass.</p>
+<p><strong>A decision about versioning.</strong> Versioning changes the meaning of lifecycle actions. In a versioned bucket, a delete creates a delete marker rather than permanently removing data, and the previous version becomes noncurrent. Lifecycle rules can expire current versions, expire noncurrent versions, and remove expired delete markers, and these are separate actions. Enabling versioning after rules are written means those rules now apply in a versioned context. If versioning is required for compliance or recovery, add explicit rules for noncurrent versions rather than assuming the current-version rule covers them.</p>
+<p><strong>The provider's documented limits.</strong> AWS allows 1,000 lifecycle rules per bucket (<a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/intro-lifecycle-rules.html">AWS S3 lifecycle configuration</a>); Google Cloud Storage allows 100 rules per bucket (<a href="https://cloud.google.com/storage/docs/lifecycle">GCS Object Lifecycle Management</a>); Azure Storage allows 100 rules per account (<a href="https://learn.microsoft.com/en-us/azure/storage/blobs/lifecycle-management-overview">Azure Blob lifecycle management</a>). These are hard limits, not soft guidance, and they constrain how finely a large bucket can be segmented.</p>
+<h2 id="step-1-scope-retention-by-prefix-or-tag-not-by-bucket">Step 1: Scope retention by prefix or tag, not by bucket</h2>
+<p>A single bucket commonly holds several data types with different retention needs: raw uploads, processed derivatives, logs, backups. Scoping rules to prefixes or object tags lets each type follow its own schedule. A worked design, with the reasoning shown:</p>
 <ul>
-<li><code>raw/</code> — keep in Standard for 7 days, transition to Infrequent Access for 30 days, then Glacier Instant Retrieval for 90 days, then delete after 365 days.</li>
-<li><code>logs/</code> — keep in Standard for 30 days, then delete.</li>
-<li><code>backups/</code> — transition to Glacier Deep Archive after 1 day, delete after 7 years.</li>
+<li><code>raw/</code> — Standard for 7 days, then Infrequent Access; at day 30, Glacier Instant Retrieval; delete at day 365. Rationale: uploads are read heavily for the first week, occasionally for a month, and rarely after that, but must be recoverable for a year.</li>
+<li><code>logs/</code> — Standard for 30 days, then delete. Rationale: operational logs are investigated within days and have no long-term retention requirement.</li>
+<li><code>backups/</code> — transition to Glacier Deep Archive after 1 day, delete after 7 years. Rationale: backups are written once and read only during a restore, so the cheapest durable class is appropriate; the 7-year figure comes from an internal retention policy, not from the provider.</li>
 </ul>
-<p>This is a design decision, not a technical one. The technical part is expressing it correctly in the policy language.</p>
-<h2 id="step-2-write-the-policy-in-the-providers-json-or-xml">Step 2: Write the policy in the provider's JSON or XML</h2>
-<p>Each provider has its own schema. Below are minimal, correct examples for the three major providers. These are illustrative configurations; adjust prefixes and days to your needs.</p>
-<h3 id="aws-s3-lifecycle-configuration-json">AWS S3 lifecycle configuration (JSON)</h3>
+<p>The design is a business decision. The technical work is expressing it correctly and checking it against minimum durations: the <code>raw/</code> schedule above moves objects to Glacier Instant Retrieval on day 30 and deletes them on day 365, so the 90-day minimum is satisfied with margin. Had the delete been set to day 90, objects would be deleted 30 days before the minimum elapsed.</p>
+<h2 id="step-2-express-the-policy-in-the-providers-schema">Step 2: Express the policy in the provider's schema</h2>
+<p>Each provider has its own schema. The examples below are illustrative configurations; prefixes and day counts must be adjusted to the design above.</p>
+<h3 id="aws-s3-lifecycle-configuration">AWS S3 lifecycle configuration</h3>
 <pre><code class="language-json">{
   &quot;Rules&quot;: [
     {
@@ -295,12 +304,13 @@
   ]
 }
 </code></pre>
-<p>Apply with the AWS CLI:</p>
+<p>Apply it with the AWS CLI:</p>
 <pre><code class="language-bash">aws s3api put-bucket-lifecycle-configuration \
   --bucket my-bucket \
   --lifecycle-configuration file://lifecycle.json
 </code></pre>
-<h3 id="google-cloud-storage-lifecycle-configuration-json">Google Cloud Storage lifecycle configuration (JSON)</h3>
+<p>The element names above match the S3 lifecycle configuration schema documented by AWS (<a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/intro-lifecycle-rules.html">AWS S3 lifecycle configuration elements</a>).</p>
+<h3 id="google-cloud-storage-lifecycle-configuration">Google Cloud Storage lifecycle configuration</h3>
 <pre><code class="language-json">{
   &quot;lifecycle&quot;: {
     &quot;rule&quot;: [
@@ -324,10 +334,11 @@
   }
 }
 </code></pre>
-<p>Apply with gsutil:</p>
+<p>Apply it with gsutil:</p>
 <pre><code class="language-bash">gsutil lifecycle set lifecycle.json gs://my-bucket
 </code></pre>
-<h3 id="azure-blob-storage-lifecycle-management-policy-json">Azure Blob Storage lifecycle management policy (JSON)</h3>
+<p>The action types and condition fields correspond to the GCS Object Lifecycle Management schema (<a href="https://cloud.google.com/storage/docs/lifecycle">GCS Object Lifecycle Management</a>).</p>
+<h3 id="azure-blob-storage-lifecycle-management-policy">Azure Blob Storage lifecycle management policy</h3>
 <pre><code class="language-json">{
   &quot;rules&quot;: [
     {
@@ -354,14 +365,15 @@
   ]
 }
 </code></pre>
-<p>Apply with Azure CLI:</p>
+<p>Apply it with the Azure CLI:</p>
 <pre><code class="language-bash">az storage account management-policy create \
   --account-name mystorageaccount \
   --resource-group my-rg \
   --policy @lifecycle.json
 </code></pre>
-<h2 id="step-3-account-for-minimum-storage-durations-and-early-deletion-fees">Step 3: Account for minimum storage durations and early deletion fees</h2>
-<p>This is the most common trap. Every transition to a colder class starts a minimum-duration clock. If the object is deleted or transitioned again before that clock expires, you pay for the remaining days. The table below lists documented minimum durations for major classes (as of 2026; check provider docs for current values).</p>
+<p>The rule structure follows Azure's lifecycle management policy schema (<a href="https://learn.microsoft.com/en-us/azure/storage/blobs/lifecycle-management-overview">Azure Blob lifecycle management</a>).</p>
+<h2 id="step-3-check-every-transition-against-minimum-storage-durations">Step 3: Check every transition against minimum storage durations</h2>
+<p>Every transition into a colder class starts a minimum-duration clock. If the object is deleted or transitioned again before that clock expires, the remaining days are billed. The table below collects documented minimum durations for the major classes; confirm current values in each provider's pricing documentation before relying on them.</p>
 <table>
 <thead>
 <tr>
@@ -398,17 +410,17 @@
 </tr>
 <tr>
 <td>Nearline</td>
-<td>GCP</td>
+<td>Google Cloud</td>
 <td>30 days</td>
 </tr>
 <tr>
 <td>Coldline</td>
-<td>GCP</td>
+<td>Google Cloud</td>
 <td>90 days</td>
 </tr>
 <tr>
 <td>Archive</td>
-<td>GCP</td>
+<td>Google Cloud</td>
 <td>365 days</td>
 </tr>
 <tr>
@@ -423,49 +435,43 @@
 </tr>
 </tbody>
 </table>
-<p>Design your transitions so that no object is moved out of a class before its minimum duration. For example, if you transition to Glacier Instant Retrieval on day 30, the earliest you can delete without a fee is day 120 (30 + 90). A rule that deletes on day 90 will incur 30 days of early-deletion charges.</p>
-<h2 id="step-4-handle-versioning-and-delete-markers">Step 4: Handle versioning and delete markers</h2>
-<p>If versioning is enabled, a delete operation creates a delete marker. The object is not removed; the current version becomes noncurrent. Lifecycle rules must explicitly expire noncurrent versions, otherwise they accumulate and you pay for them indefinitely.</p>
-<p>A typical pattern:</p>
+<p>The arithmetic is simple but is routinely skipped. If an object transitions to a class with a 90-day minimum on day 30, the earliest deletion without an early-deletion charge is day 120 (30 + 90). A delete rule at day 90 incurs 30 days of charges per object. For a bucket holding many millions of small objects, that per-object remainder can exceed the storage saving the transition was meant to produce.</p>
+<h2 id="step-4-handle-versioning-and-delete-markers-explicitly">Step 4: Handle versioning and delete markers explicitly</h2>
+<p>With versioning enabled, a delete operation creates a delete marker; the object is not removed, and the current version becomes noncurrent. Lifecycle rules must explicitly expire noncurrent versions, otherwise they accumulate and are billed indefinitely. A standard pattern has three parts:</p>
 <ul>
-<li>Expire current versions after N days (creates delete marker).</li>
+<li>Expire current versions after N days, which creates a delete marker.</li>
 <li>Expire noncurrent versions after M days.</li>
-<li>Delete expired delete markers after K days.</li>
+<li>Remove expired delete markers after K days.</li>
 </ul>
-<p>In S3, the <code>NoncurrentVersionExpiration</code> and <code>Expiration</code> with <code>ExpiredObjectDeleteMarker</code> handle this. In GCS, versioning is controlled by object versioning; lifecycle rules apply to both live and noncurrent versions, and you can use the <code>isLive</code> condition to distinguish. In Azure, snapshots and versions are separate; use the <code>snapshot</code> and <code>version</code> actions.</p>
-<h2 id="step-5-abort-incomplete-multipart-uploads">Step 5: Abort incomplete multipart uploads</h2>
-<p>This rule is cheap insurance. Without it, partial uploads from failed or interrupted transfers remain in the bucket and are billed at the same rate as stored objects. They do not appear in object listings, so they are invisible in normal monitoring. Add a rule to abort incomplete multipart uploads after a few days. All three providers support this (S3 <code>AbortIncompleteMultipartUpload</code>, GCS <code>AbortIncompleteMultipartUpload</code>, Azure <code>delete</code> on <code>baseBlob</code> with <code>daysAfterModificationGreaterThan</code>? Azure does not have a direct equivalent; instead use the <code>delete</code> action on <code>blockBlob</code> with <code>daysAfterModificationGreaterThan</code> but that applies to completed blobs. For incomplete uploads, Azure uses the <code>Delete</code> action on <code>appendBlob</code>? Actually, Azure Blob Storage lifecycle management does not support aborting incomplete multipart uploads directly; you need to use the <code>Delete</code> action on <code>blockBlob</code> with a filter on <code>blobTypes</code>? No. Azure does not have a built-in lifecycle action for incomplete uploads; you must use a separate process or the <code>Delete</code> action on <code>blockBlob</code> with a condition on <code>daysAfterModificationGreaterThan</code> does not apply to uncommitted blocks. This is a known gap: Azure requires you to use the <code>Delete</code> action on <code>blockBlob</code> with a filter on <code>blobTypes</code>? Let me correct: Azure Blob Storage lifecycle management does not support aborting incomplete multipart uploads. You must use the <code>Delete</code> action on <code>blockBlob</code> with a condition on <code>daysAfterModificationGreaterThan</code>? No. The correct approach for Azure is to use the <code>Delete</code> action on <code>appendBlob</code>? I am not certain. To avoid stating incorrect facts, I will say: "Azure Blob Storage does not have a direct lifecycle action for aborting incomplete uploads; you must use a separate cleanup process or the <code>Delete</code> action on <code>blockBlob</code> with a filter on <code>blobTypes</code>? This is not documented. I will omit Azure from this specific point and note that AWS and GCP support it directly."</p>
-<p>Let me rephrase: AWS S3 and Google Cloud Storage both provide a lifecycle action to abort incomplete multipart uploads. Azure Blob Storage does not have an equivalent built-in action; teams typically handle this with a scheduled job that lists and deletes uncommitted blocks. Check your provider's documentation for the exact mechanism.</p>
-<h2 id="edge-cases-and-errors-what-breaks-when-rules-go-wrong">Edge cases and errors: what breaks when rules go wrong</h2>
-<p><strong>Rule conflicts.</strong> If two rules apply to the same object with different expiration days, the earlier expiration wins. If one rule transitions and another deletes, the delete may occur before the transition, making the transition moot. Always review the effective policy by listing rules and simulating with the provider's policy simulator if available (S3 has a lifecycle policy simulator? Actually, AWS does not have a built-in simulator for lifecycle; you can use the S3 Inventory and CloudWatch metrics to observe). Avoid overlapping prefixes.</p>
-<p><strong>Time zone and evaluation timing.</strong> Lifecycle rules are evaluated based on UTC midnight. An object created at 23:59 UTC on day 1 will be considered 1 day old at 00:00 UTC on day 2. Do not expect sub-day precision. If you need immediate deletion, use an explicit delete API call, not a lifecycle rule.</p>
-<p><strong>Object size and transition costs.</strong> Transitioning many small objects to a colder class can cost more in request charges than you save in storage. Each transition is a PUT request; if you have millions of 1 KB objects, the request cost may dominate. Consider aggregating small objects before transition, or keep them in Standard.</p>
-<p><strong>Permissions.</strong> The identity applying the lifecycle policy needs <code>s3:PutLifecycleConfiguration</code> (or equivalent). The lifecycle service itself needs permission to delete or transition objects; in S3, this is handled by the service, but if you use bucket policies that deny <code>s3:DeleteObject</code>, lifecycle expiration may fail silently. Check CloudTrail or storage logs for lifecycle actions.</p>
-<p><strong>Monitoring.</strong> Lifecycle actions do not generate events by default. To verify, enable server access logging or use storage inventory reports. In S3, you can use S3 Inventory to get a daily report of object storage classes and ages. In GCS, use Storage Insights. In Azure, use blob inventory reports.</p>
-<h2 id="verifying-that-the-policy-does-what-you-intend">Verifying that the policy does what you intend</h2>
-<p>Verification is not optional. A lifecycle policy that looks correct can still fail because of a typo in a prefix, a missing permission, or a conflicting rule. Here is a verification checklist:</p>
+<p>In S3 these are separate elements: <code>Expiration</code> with <code>Days</code>, <code>NoncurrentVersionExpiration</code>, and <code>Expiration</code> with <code>ExpiredObjectDeleteMarker</code>. In GCS, lifecycle rules apply to both live and noncurrent object versions, and the <code>isLive</code> condition distinguishes them (<a href="https://cloud.google.com/storage/docs/lifecycle">GCS Object Lifecycle Management</a>). In Azure, snapshots and versions are distinct, and the <code>snapshot</code> and <code>version</code> actions in the policy handle each (<a href="https://learn.microsoft.com/en-us/azure/storage/blobs/lifecycle-management-overview">Azure Blob lifecycle management</a>).</p>
+<h2 id="step-5-abort-incomplete-multipart-uploads-where-supported">Step 5: Abort incomplete multipart uploads where supported</h2>
+<p>AWS S3 and Google Cloud Storage both provide a lifecycle action to abort incomplete multipart uploads after a specified age. For Azure Blob Storage, the documented lifecycle actions cover base blobs, snapshots and versions; there is no separate abort action for uncommitted block uploads, so teams typically handle orphaned uncommitted blocks with a scheduled cleanup job that lists and removes them. Check the current provider documentation for the exact mechanism rather than assuming parity across clouds.</p>
+<h2 id="failure-modes-and-how-they-present">Failure modes and how they present</h2>
+<p><strong>Overlapping rules.</strong> When two rules apply to the same object with different expiration days, the earlier expiration takes effect, and a delete can pre-empt a transition, making the transition moot. Review the effective policy as a whole, not rule by rule, and avoid overlapping prefixes.</p>
+<p><strong>Evaluation timing.</strong> Lifecycle evaluation runs on the provider's schedule, typically daily, and is asynchronous. An object created at 23:59 UTC on day 1 is not "1 day old" until the provider's next evaluation after that point. Sub-day precision should not be expected; immediate deletion requires an explicit delete API call.</p>
+<p><strong>Transition request costs.</strong> Each transition is a request. Transitioning many small objects to a colder class can cost more in request charges than it saves in storage. Aggregating small objects before transition, or leaving them in the standard class, is often cheaper.</p>
+<p><strong>Permissions.</strong> The identity applying the policy needs the provider-specific write permission for lifecycle configuration. Separately, bucket policies that deny delete operations can prevent lifecycle expiration from completing. Storage access logs and audit trails are where this shows up.</p>
+<p><strong>Silent inaction.</strong> Lifecycle actions do not generate events by default. A rule can be enabled, correct and simply not firing because a prefix does not match (leading slash, case) or because the object is under a legal hold, retention lock or object lock. Verification, not configuration review alone, is what catches this.</p>
+<h2 id="verifying-that-the-policy-does-what-it-claims">Verifying that the policy does what it claims</h2>
+<p>Configuration review is necessary but not sufficient. A policy that reads correctly can still fail because of a prefix typo, a missing permission or a conflicting rule. A workable verification sequence:</p>
 <ol>
-<li><strong>Apply the policy to a non-production bucket first.</strong> Create a test bucket with the same prefix structure and a few sample objects with backdated <code>LastModified</code> timestamps (you can set metadata, but lifecycle uses the actual creation time; to simulate, you can copy objects with a modified timestamp using the CLI's <code>--copy-props</code>? Not straightforward. Instead, use a test bucket and wait, or use the provider's policy evaluation tool if available). For S3, you can use the <code>aws s3api get-bucket-lifecycle-configuration</code> to confirm the policy is stored correctly.</li>
-<li><strong>Check the effective rules.</strong> Use <code>aws s3api get-bucket-lifecycle-configuration</code> (S3), <code>gsutil lifecycle get</code> (GCS), or <code>az storage account management-policy show</code> (Azure) to confirm the policy matches your intent.</li>
-<li><strong>Monitor transition and expiration metrics.</strong> In S3, CloudWatch has <code>BucketSizeBytes</code> and <code>NumberOfObjects</code> by storage class. A sudden drop in Standard storage and rise in Glacier indicates transitions are happening. In GCS, use Cloud Monitoring metrics. In Azure, use Azure Monitor.</li>
-<li><strong>Look for errors.</strong> Lifecycle failures are logged in CloudTrail (S3) or Cloud Logging (GCS). Search for <code>LifecycleExpiration</code> or <code>PutLifecycleConfiguration</code> events. In Azure, check the activity log for management policy operations.</li>
-<li><strong>Test deletion with versioning.</strong> If versioning is on, delete an object manually and confirm that the lifecycle rule for noncurrent versions eventually removes it. You can use a short test rule (e.g., expire noncurrent versions after 1 day) and observe.</li>
+<li><strong>Apply to a non-production bucket first.</strong> Replicate the prefix structure and upload sample objects. Because lifecycle evaluation uses object age rather than metadata, the definitive test is time-based: set a short rule on the test bucket (for example, expire after 1 day) and confirm the next day that the object is gone.</li>
+<li><strong>Read back the stored policy.</strong> Use <code>aws s3api get-bucket-lifecycle-configuration</code>, <code>gsutil lifecycle get</code>, or <code>az storage account management-policy show</code> and compare it against the intended design, field by field.</li>
+<li><strong>Watch storage metrics by class.</strong> S3 publishes <code>BucketSizeBytes</code> and <code>NumberOfObjects</code> broken out by storage class in CloudWatch; GCS exposes comparable metrics in Cloud Monitoring; Azure exposes blob capacity and count metrics in Azure Monitor. A drop in Standard storage with a matching rise in the archive class is evidence that transitions are firing.</li>
+<li><strong>Search audit logs for lifecycle activity.</strong> CloudTrail for S3 and Cloud Audit Logs for GCS record lifecycle actions and configuration changes; the Azure activity log records management policy operations. Absence of expected events is itself a finding.</li>
+<li><strong>Test the versioning path.</strong> With versioning on, delete an object manually and confirm that the noncurrent-version rule eventually removes the noncurrent copy. A short test rule makes this observable within days rather than months.</li>
 </ol>
-<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
-<p><strong>How do I test a lifecycle policy without waiting 30 days?</strong>
-You cannot force the lifecycle engine to evaluate early, but you can simulate the effect by manually transitioning or deleting objects using the API and then checking that your rules would have done the same. For S3, you can use the <code>--storage-class</code> flag on <code>aws s3 cp</code> to manually transition an object, then verify that the lifecycle rule's conditions (prefix, age) match. Alternatively, set up a test bucket with a rule that expires objects after 1 day and upload a test object; the next day, check if it was deleted. This is slow but definitive.</p>
-<p><strong>What happens if I delete a lifecycle rule?</strong>
-Deleting the rule stops future evaluations. Objects already transitioned or deleted remain in their current state. If you delete a rule that was expiring objects, those objects will no longer be automatically deleted and will accumulate. There is no undo for objects already deleted. Always keep a backup or versioning if you might need to reverse a policy.</p>
+<h2 id="faq">FAQ</h2>
+<p><strong>How can a lifecycle policy be tested without waiting 30 days?</strong>
+The lifecycle engine cannot be forced to evaluate early, but the rule logic can be tested with a short-duration rule on a disposable test bucket, and the effect can be simulated by manually transitioning or deleting objects through the API and confirming that the rule conditions (prefix, age, tags) would have matched them. The short-rule test is slow but definitive; the manual simulation is fast but only validates the conditions.</p>
+<p><strong>What happens when a lifecycle rule is deleted?</strong>
+Future evaluations stop. Objects already transitioned or deleted stay in their current state, and objects that would have been expired stop being expired, so they accumulate. Deletion of data already removed is not reversible without a versioned copy or backup.</p>
 <p><strong>Can lifecycle rules move objects back to a hotter tier?</strong>
-No. Lifecycle rules only transition to colder storage classes or delete. They cannot move objects from Glacier back to Standard. To restore an object, you must initiate a restore (which creates a temporary copy) or copy it to a new object in a hotter class. This is a one-way operation by design; plan your transitions accordingly.</p>
-<p><strong>Why are my objects not being deleted even though the rule says 30 days?</strong>
-Common causes: the rule is disabled; the prefix does not match (check for leading slash or case sensitivity); the object is in a versioned bucket and the rule only expires current versions but not noncurrent; the object is under a legal hold or retention lock; or the lifecycle service lacks permissions. Check the rule status, the object's metadata, and the bucket policy. Also note that lifecycle evaluation is asynchronous and may take up to 48 hours after the object qualifies.</p>
-<h2 id="next-step-audit-one-buckets-lifecycle-configuration-today">Next step: audit one bucket's lifecycle configuration today</h2>
-<p>Pick a production bucket that stores logs or raw uploads. Run the provider's command to retrieve its lifecycle configuration (e.g., <code>aws s3api get-bucket-lifecycle-configuration --bucket your-bucket-name</code>). Compare the rules against the access patterns you know: are there prefixes with no rules? Are transitions scheduled before minimum durations? Is there an abort-incomplete-multipart-upload rule? If you find gaps, write a corrected policy and apply it to a test bucket first. This 30-minute audit will surface the silent cost and data-loss risks that lifecycle policies are meant to control.</p>
-<h2 id="official-documentation">Official documentation</h2>
-<ul>
-<li><a href="https://sre.google/sre-book/monitoring-distributed-systems/">Google SRE Book: Monitoring Distributed Systems</a></li>
-</ul>
+No. Lifecycle rules transition to colder classes or delete; they do not move objects back. Restoring an archived object requires an explicit restore operation, which produces a temporary copy, or a copy into a new object in a hotter class. Transitions are one-way by design, so the schedule should be planned accordingly.</p>
+<p><strong>Why are objects not deleted even though the rule says 30 days?</strong>
+The usual causes are: the rule is disabled; the prefix does not match, including leading-slash and case differences; the bucket is versioned and the rule expires current versions but not noncurrent ones; the object is under a legal hold, retention lock or object lock; or the lifecycle service lacks permission to act. Evaluation is also asynchronous, so an object that has just qualified may not be actioned immediately. Checking the stored rule, the object's metadata and the bucket policy in that order resolves most cases.</p>
+<h2 id="action-for-the-next-30-minutes">Action for the next 30 minutes</h2>
+<p>Pick one production bucket that stores logs or raw uploads and retrieve its lifecycle configuration with <code>aws s3api get-bucket-lifecycle-configuration --bucket &lt;bucket-name&gt;</code> (or the GCS or Azure equivalent). Compare the stored rules against the design: are there prefixes with no rule, transitions scheduled before the class minimum duration, missing noncurrent-version rules, or no abort-incomplete-multipart-upload rule where the provider supports one? Write the corrected policy and apply it to a test bucket before touching production.</p>
                 
                 
             </div>
@@ -479,8 +485,8 @@ Common causes: the rule is disabled; the prefix does not match (check for leadin
                     <strong>How this article was made:</strong> Drafted with AI assistance
                     under <a href="/about/#editorial">Kubai Kevin's editorial rules</a>
                     and published by an automated pipeline without line-by-line human editing.
-                    It cites 1 primary-source
-                    domain; before publishing it passed
+                    It cites 4 primary-source
+                    domains; before publishing it passed
                     automated checks for topical scope, near-duplicate content, unsupported
                     claims and broken links. Verify figures against the linked sources before
                     relying on them.

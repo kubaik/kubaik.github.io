@@ -504,6 +504,12 @@ async function rotateRefreshToken(db, oldToken) {
                 <h2>Related Articles</h2>
                 <div class="related-grid">
                     
+                    <a class="related-card" href="/oauth-21-migration-what-breaks-in-existing-integrations/">
+                        <h3>OAuth 2.1 migration: what breaks in existing integrations</h3>
+                        <p>OAuth 2.1 removes the implicit and password grants, mandates PKCE, and requires exact redirect URIs. Here is what breaks and how to sequence the fix.</p>
+                        <span class="related-meta">17 min read · 22 October 2026</span>
+                    </a>
+                    
                     <a class="related-card" href="/csrf-and-samesite-cookies-what-breaks/">
                         <h3>CSRF and SameSite cookies: what breaks</h3>
                         <p>How SameSite=Lax, Strict and None change CSRF exposure, which attacks survive the default, and how to verify cookie behavior in a real browser.</p>
@@ -514,12 +520,6 @@ async function rotateRefreshToken(db, oldToken) {
                         <h3>Scope agent permissions per task</h3>
                         <p>Most agent permission models fail because credentials are scoped to the agent, not the task. Here is how to issue short-lived, task-scoped tokens and what to measure.</p>
                         <span class="related-meta">20 min read · 19 September 2026</span>
-                    </a>
-                    
-                    <a class="related-card" href="/agent-auth-the-silent-deployment-killer/">
-                        <h3>Agent auth: the silent deployment killer</h3>
-                        <p>How to make agent authentication survive partitions, slow links, low battery and retry storms, with code, failure modes and metrics to instrument.</p>
-                        <span class="related-meta">15 min read · 30 July 2026</span>
                     </a>
                     
                 </div>

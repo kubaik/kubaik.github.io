@@ -897,7 +897,7 @@
   "least-privilege-for-agents-the-config-line-nobody-writes": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2469
+    "words": 2452
   },
   "llm-agents-why-monoliths-win": {
     "verdict": "IMPROVE",
@@ -911,14 +911,14 @@
     "reasons": [
       "Tags absent from body: LLMs, Vector Search, Reliability"
     ],
-    "words": 2008
+    "words": 2072
   },
   "llm-eval-drift-that-users-notice-first": {
     "verdict": "IMPROVE",
     "reasons": [
       "Tags absent from body: LLMs, AI Agents"
     ],
-    "words": 2687
+    "words": 2667
   },
   "llm-evals-langsmith-vs-promptfoo-in-prod": {
     "verdict": "KEEP",
@@ -937,7 +937,7 @@
     "reasons": [
       "Tags absent from body: LLMs, AI Agents, Observability"
     ],
-    "words": 1877
+    "words": 2498
   },
   "llmops-2026-evaluation-stack-that-replaced-rag-dashboards": {
     "verdict": "IMPROVE",
@@ -968,7 +968,7 @@
   "map-legacy-code-with-ai-before-it-breaks": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2220
+    "words": 2263
   },
   "mcp-hidden-cost-traps": {
     "verdict": "KEEP",
@@ -998,9 +998,11 @@
     "words": 2417
   },
   "mobile-money-agent-fees-why-your-bot-keeps-failing": {
-    "verdict": "KEEP",
-    "reasons": [],
-    "words": 2468
+    "verdict": "IMPROVE",
+    "reasons": [
+      "Tags absent from body: AI Agents, Payments"
+    ],
+    "words": 2534
   },
   "mobile-money-agents-when-m-pesa-api-fails": {
     "verdict": "KEEP",
@@ -1062,12 +1064,12 @@
     "reasons": [
       "Tags absent from body: Identity & Access"
     ],
-    "words": 3509
+    "words": 3427
   },
   "object-storage-lifecycle-policies-explained": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2590
+    "words": 2390
   },
   "observability-2026-ditch-the-three-pillars": {
     "verdict": "IMPROVE",
@@ -1118,7 +1120,7 @@
   "pagination-for-large-datasets-offset-vs-cursor": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2716
+    "words": 2706
   },
   "pci-dss-architecture-12-requirements-that-matter": {
     "verdict": "KEEP",
@@ -1200,7 +1202,7 @@
     "reasons": [
       "Tags absent from body: LLMs, Python"
     ],
-    "words": 2967
+    "words": 2680
   },
   "python-deps-uv-vs-poetry-vs-pip-tools": {
     "verdict": "IMPROVE",
@@ -1241,7 +1243,7 @@
   "rate-limiters-burst-vs-abuse-two-designs": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2895
+    "words": 2827
   },
   "rbac-vs-abac-pick-by-blast-radius": {
     "verdict": "IMPROVE",
@@ -1305,14 +1307,14 @@
   "run-apis-in-50-spots-what-breaks-first": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2088
+    "words": 2167
   },
   "rust-rewrites-where-they-pay-off-where-they-dont": {
     "verdict": "IMPROVE",
     "reasons": [
       "Tags absent from body: Distributed Systems, LLMs"
     ],
-    "words": 2212
+    "words": 2285
   },
   "rust-sdk-vs-fastapi-for-llm-ops-trust-in-2026": {
     "verdict": "KEEP",
@@ -1338,7 +1340,7 @@
     "reasons": [
       "Tags absent from body: Reliability, Containers"
     ],
-    "words": 3305
+    "words": 3299
   },
   "scope-agent-permissions-per-task": {
     "verdict": "KEEP",
@@ -1360,7 +1362,7 @@
     "reasons": [
       "Tags absent from body: LLMs"
     ],
-    "words": 2742
+    "words": 2700
   },
   "self-service-is-broken-without-ai-ops": {
     "verdict": "IMPROVE",

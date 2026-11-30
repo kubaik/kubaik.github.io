@@ -4,17 +4,17 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>SBOM + attestation that gets used - Kubai Kevin</title>
-        <meta name="description" content="How to generate, sign, attach and enforce SBOMs and build attestations so admission control and CI gates reject unverified artifacts.">
+        <meta name="description" content="How to generate, sign, attach and enforce SBOMs and attestations so admission control, CI gates and incident triage actually consume them.">
         <meta name="keywords" content="Sbom, Attestation, SbomAttestation, CosignSbomSigning, Slsa, SyftTrivyComparison, Golang">
         <meta name="author" content="Kubai Kevin">
         <meta name="base-path" content="">
         <meta property="article:author" content="Kubai Kevin">
         <meta property="article:published_time" content="2026-10-03T10:43:42.064063">
-        <meta property="article:modified_time" content="2026-10-04T10:55:36.615721+00:00">
+        <meta property="article:modified_time" content="2026-11-30T12:41:15.063728+00:00">
         <meta property="article:section" content="Technology">
         <meta property="og:type" content="article">
         <meta property="og:title" content="SBOM + attestation that gets used">
-        <meta property="og:description" content="How to generate, sign, attach and enforce SBOMs and build attestations so admission control and CI gates reject unverified artifacts.">
+        <meta property="og:description" content="How to generate, sign, attach and enforce SBOMs and attestations so admission control, CI gates and incident triage actually consume them.">
         <meta property="og:url" content="https://kubailabs.com/sbom-attestation-that-gets-used/">
         <meta property="og:site_name" content="Kubai Kevin">
         <meta property="og:locale" content="en_US">
@@ -24,17 +24,21 @@
         <meta property="og:image:height" content="630">
         <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:title" content="SBOM + attestation that gets used">
-        <meta name="twitter:description" content="How to generate, sign, attach and enforce SBOMs and build attestations so admission control and CI gates reject unverified artifacts.">
+        <meta name="twitter:description" content="How to generate, sign, attach and enforce SBOMs and attestations so admission control, CI gates and incident triage actually consume them.">
         <meta name="twitter:image" content="https://kubailabs.com/static/og/sbom-attestation-that-gets-used.png">
         <meta name="twitter:site" content="@KubaiKevin">
 
         <link rel="canonical" href="https://kubailabs.com/sbom-attestation-that-gets-used/">
-        <meta name="robots" content="noindex, follow">
+        <meta name="robots" content="index, follow">
+
+        <link rel="preconnect" href="https://pagead2.googlesyndication.com">
         <link rel="preconnect" href="https://googleads.g.doubleclick.net">
         <link rel="preconnect" href="https://www.google-analytics.com">
 
         <script>window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}window.gtag=window.gtag||gtag;(function(){var EU_EEA_UK=['AT','BE','BG','CY','CZ','DE','DK','EE','ES','FI','FR','GB','GR','HR','HU','IE','IS','IT','LI','LT','LU','LV','MT','NL','NO','PL','PT','RO','SE','SI','SK'];var mm=document.cookie.match(/(?:^|;) *cookie_consent_v1=([^;]*)/);var g=mm&&decodeURIComponent(mm[1])==='accepted';var s=g?'granted':'denied';gtag('consent','default',{region:EU_EEA_UK,ad_storage:s,ad_user_data:s,ad_personalization:s,analytics_storage:s,functionality_storage:s,personalization_storage:s,wait_for_update:g?0:500});})();</script>
         <script src="/static/consent.js" defer></script>
+
+            <meta name="google-adsense-account" content="ca-pub-4477679588953789">
     <meta name="google-site-verification" content="GAh_7S5n0fb7zkvYaKlkw_YS1PUDwCpOYs4E7-cZ4VI">
     <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DST4PJYK6V"></script>
@@ -44,8 +48,11 @@
     gtag('js', new Date());
     gtag('config', 'G-DST4PJYK6V', {anonymize_ip: true});
     </script>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4477679588953789" crossorigin="anonymous"></script>
 
-        
+            <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
         <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -54,10 +61,10 @@
       "@type": "Article",
       "@id": "https://kubailabs.com/sbom-attestation-that-gets-used/#article",
       "headline": "SBOM + attestation that gets used",
-      "description": "How to generate, sign, attach and enforce SBOMs and build attestations so admission control and CI gates reject unverified artifacts.",
+      "description": "How to generate, sign, attach and enforce SBOMs and attestations so admission control, CI gates and incident triage actually consume them.",
       "datePublished": "2026-10-03T10:43:42+00:00",
-      "dateModified": "2026-10-04T10:55:36+00:00",
-      "wordCount": 3399,
+      "dateModified": "2026-11-30T12:41:15+00:00",
+      "wordCount": 3362,
       "timeRequired": "PT17M",
       "articleSection": "Technology",
       "inLanguage": "en-US",
@@ -205,7 +212,7 @@
             <header class="post-header">
                 <h1 itemprop="headline">SBOM + attestation that gets used</h1>
                 
-                <p class="post-lead">How to generate, sign, attach and enforce SBOMs and build attestations so admission control and CI gates reject unverified artifacts.</p>
+                <p class="post-lead">How to generate, sign, attach and enforce SBOMs and attestations so admission control, CI gates and incident triage actually consume them.</p>
                 
                 
                 <div class="tags">
@@ -246,17 +253,17 @@
                     </p>
                     <p class="author-meta" style="margin:0.4rem 0 0;font-size:0.82rem;color:#888;">
                         17 min read
-                        &nbsp;·&nbsp; 3399 words
+                        &nbsp;·&nbsp; 3362 words
                         
-                        &nbsp;·&nbsp; Updated 2026-10-04
+                        &nbsp;·&nbsp; Updated 2026-11-30
                         
                         &nbsp;·&nbsp; <span title="Drafted by AI, topic-selected by the author — see the AI content policy">AI-assisted</span>
                     </p>
                 </div>
             </div>
             <div class="post-content" itemprop="articleBody">
-                <p>An SBOM that sits in object storage and an attestation nobody verifies are compliance theater. The artifact exists, the audit checkbox is ticked, and the next Log4Shell-style event still takes weeks to triage because the data is stale, unsigned, or in a format no tool can query. The hard part is not generating an SBOM — most build systems can emit one in a few lines — it is making the SBOM and its attestation a live input to deployment decisions, incident response, and policy enforcement.</p>
-<p>This article covers the tools and patterns that push SBOMs and attestations into the path of actual work: admission control, CI gates, vulnerability triage, and provenance verification. Each option is treated as a mini-review: what it does, one concrete strength, one concrete weakness, and who it fits. The framing throughout is that an SBOM is only useful when something consumes it automatically, and an attestation is only useful when something rejects the build without it.</p>
+                <p>An SBOM that sits in object storage and an attestation nobody verifies are compliance artifacts, not security controls. The file exists, the checkbox is ticked, and the next widely exploited dependency still takes weeks to triage because the data is stale, unsigned, or in a format no tool can query. Generation is the easy part: most build systems can emit an SBOM in a few lines. The hard part is making the SBOM and its attestation a live input to deployment decisions, incident response, and policy enforcement.</p>
+<p>This article covers the patterns that push SBOMs and attestations into the path of actual work: admission control, CI gates, vulnerability triage, and provenance verification. Each tool is treated as a short review — what it does, one concrete strength, one concrete weakness, and who it fits. The framing throughout is that an SBOM is only useful when something consumes it automatically, and an attestation is only useful when something rejects the build without it.</p>
 <h2 id="what-used-actually-means">What "used" actually means</h2>
 <p>A supply chain artifact is used when three conditions hold at once:</p>
 <ol>
@@ -268,7 +275,7 @@
 <h2 id="evaluation-criteria">Evaluation criteria</h2>
 <p>Six criteria separate tools that get used from tools that get filed.</p>
 <ol>
-<li><strong>Format coverage.</strong> Does it emit or consume SPDX and CycloneDX, the two formats with the widest tooling support? A tool that only speaks a proprietary schema forces every downstream consumer to write a converter.</li>
+<li><strong>Format coverage.</strong> Does it emit or consume SPDX and CycloneDX, the two formats with the widest tooling support? A tool that only speaks a proprietary schema forces every downstream consumer to write a converter. The SPDX specification is maintained by the SPDX project (<a href="https://spdx.github.io/spdx-spec/">SPDX specification</a>), and CycloneDX by the OWASP Foundation (<a href="https://cyclonedx.org/specification/overview/">CycloneDX specification</a>).</li>
 <li><strong>Signing and verification.</strong> Can the attestation be signed with a keyless or key-based identity and verified by a policy engine? An unsigned attestation is a text file with extra steps.</li>
 <li><strong>Integration surface.</strong> Does it hook into CI systems and admission controllers (Kubernetes, OPA/Gatekeeper, Kyverno)? If the only way to use it is a CLI a human runs, it will not run.</li>
 <li><strong>Queryability.</strong> Can you ask "which running images contain package X version Y?" without writing a custom parser? This is the difference between a short incident response and a long one.</li>
@@ -287,22 +294,22 @@
 <p><strong>Weakness.</strong> Because it does so much, the SBOM output is a feature rather than the core design. Teams with strict SPDX conformance requirements or complex multi-architecture image layouts sometimes hit edge cases that Syft handles more predictably. It is also a large binary, which matters in constrained CI runners.</p>
 <p><strong>Best for.</strong> Teams that want one tool for scanning and SBOM generation, especially if Trivy is already in use for image scanning.</p>
 <h3 id="3-cosign-sigstore">3. cosign (Sigstore)</h3>
-<p><strong>What it does.</strong> cosign signs and verifies container images, blobs, and attestations. It supports keyless signing via OIDC identity (Fulcio) and stores signatures in a transparency log (Rekor).</p>
+<p><strong>What it does.</strong> cosign signs and verifies container images, blobs, and attestations. It supports keyless signing via OIDC identity (Fulcio) and stores signatures in a transparency log (Rekor). The Sigstore documentation describes both the keyless flow and the transparency log (<a href="https://docs.sigstore.dev/">Sigstore docs</a>).</p>
 <p><strong>Strength.</strong> Keyless signing removes the hardest operational problem in attestation: key management. A CI job can sign an attestation with its workload identity, and a verifier can check that signature against the expected identity without anyone handling a long-lived private key.</p>
 <p><strong>Weakness.</strong> Keyless verification requires network access to the transparency log and the OIDC issuer's public keys. Air-gapped environments need a different approach (key-based signing with a managed key). Teams also frequently misconfigure the identity check — verifying that <em>a</em> signature exists rather than that the signature came from the <em>expected</em> CI workflow.</p>
 <p><strong>Best for.</strong> Teams on a CI platform with OIDC support that want signed attestations without running their own PKI.</p>
 <h3 id="4-in-toto-attestations">4. in-toto attestations</h3>
-<p><strong>What it does.</strong> in-toto defines a framework for supply chain attestations. The attestation format wraps a statement (what happened) with a predicate (details) and can be signed. The SLSA provenance format is an in-toto attestation with a specific predicate type.</p>
+<p><strong>What it does.</strong> in-toto defines a framework for supply chain attestations. The attestation format wraps a statement (what happened) with a predicate (details) and can be signed. The SLSA provenance format is an in-toto attestation with a specific predicate type. The envelope and predicate structure are defined in the in-toto attestation specification (<a href="https://github.com/in-toto/attestation/blob/main/spec/README.md">in-toto attestation spec</a>).</p>
 <p><strong>Strength.</strong> It is the format the rest of the ecosystem is converging on. SLSA provenance, Sigstore attestations, and hosted-CI build provenance all use in-toto-style envelopes. Adopting it means attestations are consumable by policy engines and verification tools not yet adopted.</p>
 <p><strong>Weakness.</strong> The specification is flexible to the point of being underspecified for beginners. Two teams can both claim "we emit in-toto attestations" and produce payloads that no shared tool can verify, because predicate types and subject naming differ. A verification policy is required, not just a format.</p>
 <p><strong>Best for.</strong> Teams building a supply chain that needs to interoperate with SLSA, Sigstore, and policy engines. It is infrastructure, not a product.</p>
 <h3 id="5-slsa-provenance-levels-13">5. SLSA provenance (levels 1–3)</h3>
-<p><strong>What it does.</strong> SLSA defines a ladder of build integrity. Level 1 means provenance exists. Level 2 means it is signed by the build platform. Level 3 means the build runs in a hardened, isolated environment with non-forgeable provenance.</p>
+<p><strong>What it does.</strong> SLSA defines a ladder of build integrity. Level 1 means provenance exists. Level 2 means it is signed by the build platform. Level 3 means the build runs in a hardened, isolated environment with non-forgeable provenance. The level definitions are maintained by the Open Source Security Foundation (<a href="https://slsa.dev/spec/v1.0/levels">SLSA specification</a>).</p>
 <p><strong>Strength.</strong> It gives a shared vocabulary for "how much do we trust this build" that auditors and downstream consumers understand. Reaching level 2 with a hosted CI platform is largely a configuration exercise, not a research project.</p>
 <p><strong>Weakness.</strong> Provenance tells you <em>how</em> an artifact was built, not <em>what is in it</em>. SLSA and SBOM are complementary, not substitutes. Teams that adopt one and skip the other often discover the gap during an incident.</p>
 <p><strong>Best for.</strong> Teams that need to prove build integrity to a customer, regulator, or downstream team, and want a standard rather than a bespoke claim.</p>
 <h3 id="6-opa-gatekeeper-and-kyverno">6. OPA / Gatekeeper and Kyverno</h3>
-<p><strong>What they do.</strong> These are Kubernetes admission controllers. They evaluate policies against resources at admission time and can reject workloads that fail. Both can verify image signatures and check attestations.</p>
+<p><strong>What they do.</strong> These are Kubernetes admission controllers. They evaluate policies against resources at admission time and can reject workloads that fail. Both can verify image signatures and check attestations. The admission control mechanism they extend is documented in the Kubernetes API server reference (<a href="https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/">Kubernetes admission controllers</a>).</p>
 <p><strong>Strength.</strong> This is where an attestation stops being a file and becomes a gate. A policy that rejects any pod whose image lacks a valid provenance attestation from the expected builder converts a supply chain practice into an enforced control.</p>
 <p><strong>Weakness.</strong> Admission control is a blunt instrument. A misconfigured policy can block all deployments, including the one needed to fix the policy. Teams need a dry-run or audit mode first, and a documented break-glass path. Kyverno's policy language is YAML-native and easier for Kubernetes-native teams; Gatekeeper's Rego is more expressive but has a steeper learning curve.</p>
 <p><strong>Best for.</strong> Teams that already run Kubernetes and want SBOM and attestation data to influence what actually gets deployed.</p>
@@ -312,7 +319,7 @@
 <p><strong>Weakness.</strong> It is another service to run and back up. The API is capable but the UI is dated, and teams used to commercial dashboards find the reporting thin. It also needs a vulnerability data source configured and kept current.</p>
 <p><strong>Best for.</strong> Organizations with many projects that want a central inventory of components and continuous monitoring rather than per-build scanning.</p>
 <h3 id="8-github-artifact-attestations">8. GitHub Artifact Attestations</h3>
-<p><strong>What it does.</strong> GitHub Actions can generate signed attestations for build artifacts using the workflow's OIDC identity, stored in GitHub's attestation API and verifiable with the <code>gh</code> CLI.</p>
+<p><strong>What it does.</strong> GitHub Actions can generate signed attestations for build artifacts using the workflow's OIDC identity, stored in GitHub's attestation API and verifiable with the <code>gh</code> CLI. The generation and verification flow is documented in GitHub's documentation (<a href="https://docs.github.com/en/actions/security-for-github-actions/using-artifact-attestations">GitHub artifact attestations</a>).</p>
 <p><strong>Strength.</strong> If builds run on GitHub Actions, this is the lowest-friction path to signed provenance. There is no key to manage and no signing infrastructure to run. Verification can be done in a later workflow step or by a downstream consumer.</p>
 <p><strong>Weakness.</strong> It ties attestations to GitHub. If builds move, or verification must happen outside GitHub's tooling, you depend on the <code>gh</code> CLI or the underlying Sigstore primitives. It also does not generate an SBOM — Syft, Trivy, or similar is still needed.</p>
 <p><strong>Best for.</strong> Teams fully on GitHub Actions that want signed provenance without operating Sigstore themselves.</p>
@@ -441,16 +448,6 @@ spec:
 <h2 id="final-recommendation">Final recommendation</h2>
 <p>Start with one image, one pipeline, and one enforcement point. Generate an SBOM with Syft, attach it to the image with cosign, and add a verification step that fails the build if the attestation is missing or the identity does not match. Do not try to cover every repository on day one.</p>
 <p>The next 30 minutes: pick your most-deployed image, run <code>syft packages &lt;image&gt; -o spdx-json</code> against it, and read the output. If the component list is obviously incomplete — missing OS packages you know are installed, or missing language dependencies — you have found your first real problem, and it is a problem worth fixing before you build any policy on top of the data.</p>
-<h2 id="related-reading">Related reading</h2>
-<ul>
-<li>AI Supply Chain Security: Trust Boundaries for Model Artifacts</li>
-<li><a href="https://kubailabs.com/african-fintech-agents-the-compliance-cliff-most-miss/">African fintech agents: the compliance cliff most miss</a></li>
-<li><a href="https://kubailabs.com/ai-ops-vs-human-ops-the-incidents-that-broke-them/">AI-First vs Human-First Incident Response</a></li>
-</ul>
-<h2 id="official-documentation">Official documentation</h2>
-<ul>
-<li><a href="https://kubernetes.io/docs/home/">Kubernetes documentation</a></li>
-</ul>
                 
                 
             </div>
@@ -464,8 +461,8 @@ spec:
                     <strong>How this article was made:</strong> Drafted with AI assistance
                     under <a href="/about/#editorial">Kubai Kevin's editorial rules</a>
                     and published by an automated pipeline without line-by-line human editing.
-                    It cites 1 primary-source
-                    domain; before publishing it passed
+                    It cites 7 primary-source
+                    domains; before publishing it passed
                     automated checks for topical scope, near-duplicate content, unsupported
                     claims and broken links. Verify figures against the linked sources before
                     relying on them.
@@ -491,10 +488,10 @@ spec:
                         <span class="related-meta">14 min read · 4 July 2026</span>
                     </a>
                     
-                    <a class="related-card" href="/platform-teams-in-2026-docs-vs-production-reality/">
-                        <h3>Platform teams in 2026: Docs vs. production reality</h3>
-                        <p>Platform docs describe happy paths; production exposes the gaps. Covers cluster defaults, IDP design by company size, Helm guardrails, and policy enforcement.</p>
-                        <span class="related-meta">18 min read · 27 June 2026</span>
+                    <a class="related-card" href="/ai-scanners-overlook-real-vulns/">
+                        <h3>AI scanners overlook real vulns</h3>
+                        <p>AI scanners catch patterns and known CVEs but miss logic flaws and races. Combine them with deterministic rules, fuzzing, and runtime checks.</p>
+                        <span class="related-meta">13 min read · 2 July 2026</span>
                     </a>
                     
                 </div>

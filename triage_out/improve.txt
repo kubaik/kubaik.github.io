@@ -102,6 +102,7 @@ docs/llmops-2026-evaluation-stack-that-replaced-rag-dashboards/	Tags absent from
 docs/local-llm-agents-vllm-vs-ollama-for-fintech/	Tags absent from body: AI Agents, LLMs
 docs/m-pesa-daraja-20-your-2026-migration-checklist/	Tags absent from body: Mobile Money, API Design, Identity & Access
 docs/mobile-first-ai-fails-you-didnt-plan/	Tags absent from body: Serverless, Vector Search
+docs/mobile-money-agent-fees-why-your-bot-keeps-failing/	Tags absent from body: AI Agents, Payments
 docs/model-evals-the-gaps-that-let-drift-slip-through/	Tags absent from body: LLMs, MLOps, AI Agents
 docs/model-router-keep-it-simple-keep-it-local/	Tags absent from body: LLMs
 docs/most-llm-cost-dashboards-lie/	Tags absent from body: LLMs, AI Agents

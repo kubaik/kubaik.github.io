@@ -4,17 +4,17 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Map legacy code with AI before it breaks - Kubai Kevin</title>
-        <meta name="description" content="A practical workflow for using AI, static analysis, and OpenTelemetry to map legacy systems, find silent failures, and validate fixes.">
+        <meta name="description" content="A workflow for mapping legacy systems using call graphs, OpenTelemetry traces, and LLM hypotheses, with coverage checks and failure modes.">
         <meta name="keywords" content="Ai">
         <meta name="author" content="Kubai Kevin">
         <meta name="base-path" content="">
         <meta property="article:author" content="Kubai Kevin">
         <meta property="article:published_time" content="2026-06-23T21:25:55.506108">
-        <meta property="article:modified_time" content="2026-10-04T05:00:25.246415+00:00">
+        <meta property="article:modified_time" content="2026-11-30T12:36:46.818395+00:00">
         <meta property="article:section" content="Technology">
         <meta property="og:type" content="article">
         <meta property="og:title" content="Map legacy code with AI before it breaks">
-        <meta property="og:description" content="A practical workflow for using AI, static analysis, and OpenTelemetry to map legacy systems, find silent failures, and validate fixes.">
+        <meta property="og:description" content="A workflow for mapping legacy systems using call graphs, OpenTelemetry traces, and LLM hypotheses, with coverage checks and failure modes.">
         <meta property="og:url" content="https://kubailabs.com/map-legacy-code-with-ai-before-it-breaks/">
         <meta property="og:site_name" content="Kubai Kevin">
         <meta property="og:locale" content="en_US">
@@ -24,17 +24,21 @@
         <meta property="og:image:height" content="630">
         <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:title" content="Map legacy code with AI before it breaks">
-        <meta name="twitter:description" content="A practical workflow for using AI, static analysis, and OpenTelemetry to map legacy systems, find silent failures, and validate fixes.">
+        <meta name="twitter:description" content="A workflow for mapping legacy systems using call graphs, OpenTelemetry traces, and LLM hypotheses, with coverage checks and failure modes.">
         <meta name="twitter:image" content="https://kubailabs.com/static/og/map-legacy-code-with-ai-before-it-breaks.png">
         <meta name="twitter:site" content="@KubaiKevin">
 
         <link rel="canonical" href="https://kubailabs.com/map-legacy-code-with-ai-before-it-breaks/">
-        <meta name="robots" content="noindex, follow">
+        <meta name="robots" content="index, follow">
+
+        <link rel="preconnect" href="https://pagead2.googlesyndication.com">
         <link rel="preconnect" href="https://googleads.g.doubleclick.net">
         <link rel="preconnect" href="https://www.google-analytics.com">
 
         <script>window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}window.gtag=window.gtag||gtag;(function(){var EU_EEA_UK=['AT','BE','BG','CY','CZ','DE','DK','EE','ES','FI','FR','GB','GR','HR','HU','IE','IS','IT','LI','LT','LU','LV','MT','NL','NO','PL','PT','RO','SE','SI','SK'];var mm=document.cookie.match(/(?:^|;) *cookie_consent_v1=([^;]*)/);var g=mm&&decodeURIComponent(mm[1])==='accepted';var s=g?'granted':'denied';gtag('consent','default',{region:EU_EEA_UK,ad_storage:s,ad_user_data:s,ad_personalization:s,analytics_storage:s,functionality_storage:s,personalization_storage:s,wait_for_update:g?0:500});})();</script>
         <script src="/static/consent.js" defer></script>
+
+            <meta name="google-adsense-account" content="ca-pub-4477679588953789">
     <meta name="google-site-verification" content="GAh_7S5n0fb7zkvYaKlkw_YS1PUDwCpOYs4E7-cZ4VI">
     <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DST4PJYK6V"></script>
@@ -44,8 +48,11 @@
     gtag('js', new Date());
     gtag('config', 'G-DST4PJYK6V', {anonymize_ip: true});
     </script>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4477679588953789" crossorigin="anonymous"></script>
 
-        
+            <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
         <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -54,10 +61,10 @@
       "@type": "Article",
       "@id": "https://kubailabs.com/map-legacy-code-with-ai-before-it-breaks/#article",
       "headline": "Map legacy code with AI before it breaks",
-      "description": "A practical workflow for using AI, static analysis, and OpenTelemetry to map legacy systems, find silent failures, and validate fixes.",
+      "description": "A workflow for mapping legacy systems using call graphs, OpenTelemetry traces, and LLM hypotheses, with coverage checks and failure modes.",
       "datePublished": "2026-06-23T21:25:55+00:00",
-      "dateModified": "2026-10-04T05:00:25+00:00",
-      "wordCount": 2544,
+      "dateModified": "2026-11-30T12:36:46+00:00",
+      "wordCount": 2588,
       "timeRequired": "PT13M",
       "articleSection": "Technology",
       "inLanguage": "en-US",
@@ -205,7 +212,7 @@
             <header class="post-header">
                 <h1 itemprop="headline">Map legacy code with AI before it breaks</h1>
                 
-                <p class="post-lead">A practical workflow for using AI, static analysis, and OpenTelemetry to map legacy systems, find silent failures, and validate fixes.</p>
+                <p class="post-lead">A workflow for mapping legacy systems using call graphs, OpenTelemetry traces, and LLM hypotheses, with coverage checks and failure modes.</p>
                 
                 
                 <div class="tags">
@@ -236,9 +243,9 @@
                     </p>
                     <p class="author-meta" style="margin:0.4rem 0 0;font-size:0.82rem;color:#888;">
                         13 min read
-                        &nbsp;·&nbsp; 2544 words
+                        &nbsp;·&nbsp; 2588 words
                         
-                        &nbsp;·&nbsp; Updated 2026-10-04
+                        &nbsp;·&nbsp; Updated 2026-11-30
                         
                         &nbsp;·&nbsp; <span title="Drafted by AI, topic-selected by the author — see the AI content policy">AI-assisted</span>
                     </p>
@@ -248,24 +255,53 @@
                 <h2 id="why-legacy-systems-resist-understanding">Why legacy systems resist understanding</h2>
 <p>Legacy systems are not hard to read because the code is clever. They are hard to read because they were never designed as a whole. They grew. A caching layer was added one quarter and the configuration was never updated. An endpoint was added and the monitoring was never extended to cover it. A feature flag was turned on for a migration and never turned off. The documentation describes the system someone intended to build, not the system that is running.</p>
 <p>That gap has a predictable shape. The documented behavior promises low latency and high availability; production delivers occasional multi-second stalls and a steady background error rate. Nobody is lying. The documentation was true once, or was written from an architecture diagram rather than from the running configuration.</p>
-<p>AI is useful here, but not in the way marketing material suggests. It does not repair the system. It helps you build an accurate map of the system as it actually behaves, so that human judgment can be applied to the right places. The value is in reducing the cost of understanding, which is the real reason nobody wants to touch these codebases.</p>
+<p>AI is useful here, but not in the way marketing material suggests. It does not repair the system. It helps build an accurate map of the system as it actually behaves, so that human judgment can be applied to the right places. The value is in reducing the cost of understanding, which is the real reason nobody wants to touch these codebases.</p>
 <p>This article describes a workflow that combines static analysis, runtime instrumentation, and a language model as an analysis aid. It also covers where the approach breaks down, because the failure modes are more instructive than the success stories.</p>
 <h2 id="three-layers-of-analysis-and-what-each-one-can-and-cannot-see">Three layers of analysis, and what each one can and cannot see</h2>
 <p>Any serious attempt to map a legacy system needs three kinds of evidence, and each has blind spots.</p>
-<p><strong>Static analysis</strong> parses source files and builds a graph of what calls what. It is cheap, reproducible, and requires no running system. Its blind spot is that it sees possibility, not reality. Dead code, unreachable branches, and configuration values that differ between environments all look identical to a parser. A call graph will happily show you a path that no request has taken in two years.</p>
-<p><strong>Dynamic inference</strong> observes the running system: traces, metrics, and logs. It shows which code paths are actually exercised, which endpoints are slow, and which errors occur. Its blind spot is coverage. If a library is not instrumented, its calls are invisible. If a log line is truncated, the detail you need is gone. Absence of evidence in traces is not evidence of absence in the code.</p>
+<p><strong>Static analysis</strong> parses source files and builds a graph of what calls what. It is cheap, reproducible, and requires no running system. Its blind spot is that it sees possibility, not reality. Dead code, unreachable branches, and configuration values that differ between environments all look identical to a parser. A call graph will happily show a path that no request has taken in two years.</p>
+<p><strong>Dynamic inference</strong> observes the running system: traces, metrics, and logs. It shows which code paths are actually exercised, which endpoints are slow, and which errors occur. Its blind spot is coverage. If a library is not instrumented, its calls are invisible. If a log line is truncated, the detail needed is gone. Absence of evidence in traces is not evidence of absence in the code.</p>
 <p><strong>Contextual synthesis</strong> is where a language model earns its place. Given the call graph and the runtime evidence, it can correlate the two and produce a readable account of a failure: this endpoint is slow, here is the chain of calls responsible, here are the configuration keys involved, here is a candidate fix. Its blind spot is that it will produce a confident answer whether or not the evidence supports one. It interpolates. That is the central risk of the whole workflow.</p>
 <p>The practical consequence is that the model's output is a hypothesis, not a finding. Everything it produces must be checked against the code or against a measurement.</p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Evidence produced</th>
+<th>Blind spot</th>
+<th>Cheap check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Static analysis</td>
+<td>Call graph, symbol references</td>
+<td>Dynamic dispatch, environment-specific config</td>
+<td>Trace a known call path by hand</td>
+</tr>
+<tr>
+<td>Runtime instrumentation</td>
+<td>Traces, metrics, logs</td>
+<td>Uninstrumented libraries, truncated fields</td>
+<td>Confirm expected spans exist for a known endpoint</td>
+</tr>
+<tr>
+<td>LLM synthesis</td>
+<td>Ranked hypotheses with tests</td>
+<td>Confident interpolation from thin data</td>
+<td>Require a falsification condition per claim</td>
+</tr>
+</tbody>
+</table>
 <h2 id="extracting-a-semantic-map-of-the-codebase">Extracting a semantic map of the codebase</h2>
-<p>You do not need to parse every file before starting. A useful map can be built from a small entry point and expanded outward. The goal is a machine-readable structure that links functions to their callers and callees, endpoints to their handlers, and configuration keys to the code that reads them.</p>
-<p>Parsing source with a real grammar is more reliable than regular expressions, especially for a language with dynamic features. Tree-sitter grammars exist for most widely used languages and expose a query interface for extracting nodes of interest.</p>
+<p>There is no need to parse every file before starting. A useful map can be built from a small entry point and expanded outward. The goal is a machine-readable structure that links functions to their callers and callees, endpoints to their handlers, and configuration keys to the code that reads them.</p>
+<p>Parsing source with a real grammar is more reliable than regular expressions, especially for a language with dynamic features. <a href="https://tree-sitter.github.io/tree-sitter/">Tree-sitter</a> grammars exist for most widely used languages and expose a query interface for extracting nodes of interest.</p>
 <pre><code class="language-python">import tree_sitter_php as tsp
 from tree_sitter import Language, Parser
 
 # Load the PHP grammar
 PHP_LANGUAGE = Language(tsp.language())
-parser = Parser()
-parser.set_language(PHP_LANGUAGE)
+parser = Parser(PHP_LANGUAGE)
 
 with open(&quot;legacy/Router.php&quot;, &quot;r&quot;) as f:
     code = f.read()
@@ -288,10 +324,10 @@ for match in matches:
         for node in nodes:
             print(capture_name, node.text.decode(&quot;utf-8&quot;))
 </code></pre>
-<p>The output is a list of edges such as <code>Router::route -&gt; UserController::getUser</code>. Accumulated across the files you care about, this becomes the call graph.</p>
-<p>Two cautions. First, dynamic dispatch defeats static call graphs: a call through a variable, a service container, or a magic method will not appear as a direct edge. Second, the graph is a starting point for questions, not an answer. Its value is that it lets you ask "what reaches this database table" without reading the whole repository.</p>
+<p>The output is a list of edges such as <code>Router::route -&gt; UserController::getUser</code>. Accumulated across the files that matter, this becomes the call graph.</p>
+<p>Two cautions. First, dynamic dispatch defeats static call graphs: a call through a variable, a service container, or a magic method will not appear as a direct edge. Second, the graph is a starting point for questions, not an answer. Its value is that it lets an engineer ask "what reaches this database table" without reading the whole repository.</p>
 <h2 id="instrumenting-a-system-that-was-never-built-for-observability">Instrumenting a system that was never built for observability</h2>
-<p>Runtime evidence is what separates a guess from a diagnosis. OpenTelemetry is the pragmatic choice because it is vendor-neutral and has auto-instrumentation agents for several runtimes, including Java and PHP.</p>
+<p>Runtime evidence is what separates a guess from a diagnosis. <a href="https://opentelemetry.io/docs/">OpenTelemetry</a> is the pragmatic choice because it is vendor-neutral and has auto-instrumentation agents for several runtimes, including <a href="https://opentelemetry.io/docs/languages/java/">Java</a> and <a href="https://opentelemetry.io/docs/languages/php/">PHP</a>.</p>
 <p>For a Java application, the agent attaches at startup:</p>
 <pre><code class="language-bash">java -javaagent:opentelemetry-javaagent.jar \
   -Dotel.service.name=legacy-java-app \
@@ -299,7 +335,7 @@ for match in matches:
   -Dotel.exporter.otlp.endpoint=http://otel-collector:4317 \
   -jar app.jar
 </code></pre>
-<p>Pin the agent version in your build rather than relying on whatever is current, and record the version alongside your traces so that a later change in instrumentation is distinguishable from a change in the system.</p>
+<p>Pin the agent version in the build rather than relying on whatever is current, and record the version alongside the traces so that a later change in instrumentation is distinguishable from a change in the system.</p>
 <p>For a PHP application, configuration typically goes in <code>php.ini</code>:</p>
 <pre><code class="language-ini">; php.ini
 opentelemetry.enable=1
@@ -308,7 +344,7 @@ opentelemetry.traces_exporter=otlp
 opentelemetry.metrics_exporter=otlp
 opentelemetry.exporter_otlp_endpoint=http://otel-collector:4317
 </code></pre>
-<p>Auto-instrumentation covers common HTTP servers, database drivers, and cache clients. It does not cover everything. Custom HTTP clients, homegrown connection pools, and older database drivers are frequently missed, and a missed library is a blind spot that will distort every conclusion drawn from the traces. When you find one, wrap it manually:</p>
+<p>Auto-instrumentation covers common HTTP servers, database drivers, and cache clients. It does not cover everything. Custom HTTP clients, homegrown connection pools, and older database drivers are frequently missed, and a missed library is a blind spot that will distort every conclusion drawn from the traces. When one is found, wrap it manually:</p>
 <pre><code class="language-java">Span span = tracer.spanBuilder(&quot;SOAP Request&quot;).startSpan();
 try (Scope scope = span.makeCurrent()) {
     span.setAttribute(&quot;soap.endpoint&quot;, endpoint);
@@ -320,7 +356,7 @@ try (Scope scope = span.makeCurrent()) {
     span.end();
 }
 </code></pre>
-<p>Before trusting any analysis, verify coverage. A simple check is to pick three endpoints you know are used and confirm that each produces a trace with a database span and an outbound-call span where you expect one. If a span is missing, fix instrumentation before drawing conclusions.</p>
+<p>Before trusting any analysis, verify coverage. A simple check is to pick three endpoints known to be used and confirm that each produces a trace with a database span and an outbound-call span where expected. If a span is missing, fix instrumentation before drawing conclusions.</p>
 <h2 id="feeding-the-evidence-to-a-model">Feeding the evidence to a model</h2>
 <p>The prompt matters less than the structure of the input. Give the model the call graph, a summary of latency and error rates per endpoint, and the configuration keys that appear in the affected code paths. Ask for specific, checkable claims.</p>
 <p>A workable instruction set:</p>
@@ -338,7 +374,7 @@ For each of the five slowest endpoints:
 Do not speculate beyond the provided evidence. If the evidence is
 insufficient to identify a cause, say so explicitly.
 </code></pre>
-<p>The last two instructions are the important ones. Asking for a falsification condition forces the model to commit to something you can check, and explicitly permitting "insufficient evidence" removes the pressure to produce a confident answer from thin data.</p>
+<p>The last two instructions are the important ones. Asking for a falsification condition forces the model to commit to something checkable, and explicitly permitting "insufficient evidence" removes the pressure to produce a confident answer from thin data.</p>
 <p>A useful output looks like a hypothesis with a test attached:</p>
 <pre><code class="language-json">{
   &quot;endpoint&quot;: &quot;/api/v1/users/{id}&quot;,
@@ -349,9 +385,9 @@ insufficient to identify a cause, say so explicitly.
   &quot;falsified_if&quot;: &quot;Latency is unchanged when cache hit rate is 100%.&quot;
 }
 </code></pre>
-<p>That structure is what makes the output usable. It is also what makes it auditable: when the hypothesis turns out to be wrong, you can see which piece of evidence misled the analysis.</p>
+<p>That structure is what makes the output usable. It is also what makes it auditable: when the hypothesis turns out to be wrong, the record shows which piece of evidence misled the analysis.</p>
 <h2 id="a-worked-example-the-endpoint-that-was-not-talking-to-a-database">A worked example: the endpoint that was not talking to a database</h2>
-<p>Consider a common pattern. An endpoint shows a p95 of roughly 400ms. The team's assumption is that the database queries are inefficient, because that has been the cause before.</p>
+<p>Consider a common pattern, presented here as an illustrative example rather than a measured case. An endpoint shows a p95 of roughly 400ms. The assumption is that the database queries are inefficient, because that has been the cause before.</p>
 <p>The call graph shows the endpoint reaching a service class, which calls a client library. The traces show that the client library produces no database span; instead there is an outbound HTTP span with a duration close to the total request time. The configuration file referenced by that client contains a URL pointing at a service that was replaced some time ago.</p>
 <p>The reasoning chain is short but each step is checkable:</p>
 <ol>
@@ -362,19 +398,20 @@ insufficient to identify a cause, say so explicitly.
 <p>The fix — repointing the configuration at the current service — is small. The reason it survived for years is that the static call graph looked healthy and the documentation described the current architecture. Only the runtime evidence showed the mismatch.</p>
 <p>Note what the model contributed and what it did not. It did not discover that the service was decommissioned. It correlated a latency outlier with a specific span and a specific configuration key, which is exactly the kind of correlation that is tedious to do by hand across many endpoints. The environmental fact came from a person.</p>
 <h2 id="how-to-measure-whether-any-of-this-helped">How to measure whether any of this helped</h2>
-<p>Claims about latency and error-rate improvements are only meaningful if you can reproduce the measurement. Before changing anything, record:</p>
+<p>Claims about latency and error-rate improvements are only meaningful if the measurement is reproducible. Before changing anything, record:</p>
 <ul>
-<li>The exact traffic profile or a replay of it, if you have one.</li>
+<li>The exact traffic profile or a replay of it, if one exists.</li>
 <li>p50, p95, and p99 latency for the endpoint, over a window long enough to include normal variation.</li>
 <li>Error rate by status class, and the count of timeouts separately, since timeouts often surface as client-side errors rather than server 5xx.</li>
 <li>The instrumentation version and collector configuration.</li>
 </ul>
-<p>After the change, re-measure under the same conditions. If you cannot reproduce the traffic profile, say so when reporting the result; a before-and-after comparison across different load is not evidence.</p>
+<p>After the change, re-measure under the same conditions. If the traffic profile cannot be reproduced, say so when reporting the result; a before-and-after comparison across different load is not evidence.</p>
 <p>A useful discipline is to state the expected effect before making the change, in the form "p95 should fall below X because the redundant call is removed." If the measured effect does not match, the hypothesis was wrong even if the number improved, and something else changed.</p>
+<p>For a worked arithmetic check: if a request makes two sequential cache round trips and each is measured at 15ms in the trace, the expected saving from removing one round trip is 15ms, not the full 30ms, because one lookup remains. If the observed p95 falls by 15ms, the hypothesis is consistent with the data. If it falls by 200ms, the removed call was not the dominant cost and the explanation is incomplete.</p>
 <h2 id="failure-modes-and-how-to-detect-them-early">Failure modes and how to detect them early</h2>
 <p><strong>Incomplete instrumentation.</strong> The most damaging failure, because it is silent. A missing span makes an entire code path invisible, and the model will reason confidently about the paths it can see. Detect it by checking span coverage for known-used endpoints before starting analysis.</p>
-<p><strong>Truncated or unstructured logs.</strong> If a log line is cut off at a fixed length, the detail you need — the query, the error cause, the identifier — is gone. A model given truncated logs will fill the gap, and the filled gap will look plausible. Use structured logging with explicit field limits rather than silent truncation, and treat any field that is frequently at its limit as suspect.</p>
-<p><strong>Confident but wrong recommendations.</strong> A model asked to optimize will optimize, whether or not optimization is warranted. Suggestions to swap one component for another are frequently based on general reputation rather than on the specifics of your workload. Treat any recommendation that involves replacing a component as requiring a benchmark on your own traffic before it is considered.</p>
+<p><strong>Truncated or unstructured logs.</strong> If a log line is cut off at a fixed length, the detail needed — the query, the error cause, the identifier — is gone. A model given truncated logs will fill the gap, and the filled gap will look plausible. Use structured logging with explicit field limits rather than silent truncation, and treat any field that is frequently at its limit as suspect.</p>
+<p><strong>Confident but wrong recommendations.</strong> A model asked to optimize will optimize, whether or not optimization is warranted. Suggestions to swap one component for another are frequently based on general reputation rather than on the specifics of the workload. Treat any recommendation that involves replacing a component as requiring a benchmark on the actual traffic before it is considered.</p>
 <p><strong>Optimizing what does not matter.</strong> A low-contention code path changed from one map implementation to another is a real change with no measurable effect. This is not harmful in itself, but it consumes review attention and adds risk. Require a stated measurement before accepting a change whose justification is performance.</p>
 <p><strong>Analysis without authority.</strong> The most common outcome of a technically successful investigation is a report nobody acts on. If the team that owns the system has no capacity or no mandate to change it, the analysis is wasted. Establish who will act on the findings before producing them.</p>
 <h2 id="when-this-approach-is-the-wrong-choice">When this approach is the wrong choice</h2>
@@ -386,7 +423,7 @@ insufficient to identify a cause, say so explicitly.
 <h2 id="a-short-checklist-before-you-start">A short checklist before you start</h2>
 <ul>
 <li>Pick one endpoint with a known problem. Do not start with the whole system.</li>
-<li>Confirm that the endpoint produces a trace, and that the trace includes the spans you expect.</li>
+<li>Confirm that the endpoint produces a trace, and that the trace includes the spans expected.</li>
 <li>Extract the call graph for the files that endpoint touches.</li>
 <li>Write down the current latency percentiles and error rate, with the measurement conditions.</li>
 <li>Ask the model for hypotheses with a confirming measurement and a falsification condition.</li>
@@ -394,11 +431,7 @@ insufficient to identify a cause, say so explicitly.
 <li>After the change, re-measure under the same conditions and compare against the stated expectation.</li>
 </ul>
 <h2 id="what-to-do-in-the-next-30-minutes">What to do in the next 30 minutes</h2>
-<p>Choose one endpoint that users complain about, open its trace in your observability tool, and check whether the spans you expect are actually present. If a database call or an outbound request is missing from the trace, you have found your first problem, and it is an instrumentation problem rather than a performance one. Fix that before running any analysis, because every conclusion drawn from incomplete traces will be wrong in a way that looks convincing.</p>
-<h2 id="official-documentation">Official documentation</h2>
-<ul>
-<li><a href="https://opentelemetry.io/docs/">OpenTelemetry documentation</a></li>
-</ul>
+<p>Choose one endpoint that users complain about, open its trace in the observability tool, and check whether the spans expected are actually present. If a database call or an outbound request is missing from the trace, the first problem found is an instrumentation problem rather than a performance one. Fix that before running any analysis, because every conclusion drawn from incomplete traces will be wrong in a way that looks convincing.</p>
                 
                 
             </div>
@@ -412,8 +445,8 @@ insufficient to identify a cause, say so explicitly.
                     <strong>How this article was made:</strong> Drafted with AI assistance
                     under <a href="/about/#editorial">Kubai Kevin's editorial rules</a>
                     and published by an automated pipeline without line-by-line human editing.
-                    It cites 1 primary-source
-                    domain; before publishing it passed
+                    It cites 2 primary-source
+                    domains; before publishing it passed
                     automated checks for topical scope, near-duplicate content, unsupported
                     claims and broken links. Verify figures against the linked sources before
                     relying on them.
@@ -427,16 +460,16 @@ insufficient to identify a cause, say so explicitly.
                 <h2>Related Articles</h2>
                 <div class="related-grid">
                     
-                    <a class="related-card" href="/debug-ai-agent-failures-differently/">
-                        <h3>Debug AI agent failures differently</h3>
-                        <p>Structured logs catch infrastructure faults; behavior traces catch hallucinations and prompt drift. How to instrument both, measure detection time, and pick a stack.</p>
-                        <span class="related-meta">13 min read · 27 June 2026</span>
-                    </a>
-                    
                     <a class="related-card" href="/debug-ai-agents-failures-arent-just-bugs/">
                         <h3>Debug AI agents: failures aren&#39;t just bugs</h3>
                         <p>Compare structured failure narratives and LLM-assisted root cause graphs for agent postmortems, with a decision checklist and measurement plan.</p>
                         <span class="related-meta">11 min read · 1 July 2026</span>
+                    </a>
+                    
+                    <a class="related-card" href="/debug-ai-agent-failures-differently/">
+                        <h3>Debug AI agent failures differently</h3>
+                        <p>Structured logs catch infrastructure faults; behavior traces catch hallucinations and prompt drift. How to instrument both, measure detection time, and pick a stack.</p>
+                        <span class="related-meta">13 min read · 27 June 2026</span>
                     </a>
                     
                     <a class="related-card" href="/prompts-are-code-how-to-measure-their-value/">

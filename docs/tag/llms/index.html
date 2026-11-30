@@ -159,7 +159,7 @@
       </a>
       <a class="post-card" href="/rust-rewrites-where-they-pay-off-where-they-dont/">
         <h3>Rust rewrites: where they pay off, where they don&#x27;t</h3>
-        <p class="post-excerpt">A practical framework for deciding whether a Rust backend rewrite is worth it, with code, failure modes, and measurement steps.</p>
+        <p class="post-excerpt">When a Rust rewrite of a backend service is justified by CPU-bound work, and when I/O-bound workloads make it a costly detour.</p>
         <p class="post-reading-time">12 min read · 21 September 2026</p>
       </a>
       <a class="post-card" href="/golden-paths-become-load-bearing-walls/">
@@ -214,7 +214,7 @@
       </a>
       <a class="post-card" href="/self-service-ai-tooling-where-it-breaks-first/">
         <h3>Self-service AI tooling: where it breaks first</h3>
-        <p class="post-excerpt">Self-service AI platforms fail on shared keys, missing cost ceilings and model drift. How to spot each pattern, instrument it, and fix it at the gateway.</p>
+        <p class="post-excerpt">Why self-service AI platforms fail on shared keys, missing budgets and unpinned models, and how to add per-key limits, spend caps and version pins.</p>
         <p class="post-reading-time">15 min read · 16 September 2026</p>
       </a>
       <a class="post-card" href="/agent-platform-abstractions-a-case-study/">
@@ -264,8 +264,8 @@
       </a>
       <a class="post-card" href="/llm-risks-underestimated-in-owasp-top-10/">
         <h3>LLM risks underestimated in OWASP Top 10</h3>
-        <p class="post-excerpt">The OWASP LLM Top 10 covers prompt injection, but production failures cluster in tool use, latency budgets and supply chain. How to measure and mitigate each.</p>
-        <p class="post-reading-time">9 min read · 30 August 2026</p>
+        <p class="post-excerpt">The OWASP LLM Top 10 is a taxonomy, not a control set. Measure cascading tool failures, context pollution, validator latency and tool supply chain.</p>
+        <p class="post-reading-time">12 min read · 30 August 2026</p>
       </a>
       <a class="post-card" href="/prevent-ownership-drift-when-velocity-explodes/">
         <h3>Prevent ownership drift when velocity explodes</h3>
@@ -274,7 +274,7 @@
       </a>
       <a class="post-card" href="/llm-eval-drift-that-users-notice-first/">
         <h3>LLM eval drift that users notice first</h3>
-        <p class="post-excerpt">Three pipeline-level causes of user-visible LLM drift, how to instrument each one, and how to verify the fix with metrics rather than vibes.</p>
+        <p class="post-excerpt">Why a passing eval suite can coexist with user-visible LLM regressions, and how to instrument prompt, token-budget, and cache-version drift.</p>
         <p class="post-reading-time">16 min read · 28 August 2026</p>
       </a>
       <a class="post-card" href="/ai-features-rot-faster-than-you-build-them/">
@@ -349,8 +349,8 @@
       </a>
       <a class="post-card" href="/purpose-built-beats-general-ai-tools/">
         <h3>Purpose-built beats general AI tools</h3>
-        <p class="post-excerpt">When a general AI platform beats a purpose-built stack, how to choose, and how to measure latency, cost and fallback behaviour yourself.</p>
-        <p class="post-reading-time">16 min read · 19 July 2026</p>
+        <p class="post-excerpt">How to decide between a general AI platform and a purpose-built stack by measuring fallback rate, grounding, routing split and cost per successful request.</p>
+        <p class="post-reading-time">14 min read · 19 July 2026</p>
       </a>
       <a class="post-card" href="/agents-keep-breaking-prod-3-boundary-rules-you-still-need/">
         <h3>Agents keep breaking prod: 3 boundary rules you still need</h3>
@@ -379,7 +379,7 @@
       </a>
       <a class="post-card" href="/llm-drift-the-silent-quality-drop-metrics-miss/">
         <h3>LLM drift: the silent quality drop metrics miss</h3>
-        <p class="post-excerpt">Latency and error rate stay flat while LLM output quality quietly degrades. Here is how to log prompts, measure embedding drift, and catch it early.</p>
+        <p class="post-excerpt">Log prompt templates, tokenizer fingerprints and context occupancy, then alert on distribution shifts rather than single outliers.</p>
         <p class="post-reading-time">11 min read · 4 July 2026</p>
       </a>
       <a class="post-card" href="/detect-lazy-agents-without-false-alarms/">
