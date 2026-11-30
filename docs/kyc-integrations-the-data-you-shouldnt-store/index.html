@@ -4,17 +4,17 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>KYC integrations: the data you shouldn&#39;t store - Kubai Kevin</title>
-        <meta name="description" content="Design a KYC integration that persists only the decision and a vendor reference, with the raw identity evidence kept by the vendor under contract.">
+        <meta name="description" content="How to route KYC verification through a narrow sidecar, persist only decisions and references, and prove deletion works.">
         <meta name="keywords" content="KycIntegration, IdentityVerification, Gdpr, DataMinimisation, KycArchitecture, Dataengineering">
         <meta name="author" content="Kubai Kevin">
         <meta name="base-path" content="">
         <meta property="article:author" content="Kubai Kevin">
         <meta property="article:published_time" content="2026-10-30T09:37:11.782350">
-        <meta property="article:modified_time" content="2026-10-30T09:38:56.873609+00:00">
+        <meta property="article:modified_time" content="2026-11-30T18:07:42.316831+00:00">
         <meta property="article:section" content="Technology">
         <meta property="og:type" content="article">
         <meta property="og:title" content="KYC integrations: the data you shouldn&#39;t store">
-        <meta property="og:description" content="Design a KYC integration that persists only the decision and a vendor reference, with the raw identity evidence kept by the vendor under contract.">
+        <meta property="og:description" content="How to route KYC verification through a narrow sidecar, persist only decisions and references, and prove deletion works.">
         <meta property="og:url" content="https://kubailabs.com/kyc-integrations-the-data-you-shouldnt-store/">
         <meta property="og:site_name" content="Kubai Kevin">
         <meta property="og:locale" content="en_US">
@@ -24,17 +24,21 @@
         <meta property="og:image:height" content="630">
         <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:title" content="KYC integrations: the data you shouldn&#39;t store">
-        <meta name="twitter:description" content="Design a KYC integration that persists only the decision and a vendor reference, with the raw identity evidence kept by the vendor under contract.">
+        <meta name="twitter:description" content="How to route KYC verification through a narrow sidecar, persist only decisions and references, and prove deletion works.">
         <meta name="twitter:image" content="https://kubailabs.com/static/og/kyc-integrations-the-data-you-shouldnt-store.png">
         <meta name="twitter:site" content="@KubaiKevin">
 
         <link rel="canonical" href="https://kubailabs.com/kyc-integrations-the-data-you-shouldnt-store/">
-        <meta name="robots" content="noindex, follow">
+        <meta name="robots" content="index, follow">
+
+        <link rel="preconnect" href="https://pagead2.googlesyndication.com">
         <link rel="preconnect" href="https://googleads.g.doubleclick.net">
         <link rel="preconnect" href="https://www.google-analytics.com">
 
         <script>window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}window.gtag=window.gtag||gtag;(function(){var EU_EEA_UK=['AT','BE','BG','CY','CZ','DE','DK','EE','ES','FI','FR','GB','GR','HR','HU','IE','IS','IT','LI','LT','LU','LV','MT','NL','NO','PL','PT','RO','SE','SI','SK'];var mm=document.cookie.match(/(?:^|;) *cookie_consent_v1=([^;]*)/);var g=mm&&decodeURIComponent(mm[1])==='accepted';var s=g?'granted':'denied';gtag('consent','default',{region:EU_EEA_UK,ad_storage:s,ad_user_data:s,ad_personalization:s,analytics_storage:s,functionality_storage:s,personalization_storage:s,wait_for_update:g?0:500});})();</script>
         <script src="/static/consent.js" defer></script>
+
+            <meta name="google-adsense-account" content="ca-pub-4477679588953789">
     <meta name="google-site-verification" content="GAh_7S5n0fb7zkvYaKlkw_YS1PUDwCpOYs4E7-cZ4VI">
     <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DST4PJYK6V"></script>
@@ -44,8 +48,11 @@
     gtag('js', new Date());
     gtag('config', 'G-DST4PJYK6V', {anonymize_ip: true});
     </script>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4477679588953789" crossorigin="anonymous"></script>
 
-        
+            <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
         <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -54,11 +61,11 @@
       "@type": "Article",
       "@id": "https://kubailabs.com/kyc-integrations-the-data-you-shouldnt-store/#article",
       "headline": "KYC integrations: the data you shouldn't store",
-      "description": "Design a KYC integration that persists only the decision and a vendor reference, with the raw identity evidence kept by the vendor under contract.",
+      "description": "How to route KYC verification through a narrow sidecar, persist only decisions and references, and prove deletion works.",
       "datePublished": "2026-10-30T09:37:11+00:00",
-      "dateModified": "2026-10-30T09:38:56+00:00",
-      "wordCount": 3205,
-      "timeRequired": "PT16M",
+      "dateModified": "2026-11-30T18:07:42+00:00",
+      "wordCount": 3668,
+      "timeRequired": "PT18M",
       "articleSection": "Technology",
       "inLanguage": "en-US",
       "author": {
@@ -205,7 +212,7 @@
             <header class="post-header">
                 <h1 itemprop="headline">KYC integrations: the data you shouldn&#39;t store</h1>
                 
-                <p class="post-lead">Design a KYC integration that persists only the decision and a vendor reference, with the raw identity evidence kept by the vendor under contract.</p>
+                <p class="post-lead">How to route KYC verification through a narrow sidecar, persist only decisions and references, and prove deletion works.</p>
                 
                 
                 <div class="tags">
@@ -235,26 +242,28 @@
                         <a href="/about/">More about the author →</a>
                     </p>
                     <p class="author-meta" style="margin:0.4rem 0 0;font-size:0.82rem;color:#888;">
-                        16 min read
-                        &nbsp;·&nbsp; 3205 words
+                        18 min read
+                        &nbsp;·&nbsp; 3668 words
                         
-                        &nbsp;·&nbsp; Updated 2026-10-30
+                        &nbsp;·&nbsp; Updated 2026-11-30
                         
                         &nbsp;·&nbsp; <span title="Drafted by AI, topic-selected by the author — see the AI content policy">AI-assisted</span>
                     </p>
                 </div>
             </div>
             <div class="post-content" itemprop="articleBody">
-                <p>Most KYC integrations are built like any other third-party API call: the backend sends data to the vendor, receives a verdict, and stores the response. That instinct is the source of much avoidable compliance and security burden. For European deployments, the default architecture — your backend calling the vendor directly and persisting the full identity payload — is usually the wrong one.</p>
-<p>A more defensible pattern routes verification through a component that never lets raw identity documents or full identity profiles settle in your primary datastore, and treats the vendor's verdict as a derived, time-bounded fact rather than a durable record. If the current integration stores passport scans, selfie images, or full name-plus-address-plus-date-of-birth tuples in your own database "just in case", it is carrying GDPR Article 9-adjacent risk and audit burden that is largely unnecessary — often because the vendor SDK made that the path of least resistance.</p>
+                <p>Most KYC integrations are built like any other third-party API call: the backend sends data to the vendor, receives a verdict, and stores the response. That instinct is the source of much avoidable compliance and security burden. For European deployments, the default architecture — a backend calling the vendor directly and persisting the full identity payload — is usually the wrong one.</p>
+<p>A more defensible pattern routes verification through a component that never lets raw identity documents or full identity profiles settle in the primary datastore, and treats the vendor's verdict as a derived, time-bounded fact rather than a durable record. If the current integration stores passport scans, selfie images, or full name-plus-address-plus-date-of-birth tuples in the product database "just in case", it is carrying special-category-adjacent risk and audit burden that is largely unnecessary — often because the vendor SDK made that the path of least resistance.</p>
 <h2 id="the-stance-verification-is-a-data-minimisation-problem-before-it-is-an-api-problem">The stance: verification is a data-minimisation problem before it is an API problem</h2>
-<p>KYC vendors sell identity verification. They do not sell data custody advice, and their SDKs are optimised for successful verification, not for minimising what you keep. A typical integration looks like this: the frontend posts a document image to your API, your API forwards it to the vendor, the vendor returns a JSON blob with extracted fields, confidence scores, document images, and a decision, and your API writes that blob to a <code>kyc_verifications</code> table. That table then becomes a permanent, queryable copy of identity documents and personal data, subject to subject access requests, erasure requests, breach notification, and retention limits you now have to enforce yourself.</p>
-<p>The more useful question is not "which KYC vendor has the best pass rate" but "what is the minimum set of facts my system needs to retain after the vendor has made a decision". For most products the answer is: a boolean outcome, a timestamp, an expiry, a reference to the vendor's case ID, and the level of assurance achieved. Everything else — the document image, the extracted MRZ, the address history, the liveness score — can stay with the vendor, who is contractually and operationally set up to hold it. Your database should hold a pointer, not a copy.</p>
+<p>KYC vendors sell identity verification. They do not sell data custody advice, and their SDKs are optimised for successful verification, not for minimising what the integrating system keeps. A typical integration looks like this: the frontend posts a document image to an API, the API forwards it to the vendor, the vendor returns a JSON blob with extracted fields, confidence scores, document images, and a decision, and the API writes that blob to a <code>kyc_verifications</code> table. That table then becomes a permanent, queryable copy of identity documents and personal data, subject to subject access requests, erasure requests, breach notification, and retention limits the team now has to enforce itself.</p>
+<p>The more useful question is not "which KYC vendor has the best pass rate" but "what is the minimum set of facts the system needs to retain after the vendor has made a decision". For most products the answer is: a boolean outcome, a timestamp, an expiry, a reference to the vendor's case ID, and the level of assurance achieved. Everything else — the document image, the extracted MRZ, the address history, the liveness score — can stay with the vendor, who is contractually and operationally set up to hold it. The product database should hold a pointer, not a copy.</p>
 <p>This is not a theoretical purity argument. It changes the architecture: the verification flow becomes a short-lived, isolated pipeline with its own storage rules, not a feature bolted onto the main user table. The main application database never sees a passport number. And the audit trail is built from events and references, not from retained personal data.</p>
+<p>The legal frame for this is the GDPR's data minimisation and storage limitation principles, which require personal data to be "adequate, relevant and limited to what is necessary" and kept "no longer than is necessary" (<a href="https://gdpr-info.eu/art-5-gdpr/">GDPR Article 5</a>). Those principles apply to identity data like any other personal data. What makes KYC distinctive is that the data is unusually sensitive in practice, that a separate record-keeping regime (discussed below) may require some retention, and that the vendor is often better placed than the integrator to hold the underlying evidence.</p>
 <h2 id="why-the-store-everything-for-audit-advice-falls-short">Why the "store everything for audit" advice falls short</h2>
-<p>The common advice is that identity data must be retained for audit and AML record-keeping, so the full vendor response is stored. That advice is half right and dangerously incomplete. AML record-keeping obligations are real: under the EU Anti-Money Laundering Directive framework, obliged entities must retain customer due diligence records for a defined period after the end of the business relationship — commonly five years, with member-state variation. An obliged entity cannot simply delete everything after verification.</p>
+<p>The common advice is that identity data must be retained for audit and AML record-keeping, so the full vendor response is stored. That advice is half right and dangerously incomplete. AML record-keeping obligations are real: under the EU anti-money-laundering framework, obliged entities must retain customer due diligence records for a defined period after the end of the business relationship. The current directive sets that period at five years after the end of the business relationship, with member states able to extend it in certain cases (<a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32015L0849">Directive (EU) 2015/849, Article 40</a>). An obliged entity cannot simply delete everything after verification.</p>
 <p>But here is the distinction that gets lost: the obligation to be able to demonstrate that CDD was performed is not the same as the obligation to store the raw evidence in the primary operational database. The vendor is typically the record-holder for the underlying evidence, and the obligation can be satisfied by retaining a verifiable reference plus the decision metadata, with contractual guarantees that the vendor retains the underlying records for the required period and can produce them on request. Where copies genuinely must be retained, that retention belongs in a separate, access-controlled store with its own retention schedule and deletion jobs — not in the <code>users</code> table where every analytics query and every support tool can reach it.</p>
-<p>The second half of the common advice — "just encrypt it" — also falls short. Encryption at rest protects against some breach scenarios but does nothing for subject access requests, erasure requests, or the operational fact that a support engineer with database read access can see identity documents. GDPR Article 5(1)(c) data minimisation and Article 5(1)(e) storage limitation are about not holding the data in the first place, not about holding it securely. A field-level encrypted passport number in the main database is still personal data that has to be found, exported, and deleted on request.</p>
+<p>The second half of the common advice — "just encrypt it" — also falls short. Encryption at rest protects against some breach scenarios but does nothing for subject access requests, erasure requests, or the operational fact that a support engineer with database read access can see identity documents. Data minimisation and storage limitation are about not holding the data in the first place, not about holding it securely. A field-level encrypted passport number in the main database is still personal data that has to be found, exported, and deleted on request.</p>
+<p>There is a second legal thread worth knowing about, because it shapes how the evidence store should be built if one is needed at all. The GDPR treats certain categories of data as special category, including data revealing racial or ethnic origin, and biometric data processed for the purpose of uniquely identifying a natural person (<a href="https://gdpr-info.eu/art-9-gdpr/">GDPR Article 9</a>). A selfie used for liveness and face matching is exactly the kind of processing that can fall into that category, which is why the default should be that the image never reaches the integrator's own systems. Where it must, the processing needs an Article 9 condition and, in most cases, a data protection impact assessment under <a href="https://gdpr-info.eu/art-35-gdpr/">Article 35</a>.</p>
 <h2 id="the-better-mental-model-a-verification-sidecar-with-a-narrow-contract">The better mental model: a verification sidecar with a narrow contract</h2>
 <p>The architecture worth arguing for is a verification sidecar: a small service (or a well-isolated module with its own database schema and credentials) whose only job is to talk to the KYC vendor and emit a minimal, signed result. The main application never calls the vendor directly and never receives raw identity payloads. The sidecar has a narrow contract with the rest of the system: given a user reference and a verification session, return an outcome record containing only what downstream systems need.</p>
 <p>A minimal outcome record looks like this:</p>
@@ -271,7 +280,7 @@
 }
 </code></pre>
 <p>Note what is absent: name, date of birth, address, document number, document image, extracted fields. If the product genuinely needs the verified legal name — for example to print it on a contract — that is a separate, justified data flow with its own lawful basis and retention rule, and it should be modelled as such rather than smuggled in as a side effect of KYC. The sidecar's database holds the outcome records and an append-only event log of decisions; it does not hold the evidence.</p>
-<p>The sidecar pattern also gives you a clean place to enforce the things that are easy to forget when KYC is just another endpoint in a monolith:</p>
+<p>The sidecar pattern also gives a clean place to enforce the things that are easy to forget when KYC is just another endpoint in a monolith:</p>
 <ul>
 <li><strong>Network egress control.</strong> Only the sidecar can reach the vendor's API. The main application's egress rules and service credentials do not include the vendor.</li>
 <li><strong>Retention and deletion.</strong> The sidecar owns the retention schedule for outcome records and the deletion job that runs when a user exercises erasure. Deleting an outcome record does not require touching the vendor's evidence store if the contract says the vendor handles erasure propagation.</li>
@@ -279,24 +288,25 @@
 <li><strong>Vendor swap.</strong> Because the contract is a small outcome schema, replacing the vendor is a sidecar change, not a schema migration across the product.</li>
 </ul>
 <h3 id="where-the-raw-data-actually-goes">Where the raw data actually goes</h3>
-<p>In a web-based flow, the cleanest arrangement is for the document capture and liveness steps to happen directly between the user's browser and the vendor's hosted flow, so the raw images never transit your servers at all. Many vendors support this with a hosted session or a tokenised SDK flow. If the capture must be proxied through your backend — for example because the vendor's flow does not support your region or your CSP — then the proxying component should be the sidecar, streaming the payload to the vendor without writing it to disk, and the sidecar should have no persistent volume for request bodies.</p>
-<p>This is where a lot of integrations quietly go wrong: the sidecar is written as a normal web service, request logging is left on, and document images end up in an access log or an error-tracking payload. If one thing sticks from this piece, it should be this: turn off request body logging on the verification path, and check the error tracker's scrubbing rules before shipping.</p>
+<p>In a web-based flow, the cleanest arrangement is for the document capture and liveness steps to happen directly between the user's browser and the vendor's hosted flow, so the raw images never transit the integrator's servers at all. Many vendors support this with a hosted session or a tokenised SDK flow. If the capture must be proxied through the backend — for example because the vendor's flow does not support the region or the content security policy — then the proxying component should be the sidecar, streaming the payload to the vendor without writing it to disk, and the sidecar should have no persistent volume for request bodies.</p>
+<p>This is where many integrations quietly go wrong: the sidecar is written as a normal web service, request logging is left on, and document images end up in an access log or an error-tracking payload. If one thing sticks from this piece, it should be this: turn off request body logging on the verification path, and check the error tracker's scrubbing rules before shipping.</p>
 <h2 id="where-the-common-advice-is-still-right">Where the common advice is still right</h2>
 <p>This is not an argument that identity data should never be stored. There are cases where the sidecar-plus-reference model is not sufficient:</p>
 <ul>
-<li><strong>You are the obliged entity and your regulator expects you to hold the evidence.</strong> In that case, hold it — but in a dedicated evidence store with its own access controls, encryption keys, retention schedule, and deletion tooling, not in the product database. The sidecar pattern still applies; it just gains an evidence store behind it.</li>
+<li><strong>The integrator is the obliged entity and its regulator expects it to hold the evidence.</strong> In that case, hold it — but in a dedicated evidence store with its own access controls, encryption keys, retention schedule, and deletion tooling, not in the product database. The sidecar pattern still applies; it just gains an evidence store behind it.</li>
 <li><strong>Offline or low-connectivity verification.</strong> If verification happens where the vendor cannot be reached in real time and the decision must be made locally, data will be held locally. Isolate it and delete it as soon as the decision is recorded and synced.</li>
 <li><strong>Re-verification and periodic review.</strong> AML frameworks require ongoing monitoring and periodic refresh of CDD. This is an argument for keeping a durable reference and a re-verification schedule, not for keeping the original document image forever.</li>
 </ul>
-<p>And the common advice to use a reputable vendor rather than building verification in-house is right. Document forensics, liveness detection, and sanctions screening are specialist problems. The architectural argument here is about what you keep, not about whether to use a vendor.</p>
+<p>And the common advice to use a reputable vendor rather than building verification in-house is right. Document forensics, liveness detection, and sanctions screening are specialist problems. The architectural argument here is about what is kept, not about whether to use a vendor.</p>
+<p>One more case deserves a mention because it is frequently misjudged: a regulator or auditor asking to see evidence is not the same as an auditor asking to see the integrator's copy of the evidence. If the vendor can produce the underlying record on request within the required period, the integrator's obligation can be met with a reference and a documented retrieval process. That process should be written down and rehearsed, because an untested retrieval path is indistinguishable from no retrieval path when a supervisor asks.</p>
 <h2 id="a-decision-rule-for-what-to-persist">A decision rule for what to persist</h2>
 <p>When a new field arrives from the vendor, the default should be "do not persist". Persist a field only if all three questions can be answered affirmatively:</p>
 <ol>
 <li><strong>Does a downstream system need this field to function?</strong> Not "might be useful for support" — actually needs it, and cannot fetch it from the vendor on demand.</li>
-<li><strong>Is there a documented legal or contractual basis to retain it, with a defined retention period?</strong> "Audit" is not an answer unless you can name the obligation and the period.</li>
-<li><strong>Can you delete it on request without breaking that downstream system?</strong> If deletion would break a process, the field is load-bearing and you need a design that does not depend on it.</li>
+<li><strong>Is there a documented legal or contractual basis to retain it, with a defined retention period?</strong> "Audit" is not an answer unless the obligation and the period can be named.</li>
+<li><strong>Can it be deleted on request without breaking that downstream system?</strong> If deletion would break a process, the field is load-bearing and the design needs to stop depending on it.</li>
 </ol>
-<p>A useful corollary: any field that fails these questions but that you still want for analytics should be aggregated or hashed at ingest, not stored raw. Counts of verification outcomes by day and country are useful; a table of verified names is a liability.</p>
+<p>A useful corollary: any field that fails these questions but is still wanted for analytics should be aggregated or hashed at ingest, not stored raw. Counts of verification outcomes by day and country are useful; a table of verified names is a liability.</p>
 <table>
 <thead>
 <tr>
@@ -356,11 +366,11 @@
 <p>This table is a starting position, not a universal answer; the point is that every "Yes" should be defensible in writing.</p>
 <h2 id="the-integration-details-that-bite">The integration details that bite</h2>
 <p>A few concrete failure modes show up repeatedly when teams wire KYC into a European stack.</p>
-<p><strong>Webhook payloads carry more than you think.</strong> Vendor webhooks often include the full decision payload, not just the outcome. If the webhook handler writes the raw body to the event bus or a <code>webhook_events</code> table for replay, that recreates the data store the design was trying to avoid. Parse the payload, extract the minimal outcome, and discard the rest — or route the webhook to the sidecar only.</p>
-<p><strong>Idempotency keys and replay.</strong> Verification decisions can be delivered more than once. The sidecar should treat the vendor case ID as the idempotency key and make outcome writes upserts, so a replayed webhook does not create duplicate records or, worse, a second copy of the payload in a dead-letter queue.</p>
-<p><strong>Retention jobs that never run.</strong> A retention policy that exists only in a document is not a control. The sidecar should have a scheduled job that deletes outcome records past their retention period and emits a count to your metrics. If that count is zero for a month, either nothing is expiring (suspicious) or the job is broken.</p>
-<p><strong>Erasure requests that stop at your database.</strong> When a user exercises the right to erasure, the deletion job must cover the sidecar outcome table and must trigger the vendor's erasure process for the evidence they hold. This needs to be in the vendor contract and in the runbook, not discovered during the request.</p>
-<p><strong>Region and transfer.</strong> If the vendor processes data outside the EEA, the transfer mechanism (for example Standard Contractual Clauses with a transfer impact assessment) is part of the integration, and the data protection impact assessment should cover the verification flow specifically. A DPIA that says "we use a KYC vendor" without describing what data leaves, where it goes, and what you retain is not doing the job.</p>
+<p><strong>Webhook payloads carry more than expected.</strong> Vendor webhooks often include the full decision payload, not just the outcome. If the webhook handler writes the raw body to the event bus or a <code>webhook_events</code> table for replay, that recreates the data store the design was trying to avoid. Parse the payload, extract the minimal outcome, and discard the rest — or route the webhook to the sidecar only.</p>
+<p><strong>Idempotency keys and replay.</strong> Verification decisions can be delivered more than once. The sidecar should treat the vendor case ID as the idempotency key and make outcome writes upserts, so a replayed webhook does not create duplicate records or, worse, a second copy of the payload in a dead-letter queue. Webhook senders generally expect a 2xx response to acknowledge delivery and will retry otherwise, so the handler should acknowledge quickly and do the extraction asynchronously if it is slow.</p>
+<p><strong>Retention jobs that never run.</strong> A retention policy that exists only in a document is not a control. The sidecar should have a scheduled job that deletes outcome records past their retention period and emits a count to the metrics system. If that count is zero for a month, either nothing is expiring (suspicious) or the job is broken.</p>
+<p><strong>Erasure requests that stop at the database.</strong> When a user exercises the right to erasure under <a href="https://gdpr-info.eu/art-17-gdpr/">GDPR Article 17</a>, the deletion job must cover the sidecar outcome table and must trigger the vendor's erasure process for the evidence they hold. This needs to be in the vendor contract and in the runbook, not discovered during the request.</p>
+<p><strong>Region and transfer.</strong> If the vendor processes data outside the EEA, the transfer mechanism (for example Standard Contractual Clauses with a transfer impact assessment) is part of the integration, and the data protection impact assessment should cover the verification flow specifically. A DPIA that says "we use a KYC vendor" without describing what data leaves, where it goes, and what is retained is not doing the job.</p>
 <p><strong>Logging and error tracking.</strong> As above: request bodies, response bodies, and error contexts on the verification path must be scrubbed. This is the single most common way raw identity data leaks into systems that were never designed to hold it.</p>
 <h3 id="a-minimal-sidecar-handler">A minimal sidecar handler</h3>
 <p>The following is a self-contained illustration of the shape, not a production service. It shows the contract: accept a minimal start request, call the vendor, persist only the outcome, and return only the outcome.</p>
@@ -406,7 +416,8 @@ def record_outcome(db, user_ref: str, vendor_payload: dict) -&gt; dict:
     db.commit()
     return {k: outcome[k] for k in OUTCOME_FIELDS}
 </code></pre>
-<p>The important line is the one that builds <code>outcome</code> from a small allow-list. If a new field appears in the vendor payload, it is ignored until someone deliberately adds it and records why. Note also that <code>decided_at</code> is computed once and reused, so the stored timestamp and the expiry are consistent, and the audit event uses the same value as the outcome row.</p>
+<p>The important line is the one that builds <code>outcome</code> from a small allow-list. If a new field appears in the vendor payload, it is ignored until someone deliberately adds it and records why. Note also that <code>decided_at</code> is computed once and reused, so the stored timestamp and the expiry are consistent, and the audit event uses the same value as the outcome row. The <code>ON CONFLICT</code> clause shown is PostgreSQL syntax; other databases spell the upsert differently, so the statement needs adapting rather than copying.</p>
+<p>Two gaps in this illustration are worth naming, because a real implementation must close them. First, the expiry is hard-coded to 365 days; in practice it should come from the vendor's assurance result and the product's re-verification policy, and it should be a column that the retention job reads. Second, the function trusts <code>vendor_payload</code> without checking that the decision is one of the expected values; a malformed or unexpected decision string should be rejected and logged rather than written through, otherwise the outcome column silently accumulates values that no downstream code handles.</p>
 <h3 id="worked-example-sizing-the-outcome-table">Worked example: sizing the outcome table</h3>
 <p>A small amount of arithmetic shows why the outcome-only design is cheap to operate. Assume a product with 50,000 verification attempts per year (an illustrative figure, not a measurement). Each outcome row holds a short user reference, a vendor case ID, an outcome string, an assurance level, two timestamps, and a schema version — on the order of 250 bytes including row overhead. The outcome table therefore grows by roughly:</p>
 <ul>
@@ -414,25 +425,17 @@ def record_outcome(db, user_ref: str, vendor_payload: dict) -&gt; dict:
 <li>With indexes on <code>user_ref</code> and <code>vendor_case_id</code>, a reasonable planning multiplier is 2–3×, so budget on the order of 25–40 MB per year.</li>
 </ul>
 <p>Retaining those rows for the full CDD period (commonly five years) leaves a table in the low hundreds of megabytes at this volume — trivial for any relational database, and easy to back up, replicate, and audit. The same 50,000 attempts, if each stored a document image of even 500 KB, would be 25 GB per year of special-category data before any extracted fields, all of it in scope for access requests, erasure, and breach notification. The arithmetic is the argument: the minimal record is operationally negligible, and the full payload is not.</p>
+<p>The same arithmetic applies to backups and replicas, which is where "we deleted it" claims most often break down. A 25 GB-per-year image store propagates into every backup, read replica, and analytics extract; deleting a row from the primary does not remove it from a nightly snapshot retained for a month. A design that keeps the image out of the primary database entirely also keeps it out of every derived copy, which is why the architectural choice matters more than the deletion job.</p>
 <h2 id="how-to-verify-the-design-holds">How to verify the design holds</h2>
-<p>Claims about data minimisation are only worth what you can measure. There are a few concrete checks that turn the design into something testable.</p>
+<p>Claims about data minimisation are only worth what can be measured. There are a few concrete checks that turn the design into something testable.</p>
 <p><strong>Audit the schema, not the intent.</strong> Query the information schema for every table in the application and sidecar databases and list columns whose names or types suggest identity data (document, passport, selfie, image, address, date_of_birth, name). Compare that list against the allow-list in the sidecar. Any column that is not on the allow-list is either a bug or an undocumented exception.</p>
 <p><strong>Instrument the payload path.</strong> Add a counter or log line that records the size and field names (not values) of vendor responses at each point they are handled. If a response body is written anywhere other than the allow-list extraction, the field-name list will show it. In staging, run a verification with a synthetic identity and then grep the application logs, error tracker, and database for the synthetic document number. If it appears anywhere outside the vendor's own systems, the path is leaking.</p>
 <p><strong>Test deletion end to end.</strong> Create a synthetic user, run a verification, issue an erasure request through the normal process, and then check every store — application database, sidecar outcome table, audit log, backups where feasible, and the vendor's own records via their API or support process. The test is only passed when the outcome record is gone or anonymised and the vendor confirms erasure of the evidence.</p>
 <p><strong>Watch the retention job's output.</strong> As noted above, the deletion job should emit a count of records removed. Alert if the count stays at zero beyond the expected cadence, and alert if it spikes, which can indicate a misconfigured retention period.</p>
 <p><strong>Compare against the contract.</strong> Read the vendor agreement's data retention, deletion, and sub-processor clauses and check that they match what the architecture assumes. If the design assumes the vendor retains evidence for five years but the contract says ninety days, the design is wrong.</p>
+<p><strong>Record the decision.</strong> For each persisted field, write down the answer to the three questions above, the owner, and the review date. A short table in the repository next to the schema is enough. The value is not the document itself but the fact that a future engineer adding a column has to confront the question.</p>
 <h2 id="what-to-check-in-the-next-30-minutes">What to check in the next 30 minutes</h2>
 <p>Open the verification integration's webhook handler and the sidecar's request logging configuration, and search the codebase for every place the vendor's response body is written to a table, a log, or an error tracker. If there is a <code>raw_response</code> column or a <code>logger.info(response.json())</code> on the verification path, that is the first fix: replace it with an allow-list extraction like the one above, and add a scheduled deletion job for any historical rows that already contain raw identity data. That single change moves the system from "identity documents are stored and we hope" to "a decision and a pointer are stored", which is the architectural position every other compliance control depends on.</p>
-<h2 id="related-reading">Related reading</h2>
-<ul>
-<li><a href="https://kubailabs.com/cross-border-fintech-why-your-kyc-fails-in-dakar/">Cross-border fintech: why your KYC fails in Dakar</a></li>
-<li><a href="https://kubailabs.com/log-audit-costs-without-breaking-compliance/">Log audit costs without breaking compliance</a></li>
-<li><a href="https://kubailabs.com/rag-on-legacy-systems-vector-db-vs-full-text-sql/">RAG on legacy systems: vector DB vs. full-text SQL</a></li>
-</ul>
-<h2 id="official-documentation">Official documentation</h2>
-<ul>
-<li><a href="https://docs.stripe.com/api/idempotent_requests">Stripe: idempotent requests</a></li>
-</ul>
                 
                 
             </div>
@@ -446,8 +449,8 @@ def record_outcome(db, user_ref: str, vendor_payload: dict) -&gt; dict:
                     <strong>How this article was made:</strong> Drafted with AI assistance
                     under <a href="/about/#editorial">Kubai Kevin's editorial rules</a>
                     and published by an automated pipeline without line-by-line human editing.
-                    It cites 1 primary-source
-                    domain; before publishing it passed
+                    It cites 2 primary-source
+                    domains; before publishing it passed
                     automated checks for topical scope, near-duplicate content, unsupported
                     claims and broken links. Verify figures against the linked sources before
                     relying on them.
@@ -467,16 +470,16 @@ def record_outcome(db, user_ref: str, vendor_payload: dict) -&gt; dict:
                         <span class="related-meta">12 min read · 7 September 2026</span>
                     </a>
                     
-                    <a class="related-card" href="/cross-border-fintech-why-your-kyc-fails-in-dakar/">
-                        <h3>Cross-border fintech: why your KYC fails in Dakar</h3>
-                        <p>Why cross-border KYC onboarding fails in new markets, and how policy layers, E.164 reachability checks, and ISO 8601 storage fix it.</p>
-                        <span class="related-meta">15 min read · 5 October 2026</span>
-                    </a>
-                    
                     <a class="related-card" href="/audit-trails-for-ai-agents-what-breaks-first/">
                         <h3>Audit trails for AI agents: what breaks first</h3>
                         <p>Design append-only decision records for AI agents: write-ahead ordering, policy snapshots, idempotency keys, and reconstruction drills that expose gaps.</p>
                         <span class="related-meta">15 min read · 5 November 2026</span>
+                    </a>
+                    
+                    <a class="related-card" href="/currency-switch-fails-in-ghana-one-config-file-to-rule/">
+                        <h3>Currency switch fails in Ghana: one config file to rule them all</h3>
+                        <p>Why currency switches silently resolve to the wrong code, and how to extract, validate, and normalize currency deterministically.</p>
+                        <span class="related-meta">13 min read · 13 August 2026</span>
                     </a>
                     
                 </div>

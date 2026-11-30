@@ -222,14 +222,14 @@
   "ai-agents-eat-your-budget-3-ways": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 1998
+    "words": 2114
   },
   "ai-answers-first-judgment-later": {
     "verdict": "IMPROVE",
     "reasons": [
       "Tags absent from body: Engineering Careers, LLMs, Distributed Systems, Reliability"
     ],
-    "words": 2646
+    "words": 2993
   },
   "ai-chats-hidden-wcag-fails": {
     "verdict": "IMPROVE",
@@ -701,7 +701,7 @@
   "ebpf-observability-in-2026-what-actually-works": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 1972
+    "words": 1872
   },
   "edge-agents-vs-cloud-round-trips-in-2026": {
     "verdict": "KEEP",
@@ -771,7 +771,7 @@
     "reasons": [
       "Tags absent from body: API Design, Platform Engineering, Identity & Access"
     ],
-    "words": 2572
+    "words": 2468
   },
   "global-state-is-the-wrong-tool-for-ai-features": {
     "verdict": "IMPROVE",
@@ -883,9 +883,9 @@
   "kyc-integrations-the-data-you-shouldnt-store": {
     "verdict": "IMPROVE",
     "reasons": [
-      "Tags absent from body: Messaging"
+      "Tags absent from body: Fintech, Messaging"
     ],
-    "words": 3044
+    "words": 3520
   },
   "latency-trade-offs-nairobi-teams-beat-global-ai-providers": {
     "verdict": "IMPROVE",
@@ -1274,7 +1274,7 @@
     "reasons": [
       "Tags absent from body: Databases, Distributed Systems"
     ],
-    "words": 3380
+    "words": 3311
   },
   "regulations-forced-better-apis-the-2026-fintech": {
     "verdict": "IMPROVE",

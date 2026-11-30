@@ -4,17 +4,17 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>AI agents eat your budget 3 ways - Kubai Kevin</title>
-        <meta name="description" content="Token inflation, retry storms and timeout math quietly inflate AI agent bills. Learn how to instrument, cap and verify each cost vector.">
+        <meta name="description" content="How retries, timeouts and long-running processes inflate LLM agent costs, with instrumentation, arithmetic and code to measure and cap each vector.">
         <meta name="keywords" content="Ai, Artificialintelligence">
         <meta name="author" content="Kubai Kevin">
         <meta name="base-path" content="">
         <meta property="article:author" content="Kubai Kevin">
         <meta property="article:published_time" content="2026-06-11T09:20:50.996759">
-        <meta property="article:modified_time" content="2026-10-03T12:01:57.678974+00:00">
+        <meta property="article:modified_time" content="2026-11-30T18:02:54.325389+00:00">
         <meta property="article:section" content="Technology">
         <meta property="og:type" content="article">
         <meta property="og:title" content="AI agents eat your budget 3 ways">
-        <meta property="og:description" content="Token inflation, retry storms and timeout math quietly inflate AI agent bills. Learn how to instrument, cap and verify each cost vector.">
+        <meta property="og:description" content="How retries, timeouts and long-running processes inflate LLM agent costs, with instrumentation, arithmetic and code to measure and cap each vector.">
         <meta property="og:url" content="https://kubailabs.com/ai-agents-eat-your-budget-3-ways/">
         <meta property="og:site_name" content="Kubai Kevin">
         <meta property="og:locale" content="en_US">
@@ -24,17 +24,21 @@
         <meta property="og:image:height" content="630">
         <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:title" content="AI agents eat your budget 3 ways">
-        <meta name="twitter:description" content="Token inflation, retry storms and timeout math quietly inflate AI agent bills. Learn how to instrument, cap and verify each cost vector.">
+        <meta name="twitter:description" content="How retries, timeouts and long-running processes inflate LLM agent costs, with instrumentation, arithmetic and code to measure and cap each vector.">
         <meta name="twitter:image" content="https://kubailabs.com/static/og/ai-agents-eat-your-budget-3-ways.png">
         <meta name="twitter:site" content="@KubaiKevin">
 
         <link rel="canonical" href="https://kubailabs.com/ai-agents-eat-your-budget-3-ways/">
-        <meta name="robots" content="noindex, follow">
+        <meta name="robots" content="index, follow">
+
+        <link rel="preconnect" href="https://pagead2.googlesyndication.com">
         <link rel="preconnect" href="https://googleads.g.doubleclick.net">
         <link rel="preconnect" href="https://www.google-analytics.com">
 
         <script>window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}window.gtag=window.gtag||gtag;(function(){var EU_EEA_UK=['AT','BE','BG','CY','CZ','DE','DK','EE','ES','FI','FR','GB','GR','HR','HU','IE','IS','IT','LI','LT','LU','LV','MT','NL','NO','PL','PT','RO','SE','SI','SK'];var mm=document.cookie.match(/(?:^|;) *cookie_consent_v1=([^;]*)/);var g=mm&&decodeURIComponent(mm[1])==='accepted';var s=g?'granted':'denied';gtag('consent','default',{region:EU_EEA_UK,ad_storage:s,ad_user_data:s,ad_personalization:s,analytics_storage:s,functionality_storage:s,personalization_storage:s,wait_for_update:g?0:500});})();</script>
         <script src="/static/consent.js" defer></script>
+
+            <meta name="google-adsense-account" content="ca-pub-4477679588953789">
     <meta name="google-site-verification" content="GAh_7S5n0fb7zkvYaKlkw_YS1PUDwCpOYs4E7-cZ4VI">
     <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DST4PJYK6V"></script>
@@ -44,8 +48,11 @@
     gtag('js', new Date());
     gtag('config', 'G-DST4PJYK6V', {anonymize_ip: true});
     </script>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4477679588953789" crossorigin="anonymous"></script>
 
-        
+            <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
         <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -54,11 +61,11 @@
       "@type": "Article",
       "@id": "https://kubailabs.com/ai-agents-eat-your-budget-3-ways/#article",
       "headline": "AI agents eat your budget 3 ways",
-      "description": "Token inflation, retry storms and timeout math quietly inflate AI agent bills. Learn how to instrument, cap and verify each cost vector.",
+      "description": "How retries, timeouts and long-running processes inflate LLM agent costs, with instrumentation, arithmetic and code to measure and cap each vector.",
       "datePublished": "2026-06-11T09:20:50+00:00",
-      "dateModified": "2026-10-03T12:01:57+00:00",
-      "wordCount": 2483,
-      "timeRequired": "PT12M",
+      "dateModified": "2026-11-30T18:02:54+00:00",
+      "wordCount": 2541,
+      "timeRequired": "PT13M",
       "articleSection": "Technology",
       "inLanguage": "en-US",
       "author": {
@@ -205,7 +212,7 @@
             <header class="post-header">
                 <h1 itemprop="headline">AI agents eat your budget 3 ways</h1>
                 
-                <p class="post-lead">Token inflation, retry storms and timeout math quietly inflate AI agent bills. Learn how to instrument, cap and verify each cost vector.</p>
+                <p class="post-lead">How retries, timeouts and long-running processes inflate LLM agent costs, with instrumentation, arithmetic and code to measure and cap each vector.</p>
                 
                 
                 <div class="tags">
@@ -245,19 +252,19 @@
                         <a href="/about/">More about the author →</a>
                     </p>
                     <p class="author-meta" style="margin:0.4rem 0 0;font-size:0.82rem;color:#888;">
-                        12 min read
-                        &nbsp;·&nbsp; 2483 words
+                        13 min read
+                        &nbsp;·&nbsp; 2541 words
                         
-                        &nbsp;·&nbsp; Updated 2026-10-03
+                        &nbsp;·&nbsp; Updated 2026-11-30
                         
                         &nbsp;·&nbsp; <span title="Drafted by AI, topic-selected by the author — see the AI content policy">AI-assisted</span>
                     </p>
                 </div>
             </div>
             <div class="post-content" itemprop="articleBody">
-                <h2 id="why-happy-path-docs-stop-being-useful-in-production">Why happy-path docs stop being useful in production</h2>
-<p>Most AI agent tutorials end at a prompt and a success case. Provider documentation describes a single clean request: the request goes out, a response comes back, tokens are billed. That model is accurate and almost useless once an agent runs continuously, because production agents are not single API calls. They are systems in which retries, timeouts, queues, cold starts and concurrency interact. Each interaction has a cost, and most of those costs are invisible until they are instrumented.</p>
-<p>The documented behavior of an LLM API is usually per-request: you are billed for input and output tokens on requests that return a response. What the docs typically do not describe is the system-level behavior around that request. A retry is a new request. A timeout is a request that may still be in flight. A queued job is a request that has not started yet. When these overlap, the bill and the latency both grow in ways that are not obvious from reading the API reference.</p>
+                <h2 id="why-single-request-documentation-stops-being-useful-in-production">Why single-request documentation stops being useful in production</h2>
+<p>Provider documentation describes a single request: the request goes out, a response comes back, tokens are billed. That model is accurate and nearly useless once an agent runs continuously, because production agents are not single API calls. They are systems in which retries, timeouts, queues, cold starts and concurrency interact. Each interaction has a cost, and most of those costs stay invisible until they are instrumented.</p>
+<p>The documented behavior of an LLM API is usually per-request: input and output tokens on requests that return a response are billed. What the docs typically do not describe is the system-level behavior around that request. A retry is a new request. A timeout is a request that may still be in flight. A queued job is a request that has not started yet. When these overlap, both the bill and the latency grow in ways that are not obvious from reading the API reference.</p>
 <p>This article covers three cost vectors that dominate production agent budgets, then shows how to measure each one, how to cap it, and where the common failure modes hide.</p>
 <h2 id="the-three-cost-vectors">The three cost vectors</h2>
 <h3 id="1-token-inflation-from-retries">1. Token inflation from retries</h3>
@@ -268,7 +275,7 @@
 <li>Retries that reach the provider: 3</li>
 <li>Total input tokens processed: 500 × (1 + 3) = 2,000 tokens</li>
 </ul>
-<p>Whether you are billed for all 2,000 or only the successful 500 depends on the provider's policy for failed or errored requests, and that policy is worth verifying directly rather than assuming. Even when failed requests are not billed, they still count against rate limits at many providers, which means a retry storm can push you into throttling even when your token spend looks flat.</p>
+<p>Whether all 2,000 are billed or only the successful 500 depends on the provider's policy for failed or errored requests, and that policy is worth verifying directly rather than assuming. Even when failed requests are not billed, they still count against rate limits at many providers, which means a retry storm can push you into throttling even when token spend looks flat. The OpenAI rate-limits documentation, for example, describes limits applied per request regardless of whether the request ultimately succeeds, and Anthropic's API errors reference documents which HTTP status codes are retryable, which is the input to any sane retry policy (<a href="https://platform.openai.com/docs/guides/rate-limits">OpenAI rate limits</a>, <a href="https://docs.anthropic.com/en/api/errors">Anthropic API errors</a>).</p>
 <h3 id="2-wall-clock-inflation-from-timeouts-and-backoff">2. Wall-clock inflation from timeouts and backoff</h3>
 <p>A timeout is not a single number. It is at least three numbers that multiply:</p>
 <ul>
@@ -277,8 +284,9 @@
 <li>Maximum number of attempts</li>
 </ul>
 <p>If the per-attempt timeout is 5 seconds, the backoff doubles from 1 second, and the maximum attempts is 3, the worst-case wall-clock time is not 15 seconds. It is the sum of each attempt's timeout plus each backoff: 5 + 1 + 5 + 2 + 5 = 18 seconds. Add jitter and the number moves again. The client-facing timeout must be larger than this worst case, or users see failures while the system is still retrying.</p>
+<p>The HTTP semantics behind this are specified in RFC 9110, which defines how clients should handle timeouts and how servers signal retryable conditions via status codes such as 503 and the <code>Retry-After</code> header (<a href="https://www.rfc-editor.org/rfc/rfc9110">RFC 9110</a>). Honoring <code>Retry-After</code> where present is cheaper than blind exponential backoff, because the server has told you when it expects to be ready.</p>
 <h3 id="3-resource-drift-in-long-running-processes">3. Resource drift in long-running processes</h3>
-<p>Agents that hold connections, streaming buffers or in-memory context for the duration of a request accumulate resources. When requests time out, those resources are not always released promptly. A process that runs for hours can accumulate memory, file descriptors and open HTTP connections faster than a short-lived process. This is not usually a token cost, but it is a real cost in instance size, restart frequency and operational attention.</p>
+<p>Agents that hold connections, streaming buffers or in-memory context for the duration of a request accumulate resources. When requests time out, those resources are not always released promptly. A process that runs for hours can accumulate memory, file descriptors and open HTTP connections faster than a short-lived process. This is not usually a token cost, but it is a real cost in instance size, restart frequency and operational attention. The <code>httpx</code> client documentation notes that a client holds a connection pool and should be closed or reused deliberately rather than recreated per call, which is one concrete place this drift originates (<a href="https://www.python-httpx.org/advanced/clients/">httpx clients</a>).</p>
 <h2 id="how-to-measure-each-vector">How to measure each vector</h2>
 <p>The core discipline is to log per-attempt data, not per-request data. A single log line at the end of a successful request hides everything that happened before it.</p>
 <p>Instrument these fields on every attempt:</p>
@@ -298,7 +306,7 @@
 <li>Wall-clock time from first attempt start to final result</li>
 <li>Whether the final result was a success or a give-up</li>
 </ul>
-<p>With this data you can answer the questions that matter. What fraction of your token spend goes to attempts that did not produce the final answer? What is the p95 wall-clock time for traces that retried versus traces that did not? How often does the client timeout fire while the orchestrator is still retrying?</p>
+<p>With this data you can answer the questions that matter. What fraction of token spend goes to attempts that did not produce the final answer? What is the p95 wall-clock time for traces that retried versus traces that did not? How often does the client timeout fire while the orchestrator is still retrying?</p>
 <p>A useful comparison to run before and after any change:</p>
 <table>
 <thead>
@@ -413,13 +421,6 @@ def estimate_cost(input_tokens: int, output_tokens: int) -&gt; float:
         + output_tokens * OUTPUT_PRICE_PER_TOKEN
     )
 
-@backoff.on_exception(
-    backoff.expo,
-    (httpx.HTTPStatusError, httpx.TimeoutException),
-    max_tries=MAX_ATTEMPTS,
-    base=BACKOFF_BASE_SECONDS,
-    jitter=backoff.full_jitter,
-)
 async def call_llm(prompt: str) -&gt; dict:
     headers = {
         &quot;authorization&quot;: f&quot;Bearer {API_KEY}&quot;,
@@ -512,9 +513,9 @@ async def call_llm(prompt: str) -&gt; dict:
                 raise AgentError(&quot;max attempts exceeded&quot;)
     raise AgentError(&quot;unreachable&quot;)
 </code></pre>
-<p>Note that the retry decorator and the outer loop both count attempts. In production, pick one place to own retries. Having both means the decorator can retry inside a single loop iteration, and your attempt accounting will not match reality. The example above is deliberately structured so the loop is the only retry owner; remove the decorator or move its logic into the loop before deploying.</p>
+<p>Note that <code>call_llm</code> is plain here and the loop owns retries. Do not also decorate <code>call_llm</code> with <code>backoff.on_exception</code>: having both means the decorator can retry inside a single loop iteration, and your attempt accounting will not match reality. Pick one place to own retries. The <code>backoff</code> library documents that <code>on_exception</code> retries independently of any outer loop, which is exactly the composition hazard to avoid (<a href="https://github.com/litl/backoff#usage">backoff usage</a>).</p>
 <h2 id="rate-limiting-with-an-atomic-check">Rate limiting with an atomic check</h2>
-<p>A naive check-then-set rate limiter has a race: two workers can both read "under limit" and both proceed. The fix is a single atomic operation. Redis supports this with a Lua script:</p>
+<p>A naive check-then-set rate limiter has a race: two workers can both read "under limit" and both proceed. The fix is a single atomic operation. Redis supports this with a Lua script, executed atomically on the server:</p>
 <pre><code class="language-lua">-- KEYS[1]: rate limit key
 -- ARGV[1]: limit
 -- ARGV[2]: window in milliseconds
@@ -542,7 +543,7 @@ async def check_rate_limit(user_id: str, limit: int, window_ms: int) -&gt; bool:
         return True
     return int(count) &lt;= limit
 </code></pre>
-<p>Decide explicitly whether a Redis outage should fail open (allow traffic) or fail closed (reject traffic). Failing open protects availability but can produce a retry storm. Failing closed protects the provider but produces user-visible errors. There is no default that is right for every system.</p>
+<p>Decide explicitly whether a Redis outage should fail open (allow traffic) or fail closed (reject traffic). Failing open protects availability but can produce a retry storm. Failing closed protects the provider but produces user-visible errors. There is no default that is right for every system. The Redis documentation on <code>EVAL</code> and on scripting confirms that the script runs atomically, which is the property the limiter depends on (<a href="https://redis.io/docs/latest/commands/eval/">Redis EVAL</a>).</p>
 <h2 id="caching">Caching</h2>
 <p>Caching identical prompts is the cheapest way to reduce token spend, but it introduces staleness. A short TTL bounds the staleness window:</p>
 <pre><code class="language-python">CACHE_TTL_SECONDS = 300
@@ -559,7 +560,7 @@ async def cached_agent(prompt: str) -&gt; dict:
     redis.setex(cache_key, CACHE_TTL_SECONDS, str(result[&quot;body&quot;]))
     return result
 </code></pre>
-<p>Two cautions. First, only cache prompts whose answers are genuinely deterministic for your use case; an agent that incorporates current data will serve stale answers. Second, cache keys derived from raw prompt text will miss on trivial whitespace differences. Normalize the prompt before hashing if that matters.</p>
+<p>Two cautions. First, only cache prompts whose answers are genuinely deterministic for your use case; an agent that incorporates current data will serve stale answers. Second, cache keys derived from raw prompt text will miss on trivial whitespace differences. Normalize the prompt before hashing if that matters. <code>setex</code> is documented to set the key with an expiry in seconds, which is the behavior relied on here (<a href="https://redis.io/docs/latest/commands/setex/">Redis SETEX</a>).</p>
 <h2 id="failure-modes-to-watch-for">Failure modes to watch for</h2>
 <p><strong>Retry budget that ignores backoff.</strong> Setting <code>max_retries=3</code> and <code>timeout=5s</code> does not bound wall-clock time to 15 seconds. The backoff delays add to it, and jitter moves it again. Compute the bound explicitly and set the client timeout above it.</p>
 <p><strong>Client timeout below orchestrator budget.</strong> If the client gives up at 5 seconds while the orchestrator retries for 18, users see failures that the system would have recovered from. Either raise the client timeout or lower the orchestrator budget so the two agree.</p>
@@ -583,10 +584,6 @@ async def cached_agent(prompt: str) -&gt; dict:
 </ul>
 <h2 id="next-30-minutes">Next 30 minutes</h2>
 <p>Pick one production agent endpoint and add three fields to its existing logs: <code>trace_id</code>, <code>attempt_number</code>, and <code>input_tokens</code>. Run it for an hour, then compute token amplification as total input tokens divided by the input tokens of the final successful attempt. That single number tells you how much of your token budget is going to retries, and it is the first step toward controlling it.</p>
-<h2 id="official-documentation">Official documentation</h2>
-<ul>
-<li><a href="https://redis.io/docs/">Redis documentation</a></li>
-</ul>
                 
                 
             </div>
@@ -600,8 +597,8 @@ async def cached_agent(prompt: str) -&gt; dict:
                     <strong>How this article was made:</strong> Drafted with AI assistance
                     under <a href="/about/#editorial">Kubai Kevin's editorial rules</a>
                     and published by an automated pipeline without line-by-line human editing.
-                    It cites 1 primary-source
-                    domain; before publishing it passed
+                    It cites 6 primary-source
+                    domains; before publishing it passed
                     automated checks for topical scope, near-duplicate content, unsupported
                     claims and broken links. Verify figures against the linked sources before
                     relying on them.
@@ -621,10 +618,10 @@ async def cached_agent(prompt: str) -&gt; dict:
                         <span class="related-meta">13 min read · 12 June 2026</span>
                     </a>
                     
-                    <a class="related-card" href="/always-on-agents-cost-more-than-you-think/">
-                        <h3>Always-on agents cost more than you think</h3>
-                        <p>Always-on agents bill you while idle; on-demand agents bill you at wake-up. A cost model, failure modes, and how to measure both.</p>
-                        <span class="related-meta">15 min read · 30 August 2026</span>
+                    <a class="related-card" href="/agent-frameworks-stop-rewriting-the-same-glue-code/">
+                        <h3>Agent frameworks: stop rewriting the same glue code</h3>
+                        <p>Agent glue code — retries, credentials, state — is mostly boilerplate. Here are three abstractions, worked examples, and how to measure the savings.</p>
+                        <span class="related-meta">13 min read · 10 August 2026</span>
                     </a>
                     
                     <a class="related-card" href="/multi-agent-systems-why-failures-hide/">
