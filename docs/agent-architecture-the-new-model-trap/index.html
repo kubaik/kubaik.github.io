@@ -3,38 +3,42 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Agent architecture: the new model trap - Kubai Kevin</title>
-        <meta name="description" content="Newer models made prompt chaining obsolete but not policy enforcement. How to keep a deterministic layer around a capable planner.">
+        <title>Designing agent architectures with a deterministic policy layer - Kubai Kevin</title>
+        <meta name="description" content="Frontier models are good planners but poor guarantors. Add a deterministic policy layer for permissions, iteration caps and audit before consequential tool calls.">
         <meta name="keywords" content="AiAgents, AgentArchitecture, Claude, GptAgentDesign, Ai, Generativeai, Chatgpt, Openai">
         <meta name="author" content="Kubai Kevin">
         <meta name="base-path" content="">
         <meta property="article:author" content="Kubai Kevin">
         <meta property="article:published_time" content="2026-09-27T04:24:45.945383">
-        <meta property="article:modified_time" content="2026-10-04T10:50:06.354591+00:00">
+        <meta property="article:modified_time" content="2026-11-30T07:06:27.565040+00:00">
         <meta property="article:section" content="Technology">
         <meta property="og:type" content="article">
-        <meta property="og:title" content="Agent architecture: the new model trap">
-        <meta property="og:description" content="Newer models made prompt chaining obsolete but not policy enforcement. How to keep a deterministic layer around a capable planner.">
+        <meta property="og:title" content="Designing agent architectures with a deterministic policy layer">
+        <meta property="og:description" content="Frontier models are good planners but poor guarantors. Add a deterministic policy layer for permissions, iteration caps and audit before consequential tool calls.">
         <meta property="og:url" content="https://kubailabs.com/agent-architecture-the-new-model-trap/">
         <meta property="og:site_name" content="Kubai Kevin">
         <meta property="og:locale" content="en_US">
         <meta property="og:image" content="https://kubailabs.com/static/og/agent-architecture-the-new-model-trap.png">
-        <meta property="og:image:alt" content="Agent architecture: the new model trap">
+        <meta property="og:image:alt" content="Designing agent architectures with a deterministic policy layer">
         <meta property="og:image:width" content="1200">
         <meta property="og:image:height" content="630">
         <meta name="twitter:card" content="summary_large_image">
-        <meta name="twitter:title" content="Agent architecture: the new model trap">
-        <meta name="twitter:description" content="Newer models made prompt chaining obsolete but not policy enforcement. How to keep a deterministic layer around a capable planner.">
+        <meta name="twitter:title" content="Designing agent architectures with a deterministic policy layer">
+        <meta name="twitter:description" content="Frontier models are good planners but poor guarantors. Add a deterministic policy layer for permissions, iteration caps and audit before consequential tool calls.">
         <meta name="twitter:image" content="https://kubailabs.com/static/og/agent-architecture-the-new-model-trap.png">
         <meta name="twitter:site" content="@KubaiKevin">
 
         <link rel="canonical" href="https://kubailabs.com/agent-architecture-the-new-model-trap/">
-        <meta name="robots" content="noindex, follow">
+        <meta name="robots" content="index, follow">
+
+        <link rel="preconnect" href="https://pagead2.googlesyndication.com">
         <link rel="preconnect" href="https://googleads.g.doubleclick.net">
         <link rel="preconnect" href="https://www.google-analytics.com">
 
         <script>window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}window.gtag=window.gtag||gtag;(function(){var EU_EEA_UK=['AT','BE','BG','CY','CZ','DE','DK','EE','ES','FI','FR','GB','GR','HR','HU','IE','IS','IT','LI','LT','LU','LV','MT','NL','NO','PL','PT','RO','SE','SI','SK'];var mm=document.cookie.match(/(?:^|;) *cookie_consent_v1=([^;]*)/);var g=mm&&decodeURIComponent(mm[1])==='accepted';var s=g?'granted':'denied';gtag('consent','default',{region:EU_EEA_UK,ad_storage:s,ad_user_data:s,ad_personalization:s,analytics_storage:s,functionality_storage:s,personalization_storage:s,wait_for_update:g?0:500});})();</script>
         <script src="/static/consent.js" defer></script>
+
+            <meta name="google-adsense-account" content="ca-pub-4477679588953789">
     <meta name="google-site-verification" content="GAh_7S5n0fb7zkvYaKlkw_YS1PUDwCpOYs4E7-cZ4VI">
     <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DST4PJYK6V"></script>
@@ -44,8 +48,11 @@
     gtag('js', new Date());
     gtag('config', 'G-DST4PJYK6V', {anonymize_ip: true});
     </script>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4477679588953789" crossorigin="anonymous"></script>
 
-        
+            <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
         <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -53,12 +60,12 @@
     {
       "@type": "Article",
       "@id": "https://kubailabs.com/agent-architecture-the-new-model-trap/#article",
-      "headline": "Agent architecture: the new model trap",
-      "description": "Newer models made prompt chaining obsolete but not policy enforcement. How to keep a deterministic layer around a capable planner.",
+      "headline": "Designing agent architectures with a deterministic policy layer",
+      "description": "Frontier models are good planners but poor guarantors. Add a deterministic policy layer for permissions, iteration caps and audit before consequential tool calls.",
       "datePublished": "2026-09-27T04:24:45+00:00",
-      "dateModified": "2026-10-04T10:50:06+00:00",
-      "wordCount": 3331,
-      "timeRequired": "PT17M",
+      "dateModified": "2026-11-30T07:06:27+00:00",
+      "wordCount": 2909,
+      "timeRequired": "PT15M",
       "articleSection": "Technology",
       "inLanguage": "en-US",
       "author": {
@@ -112,7 +119,7 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Agent architecture: the new model trap",
+          "name": "Designing agent architectures with a deterministic policy layer",
           "item": "https://kubailabs.com/agent-architecture-the-new-model-trap/"
         }
       ]
@@ -199,13 +206,13 @@
         <nav class="breadcrumb" aria-label="Breadcrumb">
             <a href="/">Home</a>
             <span>›</span>
-            <span>Agent architecture: the new model trap</span>
+            <span>Designing agent architectures with a deterministic policy layer</span>
         </nav>
         <article class="blog-post" itemscope itemtype="https://schema.org/Article">
             <header class="post-header">
-                <h1 itemprop="headline">Agent architecture: the new model trap</h1>
+                <h1 itemprop="headline">Designing agent architectures with a deterministic policy layer</h1>
                 
-                <p class="post-lead">Newer models made prompt chaining obsolete but not policy enforcement. How to keep a deterministic layer around a capable planner.</p>
+                <p class="post-lead">Frontier models are good planners but poor guarantors. Add a deterministic policy layer for permissions, iteration caps and audit before consequential tool calls.</p>
                 
                 
                 <div class="tags">
@@ -245,36 +252,36 @@
                         <a href="/about/">More about the author →</a>
                     </p>
                     <p class="author-meta" style="margin:0.4rem 0 0;font-size:0.82rem;color:#888;">
-                        17 min read
-                        &nbsp;·&nbsp; 3331 words
+                        15 min read
+                        &nbsp;·&nbsp; 2909 words
                         
-                        &nbsp;·&nbsp; Updated 2026-10-04
+                        &nbsp;·&nbsp; Updated 2026-11-30
                         
                         &nbsp;·&nbsp; <span title="Drafted by AI, topic-selected by the author — see the AI content policy">AI-assisted</span>
                     </p>
                 </div>
             </div>
             <div class="post-content" itemprop="articleBody">
-                <p>Benchmarks that report capability without describing failure conditions tell you very little about production behavior. Production supplies neither a clean environment nor a patient timeline, and the gap between a demo and a deployed agent is where most incidents live.</p>
-<h2 id="the-conventional-wisdom-and-why-its-incomplete">The conventional wisdom (and why it's incomplete)</h2>
-<p>The conventional wisdom around recent frontier models goes something like this: models are now capable enough that the old scaffolding is dead weight. Stop building state machines. Stop writing retry logic. Stop wrapping the model in five layers of validation. Give it tools, give it memory, and let it reason its way through the task. The model <em>is</em> the agent.</p>
-<p>This advice is seductive because it is partly true. The jump from earlier generations to current frontier models is not incremental in the ways that matter for agent design. Tool-calling reliability improved to the point where a single-shot tool invocation with a well-described schema succeeds most of the time, whereas earlier generations needed multiple retries and aggressive prompt engineering to get the same result. Long-context handling became usable rather than a demo trick. Instruction-following under multi-step constraints stopped collapsing after the third hop.</p>
-<p>So the reasoning goes: if the model can plan, call tools, and recover from errors on its own, then the elaborate orchestration layer that teams built around earlier models is technical debt. Delete the DAG. Delete the hand-rolled retry loop. Delete the state machine. Ship the raw agent loop.</p>
-<p>That conclusion is wrong, and it is wrong for a reason that has nothing to do with model capability. The models got better at <em>reasoning</em>. They did not get better at being <em>accountable</em>. In any system that touches production data, money, or a user's account, accountability is the entire problem. The trap is that the new models make the demo so easy that teams delete the wrong layer — they remove the deterministic boundary instead of removing the redundant prompt scaffolding.</p>
-<h2 id="what-actually-happens-when-you-follow-the-standard-advice">What actually happens when you follow the standard advice</h2>
-<p>The standard advice produces a predictable failure mode, and it tends to appear weeks into a production deployment rather than on day one.</p>
-<p>A typical trajectory: a team builds a customer-support agent on a current frontier model. They wire up five tools — <code>lookup_order</code>, <code>issue_refund</code>, <code>send_email</code>, <code>update_shipping_address</code>, and <code>escalate_to_human</code>. They write a clean agent loop, perhaps 120 lines of Python. It works well in staging. Latency is acceptable for a simple lookup and higher but tolerable for a multi-tool task.</p>
-<p>Then it hits production. A user asks to "cancel my order and refund me." The model, reasoning correctly, calls <code>lookup_order</code>, sees the order is already shipped, and decides the right move is to issue a partial refund and send a follow-up email explaining the situation. That is a <em>reasonable</em> decision. It is also a decision that the finance team, the refund policy, and an auditor may all disagree with, because partial refunds on shipped orders require manual approval above a threshold.</p>
-<p>The model did not hallucinate. It did not call a wrong tool. It made a judgment call inside a policy boundary that existed only in a PDF, not in the code. And because the orchestration layer was deleted, there is nothing between the model's decision and the <code>issue_refund</code> API call.</p>
-<p>A related failure mode is the runaway loop. A common pattern is to give the agent a <code>search</code> tool and let it iterate. Under a malformed query, a capable model will sometimes retry with variations. Without a hard iteration cap enforced in code, a single user request can trigger dozens of tool calls before the context window forces a stop. At typical token pricing, that is a large cost multiplier on an interaction that should have cost fractions of a cent. The model is not malfunctioning; it is doing what it was told, and it was not told when to stop in a way it cannot override.</p>
-<p>The third common failure is the audit gap. When a regulator or an internal auditor asks "why did this agent issue this refund on this date," the answer needs to be a reconstructable trace: which tool was called, with which arguments, under which policy version. A raw agent loop that logs the final message and the tool calls is not sufficient, because the <em>decision rationale</em> lives in the model's reasoning, which is non-deterministic and, depending on provider configuration, may not even be retained. A non-deterministic model call cannot be replayed to produce the same answer. Only the deterministic boundary around it can be replayed.</p>
+                <p>Benchmarks that report capability without describing failure conditions say little about production behavior. Production supplies neither a clean environment nor a patient timeline, and the gap between a demo and a deployed agent is where most incidents live.</p>
+<h2 id="the-conventional-wisdom-and-where-it-breaks">The conventional wisdom, and where it breaks</h2>
+<p>A common piece of advice about current frontier models runs roughly like this: models are capable enough that the old scaffolding is dead weight. Stop building state machines. Stop writing retry logic. Stop wrapping the model in layers of validation. Give it tools and memory, and let it reason its way through the task. The model <em>is</em> the agent.</p>
+<p>This is seductive because part of it is true. Tool calling has become reliable enough that a single invocation with a well-described schema usually succeeds; the function-calling documentation for major providers describes the request and response contract in detail (<a href="https://platform.openai.com/docs/guides/function-calling">OpenAI function calling</a>, <a href="https://docs.anthropic.com/en/docs/build-with-claude/tool-use">Anthropic tool use</a>). Long-context handling is usable rather than a demo trick. Instruction-following under multi-step constraints holds up better than it used to.</p>
+<p>The conclusion drawn from that — delete the DAG, delete the hand-rolled retry loop, delete the state machine, ship the raw agent loop — does not follow. The models got better at <em>reasoning</em>. They did not get better at being <em>accountable</em>. In any system that touches production data, money, or a user's account, accountability is the entire problem. The trap is that the new models make the demo so easy that teams delete the wrong layer: they remove the deterministic boundary along with the redundant prompt scaffolding.</p>
+<p>One clarification up front: "deterministic" here means the code path is fixed and reproducible, not that the inputs are. A permission check written as a pure function of role, amount and order state returns the same decision for the same arguments every time. The model's reasoning does not.</p>
+<h2 id="what-the-standard-advice-produces">What the standard advice produces</h2>
+<p>The failure mode is predictable, and it tends to appear weeks into a production deployment rather than on day one.</p>
+<p>A typical trajectory: a team builds a customer-support agent on a current frontier model and wires up five tools — <code>lookup_order</code>, <code>issue_refund</code>, <code>send_email</code>, <code>update_shipping_address</code>, and <code>escalate_to_human</code>. They write a clean agent loop of perhaps 120 lines of Python. It works well in staging.</p>
+<p>Then it hits production. A user asks to "cancel my order and refund me." The model calls <code>lookup_order</code>, sees the order is already shipped, and decides the right move is a partial refund plus a follow-up email explaining the situation. That is a <em>reasonable</em> decision. It is also a decision that the finance team, the refund policy, and an auditor may all disagree with, because partial refunds on shipped orders require manual approval above a threshold.</p>
+<p>The model did not hallucinate. It did not call a wrong tool. It made a judgment call inside a policy boundary that existed only in a PDF, not in the code. With the orchestration layer deleted, nothing sits between the model's decision and the <code>issue_refund</code> API call.</p>
+<p>A related failure is the runaway loop. Give the agent a <code>search</code> tool and let it iterate, and under a malformed query a capable model will sometimes retry with variations. Without a hard iteration cap enforced in code, one user request can trigger dozens of tool calls before the context limit forces a stop. Each call resends the accumulated conversation, so both call count and per-call input size grow together. The model is not malfunctioning; it is doing what it was told, and it was not told when to stop in a way it cannot override.</p>
+<p>The third common failure is the audit gap. When a regulator or an internal auditor asks why an agent issued a particular refund on a particular date, the answer needs to be a reconstructable trace: which tool was called, with which arguments, under which policy version. A raw agent loop that logs the final message and the tool calls is not sufficient, because the <em>decision rationale</em> lives in the model's reasoning, which is non-deterministic and, depending on provider configuration, may not be retained at all. A non-deterministic model call cannot be replayed to produce the same answer. Only the deterministic boundary around it can be replayed.</p>
 <h2 id="a-different-mental-model">A different mental model</h2>
-<p>The mental model worth adopting: <strong>the model is a planner, not an executor.</strong> Current frontier models are genuinely good at deciding <em>what</em> should happen next. They should not be the thing that decides <em>whether</em> that action is permitted, <em>how many times</em> it may be attempted, or <em>what record</em> is kept of it.</p>
-<p>Concretely, the orchestration layer does not disappear. It shrinks and changes shape. In earlier architectures the orchestration layer did two jobs: (1) compensating for weak reasoning by breaking tasks into small, tightly-scoped prompts, and (2) enforcing policy, retries, and audit. Newer models let teams delete job (1) almost entirely. Job (2) becomes <em>more</em> important, not less, because the model is now making higher-stakes decisions more autonomously.</p>
-<p>So the architecture shifts from "many small prompts, thin policy layer" to "one capable planner, thick policy layer." The thick policy layer is deterministic code. It is the thing that says: this tool call is allowed for this user role; this refund amount exceeds the threshold and must be escalated; this loop has run eight times and must terminate; this action must be written to an append-only audit log before it executes, not after.</p>
-<p>This is not a return to the old DAG. A DAG hard-codes the sequence of steps. A policy layer does not care about sequence; it cares about <em>constraints on any sequence the planner chooses</em>. That is a genuinely different thing, and it is what newer models make possible. The planner can be creative because the policy layer is the guardrail, not the prompt.</p>
+<p>The model is a planner, not an executor. Current frontier models are genuinely good at deciding <em>what</em> should happen next. They should not be the thing that decides <em>whether</em> that action is permitted, <em>how many times</em> it may be attempted, or <em>what record</em> is kept of it.</p>
+<p>The orchestration layer does not disappear; it shrinks and changes shape. In earlier architectures it did two jobs: (1) compensating for weak reasoning by breaking tasks into small, tightly-scoped prompts, and (2) enforcing policy, retries, and audit. Newer models let teams delete job (1) almost entirely. Job (2) becomes <em>more</em> important, because the model now makes higher-stakes decisions more autonomously.</p>
+<p>So the architecture shifts from "many small prompts, thin policy layer" to "one capable planner, thick policy layer." The thick policy layer is deterministic code. It says: this tool call is allowed for this user role; this refund exceeds the threshold and must be escalated; this loop has run eight times and must terminate; this action must be written to an append-only audit log before it executes, not after.</p>
+<p>This is not a return to the old DAG. A DAG hard-codes the sequence of steps. A policy layer does not care about sequence; it cares about <em>constraints on any sequence the planner chooses</em>. The planner can be creative because the policy layer is the guardrail, not the prompt.</p>
 <h2 id="a-worked-example-payments-adjacent-agent">A worked example: payments-adjacent agent</h2>
-<p>Consider how this plays out in a payments-adjacent agent. The planner is a frontier model. The tools are real. The policy layer is a small Python module that wraps every consequential tool call.</p>
+<p>The planner is a frontier model. The tools are real. The policy layer is a small Python module that wraps every consequential tool call.</p>
 <pre><code class="language-python">from dataclasses import dataclass
 from datetime import datetime, timezone
 
@@ -287,10 +294,10 @@ class PolicyDecision:
     reason: str
 
 def evaluate_refund(user_role: str, amount_eur: float, order_shipped: bool) -&gt; PolicyDecision:
-    if amount_eur &gt; MAX_REFUND_EUR and user_role != &quot;support_lead&quot;:
-        return PolicyDecision(False, &quot;refund_above_threshold_requires_lead&quot;)
     if order_shipped and amount_eur &gt; 0:
         return PolicyDecision(False, &quot;shipped_order_refund_requires_manual_review&quot;)
+    if amount_eur &gt; MAX_REFUND_EUR and user_role != &quot;support_lead&quot;:
+        return PolicyDecision(False, &quot;refund_above_threshold_requires_lead&quot;)
     return PolicyDecision(True, &quot;ok&quot;)
 
 def guarded_tool_call(tool_name, args, state):
@@ -321,8 +328,8 @@ def guarded_tool_call(tool_name, args, state):
     })
     return TOOL_REGISTRY[tool_name](**args)
 </code></pre>
-<p>This is roughly 40 lines. It is not a DAG. It does not tell the planner what to do. It tells the planner what it <em>cannot</em> do, and it writes a record before the action, not after. The planner can still be creative; it just cannot exceed a 50 EUR refund without a lead role, and it cannot issue a refund on a shipped order at all without a human in the loop.</p>
-<p>The second pattern worth naming is the budget cap. A common trap with capable models is that they are good enough to keep trying, which means a single ambiguous request can burn a surprising amount of money. A hard cap enforced outside the model is the only reliable fix.</p>
+<p>Two details matter. First, the shipped-order check runs before the threshold check, so a shipped-order refund is refused regardless of amount or role; the ordering encodes the stricter rule. Second, the refund path writes an audit record before returning, so a blocked attempt is recorded even though no side effect occurred. The planner can still be creative; it just cannot exceed a 50 EUR refund without a lead role, and it cannot refund a shipped order at all without a human in the loop.</p>
+<p>The second pattern is the budget cap. A capable model is good enough to keep trying, which means a single ambiguous request can consume a surprising amount of spend. A hard cap enforced outside the model is the only reliable fix.</p>
 <pre><code class="language-javascript">// Node 20 LTS, wrapping the Anthropic SDK call
 const MAX_ITERATIONS = 10;
 const MAX_WALL_CLOCK_MS = 30_000;
@@ -363,15 +370,16 @@ async function runAgent(userMessage, tools, policy) {
   return { status: &quot;iteration_cap&quot;, trace };
 }
 </code></pre>
-<p>Two numbers are worth internalizing here. First, a 10-iteration cap with a 30-second wall clock is a reasonable starting point for interactive agents; most successful tasks complete in a handful of iterations, so the cap rarely fires in normal operation. Second, without a cap, an ambiguous request that should cost a fraction of a cent can cost many times that when the model retries repeatedly. That multiplier compounds across thousands of daily requests.</p>
-<p>To measure the actual multiplier in your own system, instrument three things: the iteration count per request, the total input and output tokens per request, and the wall-clock duration per request. Emit them as structured logs, then compute the p95 and p99 of each. The gap between the median and the p99 iteration count is the tail you are paying for. If p99 is more than three times the median, a cap will pay for itself quickly.</p>
-<p>The third pattern is audit. If you serve EU users, GDPR Article 5(2) establishes the accountability principle, and Article 22 restricts solely automated decision-making with legal or similarly significant effects. The engineering conclusion follows directly: if an agent can issue a refund, suspend an account, or reject an application without human review, you need a reconstructable record of <em>why</em>, and a documented path to a human. A raw agent loop that logs only the final output does not give you that. A policy layer that writes a structured event before every consequential tool call does.</p>
-<h2 id="the-cases-where-the-conventional-wisdom-is-right">The cases where the conventional wisdom IS right</h2>
+<p>The 10-iteration and 30-second values are illustrative starting points, not documented defaults; most interactive tasks complete in a handful of iterations, so a cap set this way rarely fires in normal operation while still bounding the tail.</p>
+<p><strong>Illustrative example.</strong> Suppose a normal request takes 3 iterations at 2,000 input tokens each and produces 200 output tokens per iteration. Input tokens total 6,000 and output tokens 600. If a malformed request instead runs to a 10-iteration cap, and input grows by roughly 400 tokens per iteration as the trace accumulates, the input total becomes 2,000 + 2,400 + 2,800 + … + 5,600 = 38,000 tokens — about 6.3 times the normal input volume, before any output tokens. The multiplier is arithmetic, not a measurement; substitute your own per-iteration growth to get your number.</p>
+<p>To measure the real multiplier, instrument three things per request: iteration count, total input and output tokens, and wall-clock duration. Emit them as structured logs and compute p50, p95 and p99 for each. The gap between median and p99 iteration count is the tail you are paying for. If p99 is more than three times the median, a cap will pay for itself quickly.</p>
+<p>The third pattern is audit. For EU users, GDPR Article 5(2) establishes the accountability principle (<a href="https://gdpr-info.eu/art-5-gdpr/">GDPR Article 5</a>), and Article 22 restricts solely automated decisions with legal or similarly significant effects (<a href="https://gdpr-info.eu/art-22-gdpr/">GDPR Article 22</a>). The engineering conclusion follows: if an agent can issue a refund, suspend an account, or reject an application without human review, you need a reconstructable record of <em>why</em>, and a documented path to a human. A policy layer that writes a structured event before every consequential tool call provides both.</p>
+<h2 id="when-the-conventional-wisdom-is-right">When the conventional wisdom is right</h2>
 <p>The "delete the orchestration layer" position is correct in more cases than the previous section implies, and it is worth steelmanning.</p>
-<p>If the agent is read-only, the policy layer is mostly overhead. A research agent that searches a corpus and summarizes findings has no side effects. The worst outcome of a bad decision is a bad answer, which the user will notice and correct. A thin loop with a tool-call budget is genuinely sufficient, and adding a policy engine is ceremony.</p>
+<p>If the agent is read-only, the policy layer is mostly overhead. A research agent that searches a corpus and summarizes findings has no side effects. The worst outcome of a bad decision is a bad answer, which the user will notice and correct. A thin loop with a tool-call budget is genuinely sufficient.</p>
 <p>If the agent is internal-only and low-stakes, the same logic applies. An agent that drafts tickets, summarizes incidents, or answers questions from an internal wiki does not need a pre-execution audit log. The cost of a wrong action is low and reversible.</p>
 <p>If the agent's tools are themselves idempotent and bounded, the policy layer's job shrinks. A <code>search</code> tool that cannot mutate state does not need a pre-call permission check. A <code>fetch_document</code> tool with a fixed scope does not need a refund threshold.</p>
-<p>The conventional wisdom is also right that <em>prompt-level</em> scaffolding should go. The old pattern of chaining six prompts with hand-written JSON parsers between them is largely obsolete. Newer models handle multi-step reasoning in a single context window, and cutting that chaining removes a large class of parsing bugs. When someone says "delete the orchestration layer," they are often right about the <em>prompt chaining</em> layer and wrong about the <em>policy</em> layer. Those are different layers that got conflated because they were often implemented in the same place.</p>
+<p>The conventional wisdom is also right that <em>prompt-level</em> scaffolding should go. Chaining six prompts with hand-written JSON parsers between them is largely obsolete. Newer models handle multi-step reasoning in a single context window, and cutting that chaining removes a class of parsing bugs. When someone says "delete the orchestration layer," they are often right about the <em>prompt chaining</em> layer and wrong about the <em>policy</em> layer. Those are different layers that got conflated because they were often implemented in the same place.</p>
 <table>
 <thead>
 <tr>
@@ -420,42 +428,33 @@ async function runAgent(userMessage, tools, policy) {
 </tr>
 </tbody>
 </table>
-<h2 id="how-to-decide-which-approach-fits-your-situation">How to decide which approach fits your situation</h2>
+<h2 id="a-decision-checklist">A decision checklist</h2>
 <p>The decision rule is blunt: <strong>does any tool the agent can call have a side effect that is hard to reverse, costs money, or affects a user's rights?</strong></p>
-<p>If the answer is no across every tool, run the thin loop. Give the planner tools, cap iterations at 10, cap wall clock at 30 seconds, log the final trace, and move on. Shipping is faster and the model handles the rest.</p>
-<p>If the answer is yes for even one tool, a policy layer is needed, and it is needed before the tool executes, not after. The policy layer does not have to be a framework. It can be a single function per consequential tool, as in the Python example above. The point is that the check is deterministic code the model cannot reason its way around.</p>
-<p>A useful intermediate heuristic: count the number of tools that can mutate state. If that count is zero, thin loop. If it is one or two, wrap those two tools and leave the rest unwrapped. If it is more than two, or if any tool affects money or user rights, build the policy layer as a first-class module with its own tests and its own audit sink.</p>
-<p>The other axis is regulatory exposure. If the system serves EU users and the agent makes decisions with legal or similarly significant effects, GDPR Article 22 imposes a concrete obligation: either keep a human in the loop, or be able to explain the decision and offer a path to contest it. That obligation lands on the policy layer, not on the model. The model cannot be audited; the code around it can.</p>
-<h2 id="common-objections-and-responses">Common objections, and responses</h2>
-<p><strong>"The model is smart enough to follow the policy if I put it in the system prompt."</strong> Sometimes, most of the time, until it is not. Prompt-level policy is a suggestion. A model under pressure from a persuasive user, an ambiguous request, or a long context will occasionally violate a prompt instruction. A code-level check cannot be talked out of a decision. For low-stakes tools, prompt policy is fine. For refunds and account actions, it is not.</p>
-<p><strong>"A policy layer adds latency."</strong> A permission check and an audit write are sub-millisecond operations. The model call dominates latency. The policy layer is noise in the latency budget. The real latency cost of newer models is longer reasoning traces, not guardrails.</p>
-<p><strong>"This is just bringing back the DAG."</strong> No. A DAG dictates sequence. A policy layer constrains choices. The planner can call tools in any order it wants; it just cannot exceed a budget, violate a permission, or skip the audit write. That is a fundamentally different and much less brittle structure than a hard-coded graph.</p>
-<p><strong>"Compliance has not asked for any of this."</strong> They will, and the ask will arrive with a deadline. GDPR Article 5(2) already establishes accountability as a principle, and Article 22 already restricts solely automated decisions. Building the audit sink now costs a day. Retrofitting it into a live agent loop that has been issuing refunds for months costs considerably more, because it means reconstructing history that was never recorded.</p>
-<h2 id="what-the-alternative-approach-would-change">What the alternative approach would change</h2>
-<p>If teams adopted the planner-plus-policy model instead of the raw-loop model, three things would change in practice.</p>
-<p>First, incident response would get faster. When an agent does something wrong, the question "what did it decide and why" has a deterministic answer in the audit log, not a probabilistic one in a re-run. Teams would stop trying to reproduce non-deterministic model behavior and start reading structured events.</p>
-<p>Second, cost predictability would improve. A hard iteration and wall-clock cap turns a variable-cost agent into a bounded-cost one. Teams running high-volume agents would stop seeing the long tail of expensive interactions that comes from a model that keeps trying.</p>
-<p>Third, the compliance conversation would move from "we think it is fine" to "here is the trace." That is a materially different posture when a regulator or an enterprise customer asks how the system behaves.</p>
-<p>The tradeoff is real: the policy layer is code that must be written, tested, and maintained. It is not free. But it is a bounded, well-understood cost, and it replaces an unbounded, poorly-understood risk. For any agent with consequential tools, that trade is worth making.</p>
-<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
-<p><strong>How do I stop an AI agent from calling tools in an infinite loop?</strong>
-Enforce an iteration cap and a wall-clock cap in the code that runs the agent loop, not in the prompt. A typical default is 10 iterations and 30 seconds per user request. The model cannot override a counter that lives in your runtime. Log every iteration so you can see when the cap fires and tune it.</p>
-<p><strong>Why does my agent ignore the policy in the system prompt?</strong>
-Because a system prompt is an instruction, not a constraint. Under ambiguous input, long context, or adversarial user pressure, models occasionally deviate from prompt-level rules. Move any rule that protects money, user rights, or irreversible state into deterministic code that runs before the tool executes.</p>
-<p><strong>What does GDPR Article 22 require for AI agents?</strong>
-Article 22 restricts solely automated decisions that produce legal or similarly significant effects, and gives data subjects rights around those decisions. In practice that means either keeping a human in the loop for consequential actions or being able to explain the decision and offer a path to contest it. Both require a structured audit trail, which is a code-level concern.</p>
-<p><strong>When is a raw agent loop actually fine?</strong>
-When every tool the agent can call is read-only or trivially reversible. Research agents, internal Q&amp;A agents, and summarization agents fit this pattern. If no tool mutates state, costs money, or affects a user's rights, a thin loop with a tool-call budget is sufficient and a policy engine is overhead.</p>
-<h2 id="summary">Summary</h2>
-<p>Recent frontier models did not make orchestration obsolete. They made one kind of orchestration obsolete — the prompt-chaining that existed to compensate for weak reasoning — and made another kind more important: the deterministic policy layer that decides what the planner is allowed to do. Teams that delete the wrong layer ship fast and then discover the failure mode in production, usually weeks in, usually in the form of an action the model was never authorized to take.</p>
-<p>The correct architecture for any agent with consequential tools is a capable planner wrapped in a thin, deterministic policy layer that enforces permissions, caps iterations, and writes an audit record before each action. That layer is tens of lines of code, not a framework. It is the difference between an agent that can be explained to an auditor and one that cannot.</p>
-<p>Here is the specific next step: open the module where your agent's tool calls are dispatched, and add a single counter that increments on every call and raises an exception past a fixed limit — start with 10. That one change bounds your worst-case cost and gives you a place to put the rest of the policy layer.</p>
-<h2 id="related-reading">Related reading</h2>
+<p>If the answer is no across every tool, run the thin loop. Give the planner tools, cap iterations, cap wall clock, log the final trace, and move on.</p>
+<p>If the answer is yes for even one tool, a policy layer is needed, and it is needed before the tool executes, not after. It does not have to be a framework. It can be a single function per consequential tool, as in the Python example. The point is that the check is deterministic code the model cannot reason its way around.</p>
+<p>Useful intermediate heuristics:</p>
 <ul>
-<li><a href="https://kubailabs.com/agent-compliance-the-layer-you-build-after-failure/">Agent compliance: the layer you build after failure</a></li>
-<li><a href="https://kubailabs.com/world-models-wont-replace-your-backend/">World models won't replace your backend</a></li>
-<li><a href="https://kubailabs.com/agent-frameworks-stop-rewriting-the-same-glue-code/">Agent frameworks: stop rewriting the same glue code</a></li>
+<li><strong>Count state-mutating tools.</strong> Zero: thin loop. One or two: wrap those two and leave the rest unwrapped. More than two, or any tool touching money or user rights: build the policy layer as a first-class module with its own tests and audit sink.</li>
+<li><strong>Check reversibility.</strong> An action that can be undone with a second API call is cheaper to get wrong than one that cannot. Sort tools by reversibility and wrap from the least reversible end.</li>
+<li><strong>Check regulatory exposure.</strong> If the system serves EU users and makes decisions with legal or similarly significant effects, GDPR Article 22 imposes a concrete obligation: keep a human in the loop, or be able to explain the decision and offer a path to contest it. That obligation lands on the policy layer, not on the model.</li>
+<li><strong>Check who can reach the agent.</strong> An agent exposed to untrusted input needs a tighter policy layer than one only reachable by authenticated staff, because prompt injection from retrieved content or user text is a live risk for any tool-using system.</li>
 </ul>
+<h2 id="common-failure-modes-and-objections">Common failure modes and objections</h2>
+<p><strong>"The model is smart enough to follow the policy if I put it in the system prompt."</strong> Sometimes, most of the time, until it is not. Prompt-level policy is a suggestion. A model under pressure from a persuasive user, an ambiguous request, or a long context will occasionally violate a prompt instruction. A code-level check cannot be talked out of a decision. For low-stakes tools, prompt policy is fine. For refunds and account actions, it is not.</p>
+<p><strong>"A policy layer adds latency."</strong> A permission check and an audit write are sub-millisecond operations. The model call dominates latency. The real latency cost of newer models is longer reasoning traces, not guardrails.</p>
+<p><strong>"This is just bringing back the DAG."</strong> No. A DAG dictates sequence. A policy layer constrains choices. The planner can call tools in any order; it just cannot exceed a budget, violate a permission, or skip the audit write.</p>
+<p><strong>"Compliance has not asked for any of this."</strong> GDPR Article 5(2) already establishes accountability as a principle, and Article 22 already restricts solely automated decisions. Building the audit sink now is a bounded task. Retrofitting it into a live agent loop that has been issuing refunds for months is considerably harder, because it means reconstructing history that was never recorded.</p>
+<p><strong>The policy layer itself becomes the failure.</strong> A policy check that raises an uncaught exception, or an audit sink that blocks on a slow write, can take down the whole agent path. Treat the policy layer as production code: fail closed on permission errors, make the audit write asynchronous with a durable buffer, and test the blocked paths, not just the allowed ones.</p>
+<h2 id="what-changes-in-practice">What changes in practice</h2>
+<p>If teams adopt the planner-plus-policy model instead of the raw-loop model, three things change.</p>
+<p>Incident response gets faster. When an agent does something wrong, the question "what did it decide and why" has a deterministic answer in the audit log rather than a probabilistic one in a re-run. Teams stop trying to reproduce non-deterministic model behavior and start reading structured events.</p>
+<p>Cost predictability improves. A hard iteration and wall-clock cap turns a variable-cost agent into a bounded-cost one, and removes the long tail of expensive interactions that comes from a model that keeps trying.</p>
+<p>The compliance conversation moves from "we think it is fine" to "here is the trace." That is a materially different posture when a regulator or an enterprise customer asks how the system behaves.</p>
+<p>The tradeoff is real: the policy layer is code that must be written, tested, and maintained. But it is a bounded, well-understood cost, and it replaces an unbounded, poorly-understood risk. For any agent with consequential tools, that trade is worth making.</p>
+<h2 id="summary">Summary</h2>
+<p>Frontier models did not make orchestration obsolete. They made one kind obsolete — the prompt-chaining that existed to compensate for weak reasoning — and made another kind more important: the deterministic policy layer that decides what the planner is allowed to do. Teams that delete the wrong layer ship fast and then meet the failure mode in production, usually in the form of an action the model was never authorized to take.</p>
+<p>The right architecture for any agent with consequential tools is a capable planner wrapped in a thin, deterministic policy layer that enforces permissions, caps iterations, and writes an audit record before each action. That layer is tens of lines of code, not a framework. It is the difference between an agent that can be explained to an auditor and one that cannot.</p>
+<p><strong>Next step (30 minutes):</strong> open the module where your agent dispatches tool calls and add a counter that increments on every call and raises past a fixed limit — start with 10. Log the count and the tool name on each call. That one change bounds your worst-case cost and gives you the insertion point for the rest of the policy layer.</p>
                 
                 
             </div>
@@ -469,7 +468,7 @@ When every tool the agent can call is read-only or trivially reversible. Researc
                     <strong>How this article was made:</strong> Drafted with AI assistance
                     under <a href="/about/#editorial">Kubai Kevin's editorial rules</a>
                     and published by an automated pipeline without line-by-line human editing.
-                    It cites 0 primary-source
+                    It cites 3 primary-source
                     domains; before publishing it passed
                     automated checks for topical scope, near-duplicate content, unsupported
                     claims and broken links. Verify figures against the linked sources before
@@ -494,6 +493,12 @@ When every tool the agent can call is read-only or trivially reversible. Researc
                         <h3>7 guardrails for safer LLM apps</h3>
                         <p>A practical review of seven guardrail layers for LLM applications: what each catches, where it fails, and which to build first.</p>
                         <span class="related-meta">18 min read · 25 October 2026</span>
+                    </a>
+                    
+                    <a class="related-card" href="/prompt-injection-what-breaks-first-in-prod/">
+                        <h3>Prompt injection: what breaks first in prod</h3>
+                        <p>Why prompt injection defeats prompt-level defenses, and how to bound the blast radius with tool allowlists, argument scoping, URL filtering and confirmation gates.</p>
+                        <span class="related-meta">15 min read · 27 September 2026</span>
                     </a>
                     
                 </div>

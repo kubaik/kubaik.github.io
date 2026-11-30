@@ -1,6 +1,6 @@
 # African devs: AI tools that work now (2026)
 
-AI coding assistants are usually documented as if every user has fibre, a recent laptop and an unmetered cloud budget. That assumption breaks down for a large share of developers worldwide, and the failure is rarely announced — the tool simply becomes slow, expensive or unreliable, and the developer concludes that "AI doesn't work here" rather than "this tool's assumptions don't match my environment."
+AI coding assistants are usually documented as if every user has fibre, a recent laptop and an unmetered cloud budget. That assumption breaks down for many developers, and the failure is rarely announced — the tool simply becomes slow, expensive or unreliable, and the developer concludes that "AI doesn't work here" rather than "this tool's assumptions don't match my environment."
 
 This article treats that mismatch as an engineering problem. It covers the three failure modes that dominate on constrained networks, how to diagnose each one, how to measure whether a fix actually worked, and how to choose tools that fit rather than fight your setup.
 
@@ -46,9 +46,9 @@ On macOS, `nettop -P -l 1` gives a comparable per-process view. Run the monitor 
 }
 ```
 
-Note that disabling Copilot's inline suggestions does not necessarily stop other extensions you have installed. Check the extension list as well as the settings.
+The documented behaviour of `github.copilot.enable` is that it controls whether inline suggestions are enabled for each listed language or context ([GitHub Copilot documentation](https://docs.github.com/en/copilot)). Note that disabling Copilot's inline suggestions does not necessarily stop other extensions you have installed. Check the extension list as well as the settings.
 
-In JetBrains IDEs, AI Assistant features are toggled under Settings > Languages & Frameworks > AI Assistant. Turning them off removes the background requests but also removes the feature; there is no partial "only when I ask" mode in every version, so verify the behaviour on your build.
+In JetBrains IDEs, AI Assistant features are toggled under Settings > Languages & Frameworks > AI Assistant. Turning them off removes the background requests but also removes the feature; not every version offers a partial "only when I ask" mode, so verify the behaviour on your build.
 
 **Trade-off.** Disabling autocomplete removes the feature that many developers find most valuable. A more targeted approach is to keep suggestions in files where they help (application code) and disable them where they generate noise (configuration, lockfiles, generated code).
 
@@ -61,7 +61,7 @@ In JetBrains IDEs, AI Assistant features are toggled under Settings > Languages 
 - A 3.8B-parameter model needs about 1.9GB for weights alone.
 - A 7B-parameter model needs about 3.5GB for weights alone.
 
-Add context (the KV cache grows with sequence length), the runtime's own overhead, and everything else the machine is doing. A 4GB machine running a 7B model at 4-bit quantisation has essentially no headroom, which is why it swaps.
+Add context (the KV cache grows with sequence length), the runtime's own overhead, and everything else the machine is doing. A 4GB machine running a 7B model at 4-bit quantisation has essentially no headroom, which is why it swaps. The arithmetic is worth doing in advance: 7,000,000,000 parameters × 0.5 bytes = 3.5 × 10^9 bytes ≈ 3.26 GiB, before any context or runtime overhead.
 
 **Diagnosis.** Measure actual resident memory rather than trusting the model card:
 
@@ -80,7 +80,7 @@ ollama pull phi3:3.8b
 ollama serve
 ```
 
-Then point your editor extension at the local endpoint rather than a cloud provider. The exact configuration depends on the extension; most local-first assistants accept a base URL for an OpenAI-compatible API.
+Then point your editor extension at the local endpoint rather than a cloud provider. The exact configuration depends on the extension; most local-first assistants accept a base URL for an OpenAI-compatible API. Ollama's own API documentation describes the local HTTP interface and its default port ([Ollama API documentation](https://github.com/ollama/ollama/blob/main/docs/api.md)).
 
 **Trade-off.** Smaller models are faster and lighter but weaker at multi-file reasoning and less reliable at following long instructions. For autocomplete and short refactors they are often adequate; for architectural questions they are not. Match the model to the task rather than expecting one model to cover everything.
 
@@ -97,7 +97,7 @@ Then point your editor extension at the local endpoint rather than a cloud provi
 curl -v --max-time 10 https://api.example-ai-provider.com/v1/models
 ```
 
-Read the output carefully. A DNS failure, a connection timeout, a TLS handshake failure and an HTTP 403 all point to different causes and different owners (your resolver, the network, the proxy, or the provider).
+Read the output carefully. A DNS failure, a connection timeout, a TLS handshake failure and an HTTP 403 all point to different causes and different owners (your resolver, the network, the proxy, or the provider). The `curl` manual documents the exit codes and the verbose output that distinguish these cases ([curl documentation](https://curl.se/docs/manpage.html)).
 
 **Fix.** Options, in rough order of preference:
 
@@ -105,7 +105,7 @@ Read the output carefully. A DNS failure, a connection timeout, a TLS handshake 
 2. Ask the network administrator to allowlist the API host if policy permits.
 3. Route through an approved proxy if one exists.
 
-Avoid disabling TLS verification as a workaround. It converts a connectivity problem into a security problem, and on a network that is already intercepting traffic, it removes the only signal that interception is happening.
+Avoid disabling TLS verification as a workaround. It converts a connectivity problem into a security problem, and on a network that is already intercepting traffic, it removes the only signal that interception is happening. If a proxy is doing legitimate interception, the correct fix is to install its root certificate in your trust store, which is the standard behaviour described in the TLS specification's treatment of trust anchors ([RFC 8446](https://www.rfc-editor.org/rfc/rfc8446)).
 
 ## Measuring whether a fix worked
 

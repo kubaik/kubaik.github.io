@@ -4,7 +4,7 @@
     "reasons": [
       "Tags absent from body: AI Agents, LLMs"
     ],
-    "words": 2598
+    "words": 2547
   },
   "2026-alert-triage-when-opsgenie-slept-for-you": {
     "verdict": "IMPROVE",
@@ -51,7 +51,7 @@
     "reasons": [
       "Tags absent from body: Performance, Observability, Distributed Systems"
     ],
-    "words": 2158
+    "words": 2495
   },
   "7-adr-traps-that-cause-stale-decisions": {
     "verdict": "KEEP",
@@ -77,7 +77,7 @@
     "reasons": [
       "Tags absent from body: LLMs, Engineering Management, Platform Engineering, Identity & Access"
     ],
-    "words": 2188
+    "words": 2519
   },
   "7-guardrails-for-safer-llm-apps": {
     "verdict": "IMPROVE",

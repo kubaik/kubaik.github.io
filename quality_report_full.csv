@@ -25,7 +25,9 @@ built-a-multi-agent-system-without-langgraph,85,2684,Built a multi-agent system 
 2026-tech-salaries-where-cuts-stopped-where-raises,87,2321,"2026 tech salaries: where cuts stopped, where raises",2026-06-10T23:58:28.966727,2,no fenced code block | no markdown table
 build-in-public-without-burning-out,87,2213,Build in public without burning out,2026-06-16T05:44:37.845152,2,no fenced code block | no FAQ section
 istio-and-cilium-what-really-breaks-in-production,87,2675,Istio and Cilium: what really breaks in production,2026-06-24T09:26:52.873534,2,no fenced code block | no markdown table
+2026-ai-stack-solo-saas-cost-showdown,90,2538,Choosing an AI-first or hand-written SaaS stack,2026-06-30T00:11:51.137276,2,no FAQ section | E-E-A-T footer missing
 40-ai-code-meant-60-more-alerts,90,1973,Validating AI-Generated Code Before It Reaches Production,2026-08-20T12:56:57.083713,2,no markdown table | no FAQ section
+5-ways-to-find-hidden-latency-before-production,90,2752,Finding Latency Regressions Before They Reach Production,2026-06-30T22:23:14.312622,2,no FAQ section | E-E-A-T footer missing
 african-fintech-agents-the-compliance-cliff-most-miss,90,2075,African fintech agents: the compliance cliff most miss,2026-08-12T02:10:48.690344,2,no markdown table | no FAQ section
 agents-create-incidents-at-2am,90,2383,Agents create incidents at 2am,2026-08-06T08:07:50.591032,2,no markdown table | no FAQ section
 ai-code-traps-copilot-vs-cursor-smackdown,90,2306,AI code traps: Copilot vs Cursor smackdown,2026-06-09T12:29:18.961756,2,no markdown table | no FAQ section
@@ -63,9 +65,8 @@ ai-features-as-tech-debt-or-golden-paths,92,2397,AI features as tech debt or gol
 choose-no-code-only-when,92,2466,Choose no-code only when,2026-06-09T04:30:23.126966,1,no fenced code block
 global-state-is-the-wrong-tool-for-ai-features,92,2357,Global state is the wrong tool for AI features,2026-07-28T02:46:18.174343,1,no version-pinned tool
 graphql-vs-rest-vs-trpc-2026s-api-fight,92,2644,GraphQL vs REST vs tRPC: 2026’s API fight,2026-06-09T19:36:20.025671,1,no fenced code block
-2026-ai-stack-solo-saas-cost-showdown,95,2633,2026 AI stack: solo SaaS cost showdown,2026-06-30T00:11:51.137276,1,no FAQ section
 2026-alert-triage-when-opsgenie-slept-for-you,95,3190,2026 alert triage: when Opsgenie slept for you,2026-06-20T09:25:40.987533,1,no markdown table
-5-ways-to-find-hidden-latency-before-production,95,2422,5 ways to find hidden latency before production,2026-06-30T22:23:14.312622,1,no FAQ section
+7-code-review-traps-when-ai-writes-half-your-code,95,2597,Reviewing AI-generated code: seven recurring failure modes,2026-06-11T05:25:07.580197,1,E-E-A-T footer missing
 agent-auth-the-silent-deployment-killer,95,2662,Agent auth: the silent deployment killer,2026-07-30T08:41:42.797134,1,no markdown table
 agent-auth-where-the-docs-ended-up-lying,95,2748,Agent auth: where the docs ended up lying,2026-08-24T01:29:32.768869,1,no FAQ section
 agent-compliance-in-african-fintech-the-cbn-gap,95,3230,Agent compliance in African fintech: the CBN gap,2026-09-20T09:44:53.685889,1,no markdown table
@@ -217,7 +218,6 @@ your-platform-team-is-too-big,95,3577,Your platform team is too big,2026-11-14T1
 7-adr-traps-that-cause-stale-decisions,100,2932,7 ADR traps that cause stale decisions,2026-11-12T06:24:11.818109,0,
 7-async-practices-that-cut-meeting-load,100,3217,Async practices that reduce meeting load,2026-11-05T19:43:18.938521,0,
 7-bundling-decisions-that-still-matter,100,2857,7 bundling decisions that still matter,2026-10-10T05:00:55.208475,0,
-7-code-review-traps-when-ai-writes-half-your-code,100,2304,7 code review traps when AI writes half your code,2026-06-11T05:25:07.580197,0,
 7-guardrails-for-safer-llm-apps,100,3658,7 guardrails for safer LLM apps,2026-10-25T15:48:20.553985,0,
 7-idp-shifts-for-ai-feature-delivery,100,2993,7 IDP shifts for AI feature delivery,2026-10-10T17:09:37.781557,0,
 7-kubernetes-resource-traps-that-bite-in-prod,100,2961,Kubernetes Requests and Limits: Seven Production Traps,2026-11-16T09:09:16.650153,0,

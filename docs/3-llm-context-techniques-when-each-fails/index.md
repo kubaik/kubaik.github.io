@@ -1,27 +1,26 @@
 # 3 LLM context techniques: when each fails
 
-Every team building on an LLM eventually hits the same wall: the model doesn't know something it needs to know. The instinct is to reach for the most powerful-sounding fix — fine-tuning, retrieval, or stuffing everything into a longer context window. Each is a real technique with a real cost curve, and each fails in a specific, predictable way. The confusion isn't that any of them is hard to understand in isolation. It's that they solve *different* problems, and the marketing around all three makes them sound interchangeable.
+Most teams building on an LLM eventually hit the same wall: the model does not know something it needs to know, or does not behave the way the product requires. The instinct is to reach for the most powerful-sounding fix — fine-tuning, retrieval, or stuffing everything into a longer context window. Each is a real technique with a real cost curve, and each fails in a specific, predictable way. The confusion is not that any of them is hard to understand in isolation. It is that they solve *different* problems, and vendor marketing around all three makes them sound interchangeable.
 
-The framing that matters: fine-tuning changes *how* the model behaves, retrieval changes *what* the model can see at inference time, and long context changes *how much* it can see at once. Mix those up and you will spend weeks fine-tuning a model to teach it a fact it could have been handed in the prompt — and the fact will still be wrong the day after the next product launch.
+The framing that matters: fine-tuning changes *how* the model behaves, retrieval changes *what* the model can see at inference time, and long context changes *how much* it can see at once. Mix those up and a team can spend weeks fine-tuning a model to teach it a fact it could have been handed in the prompt — and the fact will still be wrong the day after the next product launch.
 
 What follows is three mini-reviews plus a decision framework. Each technique gets a concrete strength, a concrete failure mode, and the kind of problem it actually fits. The goal is to stop teams from picking the technique that sounds most advanced and start them picking the one whose failure mode they can live with.
 
 ## 1. Fine-tuning: the behavior shaper that forgets facts
 
-Fine-tuning takes a base model and continues training it on your examples. The output is a new set of weights that has absorbed patterns from your data. What it does well is *style, format, and task adherence*: making a model consistently answer in a specific JSON schema, adopt a house tone, follow a multi-step reasoning pattern, or classify with your label taxonomy. If the problem is "the model can do this, but not reliably in the shape I need," fine-tuning is the right tool.
+Fine-tuning takes a base model and continues training it on examples. The output is a new set of weights that has absorbed patterns from the data. What it does well is *style, format, and task adherence*: making a model consistently answer in a specific JSON schema, adopt a house tone, follow a multi-step reasoning pattern, or classify with a given label taxonomy. If the problem is "the model can do this, but not reliably in the shape I need," fine-tuning is a candidate.
 
-**Concrete strength:** Format compliance. A base model prompted to output strict JSON will occasionally wrap it in prose or add a trailing sentence. A model fine-tuned on a few hundred examples of clean JSON output does this far more consistently, and the regex to strip markdown fences goes away. The same applies to classification: a fine-tuned classifier can outperform a prompted one on a specific label set because the decision boundary is baked into the weights, not reconstructed from a prompt on every call.
+**Concrete strength:** Format compliance. A base model prompted to output strict JSON will occasionally wrap it in prose or add a trailing sentence. A model fine-tuned on a few hundred examples of clean JSON output tends to do this more consistently, and the regex to strip markdown fences goes away. The same logic applies to classification: a fine-tuned classifier can outperform a prompted one on a specific label set because the decision boundary is baked into the weights rather than reconstructed from a prompt on every call.
 
-**Concrete weakness:** Fine-tuning is a poor way to teach facts. Supervised fine-tuning does not reliably insert new knowledge into a model; it adjusts the distribution of outputs. Fine-tune on a document containing a pricing table and the model may reproduce that table when prompted in exactly the way the training examples were phrased, and produce a plausible variant otherwise. Worse, the knowledge is frozen at training time. The day pricing changes, the fine-tuned model is confidently wrong and must be retrained. There is also a real risk of catastrophic forgetting: fine-tune aggressively on a narrow task and the model can lose general capability it had before.
+**Concrete weakness:** Fine-tuning is a poor way to teach facts. Supervised fine-tuning adjusts the distribution of outputs; it does not reliably insert new knowledge into a model. Fine-tune on a document containing a pricing table and the model may reproduce that table when prompted in exactly the way the training examples were phrased, and produce a plausible variant otherwise. Worse, the knowledge is frozen at training time. The day pricing changes, the fine-tuned model is confidently wrong and must be retrained. There is also a real risk of catastrophic forgetting: fine-tune aggressively on a narrow task and the model can lose general capability it had before. OpenAI's fine-tuning guidance frames the technique as a way to improve reliability and consistency of *behavior* rather than as a knowledge-injection mechanism ([OpenAI fine-tuning guide](https://platform.openai.com/docs/guides/fine-tuning)).
 
-**When it fails:** Any problem where the answer changes faster than you can retrain, or where the model needs to cite a source. Fine-tuning gives no provenance. It cannot say *which document* an answer came from, because the answer is distributed across weights. For regulated domains where showing your work is mandatory, that is disqualifying.
+**When it fails:** Any problem where the answer changes faster than the model can be retrained, or where the model needs to cite a source. Fine-tuning gives no provenance. It cannot say *which document* an answer came from, because the answer is distributed across weights. For regulated domains where showing your work is mandatory, that is disqualifying.
 
 **Best for:** Teams with a stable task definition, a few hundred to a few thousand high-quality labeled examples, and a need for consistent output shape or tone. Also the right call when latency or per-token cost matters and a smaller model can do a narrow job well.
 
-A minimal fine-tuning job (generic trainer API shape — check the provider's docs for exact field names) looks like this:
+A minimal fine-tuning data file (generic shape — check the provider's docs for exact field names) looks like this:
 
 ```python
-# Illustrative shape only — field names vary by provider.
 import json
 
 # Training data: one JSON object per line, prompt/completion pairs.
@@ -47,7 +46,7 @@ RAG splits the problem in two: an offline step that chunks and indexes documents
 
 **Concrete strength:** The source can be pointed at. In a support or compliance context, "here is the passage this answer is based on" is often more valuable than the answer itself. RAG also allows retrieval to be scoped per user — filtered by tenant, permission, or document type — which is very hard to do with fine-tuning.
 
-**Concrete weakness:** Retrieval quality is the whole ballgame, and it fails in ways that stay invisible until a user complains. The classic failure is the chunking boundary: a policy document says "Refunds are allowed within 30 days" on one page and "except for digital goods" on the next. Chunk them separately and the retriever may surface only the first, producing an answer that is confidently wrong and cites a real source. Embedding similarity is also not the same as relevance — a query about "cancellation policy" may retrieve a chunk about "cancellation of scheduled maintenance" because the words are close in embedding space. And multi-hop questions ("which of our vendors had a breach that affected the same region as our outage?") require retrieving across several documents and reasoning over them, which a single top-k pass often misses.
+**Concrete weakness:** Retrieval quality is the whole ballgame, and it fails in ways that stay invisible until a user complains. The classic failure is the chunking boundary: a policy document says "Refunds are allowed within 30 days" on one page and "except for digital goods" on the next. Chunk them separately and the retriever may surface only the first, producing an answer that is confidently wrong and cites a real source. Embedding similarity is also not the same as relevance — a query about "cancellation policy" may retrieve a chunk about "cancellation of scheduled maintenance" because the words are close in embedding space. Multi-hop questions ("which of our vendors had a breach that affected the same region as our outage?") require retrieving across several documents and reasoning over them, which a single top-k pass often misses.
 
 **When it fails:** When the answer requires synthesizing many documents, when the corpus is small enough to fit in context anyway, or when documents are so poorly structured that chunking destroys meaning. It also fails silently: a bad retriever returns *something*, so the model answers instead of saying "I don't know."
 
@@ -56,14 +55,14 @@ RAG splits the problem in two: an offline step that chunks and indexes documents
 A minimal retrieval loop, written to make the failure modes visible:
 
 ```python
-# Illustrative — replace embed() and search() with your vector store's API.
+# Replace embed() and search() with your vector store's API.
 def answer(question: str, index, llm) -> str:
     q_vec = embed(question)
     hits = index.search(q_vec, top_k=5)
 
     # The failure mode lives here: if hits is empty or irrelevant,
     # the model will still answer. Guard against it.
-    if not hits or hits[0].score < 0.75:  # threshold is illustrative
+    if not hits or hits[0].score < 0.75:  # tune this threshold on your data
         return "I don't have a source for that."
 
     context = "\n\n".join(
@@ -77,7 +76,7 @@ def answer(question: str, index, llm) -> str:
     return llm(prompt)
 ```
 
-The `score < 0.75` line is the most important one in the snippet. Most RAG failures are not retrieval failures — they are the absence of a refusal path. Without a threshold, the model treats weak hits as strong evidence.
+The `score < 0.75` line is the most important one in the snippet. Most RAG failures are not retrieval failures — they are the absence of a refusal path. Without a threshold, the model treats weak hits as strong evidence. The threshold value itself is not portable across embedding models; calibrate it by scoring a set of known-relevant and known-irrelevant queries and choosing a cut-off that separates them.
 
 ## 3. Long context: the everything-at-once option with an attention bill
 
@@ -85,7 +84,7 @@ Modern models accept context windows measured in hundreds of thousands of tokens
 
 **Concrete strength:** Zero infrastructure. No vector store, no embedding pipeline, no chunking heuristics. For a one-off analysis — "read this 200-page contract and list the termination clauses" — long context is strictly better than building a RAG pipeline that will be used once. It also handles global questions that retrieval struggles with: "summarize the themes across all of these tickets" requires seeing all of them, not the top 5.
 
-**Concrete weakness:** Two things. First, cost and latency scale with input tokens on every call. A 100k-token prompt sent on every request is expensive in a way a 5k-token retrieved prompt is not, and the bill compounds with traffic. Second, and more subtly, models do not attend uniformly across a long context. The "lost in the middle" effect — information placed in the middle of a long prompt being recalled less reliably than information at the start or end — is a documented behavior of transformer attention, not a myth. If the critical fact is buried at token 60,000 of a 100k prompt, the answer may be worse than if just that passage had been retrieved.
+**Concrete weakness:** Two things. First, cost and latency scale with input tokens on every call. A 100k-token prompt sent on every request is expensive in a way a 5k-token retrieved prompt is not, and the bill compounds with traffic. Second, and more subtly, models do not attend uniformly across a long context. The "lost in the middle" effect — information placed in the middle of a long prompt being recalled less reliably than information at the start or end — has been documented in the research literature on long-context language models (see "Lost in the Middle: How Language Models Use Long Contexts", [arXiv:2307.03172](https://arxiv.org/abs/2307.03172)). If the critical fact is buried at token 60,000 of a 100k prompt, the answer may be worse than if just that passage had been retrieved.
 
 **When it fails:** High-volume production traffic (cost), tasks with many documents where only a small relevant subset matters (attention dilution), and anything where the model must demonstrably have seen a specific passage (it can be proven, but you pay to send everything).
 
@@ -117,7 +116,7 @@ A common pattern is that teams reach for fine-tuning too early and retrieval too
 
 When genuinely torn between retrieval and long context, run the smallest experiment that distinguishes them. Take 20 real user questions with known correct answers. Answer each twice: once with the full corpus in context, once with top-k retrieval. Compare accuracy *and* cost per correct answer. The technique that wins on cost per correct answer at expected volume is the one to build. This is a two-hour experiment, not a two-week one, and it produces a number that can be defended.
 
-To make that comparison concrete, log four things per call: input tokens sent, output tokens returned, whether the answer matched the known-correct answer (human or rubric graded), and wall-clock latency. Cost per correct answer is then (sum of input and output token cost across all calls) ÷ (number of correct answers). A technique that is 10% more accurate but sends 75× the input tokens loses badly once volume is real. Instrument the token counts from the API response's usage field rather than estimating from character counts, since tokenizers differ.
+To make that comparison concrete, log four things per call: input tokens sent, output tokens returned, whether the answer matched the known-correct answer (human or rubric graded), and wall-clock latency. Cost per correct answer is then (sum of input and output token cost across all calls) ÷ (number of correct answers). A technique that is 10% more accurate but sends 75× the input tokens loses badly once volume is real. Instrument the token counts from the API response's usage field rather than estimating from character counts, since tokenizers differ — OpenAI's API, for example, returns a `usage` object on each chat completion response ([OpenAI chat completions reference](https://platform.openai.com/docs/api-reference/chat)).
 
 When torn between fine-tuning and prompting, the test is different: prompt the base model with 10 to 20 carefully written examples of the desired behavior (few-shot). If accuracy is close to what is needed, fine-tuning isn't required — better examples are. Fine-tuning earns its cost only when few-shot prompting plateaus below the requirement and there are hundreds of examples to push past it. Measure the plateau by evaluating few-shot accuracy at 5, 10, and 20 examples; if the curve is flat, more examples in the prompt won't help.
 
@@ -139,7 +138,7 @@ Each technique has a silent-failure profile, and the design work is mostly about
 
 **Long context: the buried fact.** The relevant passage sits in the middle of a large prompt and gets under-weighted. Mitigation: place the most important material at the start or end of the prompt, and test recall by moving the same fact to different positions in the prompt and comparing answer accuracy. If accuracy drops when the fact moves to the middle, positional placement is a real variable in the design.
 
-## Frequently Asked Questions
+## Frequently asked questions
 
 **Can fine-tuning and retrieval be combined?**
 
