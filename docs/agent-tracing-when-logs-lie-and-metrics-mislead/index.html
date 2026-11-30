@@ -3,28 +3,28 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Agent tracing: when logs lie and metrics mislead - Kubai Kevin</title>
-        <meta name="description" content="Async agents break synchronous tracing assumptions. Learn how to model queue spans, propagate context across brokers, and read traces honestly.">
+        <title>Tracing background agents without misleading spans - Kubai Kevin</title>
+        <meta name="description" content="How to model async agent work as explicit spans, propagate context across brokers, and measure whether your traces account for queue time.">
         <meta name="keywords" content="AsyncTracing, AgentTracing, Opentelemetry, JaegerAsyncGaps, CeleryTracing, SqsTracing, Distributed">
         <meta name="author" content="Kubai Kevin">
         <meta name="base-path" content="">
         <meta property="article:author" content="Kubai Kevin">
         <meta property="article:published_time" content="2026-08-28T10:18:37.508121">
-        <meta property="article:modified_time" content="2026-10-04T10:57:11.976349+00:00">
+        <meta property="article:modified_time" content="2026-11-30T14:08:44.871401+00:00">
         <meta property="article:section" content="Technology">
         <meta property="og:type" content="article">
-        <meta property="og:title" content="Agent tracing: when logs lie and metrics mislead">
-        <meta property="og:description" content="Async agents break synchronous tracing assumptions. Learn how to model queue spans, propagate context across brokers, and read traces honestly.">
+        <meta property="og:title" content="Tracing background agents without misleading spans">
+        <meta property="og:description" content="How to model async agent work as explicit spans, propagate context across brokers, and measure whether your traces account for queue time.">
         <meta property="og:url" content="https://kubailabs.com/agent-tracing-when-logs-lie-and-metrics-mislead/">
         <meta property="og:site_name" content="Kubai Kevin">
         <meta property="og:locale" content="en_US">
         <meta property="og:image" content="https://kubailabs.com/static/og/agent-tracing-when-logs-lie-and-metrics-mislead.png">
-        <meta property="og:image:alt" content="Agent tracing: when logs lie and metrics mislead">
+        <meta property="og:image:alt" content="Tracing background agents without misleading spans">
         <meta property="og:image:width" content="1200">
         <meta property="og:image:height" content="630">
         <meta name="twitter:card" content="summary_large_image">
-        <meta name="twitter:title" content="Agent tracing: when logs lie and metrics mislead">
-        <meta name="twitter:description" content="Async agents break synchronous tracing assumptions. Learn how to model queue spans, propagate context across brokers, and read traces honestly.">
+        <meta name="twitter:title" content="Tracing background agents without misleading spans">
+        <meta name="twitter:description" content="How to model async agent work as explicit spans, propagate context across brokers, and measure whether your traces account for queue time.">
         <meta name="twitter:image" content="https://kubailabs.com/static/og/agent-tracing-when-logs-lie-and-metrics-mislead.png">
         <meta name="twitter:site" content="@KubaiKevin">
 
@@ -53,12 +53,12 @@
     {
       "@type": "Article",
       "@id": "https://kubailabs.com/agent-tracing-when-logs-lie-and-metrics-mislead/#article",
-      "headline": "Agent tracing: when logs lie and metrics mislead",
-      "description": "Async agents break synchronous tracing assumptions. Learn how to model queue spans, propagate context across brokers, and read traces honestly.",
+      "headline": "Tracing background agents without misleading spans",
+      "description": "How to model async agent work as explicit spans, propagate context across brokers, and measure whether your traces account for queue time.",
       "datePublished": "2026-08-28T10:18:37+00:00",
-      "dateModified": "2026-10-04T10:57:11+00:00",
-      "wordCount": 1909,
-      "timeRequired": "PT10M",
+      "dateModified": "2026-11-30T14:08:44+00:00",
+      "wordCount": 1822,
+      "timeRequired": "PT9M",
       "articleSection": "Technology",
       "inLanguage": "en-US",
       "author": {
@@ -112,7 +112,7 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Agent tracing: when logs lie and metrics mislead",
+          "name": "Tracing background agents without misleading spans",
           "item": "https://kubailabs.com/agent-tracing-when-logs-lie-and-metrics-mislead/"
         }
       ]
@@ -199,13 +199,13 @@
         <nav class="breadcrumb" aria-label="Breadcrumb">
             <a href="/">Home</a>
             <span>›</span>
-            <span>Agent tracing: when logs lie and metrics mislead</span>
+            <span>Tracing background agents without misleading spans</span>
         </nav>
         <article class="blog-post" itemscope itemtype="https://schema.org/Article">
             <header class="post-header">
-                <h1 itemprop="headline">Agent tracing: when logs lie and metrics mislead</h1>
+                <h1 itemprop="headline">Tracing background agents without misleading spans</h1>
                 
-                <p class="post-lead">Async agents break synchronous tracing assumptions. Learn how to model queue spans, propagate context across brokers, and read traces honestly.</p>
+                <p class="post-lead">How to model async agent work as explicit spans, propagate context across brokers, and measure whether your traces account for queue time.</p>
                 
                 
                 <div class="tags">
@@ -245,10 +245,10 @@
                         <a href="/about/">More about the author →</a>
                     </p>
                     <p class="author-meta" style="margin:0.4rem 0 0;font-size:0.82rem;color:#888;">
-                        10 min read
-                        &nbsp;·&nbsp; 1909 words
+                        9 min read
+                        &nbsp;·&nbsp; 1822 words
                         
-                        &nbsp;·&nbsp; Updated 2026-10-04
+                        &nbsp;·&nbsp; Updated 2026-11-30
                         
                         &nbsp;·&nbsp; <span title="Drafted by AI, topic-selected by the author — see the AI content policy">AI-assisted</span>
                     </p>
@@ -257,7 +257,7 @@
             <div class="post-content" itemprop="articleBody">
                 <p>Distributed tracing assumes a request enters a process, work happens on the calling thread, and the span ends when the handler returns. Background agents violate that assumption. A worker, a queue consumer, or a remote inference endpoint runs on a different thread, process, or machine, often minutes after the caller moved on. The trace still renders, but the timeline it draws can be misleading rather than merely incomplete.</p>
 <h2 id="the-failure-mode-in-one-paragraph">The failure mode in one paragraph</h2>
-<p>A trace shows a request entering a service and then nothing until the same trace exits, tagged with a suspiciously small duration. The gap is rarely zero latency; it is missing data. The tracing system modelled the agent's work as synchronous, the parent span ended at enqueue time, and no span was ever created for the time the message sat in the broker or the time the worker spent processing it. Tools such as Jaeger and OpenTelemetry cannot infer that an agent is running asynchronously unless instrumentation creates a span for that work. This article covers how to model agent work as first-class spans so the trace reflects busy time rather than the parent thread's blocked time.</p>
+<p>A trace shows a request entering a service and then nothing until the same trace exits, tagged with a suspiciously small duration. The gap is rarely zero latency; it is missing data. The tracing system modelled the agent's work as synchronous, the parent span ended at enqueue time, and no span was ever created for the time the message sat in the broker or the time the worker spent processing it. Jaeger and OpenTelemetry cannot infer that an agent is running asynchronously unless instrumentation creates a span for that work. This article covers how to model agent work as first-class spans so the trace reflects busy time rather than the parent thread's blocked time.</p>
 <h2 id="why-synchronous-assumptions-break">Why synchronous assumptions break</h2>
 <p>Tracing was designed around synchronous request/response protocols. A span starts when a handler is invoked and ends when it returns. The parent-child relationship encodes causality: the child runs inside the parent's execution window, so its duration is bounded by the parent's.</p>
 <p>When an agent runs in the background, the parent typically enqueues a message and continues. The parent span finishes in milliseconds; the agent's work may take seconds or minutes. Auto-instrumentation attaches the agent span as a child of the finished parent, which distorts the timeline and inflates reported latency. Two symptoms are common:</p>
@@ -270,6 +270,7 @@
 <p>A trace is a directed acyclic graph where nodes are units of work and edges are causal links. In synchronous code the graph is a straight line. Across an async boundary the graph branches: an enqueue node, a transport node representing time in the queue, and a leaf node representing agent execution.</p>
 <p>The queue itself must become a span. Without it, the latency between enqueue and dequeue is invisible, and the agent span's start time appears to be the enqueue time rather than the actual processing start. Context propagation only travels through synchronous boundaries by default; carrying it across a broker requires explicit injection into message headers and extraction on the consumer side.</p>
 <p>A representative failure mode: instrumenting only the broker client. Client instrumentation creates spans for the client calls (for example, a Redis <code>LPUSH</code>), but not for the queue itself. That leaves a gap between the parent span ending and the client span starting, time that is neither accounted for nor visible. The fix is to wrap the enqueue operation with a span that covers the full round trip: parent span, enqueue span, broker call, dequeue span, agent span.</p>
+<p>The OpenTelemetry specification defines how a parent context is carried in a <code>SpanContext</code> and how propagators inject and extract it through a carrier such as message headers (<a href="https://opentelemetry.io/docs/specs/otel/">OpenTelemetry specification</a>). The W3C Trace Context recommendation defines the <code>traceparent</code> and <code>tracestate</code> header formats used by the default propagator (<a href="https://www.w3.org/TR/trace-context/">W3C Trace Context</a>).</p>
 <h2 id="a-worked-example-tracing-a-celery-task">A worked example: tracing a Celery task</h2>
 <p>The following example instruments a Celery task with OpenTelemetry and exports to Jaeger. The goal is a trace where worker processing time is visible rather than hidden behind enqueue latency. Version numbers are illustrative; pin whatever your environment supports and verify compatibility between the API, SDK, exporter, and instrumentation packages, since instrumentation packages track the API version loosely.</p>
 <h3 id="step-1-install-instrumentation-packages">Step 1: Install instrumentation packages</h3>
@@ -416,18 +417,6 @@ Use message attributes to carry <code>traceparent</code> and baggage. Extract th
 Yes. Use the Kafka client instrumentation for produce and consume spans, and propagate context via record headers. The consumer span should start when the poll returns a record, not when processing finishes.</p>
 <h2 id="one-thing-to-do-in-the-next-30-minutes">One thing to do in the next 30 minutes</h2>
 <p>Open your tracing UI, pick a trace containing an async agent, and check whether an explicit span exists between the parent's end and the agent's start. If it does not, add a span around the enqueue call, inject the propagation context into the message headers, extract it in the worker, and confirm the gap is gone.</p>
-<h2 id="related-reading">Related reading</h2>
-<ul>
-<li><a href="https://kubailabs.com/observability-2026-ditch-the-three-pillars/">Observability 2026: ditch the three pillars</a></li>
-<li>Why APM Misses GPU-Bound LLM Incidents</li>
-<li><a href="https://kubailabs.com/supervisor-vs-swarm-vs-debate-vs-pipeline/">Supervisor vs swarm vs debate vs pipeline</a></li>
-</ul>
-<h2 id="official-documentation">Official documentation</h2>
-<ul>
-<li><a href="https://redis.io/docs/">Redis documentation</a></li>
-<li><a href="https://opentelemetry.io/docs/">OpenTelemetry documentation</a></li>
-<li><a href="https://kafka.apache.org/documentation/">Apache Kafka documentation</a></li>
-</ul>
                 
                 
             </div>
@@ -441,7 +430,7 @@ Yes. Use the Kafka client instrumentation for produce and consume spans, and pro
                     <strong>How this article was made:</strong> Drafted with AI assistance
                     under <a href="/about/#editorial">Kubai Kevin's editorial rules</a>
                     and published by an automated pipeline without line-by-line human editing.
-                    It cites 3 primary-source
+                    It cites 2 primary-source
                     domains; before publishing it passed
                     automated checks for topical scope, near-duplicate content, unsupported
                     claims and broken links. Verify figures against the linked sources before
@@ -456,12 +445,6 @@ Yes. Use the Kafka client instrumentation for produce and consume spans, and pro
                 <h2>Related Articles</h2>
                 <div class="related-grid">
                     
-                    <a class="related-card" href="/supervisor-vs-swarm-vs-debate-vs-pipeline/">
-                        <h3>Supervisor vs swarm vs debate vs pipeline</h3>
-                        <p>Compare four multi-agent orchestration patterns: supervisor, swarm, debate, and pipeline. Covers failure modes, backpressure, retries, and how to measure each.</p>
-                        <span class="related-meta">19 min read · 3 August 2026</span>
-                    </a>
-                    
                     <a class="related-card" href="/track-ai-agent-costs-in-fractal-workflows/">
                         <h3>Track AI agent costs in fractal workflows</h3>
                         <p>Standard FinOps dashboards miss sub-agent, idle, and retry costs. A dependency-graph cost model shows where agent spend actually lands.</p>
@@ -472,6 +455,12 @@ Yes. Use the Kafka client instrumentation for produce and consume spans, and pro
                         <h3>OpenTelemetry collector pipelines: sampling, batching, routing</h3>
                         <p>How receivers, processors, and exporters interact under load, with worked memory arithmetic, sampling trade-offs, routing isolation, and metrics to watch.</p>
                         <span class="related-meta">13 min read · 30 October 2026</span>
+                    </a>
+                    
+                    <a class="related-card" href="/supervisor-vs-swarm-vs-debate-vs-pipeline/">
+                        <h3>Supervisor vs swarm vs debate vs pipeline</h3>
+                        <p>Compare four multi-agent orchestration patterns: supervisor, swarm, debate, and pipeline. Covers failure modes, backpressure, retries, and how to measure each.</p>
+                        <span class="related-meta">19 min read · 3 August 2026</span>
                     </a>
                     
                 </div>

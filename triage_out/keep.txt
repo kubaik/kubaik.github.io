@@ -56,6 +56,7 @@ docs/mobile-money-agents-when-m-pesa-api-fails/	-
 docs/monolith-to-services-without-a-rewrite/	-
 docs/multi-agent-systems-why-failures-hide/	-
 docs/multi-region-active-active-the-hidden-costs/	-
+docs/nextjs-15-vs-remix-vs-sveltekit-2026-choices/	-
 docs/object-storage-lifecycle-policies-explained/	-
 docs/offline-agents-local-first-sync-patterns/	-
 docs/offline-first-agents-for-field-teams/	-

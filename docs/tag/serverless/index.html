@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Serverless Articles — Kubai Kevin</title>
-  <meta name="description" content="Articles on Serverless covering practical, hands-on approaches to serverless for software developers, including &quot;HPA vs KEDA vs Karpenter: autoscaling traps,&quot; &quot;Always-on agents cost more than you think,&quot; and &quot;Mobile-first AI fails you didn’t plan…&quot;.">
+  <meta name="description" content="Articles on Serverless covering practical, hands-on approaches to serverless for software developers, including &quot;Choosing HPA, KEDA, and Karpenter for Kubernetes scaling,&quot; &quot;Always-on agents cost more than you think,&quot; and &quot;Mobile-first AI fails you didn’t plan…&quot;.">
   <meta name="robots" content="index, follow">
   <meta name="base-path" content="">
   <link rel="canonical" href="https://kubailabs.com/tag/serverless/">
@@ -13,20 +13,20 @@
   <link rel="stylesheet" href="/static/style.css">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Serverless Articles — Kubai Kevin">
-  <meta property="og:description" content="Articles on Serverless covering practical, hands-on approaches to serverless for software developers, including &quot;HPA vs KEDA vs Karpenter: autoscaling traps,&quot; &quot;Always-on agents cost more than you think,&quot; and &quot;Mobile-first AI fails you didn’t plan…&quot;.">
+  <meta property="og:description" content="Articles on Serverless covering practical, hands-on approaches to serverless for software developers, including &quot;Choosing HPA, KEDA, and Karpenter for Kubernetes scaling,&quot; &quot;Always-on agents cost more than you think,&quot; and &quot;Mobile-first AI fails you didn’t plan…&quot;.">
   <meta property="og:url" content="https://kubailabs.com/tag/serverless/">
   <meta property="og:image" content="https://kubailabs.com/static/og-default.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Serverless Articles — Kubai Kevin">
-  <meta name="twitter:description" content="Articles on Serverless covering practical, hands-on approaches to serverless for software developers, including &quot;HPA vs KEDA vs Karpenter: autoscaling traps,&quot; &quot;Always-on agents cost more than you think,&quot; and &quot;Mobile-first AI fails you didn’t plan…&quot;.">
+  <meta name="twitter:description" content="Articles on Serverless covering practical, hands-on approaches to serverless for software developers, including &quot;Choosing HPA, KEDA, and Karpenter for Kubernetes scaling,&quot; &quot;Always-on agents cost more than you think,&quot; and &quot;Mobile-first AI fails you didn’t plan…&quot;.">
   <meta name="twitter:image" content="https://kubailabs.com/static/og-default.png">
   <meta name="twitter:site" content="@KubaiKevin">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"CollectionPage",
     "name":"Serverless Articles","url":"https://kubailabs.com/tag/serverless/",
-    "description":"Articles on Serverless covering practical, hands-on approaches to serverless for software developers, including \"HPA vs KEDA vs Karpenter: autoscaling traps,\" \"Always-on agents cost more than you think,\" and \"Mobile-first AI fails you didn\u2019t plan\u2026\"."}
+    "description":"Articles on Serverless covering practical, hands-on approaches to serverless for software developers, including \"Choosing HPA, KEDA, and Karpenter for Kubernetes scaling,\" \"Always-on agents cost more than you think,\" and \"Mobile-first AI fails you didn\u2019t plan\u2026\"."}
   </script>
 </head>
 <body>
@@ -48,8 +48,8 @@
     <div class="post-grid">
 
       <a class="post-card" href="/hpa-vs-keda-vs-karpenter-autoscaling-traps/">
-        <h3>HPA vs KEDA vs Karpenter: autoscaling traps</h3>
-        <p class="post-excerpt">How HPA, KEDA and Karpenter divide responsibility, where each one silently fails, and how to verify each layer before traffic arrives.</p>
+        <h3>Choosing HPA, KEDA, and Karpenter for Kubernetes scaling</h3>
+        <p class="post-excerpt">How Kubernetes pod autoscalers (HPA, KEDA) and node autoscalers (Karpenter) divide responsibility, with configs and failure modes.</p>
         <p class="post-reading-time">17 min read · 26 October 2026</p>
       </a>
       <a class="post-card" href="/always-on-agents-cost-more-than-you-think/">
@@ -63,8 +63,8 @@
         <p class="post-reading-time">13 min read · 26 August 2026</p>
       </a>
       <a class="post-card" href="/ai-unit-costs-the-metric-both-teams-fight-over/">
-        <h3>AI unit costs: the metric both teams fight over</h3>
-        <p class="post-excerpt">Why per-call AI cost estimates break down, and how to instrument a shared cost-per-outcome metric that product and finance both accept.</p>
+        <h3>AI unit costs: tying spend to a useful outcome</h3>
+        <p class="post-excerpt">Replace per-call token prices with cost per useful outcome: instrumentation, a composable cost model, failure modes, and a decision checklist.</p>
         <p class="post-reading-time">14 min read · 18 August 2026</p>
       </a>
       <a class="post-card" href="/orchestration-tax-kills-multi-agent-systems/">
@@ -78,9 +78,9 @@
         <p class="post-reading-time">13 min read · 10 August 2026</p>
       </a>
       <a class="post-card" href="/mcp-servers-the-3-hidden-costs-nobody-quotes/">
-        <h3>MCP servers: the 3 hidden costs nobody quotes</h3>
-        <p class="post-excerpt">MCP servers are stateful async processes, not stateless APIs. Here are the real cost drivers, failure modes, and how to measure them yourself.</p>
-        <p class="post-reading-time">16 min read · 5 August 2026</p>
+        <h3>Operating MCP Servers in Production: Four Cost Drivers</h3>
+        <p class="post-excerpt">How MCP servers behave under concurrency: memory retention, event-loop latency, framing overhead, and security surface, with ways to measure each.</p>
+        <p class="post-reading-time">17 min read · 5 August 2026</p>
       </a>
       <a class="post-card" href="/boring-aws-lambda-layers-that-dont-lock/">
         <h3>Boring AWS Lambda layers that don’t lock…</h3>

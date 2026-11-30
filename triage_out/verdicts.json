@@ -175,9 +175,9 @@
   "agent-tracing-when-logs-lie-and-metrics-mislead": {
     "verdict": "IMPROVE",
     "reasons": [
-      "Tags absent from body: Distributed Systems, Messaging"
+      "Tags absent from body: Observability, Distributed Systems, Messaging"
     ],
-    "words": 1784
+    "words": 1683
   },
   "agentic-ai-cost-control-7-tools-one-backfire": {
     "verdict": "IMPROVE",
@@ -394,7 +394,7 @@
   "ai-unit-costs-the-metric-both-teams-fight-over": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2336
+    "words": 2421
   },
   "ai-wrote-the-docs-humans-wrote-the-gaps": {
     "verdict": "IMPROVE",
@@ -583,7 +583,7 @@
   "cost-tools-fail-when-agents-scale-autonomously": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2188
+    "words": 2242
   },
   "cross-border-fintech-why-your-kyc-fails-in-dakar": {
     "verdict": "KEEP",
@@ -654,9 +654,9 @@
   "detecting-silent-agent-failures": {
     "verdict": "IMPROVE",
     "reasons": [
-      "Tags absent from body: LLMs, Observability"
+      "Tags absent from body: AI Agents, LLMs, Observability"
     ],
-    "words": 2644
+    "words": 2768
   },
   "distributed-locks-safe-only-with-fencing": {
     "verdict": "IMPROVE",
@@ -740,7 +740,7 @@
   "fastapi-vs-django-vs-flask-api-picks-for-2026": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2898
+    "words": 2816
   },
   "flaky-tests-reliability-bug-not-test-noise": {
     "verdict": "KEEP",
@@ -750,9 +750,9 @@
   "foreign-ai-models-vs-sovereign-fintech-stacks-2026-reality": {
     "verdict": "IMPROVE",
     "reasons": [
-      "Tags absent from body: LLMs, Python"
+      "Tags absent from body: LLMs, Africa Tech, Python"
     ],
-    "words": 2156
+    "words": 2320
   },
   "fraud-detection-rules-vs-scoring-where-they-meet": {
     "verdict": "IMPROVE",
@@ -818,7 +818,7 @@
     "reasons": [
       "Tags absent from body: Containers, Messaging, Serverless"
     ],
-    "words": 3260
+    "words": 3347
   },
   "http3-changes-less-than-the-demos-imply": {
     "verdict": "IMPROVE",
@@ -951,7 +951,7 @@
     "reasons": [
       "Tags absent from body: AI Agents, LLMs"
     ],
-    "words": 3102
+    "words": 3189
   },
   "log-audit-costs-without-breaking-compliance": {
     "verdict": "KEEP",
@@ -978,7 +978,7 @@
   "mcp-servers-the-3-hidden-costs-nobody-quotes": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2903
+    "words": 2955
   },
   "memory-systems-for-production-agents": {
     "verdict": "KEEP",
@@ -1046,11 +1046,9 @@
     "words": 3447
   },
   "nextjs-15-vs-remix-vs-sveltekit-2026-choices": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: Performance"
-    ],
-    "words": 2407
+    "verdict": "KEEP",
+    "reasons": [],
+    "words": 2446
   },
   "normalize-vs-denormalize-the-readwrite-split": {
     "verdict": "IMPROVE",
