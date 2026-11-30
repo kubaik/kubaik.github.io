@@ -1,86 +1,82 @@
 {
   "improved": [
     {
-      "slug": "cost-tools-fail-when-agents-scale-autonomously",
-      "attempts": 1,
-      "retitled": false
+      "slug": "multi-region-active-active-the-hidden-costs",
+      "attempts": 2,
+      "retitled": true
     },
     {
-      "slug": "detecting-silent-agent-failures",
+      "slug": "personal-ai-assistants-avoid-vendor-lock-in-traps",
       "attempts": 1,
-      "retitled": false
+      "retitled": true
     },
     {
-      "slug": "fastapi-vs-django-vs-flask-api-picks-for-2026",
-      "attempts": 1,
-      "retitled": false
-    },
-    {
-      "slug": "foreign-ai-models-vs-sovereign-fintech-stacks-2026-reality",
-      "attempts": 1,
-      "retitled": false
-    },
-    {
-      "slug": "local-llm-agents-vllm-vs-ollama-for-fintech",
+      "slug": "rust-sdk-vs-fastapi-for-llm-ops-trust-in-2026",
       "attempts": 3,
       "retitled": false
     },
     {
-      "slug": "mcp-servers-the-3-hidden-costs-nobody-quotes",
-      "attempts": 1,
-      "retitled": true
-    },
-    {
-      "slug": "nextjs-15-vs-remix-vs-sveltekit-2026-choices",
+      "slug": "waf-and-bot-management-what-they-miss",
       "attempts": 2,
       "retitled": false
     },
     {
-      "slug": "agent-tracing-when-logs-lie-and-metrics-mislead",
+      "slug": "when-flags-become-experiments",
+      "attempts": 1,
+      "retitled": false
+    },
+    {
+      "slug": "agent-access-for-non-ai-engineers",
+      "attempts": 2,
+      "retitled": false
+    },
+    {
+      "slug": "ai-payments-break-in-m-pesa-first",
+      "attempts": 1,
+      "retitled": false
+    },
+    {
+      "slug": "rag-in-prod-what-tutorials-wont-tell-you",
+      "attempts": 2,
+      "retitled": false
+    },
+    {
+      "slug": "spot-ais-hidden-cost-spike-in-your-stack",
       "attempts": 1,
       "retitled": true
     },
     {
-      "slug": "ai-unit-costs-the-metric-both-teams-fight-over",
+      "slug": "backpressure-in-streaming-pipelines-the-silent-killer",
       "attempts": 1,
       "retitled": true
     },
     {
-      "slug": "hpa-vs-keda-vs-karpenter-autoscaling-traps",
+      "slug": "graceful-shutdown-sigkill-is-not-the-enemy",
       "attempts": 1,
-      "retitled": true
+      "retitled": false
     }
   ],
   "failed": [
     {
-      "slug": "orchestration-tax-kills-multi-agent-systems",
+      "slug": "mcp-hidden-cost-traps",
       "errors": [
-        "only 0 primary-source domain(s); need 2",
-        "too many 'illustrative' scenarios (max 2)"
-      ]
-    },
-    {
-      "slug": "redis-vs-valkey-vs-dragonfly-which-in-memory-store",
-      "errors": [
-        "only 0 primary-source domain(s); need 2",
-        "too many 'illustrative' scenarios (max 2)"
-      ]
-    },
-    {
-      "slug": "7-ways-to-measure-prompt-platform-roi-in-2026",
-      "errors": [
-        "too many 'illustrative' scenarios (max 2)"
-      ]
-    },
-    {
-      "slug": "ebpf-observability-in-2026-what-actually-works",
-      "errors": [
-        "only 0 primary-source domain(s); need 2",
         "clickbait title"
       ]
     },
     {
-      "slug": "log-audit-costs-without-breaking-compliance",
+      "slug": "sandboxed-computer-use-agents-with-gvisor",
+      "errors": [
+        "only 0 primary-source domain(s); need 2"
+      ]
+    },
+    {
+      "slug": "most-llm-cost-dashboards-lie",
+      "errors": [
+        "too many 'illustrative' scenarios (max 2)"
+      ]
+    },
+    {
+      "slug": "ai-fixes-legacy-code-nobody-owns",
       "errors": [
         "too many 'illustrative' scenarios (max 2)"
       ]

@@ -2,20 +2,22 @@
 
 Most RAG pipeline guides assume a clean environment and a patient timeline. Production gives you neither. The interesting failures in a retrieval-augmented generation feature rarely come from the model or the prompt. They come from the retrieval layer's interaction with write concurrency, memory limits, and data freshness.
 
-This article walks through a common failure mode for a B2B SaaS copilot — a feature that answers questions like *"Why did my conversion drop 20% last week?"* using a customer's historical order data — and the two-tier retrieval design that resolves it. The scenario is representative rather than reported: the numbers below are labelled either as documented defaults, as arithmetic from stated assumptions, or as illustrative.
+This article walks through a common failure mode for a B2B SaaS copilot — a feature that answers questions like *"Why did my conversion drop 20% last week?"* using a customer's historical order data — and the two-tier retrieval design that resolves it. The scenario is representative rather than reported: every number below is either a documented default, arithmetic shown from stated assumptions, or explicitly labelled illustrative.
+
+A note on the term "vector index" throughout: pgvector supports index types including IVFFlat and HNSW, documented in the [pgvector repository](https://github.com/pgvector/pgvector). The contention behaviour described below is a property of how those indexes are built and maintained, not of one specific type.
 
 ## The situation
 
 A typical stack for this kind of build:
 
 - Python 3.11
-- A RAG orchestration framework (LangChain is common; version pinning matters less than knowing which components it lazy-loads)
+- A RAG orchestration framework (version pinning matters less than knowing which components it lazy-loads)
 - PostgreSQL 15 with pgvector for vector storage
 - A hosted embedding API, or a local sentence-transformers model
 - FastAPI for the HTTP layer, behind an ASGI server with multiple workers
 - A change-data-capture (CDC) runner that refreshes embeddings nightly
 
-A lean illustrative deployment might be two ARM-based application instances, one memory-optimised instance for PostgreSQL/pgvector, and one small general-purpose instance for the CDC runner.
+A lean deployment might be two ARM-based application instances, one memory-optimised instance for PostgreSQL/pgvector, and one small general-purpose instance for the CDC runner.
 
 Typical targets for this kind of feature:
 
@@ -25,7 +27,7 @@ Typical targets for this kind of feature:
 
 That setup looks ready. Then production traffic arrives, and the failure mode is almost always the same shape.
 
-**The failure mode:** a nightly CDC job that refreshes embeddings takes hours to process a large table. During that window, the vector index is effectively unavailable for reads at normal latency, and retrieval latency spikes into the seconds. Users get timeouts. The connection-pool errors that dominate the debugging session are usually a symptom — the real cause is write contention on the index, hidden behind a timeout that looks like a pool exhaustion problem.
+**The failure mode:** a nightly CDC job that refreshes embeddings takes hours to process a large table. During that window, retrieval latency spikes into the seconds. Users get timeouts. The connection-pool errors that dominate the debugging session are usually a symptom — the real cause is write contention on the index, hidden behind a timeout that looks like a pool exhaustion problem.
 
 The diagnostic question is not "is my index fast?" It is "what happens to read latency while the index is being written?"
 
@@ -33,11 +35,11 @@ The diagnostic question is not "is my index fast?" It is "what happens to read l
 
 ### Attempt 1: more PostgreSQL resources
 
-Scaling the database instance up and raising `shared_buffers` is the first move most teams make. Latency improves modestly, but the index lock still happens during CDC, and the nightly job still takes the same wall-clock time. The bottleneck is not buffer cache; it is serialised writes to the index.
+Scaling the database instance up and raising `shared_buffers` is the first move most teams make. Latency improves modestly, but the nightly job still takes the same wall-clock time. The bottleneck is not buffer cache; it is the cost of writing to and maintaining the index structure.
 
-Parallelising the CDC job with more workers does not help either, because pgvector does not support concurrent writes to the same index. Inserts serialise regardless of how many workers you throw at them. This is documented behaviour rather than a bug, but it is easy to miss when the tutorial only shows a single-writer example.
+Parallelising the CDC job with more workers is also a common disappointment. pgvector's index build behaviour and its maintenance on writes are documented in the [pgvector README](https://github.com/pgvector/pgvector); the practical consequence is that adding workers increases write pressure on the same index rather than reducing total time proportionally. This is easy to miss when the tutorial only shows a single-writer example.
 
-**How to verify this for your own workload:** instrument the CDC job to log `pg_stat_activity.wait_event` for the embedding writer session, and log read latency percentiles from the application side on the same timeline. If read p99 spikes correlate with write-wait events, you have confirmed index-level write contention rather than a query-plan problem.
+**How to verify this for your own workload:** instrument the CDC job to log `pg_stat_activity.wait_event` for the embedding writer session, and log read latency percentiles from the application side on the same timeline. `pg_stat_activity` and its wait-event columns are documented in the [PostgreSQL monitoring views chapter](https://www.postgresql.org/docs/current/monitoring-stats.html). If read p99 spikes correlate with write-wait events, you have confirmed index-level write contention rather than a query-plan problem.
 
 ### Attempt 2: an in-memory index behind a cache
 
@@ -98,7 +100,7 @@ The cold tier stays in PostgreSQL/pgvector, but with **partial indexing** to shr
 
 ### Hot tier: in-memory index
 
-Using `faiss-cpu` with AVX2 support, the index is built with an HNSW graph:
+Using `faiss-cpu` with AVX2 support, the index is built with an HNSW graph. The HNSW parameters and their meaning are documented in the [FAISS wiki](https://github.com/facebookresearch/faiss/wiki):
 
 ```python
 import faiss
@@ -134,6 +136,16 @@ async def generate_answer(query: str, store_id: str) -> str:
     return answer
 ```
 
+Python's built-in `hash()` is salted per process, so two workers will compute different keys for the same query and the shared cache will mostly miss. Use a stable hash (`hashlib.sha256(query.encode()).hexdigest()`) or the framework's own cache key so every worker agrees:
+
+```python
+import hashlib
+
+def cache_key_for(query: str, store_id: str) -> str:
+    digest = hashlib.sha256(query.encode("utf-8")).hexdigest()
+    return f"answer:{store_id}:{digest}"
+```
+
 Two operational requirements are easy to skip and expensive to skip:
 
 - **Cap index memory.** Monitor process RSS and set a hard ceiling at roughly 80% of the node's RAM. When the ceiling is reached, rebuild the index on a fresh process and swap traffic over, rather than growing in place.
@@ -143,25 +155,7 @@ Two operational requirements are easy to skip and expensive to skip:
 
 ### Cold tier: PostgreSQL/pgvector with partial updates
 
-Add a recency flag to the orders table and maintain it with a trigger:
-
-```sql
-CREATE OR REPLACE FUNCTION mark_recent_orders()
-RETURNS TRIGGER AS $$
-BEGIN
-    NEW.is_recent = (NEW.updated_at >= NOW() - INTERVAL '24 hours');
-    RETURN NEW;
-END;
-$$ LANGUAGE plpgsql;
-
-CREATE TRIGGER mark_recent_trigger
-BEFORE UPDATE OR INSERT ON orders
-FOR EACH ROW EXECUTE FUNCTION mark_recent_orders();
-```
-
-Note that a `BEFORE` trigger only fires on the row being written. Rows that were recent yesterday but are not recent today will not be re-flagged by this trigger alone. In practice you need either a scheduled job that clears stale flags, or a `WHERE updated_at >= NOW() - INTERVAL '24 hours'` predicate in the CDC query itself, which is simpler and avoids the trigger entirely for this purpose.
-
-The nightly CDC job then only rebuilds vectors for recently changed rows:
+The simplest version of partial refresh needs no trigger at all: select the changed rows by timestamp in the CDC query itself.
 
 ```python
 # Pseudocode for the CDC job
@@ -180,6 +174,8 @@ for order_id, vector in zip([o.id for o in changed_orders], vectors):
         vector, order_id
     )
 ```
+
+A trigger-based alternative is tempting but has a trap. A `BEFORE` trigger only fires on the row being written, so rows that were recent yesterday but are not recent today are never re-flagged. If you maintain a `is_recent` column, you also need a scheduled job that clears stale flags; the timestamp predicate above avoids the whole problem. Trigger semantics are documented in the [PostgreSQL CREATE TRIGGER reference](https://www.postgresql.org/docs/current/sql-createtrigger.html).
 
 The size of the win depends entirely on what fraction of rows change daily. If 5% of a 2-million-row table changes per night, the CDC job processes 100,000 rows instead of 2,000,000 — a 20x reduction in work. If 80% changes, the partial update buys you almost nothing and you should reconsider whether the cold tier is worth maintaining.
 
@@ -217,6 +213,7 @@ These figures are illustrative. Substitute your own vector count, dimensions, an
 4. **Skipping the warm-up after a rebuild.** The cold-start penalty is real and shows up as a p99 spike, not a p50 one.
 5. **Trusting default HNSW parameters.** The defaults are tuned for general use, not for your recall/latency trade-off. Measure recall against a labelled set before and after any parameter change.
 6. **Letting an orchestration framework hide the retrieval path.** Framework overhead is measurable; if you cannot see where time goes inside the framework, you cannot tune it.
+7. **Using Python's salted `hash()` for a shared cache key.** Different workers produce different keys and the hit rate collapses.
 
 ## FAQ
 
@@ -244,7 +241,7 @@ Pick a multilingual sentence-transformer model and run it through an ONNX runtim
 
 **What's the simplest way to cache RAG answers?**
 
-A key-value cache with a short TTL, keyed on a hash of the query plus the tenant ID. Monitor the hit rate; if it is low, the TTL is too short or the queries are more diverse than assumed. Do not cache across tenants.
+A key-value cache with a short TTL, keyed on a stable hash of the query plus the tenant ID. Monitor the hit rate; if it is low, the TTL is too short or the queries are more diverse than assumed. Do not cache across tenants.
 
 **Why might a team move from a hosted embedding API to a local model?**
 

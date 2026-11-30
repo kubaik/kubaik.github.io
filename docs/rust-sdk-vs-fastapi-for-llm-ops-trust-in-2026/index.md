@@ -11,7 +11,7 @@ The comparison is organized around the metrics that actually break: warm-up late
 
 ## Why this comparison matters now
 
-Two things dominate LLM serving cost and reliability: time-to-first-token under load, and whether the prompt cache stays warm without hammering the backing store.
+Two things dominate LLM serving cost and reliability: time-to-first-token under load, and whether the prompt cache stays warm without hammering the backing store. The [Redis eviction documentation](https://redis.io/docs/latest/develop/reference/eviction/) is worth reading before choosing either stack, because the default `maxmemory-policy` of `noeviction` means writes return errors once memory is full rather than silently dropping keys — a behavior that surprises teams who expect LRU semantics by default.
 
 Teams that treat inference caching as a configuration toggle usually discover the problem during a traffic spike. A cache stampede — many concurrent requests missing the same key and all recomputing — converts a cache miss into a compute surge. The database or cache layer absorbs the retry storm, latency climbs, and the bill follows.
 
@@ -21,11 +21,11 @@ The stack choice affects how easily each failure mode is contained. A compiled s
 
 The shape: a Rust crate compiled to a WebAssembly module, loaded by a host runtime, fronted by a small proxy that handles connection pooling to Redis and enforces timeouts.
 
-The build is deliberately explicit. You compile the crate to `wasm32-unknown-unknown`, bundle it with the runtime, and run it behind the proxy. The proxy owns keep-alive pooling and per-stage timeouts, for example a 500 ms inference budget and a 25 ms cache-lookup budget.
+The build is deliberately explicit. You compile the crate to the `wasm32-unknown-unknown` target (documented in the [Rust platform support page](https://doc.rust-lang.org/rustc/platform-support.html)), bundle it with the runtime, and run it behind the proxy. The proxy owns keep-alive pooling and per-stage timeouts, for example a 500 ms inference budget and a 25 ms cache-lookup budget.
 
 Where this stack shines:
 
-- **Constrained VMs.** A small droplet can serve modest traffic without swapping, provided the cache hit rate stays high.
+- **Constrained VMs.** A small instance can serve modest traffic without swapping, provided the cache hit rate stays high.
 - **Flat memory.** Once the module is stable, resident memory tends to plateau rather than climb.
 - **Fast cold start.** Process start is dominated by module load, not interpreter and library import.
 
@@ -37,14 +37,14 @@ The trade-offs:
 
 ### The allocator trap
 
-A frequent failure mode with WebAssembly modules in a managed runtime is forgetting that the module needs a tuned allocator. Without one, the binary grows and cold-start latency climbs sharply.
+A frequent failure mode with WebAssembly modules in a managed runtime is using the default system allocator, which is not tuned for the Wasm linear-memory model and can fragment or grow the heap under sustained request volume. The Rust `wee_alloc` crate exists specifically as a size-optimized allocator for Wasm targets; its repository is at [github.com/rustwasm/wee_alloc](https://github.com/rustwasm/wee_alloc). Enabling it is a feature flag:
 
 ```toml
 [features]
 default = ["wee_alloc"]
 ```
 
-The fix is one line in `Cargo.toml` and a rebuild. Without it, the runtime is effectively unusable for production workloads — the module's memory footprint grows unbounded under sustained request volume.
+The fix is one line in `Cargo.toml` and a rebuild. Without a tuned allocator, the module's memory footprint can grow under sustained request volume, and cold-start latency climbs as the runtime re-grows the linear memory. Note that `wee_alloc` is explicitly described by its maintainers as intended for small code size rather than speed; benchmark it against the default before committing.
 
 ### How to measure the compiled stack
 
@@ -58,7 +58,7 @@ A simple load generator with a fixed concurrency and a fixed duration is enough.
 
 ## Option B: the Python async API
 
-The shape: an ASGI framework serving an inference engine, with a Redis cache and a CDN in front. The framework generates OpenAPI docs for free, the CDN absorbs static traffic, and Redis holds the prompt cache.
+The shape: an ASGI framework serving an inference engine, with a Redis cache and a CDN in front. The framework generates OpenAPI docs for free, the CDN absorbs static traffic, and Redis holds the prompt cache. The ASGI specification itself is at [asgi.readthedocs.io](https://asgi.readthedocs.io/en/latest/specs/main.html); the relevant detail for LLM serving is that the spec models the app as a single async callable, so blocking work inside it stalls the event loop for every concurrent request on that worker.
 
 Where this stack shines:
 
@@ -70,11 +70,11 @@ The trade-offs:
 
 - **Larger baseline footprint.** The interpreter, the inference engine, and the numerical libraries add up.
 - **Dependency churn.** Inference engines pin specific framework and driver versions. Upgrading the OS can break the wheel.
-- **The GIL.** CPU-bound work does not parallelize across threads; you scale with processes, which multiplies memory.
+- **The GIL.** CPU-bound work does not parallelize across threads; you scale with processes, which multiplies memory. The CPython documentation on the [global interpreter lock](https://docs.python.org/3/glossary.html#term-global-interpreter-lock) is the authoritative statement of this constraint.
 
 ### The eviction-policy trap
 
-A frequent failure mode is leaving Redis at the default eviction policy. Under memory pressure with `noeviction`, writes fail and reads miss; the cache effectively becomes random-access garbage and the inference engine recomputes on every request.
+A frequent failure mode is leaving Redis at the default eviction policy. Per the [Redis eviction reference](https://redis.io/docs/latest/develop/reference/eviction/), the default is `noeviction`: when `maxmemory` is reached, commands that would allocate more memory return an error. Under memory pressure, writes fail and reads miss; the cache stops absorbing load and the inference engine recomputes on every request.
 
 ```bash
 redis-cli config set maxmemory-policy allkeys-lru
@@ -135,7 +135,7 @@ The second fix is single-flight: on a miss, one request computes and the rest wa
 
 Three failure modes recur across both stacks:
 
-**Cold-start amplification.** After a rolling deploy, every instance is cold at once. If the load balancer sends traffic before the first request completes, p99 spikes for the duration of the warm-up. Mitigation: pre-warm with synthetic requests before adding the instance to the pool, and use a readiness probe that only passes after a warm-up request succeeds.
+**Cold-start amplification.** After a rolling deploy, every instance is cold at once. If the load balancer sends traffic before the first request completes, p99 spikes for the duration of the warm-up. Mitigation: pre-warm with synthetic requests before adding the instance to the pool, and use a readiness probe that only passes after a warm-up request succeeds. The Kubernetes documentation on [configured probes](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/) describes the readiness-probe contract that makes this possible.
 
 **Cache stampede.** Covered above. Mitigation: TTL jitter plus single-flight.
 

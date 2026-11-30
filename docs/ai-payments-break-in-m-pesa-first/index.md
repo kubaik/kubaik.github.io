@@ -1,20 +1,20 @@
 # AI payments break in M-Pesa first
 
-AI features that touch payments fail in predictable ways, and the failures usually have nothing to do with the model. The pattern repeats across providers: a webhook arrives twice, a retry policy changes without notice, a local cache drifts from the provider's ledger, and a discount or credit gets applied more than once. This article covers what comes after the happy path — the invariants a payment provider does not give you, and how to build them yourself.
+AI features that touch payments fail in predictable ways, and the failures usually have nothing to do with the model. A webhook arrives twice, a retry policy changes without notice, a local cache drifts from the provider's ledger, and a discount or credit gets applied more than once. What follows is the part after the happy path: the invariants a payment provider does not hand you, and how to build them yourself.
 
-## The gap between what the docs say and what production needs
+## The gap between what the docs describe and what production needs
 
 Payment provider documentation describes the successful call. It shows the webhook payload shape, the charge endpoint, the signature header. What it typically does not specify is the failure envelope: how often a webhook is redelivered, whether retries preserve ordering, how idempotency keys are compared, and what happens to in-flight requests during a provider-side incident.
 
-Teams that treat payment integration as glue code end up with race conditions in feature store writes, duplicated events in analytics, and silent drift when a provider changes a retry policy. This is not technical debt you pay down later; it is a gap between what the provider guarantees and what the user experiences.
+Teams that treat payment integration as glue code end up with race conditions in feature store writes, duplicated events in analytics, and silent drift when a provider changes a retry policy. This is not technical debt to be paid down later; it is a gap between what the provider guarantees and what the user experiences.
 
 A common trap: an AI feature suggests a discount when a payment fails, and the discount is applied twice because the webhook arrived twice. The provider's docs may never mention duplicate delivery. The background worker assumes idempotency. The result is an over-credited user and a support ticket that will not reproduce in staging.
 
-The core problem is not model accuracy. It is that the payment layer does not hand you the invariants — exactly-once processing, ordered delivery, stable error semantics — that a reliable system needs. Until you internalize that, every AI feature you ship on top of it is fragile by design.
+The core problem is not model accuracy. It is that the payment layer does not hand you the invariants — exactly-once processing, ordered delivery, stable error semantics — that a reliable system needs. Until that is internalized, every AI feature shipped on top of it is fragile by design.
 
 ## What is actually happening under the hood
 
-You are not calling one API. You are stitching together multiple consistency models into one user-facing flow. Mobile-money providers often confirm through an eventually consistent channel (an SMS or callback). Card processors commonly use an idempotent charge-and-refund model. Aggregators frequently sit on top of external PSPs with their own two-phase semantics. Your AI feature reads state from all of them, writes back changes, and must present one source of truth.
+You are not calling one API. You are stitching together multiple consistency models into one user-facing flow. Mobile-money providers often confirm through an eventually consistent channel such as an SMS or an asynchronous callback. Card processors commonly use an idempotent charge-and-refund model; Stripe, for example, documents that idempotency keys are stored for 24 hours and that a key reused with different parameters returns an error ([Stripe idempotent requests](https://docs.stripe.com/api/idempotent_requests)). Aggregators frequently sit on top of external PSPs with their own two-phase semantics. Your AI feature reads state from all of them, writes back changes, and must present one source of truth.
 
 The first cut most teams make is to treat each provider as a stateless function: call the API, record the response, done. That works for a demo and fails the moment you need to retry, reconcile, or audit. The second cut is a local cache of provider state, which goes stale the moment a retry policy changes or a webhook arrives out of order.
 
@@ -25,11 +25,11 @@ The system that survives production treats the provider as an unreliable event s
 - handle idempotency failures without corrupting balances
 - surface provider-specific errors in a vocabulary your AI layer can act on
 
-A frequent failure mode is conflating the provider's transaction ID with your internal event ID. Transaction IDs differ in format and comparison semantics across providers — some are numeric, some alphanumeric and case-sensitive, some UUIDs. If you store them all as raw strings without normalization, deduplication misses duplicates and reconciliation drifts.
+A frequent failure mode is conflating the provider's transaction ID with your internal event ID. Transaction IDs differ in format and comparison semantics across providers — some are numeric, some alphanumeric and case-sensitive, some UUIDs. If they are all stored as raw strings without normalization, deduplication misses duplicates and reconciliation drifts.
 
-Another trap is assuming webhook order matches transaction order. In practice webhooks arrive out of order, duplicated, or delayed. The system must tolerate all three without corrupting a balance or issuing an over-refund.
+Another trap is assuming webhook order matches transaction order. The Stripe webhook documentation states plainly that webhook endpoints may occasionally receive the same event more than once and that events are not guaranteed to be delivered in order, so handlers must be idempotent and must not depend on ordering ([Stripe webhook best practices](https://docs.stripe.com/webhooks#best-practices)). The system must tolerate duplicates, reordering, and delays without corrupting a balance or issuing an over-refund.
 
-Timeouts and rate limits also differ per provider. A sandbox may hang for tens of seconds on a declined card; another may reject a reused idempotency key after a small number of attempts; another may return HTTP 500 for specific test card numbers. If retry logic does not back off with jitter, you can saturate your own retry queue and trigger provider-side throttling.
+Timeouts and rate limits also differ per provider. A sandbox may hang for tens of seconds on a declined card; another may reject a reused idempotency key after a small number of attempts; another may return HTTP 500 for specific test card numbers. If retry logic does not back off with jitter, it can saturate your own retry queue and trigger provider-side throttling.
 
 Finally, the AI layer needs a consistent error vocabulary. If every provider error collapses to a generic "failed" label, the model will keep suggesting retries for irrecoverable declines. Normalizing errors is what lets it choose between retry, discount, and cancellation.
 
@@ -78,7 +78,7 @@ class FlutterwaveEvent(PaymentEvent):
 
 ### 2. Deduplicate webhooks with Redis
 
-Use a Redis sorted set keyed by a hash of provider plus normalized transaction ID. The hash sidesteps case-sensitivity differences between providers. Trim old entries to bound memory.
+Use a Redis sorted set keyed by a hash of provider plus normalized transaction ID. The hash sidesteps case-sensitivity differences between providers. Trim old entries to bound memory. The `ZADD` command with `NX` only adds a member that does not already exist and returns the number of members actually added, which is the primitive this relies on ([Redis ZADD](https://redis.io/docs/latest/commands/zadd/)).
 
 ```python
 # services/dedup.py
@@ -269,13 +269,13 @@ async def webhook(provider: str, event: PaymentEvent):
     return {"status": "processed"}
 ```
 
-Note that the endpoint above still needs a `user_id` on the event, which providers do not always supply directly. In practice you resolve it from a mapping table keyed by provider transaction reference, and you must handle the case where the mapping is not yet present (webhook arrives before your charge call returns). A robust handler either parks the event in a pending table or re-fetches the transaction from the provider before reconciling.
+Note that the endpoint above still needs a `user_id` on the event, which providers do not always supply directly. In practice it is resolved from a mapping table keyed by provider transaction reference, and the case where the mapping is not yet present (the webhook arrives before the charge call returns) must be handled. A robust handler either parks the event in a pending table or re-fetches the transaction from the provider before reconciling.
 
 ## How to measure the failure modes yourself
 
 Any benchmark table copied from someone else's environment is worse than useless — your provider mix, traffic shape, and retry policy will differ. Measure these instead:
 
-- **Duplicate webhook rate.** Log every inbound webhook with provider, normalized transaction ID, and receipt timestamp. Count distinct transaction IDs versus total deliveries per 24 hours. The ratio is your duplicate rate. Instrument this before you add deduplication so you have a baseline.
+- **Duplicate webhook rate.** Log every inbound webhook with provider, normalized transaction ID, and receipt timestamp. Count distinct transaction IDs versus total deliveries per 24 hours. The ratio is your duplicate rate. Instrument this before adding deduplication so you have a baseline.
 - **Out-of-order arrivals.** For each transaction, record the provider's event timestamp and your receipt timestamp. Sort by provider timestamp and count inversions in your receipt order. Inversions indicate reordering.
 - **Idempotency key collisions.** Log every outbound charge with its idempotency key and the provider's returned transaction ID. Group by normalized key; any group with more than one transaction ID is a collision.
 - **Reconciliation drift.** Run a job that pulls the provider's transaction list for the last 24 hours and diffs it against your feature store. Count rows present on one side only. This is your drift metric.
@@ -286,7 +286,7 @@ For each metric, the command depends on your stack. With Redis-backed deduplicat
 ## Failure modes worth designing for
 
 1. **Sandbox idempotency is not production idempotency.** Sandboxes frequently accept the same idempotency key twice and return different transaction IDs. Never treat sandbox behavior as evidence about production semantics.
-2. **Webhook signature drift.** Some providers include a timestamp in the signature. If your server clock drifts beyond the tolerance, the signature check fails and the event is silently dropped. Validate the timestamp explicitly and log drift events so you notice.
+2. **Webhook signature drift.** Some providers include a timestamp in the signature. Stripe, for instance, computes a signed timestamp and recommends a default tolerance of five minutes for the signature check ([Stripe signature verification](https://docs.stripe.com/webhooks#verify-official-libraries)). If your server clock drifts beyond the tolerance, the signature check fails and the event is silently dropped. Validate the timestamp explicitly and log drift events so they are noticed.
 3. **Test-card blacklists change.** Sandbox card blacklists are updated without notice. Automated test suites that rely on specific card numbers will fail intermittently. Cache the blacklist or use provider-documented test cards and expect churn.
 4. **Undocumented rate limits.** A provider may document a limit but not the response headers that tell you when the limit resets. Implement a local limiter that respects the documented limit and treats HTTP 429 as a signal to back off, not to retry immediately.
 5. **Drift after provider outages.** During a provider incident, events do not arrive. Your feature store drifts. Implement a backfill job that re-processes events from the provider's audit log or transaction list after an outage.

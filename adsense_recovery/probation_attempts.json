@@ -56,6 +56,13 @@
   ],
   "last_attempt_at": "2026-11-30T08:13:30+00:00"
  },
+ "ai-fixes-legacy-code-nobody-owns": {
+  "attempts": 1,
+  "last_errors": [
+   "too many 'illustrative' scenarios (max 2)"
+  ],
+  "last_attempt_at": "2026-11-30T16:50:14+00:00"
+ },
  "audit-logs-ship-them-fast-keep-them-forever": {
   "attempts": 1,
   "last_errors": [
@@ -130,12 +137,26 @@
   ],
   "last_attempt_at": "2026-11-30T14:11:52+00:00"
  },
+ "mcp-hidden-cost-traps": {
+  "attempts": 1,
+  "last_errors": [
+   "clickbait title"
+  ],
+  "last_attempt_at": "2026-11-30T16:50:14+00:00"
+ },
  "model-router-keep-it-simple-keep-it-local": {
   "attempts": 1,
   "last_errors": [
    "dead/unverifiable links: https://www.uvicorn.org/settings/"
   ],
   "last_attempt_at": "2026-11-30T10:06:46+00:00"
+ },
+ "most-llm-cost-dashboards-lie": {
+  "attempts": 1,
+  "last_errors": [
+   "too many 'illustrative' scenarios (max 2)"
+  ],
+  "last_attempt_at": "2026-11-30T16:50:14+00:00"
  },
  "orchestration-tax-kills-multi-agent-systems": {
   "attempts": 1,
@@ -173,6 +194,13 @@
    "too many 'illustrative' scenarios (max 2)"
   ],
   "last_attempt_at": "2026-11-30T14:11:52+00:00"
+ },
+ "sandboxed-computer-use-agents-with-gvisor": {
+  "attempts": 1,
+  "last_errors": [
+   "only 0 primary-source domain(s); need 2"
+  ],
+  "last_attempt_at": "2026-11-30T16:50:14+00:00"
  },
  "soft-deletes-fail-what-breaks-first": {
   "attempts": 1,

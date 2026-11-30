@@ -1,4 +1,4 @@
-# Spot AI’s hidden cost spike in your stack
+# Diagnosing cloud cost spikes after AI-assisted refactors
 
 ## Why a faster refactor can cost more
 
@@ -22,7 +22,7 @@ The arithmetic is worth stating explicitly. Suppose an endpoint serves 1,000 req
 
 ### How to detect it
 
-Compare the cache hit ratio before and after the change. For a Redis-compatible cache, the relevant counters are exposed by `INFO stats`:
+Compare the cache hit ratio before and after the change. For a Redis-compatible cache, the relevant counters are exposed by `INFO stats`, documented in the [Redis INFO command reference](https://redis.io/docs/latest/commands/info/):
 
 ```bash
 redis-cli -h your-cache-endpoint -p 6379 INFO stats | grep -E 'keyspace_hits|keyspace_misses'
@@ -32,7 +32,7 @@ Compute the ratio as `keyspace_hits / (keyspace_hits + keyspace_misses)`. A work
 
 Latency is a secondary signal, not a primary one. A cold or missing cache shows up as elevated command latency, but so do network issues and slow commands, so confirm with the hit ratio before acting.
 
-To count queries per request, use the instrument your framework already provides. In Django, `django.db.connection.queries` records executed queries when `DEBUG` is enabled. A minimal Flask equivalent:
+To count queries per request, use the instrument your framework already provides. In Django, `django.db.connection.queries` records executed queries when `DEBUG` is enabled, as described in the [Django database query logging documentation](https://docs.djangoproject.com/en/stable/faq/models/#how-can-i-see-the-raw-sql-queries-django-is-running). A minimal Flask equivalent:
 
 ```python
 from flask import Flask, g
@@ -53,7 +53,7 @@ In production, prefer a query counter that does not depend on debug mode — a d
 
 ### The fix
 
-Reintroduce the caching layer explicitly rather than relying on the AI to preserve it. In Django, that means `@cache_page` on a view or `cache.set(key, value, timeout=...)` around the expensive call. In Express, it means a response-caching middleware. The rule that matters: if an endpoint returns data that is not user-specific and does not change second to second, cache it, and choose the TTL deliberately. Five minutes is a reasonable starting point for dynamic data, one hour for semi-static reference data. Never cache user-specific pages under a shared key.
+Reintroduce the caching layer explicitly rather than relying on the AI to preserve it. In Django, that means `@cache_page` on a view or `cache.set(key, value, timeout=...)` around the expensive call, as covered in the [Django cache framework documentation](https://docs.djangoproject.com/en/stable/topics/cache/). In Express, it means a response-caching middleware. The rule that matters: if an endpoint returns data that is not user-specific and does not change second to second, cache it, and choose the TTL deliberately. Five minutes is a reasonable starting point for dynamic data, one hour for semi-static reference data. Never cache user-specific pages under a shared key.
 
 ## Connection pool and transaction limits
 
@@ -67,7 +67,7 @@ A representative error from psycopg2 is:
 psycopg2.OperationalError: connection limit exceeded for non-replication connection
 ```
 
-Note that the pool size that matters is the one your ORM or connection pooler enforces, not the database's `max_connections`. Most ORMs default to a pool in the range of 5 to 20 connections. If a rewrite turns 500 small writes into one batched write that occupies a connection for the duration of the batch, and your pool is 20, the remaining requests queue behind it.
+Note that the pool size that matters is the one your ORM or connection pooler enforces, not the database's `max_connections`. SQLAlchemy's `create_engine` defaults to a `pool_size` of 5 with `max_overflow` of 10, giving 15 connections before requests block; the defaults are listed in the [SQLAlchemy connection pooling documentation](https://docs.sqlalchemy.org/en/20/core/pooling.html). If a rewrite turns 500 small writes into one batched write that occupies a connection for the duration of the batch, and your pool is 20, the remaining requests queue behind it.
 
 In SQLAlchemy:
 
@@ -102,7 +102,7 @@ DATABASES = {
 
 Pool size is a hard-to-reverse decision in the sense that it is coupled to the database's own connection limit and to memory. Raising it without checking `max_connections` on the database simply moves the failure. A defensible starting point is to size the pool to the number of concurrent requests your load test actually sustains, not to a guess. Multiply concurrent requests by a small headroom factor, then verify against the database's connection limit and the memory cost per connection.
 
-Transaction timeouts are the companion problem. A rewrite that merges ten short transactions into one long transaction can exceed `statement_timeout`. PostgreSQL's default is `0`, meaning no timeout, but many managed services set a finite value. If the transaction now exceeds it, the statement is cancelled:
+Transaction timeouts are the companion problem. A rewrite that merges ten short transactions into one long transaction can exceed `statement_timeout`. PostgreSQL's default is `0`, meaning no timeout, but many managed services set a finite value, as described in the [PostgreSQL client connection defaults documentation](https://www.postgresql.org/docs/current/runtime-config-client.html). If the transaction now exceeds it, the statement is cancelled:
 
 ```
 psycopg2.errors.QueryCanceled: canceling statement due to statement timeout
@@ -151,7 +151,7 @@ Second, decide whether the async boundary is acceptable. Once you publish to a q
 
 ### Point read replaced by a query
 
-Another recurring pattern replaces a single-item read with a query against a secondary index. The read capacity cost is not the same. A point read of a single item consumes a fixed, small amount of read capacity, while a query consumes capacity proportional to the number of items examined. If the query scans a thousand items where the original read touched one, the capacity consumed per request can be orders of magnitude higher.
+Another recurring pattern replaces a single-item read with a query against a secondary index. The read capacity cost is not the same. A point read of a single item consumes a fixed, small amount of read capacity, while a query consumes capacity proportional to the number of items examined, as explained in the [DynamoDB read/write capacity documentation](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ProvisionedThroughput.html). If the query scans a thousand items where the original read touched one, the capacity consumed per request can be orders of magnitude higher.
 
 If the access pattern genuinely needs a query, keep it but constrain the result set with a key condition and a projection. If it only needs one item, revert to the point read:
 

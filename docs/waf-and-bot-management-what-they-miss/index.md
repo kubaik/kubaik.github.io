@@ -28,7 +28,7 @@ The bottom two rows are where layered defence matters, and they are the rows tea
 
 Before configuring a WAF or bot manager, three things need to be in place. Without them, the team will either block legitimate traffic or miss real attacks.
 
-1. **Request logging with full context.** The raw request (headers, body, TLS fingerprint if available) and the response need to be visible. Most WAFs log blocked requests, but allowed requests must also be logged for a baseline period. With AWS WAF, for example, logging can be sent to S3, CloudWatch Logs, or Kinesis Data Firehose; keep at least 30 days of allowed traffic so that false negatives can be investigated after an incident. For bot management, capture the signals the vendor provides — often a score or a set of detection reasons.
+1. **Request logging with full context.** The raw request (headers, body, TLS fingerprint if available) and the response need to be visible. Most WAFs log blocked requests, but allowed requests must also be logged for a baseline period. AWS WAF, for example, can send logs to Amazon CloudWatch Logs, Amazon S3, or Amazon Data Firehose ([AWS WAF logging documentation](https://docs.aws.amazon.com/waf/latest/developerguide/logging.html)); keep at least 30 days of allowed traffic so that false negatives can be investigated after an incident. For bot management, capture the signals the vendor provides — often a score or a set of detection reasons.
 
 2. **A staging environment that mirrors production traffic patterns.** WAF rules that work in staging can break production if staging does not see the same mix of API clients, mobile apps, and third-party integrations. Use a traffic mirroring tool or replay a sample of production logs against the staging WAF.
 
@@ -59,7 +59,9 @@ A safer sequence:
 4. Switch to block mode for rules with zero false positives.
 5. Keep the rest in count mode and add custom rules for specific threats.
 
-Here is a minimal AWS WAF rule configuration using the AWS CLI to create an IP set and a rate-based rule. This is illustrative — adjust limits to observed traffic.
+AWS WAF supports a `Count` override action on rule groups specifically so that rules can be observed before they block anything ([AWS WAF rule group overrides](https://docs.aws.amazon.com/waf/latest/developerguide/web-acl-rule-group-override-options.html)).
+
+Here is a minimal AWS WAF rule configuration using the AWS CLI to create an IP set and a rate-based rule. The addresses are from the documentation-reserved `203.0.113.0/24` range; adjust limits to observed traffic.
 
 ```bash
 # Create an IP set for known bad actors (example)
@@ -101,15 +103,15 @@ The top rows show the heaviest clients — some will be legitimate shared NATs, 
 
 ## Step 3: Add bot management without breaking legitimate automation
 
-Bot management products (Cloudflare Bot Management, AWS WAF Bot Control, DataDome, PerimeterX) use a mix of signals: IP reputation, TLS fingerprint, HTTP/2 fingerprint, JavaScript challenges, and behavioural analysis. They output a score or a classification (for example, "human", "likely human", "likely bot", "bot").
+Bot management products use a mix of signals: IP reputation, TLS fingerprint, HTTP/2 fingerprint, JavaScript challenges, and behavioural analysis. They output a score or a classification (for example, "human", "likely human", "likely bot", "bot").
 
-The common trap: treating the bot score as a boolean. A score of 50 does not mean "bot"; it means "uncertain". Blocking all scores below a threshold catches some bots but also blocks legitimate users on unusual browsers or networks.
+The common trap: treating the bot score as a boolean. A mid-range score does not mean "bot"; it means "uncertain". Blocking all scores below a threshold catches some bots but also blocks legitimate users on unusual browsers or networks.
 
 A better approach is to use the score to drive different responses:
 
-- High-confidence bot (for example, score > 90): block or serve a CAPTCHA.
-- Medium confidence (for example, 50–90): rate-limit more aggressively, require a JavaScript challenge, or serve a degraded experience.
-- Low confidence (for example, < 50): allow but log for analysis.
+- High-confidence bot: block or serve a CAPTCHA.
+- Medium confidence: rate-limit more aggressively, require a JavaScript challenge, or serve a degraded experience.
+- Low confidence: allow but log for analysis.
 
 For API endpoints, JavaScript challenges are not possible. Use request signing, mutual TLS, or strict rate limits instead. Bot management is most effective on browser-facing pages where it can run JavaScript and observe behaviour.
 
@@ -135,15 +137,15 @@ export default {
 };
 ```
 
-Note: `cf-bot-score` is a header Cloudflare adds when Bot Management is enabled. The exact header name and availability depend on the plan and configuration. Always check the current documentation.
+Note: `cf-bot-score` is a header Cloudflare adds when Bot Management is enabled. The exact header name and availability depend on the plan and configuration; Cloudflare documents the field as `botManagement.score` in its request reference ([Cloudflare request fields](https://developers.cloudflare.com/workers/runtime-apis/request/)). Always check the current documentation.
 
-There is a second, subtler trap: score thresholds set once and never revisited. As traffic mix changes (new mobile app release, new partner integration, seasonal campaign), the distribution of scores shifts. A threshold that produced zero false positives in January can produce a spike of 403s in a campaign month. The mitigation is to alert on the block rate per bot-score bucket, not just on total blocks, so a shift in the *composition* of blocked traffic is visible before it becomes an outage.
+There is a second, subtler trap: score thresholds set once and never revisited. As traffic mix changes (new mobile app release, new partner integration, seasonal campaign), the distribution of scores shifts. A threshold that produced zero false positives in a quiet month can produce a spike of 403s in a campaign month. The mitigation is to alert on the block rate per bot-score bucket, not just on total blocks, so a shift in the *composition* of blocked traffic is visible before it becomes an outage.
 
 ## Step 4: Cover the gaps with application-layer controls
 
 WAF and bot management cannot see business logic abuse. Application-layer controls are needed for:
 
-- **Authorization checks on every request.** A WAF cannot know that user A should not access user B's invoice. Enforce object-level permissions in code.
+- **Authorization checks on every request.** A WAF cannot know that user A should not access user B's invoice. Enforce object-level permissions in code. The OWASP Top 10 classifies this as broken access control and ranks it among the most common web application risks ([OWASP Top 10](https://owasp.org/www-project-top-ten/)).
 - **Input validation and output encoding.** WAF signatures catch known payloads, but a logic flaw that accepts a negative quantity and credits the account is not a signature match. Validate at the application boundary.
 - **Rate limiting per user, not just per IP.** Attackers use distributed IPs. Limit actions per authenticated user (for example, 5 password attempts per hour per account).
 - **Idempotency and replay protection.** For payment and state-changing endpoints, require idempotency keys and reject replayed requests. A WAF cannot tell a replayed request from a new one.
@@ -201,7 +203,7 @@ A WAF may block legitimate requests from a partner's API if the partner's IP ran
 
 ### 5. False positives during traffic spikes
 
-Rate-based rules can trigger during legitimate traffic spikes (for example, a flash sale). If the rate limit is per IP and many users share a NAT — common in parts of Southeast Asia and on mobile carrier networks generally — entire groups of users can be blocked at once. Use rate limits per session or per authenticated user where possible, and set thresholds based on observed peak traffic.
+Rate-based rules can trigger during legitimate traffic spikes (for example, a flash sale). If the rate limit is per IP and many users share a NAT — common on mobile carrier networks — entire groups of users can be blocked at once. Use rate limits per session or per authenticated user where possible, and set thresholds based on observed peak traffic.
 
 ### 6. Rule ordering and shadowing
 
@@ -247,4 +249,4 @@ No. A WAF blocks known patterns. A zero-day exploit uses a request that does not
 
 ## The next 30 minutes: audit the WAF's blind spots
 
-Open the WAF's logging configuration and check whether allowed requests are logged, not just blocked ones. If only blocks are logged, there is no visibility into what the WAF is missing. Enable full request logging to a storage bucket, then write a query to count requests with a 200 response that contain common attack strings in query parameters or body (for example, `' OR 1=1`, `<script>`). Any results are concrete gaps the WAF is not catching — and a starting list of controls to add in application code.
+Open the WAF's logging configuration and check whether allowed requests are logged, not just blocked ones. If only blocks are logged, there is no visibility into what the WAF is missing. Enable full request logging to a storage bucket, then write a query to count requests with a 2xx response that contain common attack strings in query parameters or body (for example, `' OR 1=1`, `<script>`). Any results are concrete gaps the WAF is not catching — and a starting list of controls to add in application code.
