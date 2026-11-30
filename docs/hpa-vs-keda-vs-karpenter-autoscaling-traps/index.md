@@ -1,8 +1,8 @@
-# HPA vs KEDA vs Karpenter: autoscaling traps
+# Choosing HPA, KEDA, and Karpenter for Kubernetes scaling
 
 ## The problem this solves
 
-A Kubernetes cluster usually hosts three workload shapes at once. Steady HTTP APIs. Queue consumers that sit idle until a burst of jobs arrives. Batch jobs that need a GPU for twenty minutes and then vanish. Three autoscalers are commonly available — HorizontalPodAutoscaler (HPA), KEDA, and Karpenter — and they overlap in ways that are not obvious from their names. HPA scales pods based on CPU, memory, or custom metrics. KEDA scales pods based on external events such as queue depth, Kafka lag, or cron schedules. Karpenter scales *nodes* by provisioning cloud instances directly, bypassing the traditional Cluster Autoscaler and node-group model.
+A Kubernetes cluster usually hosts three workload shapes at once: steady HTTP APIs, queue consumers that sit idle until a burst of jobs arrives, and batch jobs that need a GPU for twenty minutes and then vanish. Three autoscalers are commonly available — HorizontalPodAutoscaler (HPA), KEDA, and Karpenter — and they overlap in ways that are not obvious from their names. HPA scales pods based on CPU, memory, or custom metrics. KEDA scales pods based on external events such as queue depth, Kafka lag, or cron schedules. Karpenter scales *nodes* by provisioning cloud instances directly, bypassing the traditional Cluster Autoscaler and node-group model.
 
 The trap is assuming the three are interchangeable, or that stacking all three without thought produces a system that scales correctly. A typical failure mode is a system that scales too late, too aggressively, or not at all, and the failure is invisible until traffic arrives. This article is a decision framework plus working configuration for each tool, with the specific edge cases that cause incidents: HPA's missing-metrics behavior, KEDA's scale-to-zero cold-start cost, and Karpenter's interaction with pod disruption budgets and spot interruptions. By the end, a reader should be able to look at a workload and know which autoscaler owns it.
 
@@ -10,11 +10,11 @@ The trap is assuming the three are interchangeable, or that stacking all three w
 
 Before any YAML, get the mental model right. These tools operate at different layers.
 
-**HPA** is a built-in Kubernetes controller. It reads metrics from the metrics API (served by metrics-server for resource metrics, or by an adapter for custom and external metrics) and adjusts the `replicas` field on a Deployment, ReplicaSet, or StatefulSet. It does not create nodes. If the cluster has no schedulable capacity, HPA will scale the replica count up and the new pods will sit `Pending`.
+**HPA** is a built-in Kubernetes controller. It reads metrics from the metrics API (served by metrics-server for resource metrics, or by an adapter for custom and external metrics) and adjusts the `replicas` field on a Deployment, ReplicaSet, or StatefulSet. It does not create nodes. If the cluster has no schedulable capacity, HPA will scale the replica count up and the new pods will sit `Pending`. The algorithm and its tolerance are specified in the upstream documentation: the controller computes a desired replica ratio and ignores changes smaller than a default tolerance of 0.1 ([Kubernetes: Horizontal Pod Autoscaling](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/)).
 
-**KEDA** is a Kubernetes Operator that installs a `ScaledObject` custom resource. KEDA does not replace HPA — it creates and manages an HPA object under the hood, feeding it metrics from external sources via the Kubernetes external metrics API. When a `ScaledObject` targets zero replicas, KEDA activates the workload from zero and then hands control to the HPA it manages. KEDA supports scaling to zero, which a plain HPA cannot do.
+**KEDA** is a Kubernetes Operator that installs a `ScaledObject` custom resource. KEDA does not replace HPA — it creates and manages an HPA object under the hood, feeding it metrics from external sources via the Kubernetes external metrics API. When a `ScaledObject` targets zero replicas, KEDA activates the workload from zero and then hands control to the HPA it manages. KEDA supports scaling to zero, which a plain HPA cannot do. The scaling loop and the managed HPA are described in KEDA's own documentation ([KEDA: Scaling](https://keda.sh/docs/latest/concepts/scaling-deployments/)).
 
-**Karpenter** is a node autoscaler. It watches for unschedulable pods and provisions cloud instances that match the pod's resource requests, node selectors, and tolerations. It also consolidates underutilized nodes. Karpenter does not scale pods; it makes sure pods have somewhere to land.
+**Karpenter** is a node autoscaler. It watches for unschedulable pods and provisions cloud instances that match the pod's resource requests, node selectors, and tolerations. It also consolidates underutilized nodes. Karpenter does not scale pods; it makes sure pods have somewhere to land. The provisioning and disruption model is documented in the Karpenter project docs ([Karpenter: Core Concepts](https://karpenter.sh/docs/concepts/)).
 
 The layers are therefore: KEDA or HPA decide *how many pods*. Karpenter decides *how many nodes and of what shape*. A common mistake is treating Karpenter as a replacement for HPA — it is not. A Deployment with a fixed replica count of 3 will stay at 3 pods no matter how many nodes Karpenter provisions.
 
@@ -51,7 +51,7 @@ If `kubectl top` fails, check that metrics-server pods are running and that the 
 kubectl get apiservice v1beta1.metrics.k8s.io -o yaml
 ```
 
-A common failure is metrics-server unable to scrape kubelets because of TLS certificate issues — the fix is provider-specific (adding `--kubelet-insecure-tls` is a workaround, not a production fix). Do not proceed to HPA until `kubectl top pods` works.
+A common failure is metrics-server unable to scrape kubelets because of TLS certificate issues — the fix is provider-specific (adding `--kubelet-insecure-tls` is a workaround, not a production fix). Do not proceed to HPA until `kubectl top pods` works. The metrics-server project documents the TLS requirement and the `--kubelet-insecure-tls` flag in its FAQ ([metrics-server: Frequently Asked Questions](https://github.com/kubernetes-sigs/metrics-server/blob/master/FAQ.md)).
 
 For KEDA, install the operator:
 
@@ -102,13 +102,13 @@ spec:
           periodSeconds: 60
 ```
 
-The `behavior` block is where most production HPA configs go wrong. By default, HPA scales down after a 5-minute stabilization window, which is reasonable. Scale-up can be sluggish if the default 0-second window is combined with a low percentage policy — the controller may only add one pod per evaluation cycle. The config above allows doubling every 15 seconds on the way up and removes at most 25% of pods per minute on the way down. The asymmetry is deliberate: scale up fast, scale down slow, because a premature scale-down followed by a traffic spike causes a thundering herd on the remaining pods.
+The `behavior` block is where most production HPA configs go wrong. By default, HPA scales down after a 300-second stabilization window, and the scale-up and scale-down policies are documented alongside the algorithm ([Kubernetes: Horizontal Pod Autoscaling](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/)). Scale-up can be sluggish if the default 0-second window is combined with a low percentage policy — the controller may only add one pod per evaluation cycle. The config above allows doubling every 15 seconds on the way up and removes at most 25% of pods per minute on the way down. The asymmetry is deliberate: scale up fast, scale down slow, because a premature scale-down followed by a traffic spike causes a thundering herd on the remaining pods.
 
 **Gotcha: HPA and missing metrics.** When the metrics API returns no data for a pod — for example, a pod that just started and has not been scraped yet — HPA treats that pod's utilization as unknown. If enough pods are unknown, HPA cannot compute a ratio and does not scale. The event on the HPA object reports that it failed to get CPU utilization. The fix is to set resource *requests* on every container. HPA computes utilization as a percentage of the request, not of the limit. A container with no CPU request is invisible to HPA.
 
 **Gotcha: HPA with memory.** Memory-based HPA is a trap for most workloads. Memory usage rarely drops when load drops, because runtimes hold onto heap. An HPA targeting 70% memory will scale up and then never scale down. Use CPU or a custom request-rate metric for HTTP services.
 
-For a custom metric, expose something like requests-per-second via Prometheus and use the Prometheus Adapter to register it as a custom metric. That is more work but produces scaling that tracks traffic rather than CPU, which is often a poor proxy for a service that is I/O-bound.
+For a custom metric, expose something like requests-per-second via Prometheus and use the Prometheus Adapter to register it as a custom metric. That is more work but produces scaling that tracks traffic rather than CPU, which is often a poor proxy for a service that is I/O-bound. The resource-metric API that custom metrics plug into is specified as `custom.metrics.k8s.io` in the Kubernetes API reference ([Kubernetes API: Custom Metrics](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/#support-for-custom-metrics)).
 
 **How to measure whether the HPA is doing its job.** Run a fixed load generator at a known request rate against the service, record the pod count every 15 seconds with `kubectl get deploy api -o jsonpath='{.status.replicas}'`, and plot pod count against request rate. A healthy HPA produces a roughly linear relationship between load and replicas once above `minReplicas`. A flat line means the metric is missing or the request is not set; a sawtooth means the scale-down policy is too aggressive relative to the traffic variance.
 
@@ -139,7 +139,7 @@ spec:
         identityOwner: pod
 ```
 
-`queueLength: "10"` means KEDA targets one replica per 10 messages in the queue. With 100 messages visible, it asks for 10 replicas. `pollingInterval: 15` means it checks SQS every 15 seconds. `cooldownPeriod: 120` means after the last message is consumed, it waits two minutes before scaling to zero.
+`queueLength: "10"` means KEDA targets one replica per 10 messages in the queue. With 100 messages visible, it asks for 10 replicas. `pollingInterval: 15` means it checks SQS every 15 seconds. `cooldownPeriod: 120` means after the last message is consumed, it waits two minutes before scaling to zero. The trigger semantics and default values are documented per scaler ([KEDA: AWS SQS Queue scaler](https://keda.sh/docs/latest/scalers/aws-sqs/)).
 
 Those three numbers are where the tuning happens. A short polling interval reacts faster but costs more SQS API calls and more load on the scaler. A long cooldown avoids flapping when the queue drains and refills, but keeps idle pods running longer. For a queue that bursts every few minutes, a cooldown of 120–300 seconds is a reasonable starting point. For a queue that gets one message per hour, a shorter cooldown saves money.
 
@@ -161,7 +161,7 @@ KEDA also supports cron triggers, which is useful for predictable traffic:
 
 This scales to 5 replicas during business hours and back down outside them, regardless of load. It is a blunt instrument, but for a service with a known daily pattern it is more reliable than waiting for CPU to rise.
 
-**Worked example: sizing the queue consumer.** Suppose messages arrive in bursts of 2,000, each message takes 250 ms to process, and the target is to drain a burst in under 2 minutes. One replica processes 4 messages per second, so 2,000 messages need 500 replica-seconds. Draining in 120 seconds requires about 4.2 replicas, so 5 replicas. With `queueLength: "10"`, KEDA asks for 2,000 / 10 = 200 replicas, which exceeds `maxReplicaCount: 30`. The trigger is therefore not the constraint — the ceiling is. Either raise `maxReplicaCount`, raise `queueLength` so the trigger asks for fewer replicas, or accept a longer drain time. Running the arithmetic before deployment makes the trade-off explicit.
+**Worked example: sizing the queue consumer.** Suppose messages arrive in bursts of 2,000, each message takes 250 ms to process, and the target is to drain a burst in under 2 minutes. One replica processes 1 / 0.25 = 4 messages per second, so 2,000 messages need 2,000 / 4 = 500 replica-seconds. Draining in 120 seconds requires 500 / 120 ≈ 4.2 replicas, so 5 replicas. With `queueLength: "10"`, KEDA asks for 2,000 / 10 = 200 replicas, which exceeds `maxReplicaCount: 30`. The trigger is therefore not the constraint — the ceiling is. Either raise `maxReplicaCount`, raise `queueLength` so the trigger asks for fewer replicas, or accept a longer drain time. Running the arithmetic before deployment makes the trade-off explicit.
 
 ## Step 4 — Karpenter for node provisioning
 
@@ -208,7 +208,7 @@ spec:
         karpenter.sh/discovery: my-cluster
 ```
 
-The `requirements` block constrains what Karpenter is allowed to provision. Allowing both `on-demand` and `spot` lets Karpenter choose spot when available, which is cheaper but interruptible. The `consolidationPolicy` tells Karpenter to remove nodes that are empty or underutilized — this is how nodes that HPA scaled down stop costing money.
+The `requirements` block constrains what Karpenter is allowed to provision. Allowing both `on-demand` and `spot` lets Karpenter choose spot when available, which is cheaper but interruptible. The `consolidationPolicy` tells Karpenter to remove nodes that are empty or underutilized — this is how nodes that HPA scaled down stop costing money. The disruption controls are documented in the Karpenter disruption guide ([Karpenter: Disruption](https://karpenter.sh/docs/concepts/disruption/)).
 
 **Gotcha: Karpenter and pod disruption budgets.** When Karpenter consolidates a node, it evicts pods. If a pod's PodDisruptionBudget (PDB) does not allow eviction, the node stays. A common pattern is a PDB with `minAvailable: 1` on a Deployment that Karpenter wants to consolidate from 2 pods to 1 — the eviction is blocked and the node lingers. Check `kubectl get pdb -A` and the Karpenter logs when consolidation seems stuck.
 
@@ -216,7 +216,7 @@ The `requirements` block constrains what Karpenter is allowed to provision. Allo
 
 **Gotcha: Karpenter does not scale pods.** This is worth repeating because it is the most common misconception. Deploying a GPU batch job with `replicas: 1` causes Karpenter to provision one GPU node. Ten parallel batch workers require either a fixed replica count of 10 or an HPA/KEDA scaling on a queue. Karpenter only responds to what the scheduler cannot place.
 
-**How to measure node provisioning latency.** Record the time a pod first appears as `Pending` and the time it becomes `Running`, using `kubectl get events --sort-by=.lastTimestamp` or a pod-startup-latency metric from the scheduler. Repeat during a controlled scale-up. That interval — not the HPA reaction time — is the floor on how fast the cluster can absorb a spike that exceeds current capacity.
+**How to measure node provisioning latency.** Record the time a pod first appears as `Pending` and the time it becomes `Running`, using `kubectl get events --sort-by=.lastTimestamp` or a pod-startup-latency metric from the scheduler. Repeat during a controlled scale-up. That interval — not the HPA reaction time — is the floor on how fast the cluster can absorb a spike that exceeds current capacity. Reporting the p50 and p95 of that interval over a set of scale-ups gives a defensible number to plan headroom against.
 
 ## How the three interact in practice
 

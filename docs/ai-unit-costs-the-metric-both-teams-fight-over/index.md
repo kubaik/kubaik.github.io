@@ -1,4 +1,4 @@
-# AI unit costs: the metric both teams fight over
+# AI unit costs: tying spend to a useful outcome
 
 Most AI cost discussions start with a token price and end with an argument. The token price is knowable; the argument is about what a "unit" of AI work actually is. Product teams count calls, finance teams count compute-seconds, and neither number survives contact with the other's spreadsheet.
 
@@ -12,9 +12,9 @@ A typical failure mode: a prototype costs a fraction of a cent per call, and a p
 
 **Pricing granularity differs between components.** Most SaaS pricing is request-based. AI pricing is frequently compute-based. A single user action such as "summarize" can trigger three sequential calls: embed the input, retrieve context, generate output. Each has a different billing clock. A retrieval step on CPU and a generation step on GPU are metered separately, so a per-call average hides the split.
 
-**Latency and cost are coupled.** A timeout at 500 ms instead of 120 ms does not just fail a request; it consumes billed time. On a serverless platform, that extra time is billed at the configured memory size, not the memory actually used.
+**Latency and cost are coupled.** A timeout at 500 ms instead of 120 ms does not just fail a request; it consumes billed time. On a serverless platform, that extra time is billed at the configured memory size, not the memory actually used. AWS Lambda, for example, bills duration rounded to a granularity and multiplies by the configured memory, as described in the [AWS Lambda pricing documentation](https://aws.amazon.com/lambda/pricing/).
 
-**Cold starts are billed.** A cold start is not only slow, it is metered. The cost is small per invocation but scales linearly with invocation count.
+**Cold starts are billed.** A cold start is not only slow, it is metered. The cost is small per invocation but scales linearly with invocation count. The documented behaviour on serverless platforms is that initialization runs inside the billed duration window, so cold-start frequency is a cost variable, not just a latency variable.
 
 None of these are visible in a notebook, because a notebook runs one request at a time against a warm process.
 
@@ -22,7 +22,7 @@ None of these are visible in a notebook, because a notebook runs one request at 
 
 The fix is to stop arguing about "cost per call" and tie cost to a measurable outcome. Instead of cost per token or cost per API call, define **cost per useful response**, where "useful" is a product signal, not an AI signal.
 
-In practice this means a telemetry layer that records the downstream user action alongside the compute cost: did the user copy the output, open the next screen, or abandon?
+In practice this means a telemetry layer that records the downstream user action alongside the compute cost: did the user copy the output, open the next screen, or abandon? OpenTelemetry is a reasonable substrate because it already defines how to attach typed attributes to a span and export them to a backend; the [OpenTelemetry specification](https://opentelemetry.io/docs/specs/otel/) covers attribute types and export semantics.
 
 Worked example with stated assumptions (all figures illustrative):
 
@@ -40,7 +40,7 @@ The disagreement usually dissolves once both teams look at the same denominator.
 
 Implementing cost per outcome requires two layers and a reliable join between them.
 
-**Request-level telemetry.** Attach the total compute cost to the request context so each response carries its own cost tag. OpenTelemetry spans are a reasonable carrier: emit a numeric attribute such as `ai.response.cost.total` as a double, plus component attributes for embedding, retrieval, generation and cache.
+**Request-level telemetry.** Attach the total compute cost to the request context so each response carries its own cost tag. OpenTelemetry spans are a reasonable carrier: emit a numeric attribute such as `ai.response.cost.total` as a double, plus component attributes for embedding, retrieval, generation and cache. Attribute value types are constrained by the spec, so a double is the correct choice for a monetary amount rather than a formatted string.
 
 **Outcome-level mapping.** Join the cost tag to the downstream user event. In a web app this is an event POST carrying an event type and the matching request ID. In a mobile app it is a batched analytics event sent to whatever product analytics backend the team already runs.
 
@@ -216,7 +216,7 @@ async def get_embedding(text: str) -> tuple[dict, bool]:
     return embedding, False
 ```
 
-Two corrections from the naive version: the cache key uses SHA-256 rather than Python's built-in `hash`, which is salted per process and therefore not stable across workers; and the return type is annotated as a tuple of `(value, hit)`.
+Two corrections from the naive version: the cache key uses SHA-256 rather than Python's built-in `hash`, which is salted per process and therefore not stable across workers; and the return type is annotated as a tuple of `(value, hit)`. The `setex` semantics — set a key with an expiry in seconds — are documented in the [Redis `SETEX` command reference](https://redis.io/docs/latest/commands/setex/).
 
 ### 5. Cost aggregation view
 
@@ -236,7 +236,7 @@ WHERE service = 'summarizer'
 GROUP BY DATE(ts);
 ```
 
-Note that the columns are ordinary SQL identifiers. Span attributes are not columns until an ETL step flattens them; the view above assumes that step exists.
+Note that the columns are ordinary SQL identifiers. Span attributes are not columns until an ETL step flattens them; the view above assumes that step exists. `NULLIF` is used so that a day with zero saved summaries yields `NULL` rather than a division error, which is the standard SQL behaviour for division by zero handling.
 
 ## How to measure this in your own system
 
@@ -250,6 +250,8 @@ Do not copy benchmark numbers from an article, including this one. Measure your 
 6. **Compare against a control**: run the same feature with caching disabled for a subset of traffic and diff the two cost-per-outcome series. This is the only way to attribute savings to a specific change rather than to traffic mix.
 
 What to instrument specifically: the four cost components above, plus cache hit ratio as a first-class metric. Cache hit ratio is the single most volatile input to cost per outcome, and it is invisible unless you chart it next to cost.
+
+To check the serverless side of the model against reality, compare your computed duration cost with the billing console for the same period, and reconcile the gap. If the gap is large, the usual causes are configured-versus-used memory and initialization time being billed.
 
 ## Failure modes to plan for
 
@@ -291,7 +293,7 @@ Serverless platforms bill at the configured memory size, not actual usage. A fun
 
 The unit cost layer adds real complexity. It is the wrong choice in several situations.
 
-**Low-value prototypes.** Below roughly $50 per month in compute, the instrumentation cost — storage, bandwidth, and developer time — outweighs the benefit. Revisit when the feature has a monetization path.
+**Low-value prototypes.** Below roughly $50 per month in compute, the instrumentation cost — storage, bandwidth, and developer time — outweighs the benefit. Revisit when the feature has a monetization path. The $50 threshold is an illustrative rule of thumb, not a measured figure.
 
 **Deterministic batch pipelines.** A nightly job with a fixed cost and fixed duration does not need per-item cost tags. The only variable is job duration, which cloud billing already reports.
 

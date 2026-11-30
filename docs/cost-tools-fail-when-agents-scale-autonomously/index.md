@@ -16,7 +16,7 @@ The fix is not a better dashboard. It is a second signal: cost per decision, emi
 
 It helps to separate the two systems by the question each answers.
 
-**Cost accounting layer.** Provider cost explorers, Kubernetes cost allocation tooling, and cloud management platforms answer "where did the money go." They reconcile against billing data, allocate by tag or label, and are authoritative for audit and chargeback. Reporting latency for major cloud providers is typically measured in hours to a day or more. That latency is a property of how billing data is produced, not a defect.
+**Cost accounting layer.** Provider cost explorers, Kubernetes cost allocation tooling, and cloud management platforms answer "where did the money go." They reconcile against billing data, allocate by tag or label, and are authoritative for audit and chargeback. Billing data for major cloud providers is not real-time; providers publish their own data-freshness and latency characteristics, and AWS, for example, documents that Cost Explorer data is typically updated at least once every 24 hours ([AWS Cost Explorer documentation](https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html)). That latency is a property of how billing data is produced, not a defect.
 
 **Decision telemetry layer.** The agent's own metrics — replicas added, concurrency changed, instance pool resized, and the estimated cost delta of each — answer "what did the system just decide, and what did it cost." These are emitted at decision time, in the same metrics pipeline the agent already uses for performance signals.
 
@@ -24,14 +24,14 @@ Neither layer replaces the other. The accounting layer tells you whether the mon
 
 ## Measuring cost per scaling decision
 
-The core instrumentation is a counter incremented every time the agent changes capacity, labelled by decision type and by the workload it acted on. A minimal Prometheus-style metric:
+The core instrumentation is a counter incremented every time the agent changes capacity, labelled by decision type and by the workload it acted on. A minimal Prometheus-style metric using the Python client:
 
 ```python
 from prometheus_client import Counter
 
 scaling_decision_cost = Counter(
     "scaling_decision_cost_total",
-    "Estimated cost delta of each scaling decision, in USD",
+    "Estimated (not billed) cost delta of each scaling decision, in USD",
     ["decision_type", "workload", "direction"],
 )
 
@@ -43,7 +43,7 @@ def record_decision(decision_type, workload, direction, delta_usd):
     ).inc(delta_usd)
 ```
 
-Call `record_decision` at the point where the agent commits a capacity change, not where it computes one. A decision that is computed and then rejected by a cooldown or a policy guardrail should not be counted as spend.
+The `_total` suffix follows the Prometheus naming convention for counters, and the client library appends it automatically when you register a `Counter` named without it ([Prometheus naming best practices](https://prometheus.io/docs/practices/naming/)). Call `record_decision` at the point where the agent commits a capacity change, not where it computes one. A decision that is computed and then rejected by a cooldown or a policy guardrail should not be counted as spend.
 
 Query it as a rate to see spend velocity per decision type:
 
@@ -57,13 +57,13 @@ Two caveats matter here.
 
 First, `delta_usd` is an estimate. The agent knows how many replicas it added and what instance type they run on; it does not know the exact billed rate, spot interruptions, or committed-use discounts. Label the metric as an estimate in its help text and reconcile it against the accounting layer periodically. The point of the metric is direction and magnitude, not invoice accuracy.
 
-Second, the counter must survive agent restarts. Use a persistent counter or accept resets and query with `rate()`, which handles counter resets correctly. Do not use a gauge that you set to a running total; that breaks under restarts and under multiple agent replicas.
+Second, the counter must survive agent restarts. `rate()` and `increase()` are defined to handle counter resets correctly, so a restart that resets the counter to zero does not corrupt the query result ([Prometheus query functions](https://prometheus.io/docs/prometheus/latest/querying/functions/)). Do not use a gauge that you set to a running total; that breaks under restarts and under multiple agent replicas. If several agent replicas emit the same series, the counter sums across them, which is usually what you want — but confirm the label set distinguishes replicas if you need per-replica attribution.
 
 ## Failure modes when the feedback loop is broken
 
 **Stale metric feedback.** An agent that scales on a cost signal scraped every 15 seconds is acting on data that is up to 15 seconds old. If traffic changes faster than the scrape interval, the agent reacts to a signal that no longer describes the system. The observable symptom is oscillation: scale up, the cost metric updates, scale down, the spike continues, repeat. The result can be worse latency and higher cost than static thresholds.
 
-Mitigation is hysteresis, not a faster scrape interval. Require the triggering condition to hold for several consecutive evaluation periods before acting, and add a stabilization window after each change.
+Mitigation is hysteresis, not a faster scrape interval. Require the triggering condition to hold for several consecutive evaluation periods before acting, and add a stabilization window after each change. Kubernetes' Horizontal Pod Autoscaler exposes exactly these knobs — a default `--horizontal-pod-autoscaler-sync-period` of 15 seconds and a default `--horizontal-pod-autoscaler-downscale-stabilization` window of 5 minutes — which is a useful reference design even if your agent is not the HPA ([Kubernetes HPA documentation](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/)).
 
 **Unbounded decision cost.** If the agent's maximum scale-up is large and its cooldown is short, a single misread signal can commit a large amount of capacity before any corrective signal arrives. The cost per decision metric makes this visible: a single `decision_type` with an outsized rate is the signature.
 
@@ -119,7 +119,7 @@ If the first two answers point away from cost-aware scaling, stop. The complexit
 
 The observability stack has its own cost, and it is worth sizing before committing.
 
-A Prometheus server scraping a few hundred targets at a 15-second interval typically needs on the order of 1–2 CPU cores and several gigabytes of RAM, plus storage for the time series. Storage volume scales with the number of active series and the retention period; the practical way to size it is to run the stack against a representative scrape configuration for a week and measure `prometheus_tsdb_storage_blocks_bytes` growth, then multiply by your intended retention.
+A Prometheus server scraping a few hundred targets at a 15-second interval typically needs on the order of 1–2 CPU cores and several gigabytes of RAM, plus storage for the time series. Storage volume scales with the number of active series and the retention period; the practical way to size it is to run the stack against a representative scrape configuration for a week and measure `prometheus_tsdb_storage_blocks_bytes` growth, then multiply by your intended retention. That metric is exposed by the TSDB itself and reflects the on-disk size of persisted blocks ([Prometheus TSDB documentation](https://prometheus.io/docs/prometheus/latest/storage/)).
 
 The agent-side instrumentation is nearly free: a counter increment per decision is negligible compared to the scaling API calls the agent already makes.
 

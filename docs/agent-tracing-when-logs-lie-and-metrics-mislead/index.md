@@ -1,10 +1,10 @@
-# Agent tracing: when logs lie and metrics mislead
+# Tracing background agents without misleading spans
 
 Distributed tracing assumes a request enters a process, work happens on the calling thread, and the span ends when the handler returns. Background agents violate that assumption. A worker, a queue consumer, or a remote inference endpoint runs on a different thread, process, or machine, often minutes after the caller moved on. The trace still renders, but the timeline it draws can be misleading rather than merely incomplete.
 
 ## The failure mode in one paragraph
 
-A trace shows a request entering a service and then nothing until the same trace exits, tagged with a suspiciously small duration. The gap is rarely zero latency; it is missing data. The tracing system modelled the agent's work as synchronous, the parent span ended at enqueue time, and no span was ever created for the time the message sat in the broker or the time the worker spent processing it. Tools such as Jaeger and OpenTelemetry cannot infer that an agent is running asynchronously unless instrumentation creates a span for that work. This article covers how to model agent work as first-class spans so the trace reflects busy time rather than the parent thread's blocked time.
+A trace shows a request entering a service and then nothing until the same trace exits, tagged with a suspiciously small duration. The gap is rarely zero latency; it is missing data. The tracing system modelled the agent's work as synchronous, the parent span ended at enqueue time, and no span was ever created for the time the message sat in the broker or the time the worker spent processing it. Jaeger and OpenTelemetry cannot infer that an agent is running asynchronously unless instrumentation creates a span for that work. This article covers how to model agent work as first-class spans so the trace reflects busy time rather than the parent thread's blocked time.
 
 ## Why synchronous assumptions break
 
@@ -24,6 +24,8 @@ A trace is a directed acyclic graph where nodes are units of work and edges are 
 The queue itself must become a span. Without it, the latency between enqueue and dequeue is invisible, and the agent span's start time appears to be the enqueue time rather than the actual processing start. Context propagation only travels through synchronous boundaries by default; carrying it across a broker requires explicit injection into message headers and extraction on the consumer side.
 
 A representative failure mode: instrumenting only the broker client. Client instrumentation creates spans for the client calls (for example, a Redis `LPUSH`), but not for the queue itself. That leaves a gap between the parent span ending and the client span starting, time that is neither accounted for nor visible. The fix is to wrap the enqueue operation with a span that covers the full round trip: parent span, enqueue span, broker call, dequeue span, agent span.
+
+The OpenTelemetry specification defines how a parent context is carried in a `SpanContext` and how propagators inject and extract it through a carrier such as message headers ([OpenTelemetry specification](https://opentelemetry.io/docs/specs/otel/)). The W3C Trace Context recommendation defines the `traceparent` and `tracestate` header formats used by the default propagator ([W3C Trace Context](https://www.w3.org/TR/trace-context/)).
 
 ## A worked example: tracing a Celery task
 

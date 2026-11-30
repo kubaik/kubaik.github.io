@@ -16,10 +16,10 @@ None of these is faster in a way that matters for most APIs. The bottleneck in a
 
 ## FastAPI: type hints as the contract
 
-FastAPI's core idea is that the function signature is the API contract. A path operation declares its inputs and outputs with type hints, and FastAPI uses Pydantic to validate inputs and serialize outputs, and generates an OpenAPI schema from the same declarations.
+FastAPI's core idea is that the function signature is the API contract. A path operation declares its inputs and outputs with type hints, and FastAPI uses Pydantic to validate inputs and serialize outputs, and generates an OpenAPI schema from the same declarations ([FastAPI documentation](https://fastapi.tiangolo.com/)).
 
 ```python
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI
 from pydantic import BaseModel, Field
 
 app = FastAPI()
@@ -35,7 +35,7 @@ class OrderOut(BaseModel):
 
 @app.post("/orders", response_model=OrderOut, status_code=201)
 async def create_order(order: OrderIn) -> OrderOut:
-    # pretend persistence happens here
+    # persistence omitted for brevity
     return OrderOut(id=1, sku=order.sku, quantity=order.quantity)
 ```
 
@@ -43,13 +43,13 @@ What this buys: request validation is declarative and consistent, the OpenAPI sc
 
 The async model is the other major consideration. FastAPI runs on ASGI, so a single worker can handle many concurrent requests while waiting on I/O. That is a genuine advantage for APIs that spend most of their time waiting on a database or an upstream service. It is not an advantage for CPU-bound work — an async endpoint that does heavy computation blocks the event loop for every other request on that worker. Teams commonly hit this when they add a synchronous, CPU-heavy library call inside an async endpoint and see latency for unrelated routes spike.
 
-A second failure mode is subtler: synchronous database drivers called from async endpoints. The call blocks the event loop exactly as a CPU-bound task would, but it looks correct in code review because the endpoint is declared `async`. The result is the complexity of async without the concurrency benefit. Either use an async driver end to end for that path, or declare the endpoint as a plain `def` and let the framework run it in a threadpool.
+A second failure mode is subtler: synchronous database drivers called from async endpoints. The call blocks the event loop exactly as a CPU-bound task would, but it looks correct in code review because the endpoint is declared `async`. The result is the complexity of async without the concurrency benefit. Either use an async driver end to end for that path, or declare the endpoint as a plain `def` and let the framework run it in a threadpool; FastAPI documents both the async and threadpool execution paths ([FastAPI: async and concurrency](https://fastapi.tiangolo.com/async/)).
 
 ## Django: the ORM and admin are the product
 
-Django's value proposition is that a large fraction of a typical business API is already built: user auth, permissions, an admin for operations staff, migrations, and an ORM with a query API that covers most relational patterns. For an API that is fundamentally CRUD over a relational schema, Django plus DRF (or Django Ninja) gets a team to a working, secure baseline faster than assembling the same pieces.
+Django's value proposition is that a large fraction of a typical business API is already built: user auth, permissions, an admin for operations staff, migrations, and an ORM with a query API that covers most relational patterns ([Django documentation](https://docs.djangoproject.com/en/stable/)). For an API that is fundamentally CRUD over a relational schema, Django plus DRF (or Django Ninja) gets a team to a working, secure baseline faster than assembling the same pieces.
 
-The cost shows up in two places. First, the ORM's convenience can hide query behavior: a serializer that accesses a related field per row produces an N+1 query pattern, and the fix (`select_related`, `prefetch_related`) requires understanding the ORM's query construction. This is among the most common Django API performance issues, and it is a code-review problem more than a framework problem. Second, Django's synchronous heritage means that async is available but not the default mental model. Mixing sync and async code in Django requires care; calling synchronous ORM code from an async context without the proper adapter is a documented footgun.
+The cost shows up in two places. First, the ORM's convenience can hide query behavior: a serializer that accesses a related field per row produces an N+1 query pattern, and the fix (`select_related`, `prefetch_related`) requires understanding the ORM's query construction ([Django: database access optimization](https://docs.djangoproject.com/en/stable/topics/db/optimization/)). This is among the most common Django API performance issues, and it is a code-review problem more than a framework problem. Second, Django's synchronous heritage means that async is available but not the default mental model. Mixing sync and async code in Django requires care; calling synchronous ORM code from an async context without the proper adapter is a documented footgun ([Django: async support](https://docs.djangoproject.com/en/stable/topics/async/)).
 
 DRF serializers are explicit and flexible, but they are also verbose, and validation logic tends to spread across serializers, model methods, and views. Django Ninja reduces that by using type hints and Pydantic, at the cost of being a smaller ecosystem than DRF. The choice between them is a real fork in the road for a Django API project.
 
@@ -57,9 +57,9 @@ Django's admin is underrated as an API-adjacent tool: operations teams need to i
 
 ## Flask: the minimal core and its tax
 
-Flask gives routing, request/response handling, and a request context, and then gets out of the way. For a small service — a webhook receiver, an internal tool with a handful of endpoints, a service that wraps a single external API — that minimalism is an asset. There is no ORM to learn, no admin to configure, no project layout to adopt.
+Flask gives routing, request/response handling, and a request context, and then gets out of the way ([Flask documentation](https://flask.palletsprojects.com/)). For a small service — a webhook receiver, an internal tool with a handful of endpoints, a service that wraps a single external API — that minimalism is an asset. There is no ORM to learn, no admin to configure, no project layout to adopt.
 
-The tax appears as the service grows. Validation is whatever the team chooses (Marshmallow, Pydantic, manual checks), and consistency depends on discipline. Auth is whatever the team chooses. Project structure is whatever the team chooses, which means every Flask codebase is a little different and onboarding takes longer. Async support exists but is not the design center; for I/O-heavy APIs, Flask's WSGI model means concurrency comes from worker processes (for example, Gunicorn workers) rather than from async concurrency within a process. That is a perfectly valid model — it is how a lot of production Python has run for years — but it changes capacity planning: more workers means more memory, and each worker handles one request at a time.
+The tax appears as the service grows. Validation is whatever the team chooses (Marshmallow, Pydantic, manual checks), and consistency depends on discipline. Auth is whatever the team chooses. Project structure is whatever the team chooses, which means every Flask codebase is a little different and onboarding takes longer. Async support exists but is not the design center; for I/O-heavy APIs, Flask's WSGI model means concurrency comes from worker processes rather than from async concurrency within a process. That is a perfectly valid model — it is how a lot of production Python has run for years — but it changes capacity planning: more workers means more memory, and each worker handles one request at a time. The WSGI specification itself fixes that one-request-at-a-time-per-thread contract ([PEP 3333](https://peps.python.org/pep-3333/)).
 
 Flask is also the framework most likely to be chosen for the wrong reason: familiarity. A team that knows Flask may pick it for a new API that would benefit from Django's structure or FastAPI's validation, and then rebuild those pieces badly. The reverse is also true: a team that picks Django for a two-endpoint internal service carries a lot of framework for very little API.
 
@@ -98,7 +98,7 @@ The same arithmetic exposes a second-order cost: the external call also consumes
 
 Published framework benchmarks rarely reflect an application's dependency mix, so the productive move is to measure the endpoint that matters. A minimal measurement plan:
 
-1. **Instrument the three phases separately.** Record time spent in request parsing/validation, in the database query, and in the external call. In FastAPI, middleware or dependency-level timing works; in Django, middleware plus `connection.queries` or query logging; in Flask, `before_request`/`after_request` hooks. The goal is to see which phase dominates before optimizing anything.
+1. **Instrument the three phases separately.** Record time spent in request parsing/validation, in the database query, and in the external call. In FastAPI, middleware or dependency-level timing works; in Django, middleware plus query logging; in Flask, `before_request`/`after_request` hooks. The goal is to see which phase dominates before optimizing anything.
 2. **Count queries per request.** Django's query log and SQLAlchemy's event hooks both expose this. A rising query count with stable request count is the N+1 signature.
 3. **Load-test with a realistic latency profile.** A mock external service that sleeps for the assumed latency is more informative than a fast local stub, because it exercises the concurrency model. Tools such as `wrk`, `hey`, or `locust` can drive the load; compare throughput and p95 latency at a fixed concurrency.
 4. **Compare configurations, not frameworks in the abstract.** Vary worker count for the sync case and connection pool size for the async case. The best configuration for one framework may be a different shape than for another.
