@@ -101,6 +101,15 @@ def _load_post_slugs(docs_dir: Path) -> tuple[set[str], set[str]]:
 
     quarantine = get_quarantined_slugs(Path("./regeneration_queue.json"))
     noindex_slugs |= quarantine
+    # editorial_policy probation (kept but below the evidence bar) is noindexed
+    # by static_site_generator too; without this every probation post was
+    # reported as "indexable post not in sitemap".
+    try:
+        from adsense_fixes.editorial_policy import probation_slugs
+
+        noindex_slugs |= probation_slugs(docs_dir)
+    except ImportError:
+        pass
 
     if not docs_dir.exists():
         return all_slugs, noindex_slugs

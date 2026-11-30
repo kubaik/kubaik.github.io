@@ -1,32 +1,58 @@
 {
   "improved": [
     {
-      "slug": "3-llm-context-techniques-when-each-fails",
-      "attempts": 3,
-      "retitled": false
-    },
-    {
-      "slug": "african-devs-ai-tools-that-work-now-2026",
-      "attempts": 3,
-      "retitled": false
-    },
-    {
-      "slug": "agent-architecture-the-new-model-trap",
+      "slug": "african-fintech-agents-the-compliance-cliff-most-miss",
       "attempts": 1,
-      "retitled": true
+      "retitled": false
+    },
+    {
+      "slug": "agent-compliance-the-layer-you-build-after-failure",
+      "attempts": 3,
+      "retitled": false
+    },
+    {
+      "slug": "ai-codebases-two-onboarding-paths-that-actually-work",
+      "attempts": 1,
+      "retitled": false
+    },
+    {
+      "slug": "ai-cost-attribution-without-the-spreadsheet-hell",
+      "attempts": 1,
+      "retitled": false
+    },
+    {
+      "slug": "ai-model-poisoning-3-real-attacks-on-datasets",
+      "attempts": 1,
+      "retitled": false
+    },
+    {
+      "slug": "ai-revives-unloved-legacy-codebases",
+      "attempts": 1,
+      "retitled": false
+    },
+    {
+      "slug": "ai-tools-wont-help-if-everyone-writes-the-same-code",
+      "attempts": 1,
+      "retitled": false
     }
   ],
   "failed": [
     {
-      "slug": "7-idp-shifts-for-ai-feature-delivery",
+      "slug": "agent-permissions-the-mistake-that-breaks-production",
       "errors": [
-        "only 0 primary-source domain(s); need 2"
+        "only 1 primary-source domain(s); need 2"
       ]
     },
     {
-      "slug": "african-fintech-agents-the-compliance-cliff-most-miss",
+      "slug": "ai-errors-hide-in-plain-latency",
       "errors": [
-        "dead/unverifiable links: https://www.gov.za/documents/protection-of-personal-information-act"
+        "too many 'illustrative' scenarios (max 2)"
+      ]
+    },
+    {
+      "slug": "ai-experimentation-guardrails-not-gates",
+      "errors": [
+        "only 1 primary-source domain(s); need 2"
       ]
     }
   ]

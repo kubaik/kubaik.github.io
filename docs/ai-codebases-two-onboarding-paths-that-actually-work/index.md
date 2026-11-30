@@ -6,9 +6,9 @@ A recurring failure mode in repositories that contain AI-generated code has noth
 
 The mismatch is usually semantic, not syntactic. A generated endpoint returns a paginated object while the frontend expects a flat list. A generated migration assumes an empty table. A generated cron job assumes a dry-run mode that does not exist. A generated config file hardcodes a connection string that was meant as a placeholder.
 
-The reason this is hard to catch: tests are written against the same mental model that produced the code. If the prompt said "return user data," the test asserts that user data comes back. Neither the prompt nor the test encodes the contract that the frontend, the CI pipeline, the secrets manager, or the observability layer actually enforces. That contract lives in the rest of the repo, and it is exactly what generated code tends to miss.
+The reason this is hard to catch: tests are often written against the same mental model that produced the code. If the prompt said "return user data," the test asserts that user data comes back. Neither the prompt nor the test encodes the contract that the frontend, the CI pipeline, the secrets manager, or the observability layer actually enforces. That contract lives in the rest of the repo, and it is exactly what generated code tends to miss.
 
-This article compares two onboarding and governance models for repositories that already contain AI-generated code. Both are real patterns teams use. Neither is universally correct. The goal is to give enough detail to pick one deliberately rather than by default.
+This article compares two onboarding and governance models for repositories that already contain AI-generated code. Neither is universally correct. The goal is to give enough detail to pick one deliberately rather than by default.
 
 ## Two models, one axis
 
@@ -23,7 +23,7 @@ Everything below follows from that split.
 
 In this model, the repository is unchanged. New contributors clone it, install dependencies, and run the existing test command. The only addition is a CI job that inspects diffs for likely AI-generated content and posts a summary.
 
-A typical implementation uses a small scanner service plus a CI workflow. The scanner does not block merges; it annotates the pull request with a confidence score and, where available, the prompt that produced the file.
+A typical implementation uses a small scanner script plus a CI workflow. The scanner does not block merges; it annotates the pull request with a confidence score and, where available, the prompt that produced the file.
 
 A minimal workflow looks like this:
 
@@ -54,7 +54,7 @@ jobs:
           path: ai-audit.json
 ```
 
-The scanner itself is usually a thin wrapper around pattern rules. A common rule catches string interpolation inside SQL execution, which is a genuine injection risk:
+The scanner itself is usually a thin wrapper around pattern rules. A common rule catches string interpolation inside SQL execution, which is a genuine injection risk. The parameterized-query guidance is documented by database drivers and by OWASP; the Python DB-API specifies that parameters are passed separately from the statement precisely so drivers can quote them ([PEP 249](https://peps.python.org/pep-0249/)).
 
 ```python
 # Flagged: interpolated SQL
@@ -64,7 +64,7 @@ cursor.execute(f"SELECT * FROM users WHERE id = {user_id}")
 cursor.execute("SELECT * FROM users WHERE id = ?", [user_id])
 ```
 
-The second form is safe because the driver binds the parameter. The rule is deliberately narrow: it flags f-strings and `%` formatting inside `execute` calls, not the presence of SQL.
+The second form is safe because the driver binds the parameter. The rule is deliberately narrow: it flags f-strings and `%` formatting inside `execute` calls, not the presence of SQL. OWASP's SQL injection guidance describes the same distinction between query and data ([OWASP SQL Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html)).
 
 ### Where Option A works well
 
@@ -76,7 +76,7 @@ The second form is safe because the driver binds the parameter. The rule is deli
 
 Option A catches local, pattern-shaped mistakes. It does not catch semantic drift, because semantic drift is not visible in the diff. A generated handler that returns the wrong shape, a generated query that assumes the wrong index, a generated retry policy that conflicts with an upstream timeout — none of these trip a regex.
 
-A representative incident: a generated FastAPI route returns a paginated envelope, the frontend expects a flat array, and the mismatch surfaces only when a staging environment exercises the real frontend. The scanner saw nothing. The unit tests passed because they were written against the same assumption.
+A typical failure looks like this: a generated FastAPI route returns a paginated envelope, the frontend expects a flat array, and the mismatch surfaces only when a staging environment exercises the real frontend. The scanner sees nothing. The unit tests pass because they were written against the same assumption.
 
 Option A therefore depends on test coverage being strong enough to encode the real contracts. If critical paths are not covered, the scanner provides a false sense of safety.
 
@@ -128,6 +128,8 @@ limits:
   max_file_size_kb: 100
 ```
 
+Whether a pinned seed actually yields identical output is a property of the provider, not of the client. Some hosted LLM APIs document that determinism is best-effort even at temperature 0; check the provider's own documentation before relying on byte-identical regeneration. Where the provider cannot guarantee it, the diff check should compare a normalized form (sorted keys, trimmed whitespace) or assert invariants rather than exact bytes.
+
 ### Where Option B works well
 
 - **Reproducibility.** Given the pinned inputs, the same artifact can be regenerated later and diffed against what is deployed.
@@ -138,7 +140,7 @@ limits:
 
 Option B adds a build step, a lockfile, and a convention that contributors must learn. More importantly, it only delivers its benefits if the inputs are genuinely pinned. A floating model alias, a null seed, or an unpinned prompt root silently converts the deterministic build into a non-deterministic one, and the failure appears as flaky CI rather than as a clear error.
 
-A representative incident: a config uses a floating model alias. The provider updates the model behind that alias. The regenerated output differs in field ordering, the diff check fails intermittently depending on which backend serves the request, and the team spends days attributing the flakiness to the CI runner before finding the alias.
+A typical failure looks like this: a config names a floating model alias. The provider updates the model behind that alias. The regenerated output differs in field ordering, the diff check fails intermittently depending on which backend serves the request, and the team spends days attributing the flakiness to the CI runner before finding the alias.
 
 ## Measuring the tradeoff yourself
 
@@ -198,14 +200,14 @@ Work through these in order. The first question that resolves to a clear answer 
 2. **Are your critical paths covered by tests that encode real contracts?** If coverage is thin, Option A's scanner will not compensate, and the repository is exposed either way. Fix coverage first.
 3. **Do you have more than roughly a hundred generated files in production?** Below that, the convention overhead of Option B rarely pays for itself. Above it, manual review stops scaling.
 4. **Is rollback speed a real constraint?** If a bad generated artifact can cause customer-visible damage within minutes, version pinning is worth the setup cost. If generated code only touches internal tooling, it usually is not.
-5. **Will your infrastructure support the artifact store?** If Git LFS or an equivalent is unavailable or unsupported, Option B is not viable regardless of the other answers.
+5. **Will your infrastructure support the artifact store?** If Git LFS or an equivalent is unavailable or unsupported, Option B is not viable regardless of the other answers. Git LFS is documented in the project's own repository ([git-lfs](https://github.com/git-lfs/git-lfs)).
 6. **Are you in a regulated environment that requires reproducible builds?** If so, Option B is effectively mandatory for the artifacts in scope, even at small scale.
 
 ## Integration points that matter
 
 Regardless of which model you choose, three integration points determine whether governance actually works.
 
-**Secrets scanning.** Pattern-based scanners that look for injection risks typically do not look for credentials. Add a dedicated secrets scan over generated files, and treat a hit as a release blocker rather than a warning. Generated code is more likely than hand-written code to contain placeholder credentials copied from a prompt.
+**Secrets scanning.** Pattern-based scanners that look for injection risks typically do not look for credentials. Add a dedicated secrets scan over generated files, and treat a hit as a release blocker rather than a warning. Generated code is more likely than hand-written code to contain placeholder credentials copied from a prompt. GitHub's own secret scanning documentation describes the detection categories and the push-protection behaviour that can be enabled at the repository level ([GitHub secret scanning docs](https://docs.github.com/en/code-security/secret-scanning)).
 
 **Error tracking with artifact provenance.** Attach the artifact identifier, model identifier, and prompt hash to error reports for generated files. When an incident occurs, this turns "some generated code broke" into "this prompt, this model version, this seed." The instrumentation is a few lines at the point where the artifact is loaded, and it is the single highest-value addition for reducing recovery time.
 

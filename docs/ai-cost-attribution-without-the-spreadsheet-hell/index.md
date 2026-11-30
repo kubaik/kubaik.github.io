@@ -2,9 +2,9 @@
 
 ## The gap between the demo and the invoice
 
-AI features are cheap to prototype and expensive to operate. A prompt change, a new retry loop, a stale vector index, or one customer pasting a 40-page document into a chat box can move the monthly bill by an order of magnitude. The engineering team sees latency and error rates. Finance sees a single line item. Nobody sees which feature, which customer, or which model produced the spend.
+AI features are cheap to prototype and expensive to operate. A prompt change, a new retry loop, a stale vector index, or one customer pasting a long document into a chat box can move the monthly bill substantially. The engineering team sees latency and error rates. Finance sees a single line item. Nobody sees which feature, which customer, or which model produced the spend.
 
-Cost attribution is the layer that closes that gap. It is not a cost-cutting project. It is a visibility project: the output is a number a product manager can defend and act on, such as "this feature costs roughly two cents per active user per month, so we can either raise the price or cut usage by a fifth and hold margin."
+Cost attribution is the layer that closes that gap. It is not primarily a cost-cutting project. It is a visibility project: the output is a number a product manager can defend and act on, such as "this feature costs roughly two cents per active user per month, so we can either raise the price or cut usage by a fifth and hold margin."
 
 Two failure modes dominate:
 
@@ -34,7 +34,7 @@ The fix is to split dimensions by purpose:
 - **Aggregatable dimensions** (feature, model, region, status) go on metrics. These have bounded value sets and are safe to group by.
 - **Identity dimensions** (user ID, tenant ID, session ID, request ID) go on traces or event records, not on metrics. You query them individually when investigating, and you never group a metric by them.
 
-A useful rule: if a dimension can take more than a few hundred distinct values in a month, it does not belong on a metric.
+A useful rule: if a dimension can take more than a few hundred distinct values in a month, it does not belong on a metric. This is the same guidance Prometheus gives in its documentation on instrumenting applications, which explicitly warns against labels whose values are unbounded, such as user IDs or email addresses ([Prometheus: instrumentation](https://prometheus.io/docs/practices/instrumentation/)).
 
 ## What to instrument
 
@@ -49,13 +49,13 @@ The minimum useful record for a single AI call contains:
 - Retry count and final status.
 - Wall-clock latency.
 
-Token counts must come from the provider response, not from a local tokenizer estimate, whenever the provider returns them. Local estimates drift from the billed count, and the drift is systematic rather than random, so it does not average out.
+Token counts must come from the provider response, not from a local tokenizer estimate, whenever the provider returns them. Local estimates drift from the billed count, and the drift is systematic rather than random, so it does not average out. The OpenAI API, for example, returns a `usage` object on completions and embeddings responses containing `prompt_tokens`, `completion_tokens`, and `total_tokens`, which is the figure the bill is computed from ([OpenAI API reference: usage](https://platform.openai.com/docs/api-reference/chat/object)).
 
 ### Propagating identity through the request chain
 
 The most common silent failure is losing the user ID somewhere between the edge and the inference call. Symptoms: a large share of usage attributed to a single `unknown` or `default` bucket, or attribution that matches the total bill but not any individual customer.
 
-Propagate identity as a request header or context value set at the edge, and read it at every hop. In an AWS API Gateway to Lambda setup, a mapping template can inject the header into the event so the function does not depend on the client sending it. In a service mesh, the same value travels as a header between services.
+Propagate identity as a request header or context value set at the edge, and read it at every hop. In an AWS API Gateway to Lambda setup, a mapping template can inject the header into the event so the function does not depend on the client sending it ([AWS: API Gateway mapping templates](https://docs.aws.amazon.com/apigateway/latest/developerguide/models-mappings.html)). In a service mesh, the same value travels as a header between services.
 
 Handle the disconnect case explicitly. If a client drops the connection mid-stream, the provider may still bill for the tokens generated. Record the identity at the start of the call, not at the end, so a cancelled request still carries its owner. If the identity genuinely is absent, write an explicit sentinel value rather than an empty string, because empty strings often get dropped by serializers and silently become `null`.
 
@@ -84,7 +84,7 @@ The table below compares categories of approach, not specific vendors. Pricing a
 | Cloud billing tags | Per resource, per day | Roughly a day | None | Tag propagation gaps; no per-request detail |
 | Metrics pipeline (counters plus a time-series store) | Per feature, model, region | Seconds to minutes | Storage and cardinality | Cardinality explosion |
 | Distributed tracing plus an analytical store | Per request | Seconds to minutes | Storage, plus pipeline maintenance | Schema churn; backfill pain |
-| Managed APM or observability platform | Per request | Seconds | Per-host or per-ingest fees | Ingest cost can exceed the AI spend it tracks |
+| Managed observability platform | Per request | Seconds | Per-host or per-ingest fees | Ingest cost can exceed the AI spend it tracks |
 
 A workable pattern for most teams is a hybrid: exact counters on bounded dimensions for dashboards, plus sampled traces for investigation. The counters answer "how much and where." The traces answer "why this request."
 
@@ -94,7 +94,7 @@ Every major model provider exposes usage data somewhere: a usage API, a billing 
 
 ### Cloud billing tags as a coarse fallback
 
-Resource tags let you slice a cloud bill without writing instrumentation. The limits are structural: tags attach to resources or invocations, not to individual requests, and billing data refreshes on a delay measured in hours to a day. That makes tags suitable for a monthly reconciliation and unsuitable for debugging a spike that started twenty minutes ago. A frequent failure is a missing tag on one code path, which quietly moves its cost into an untagged bucket rather than raising an error.
+Resource tags let you slice a cloud bill without writing instrumentation. The limits are structural: tags attach to resources or invocations, not to individual requests, and billing data refreshes on a delay measured in hours to a day. AWS documents that cost allocation tag data is refreshed roughly every 24 hours, which makes tags suitable for a monthly reconciliation and unsuitable for debugging a spike that started twenty minutes ago ([AWS: cost allocation tags](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html)). A frequent failure is a missing tag on one code path, which quietly moves its cost into an untagged bucket rather than raising an error.
 
 ### Metrics pipelines
 
@@ -186,7 +186,7 @@ The exception to all of this is a spend small enough that a monthly invoice is s
 
 **How do I add instrumentation without slowing down the API?**
 
-Use asynchronous, batched export rather than synchronous per-request calls to a backend. In Node.js, the OpenTelemetry tracing SDK exports spans through a batch span processor, which queues spans and flushes them on an interval, so the request path only pays the cost of creating the span. In Python, the equivalent is a batch span processor rather than a simple one, which exports on the calling thread. Measure the actual overhead rather than trusting a figure: run a load test with instrumentation disabled, then enabled, and compare the 95th and 99th percentiles of latency. Overhead that appears in the median but not the tail usually means a synchronous export somewhere in the path.
+Use asynchronous, batched export rather than synchronous per-request calls to a backend. In Node.js, the OpenTelemetry tracing SDK exports spans through a batch span processor, which queues spans and flushes them on an interval, so the request path only pays the cost of creating the span. In Python, the equivalent is a batch span processor rather than a simple one, which exports on the calling thread. Measure the actual overhead rather than trusting a figure: run a load test with instrumentation disabled, then enabled, and compare the 95th and 99th percentiles of latency. Overhead that appears in the median but not the tail usually means a synchronous export somewhere in the path. The OpenTelemetry specification documents the batch processor's queueing and export behaviour ([OpenTelemetry: batch span processor](https://opentelemetry.io/docs/specs/otel/trace/sdk/#batching-span-processor)).
 
 **What is the easiest way to get per-user attribution without changing the AI code?**
 

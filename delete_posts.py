@@ -34,10 +34,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import quality_gate
 import triage
 
-# Absolute links on the current custom domain AND the legacy github.io host must both
-# be repaired, otherwise deleting a post leaves broken internal links behind.
+# Absolute links on the current custom domain (kubailabs.com, the form 1,151 links in
+# post bodies use), the old blog. subdomain AND the legacy github.io host must all be
+# repaired, otherwise deleting a post leaves broken internal links behind.
 LINK_RX = re.compile(
-    r"\[([^\]]+)\]\((?:https?://(?:blog\.kubailabs\.com|kubaik\.github\.io))?/([a-z0-9][a-z0-9-]*)/?\)"
+    r"\[([^\]]+)\]\((?:https?://(?:(?:www\.|blog\.)?kubailabs\.com|kubaik\.github\.io))?/([a-z0-9][a-z0-9-]*)/?(?:#[^)\s]*)?\)"
 )
 
 

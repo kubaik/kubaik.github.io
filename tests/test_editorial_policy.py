@@ -40,3 +40,11 @@ def test_probation_and_publish_gate(tmp_path):
     assert ep.probation_slugs(tmp_path) == {"thin-one"}
     assert "primary-source" in ep.publish_problem("Redis streams consumer groups", "redis-streams", "x " * 50, tmp_path)
     assert "career" in ep.publish_problem("Salary negotiation for engineers", "s", good, tmp_path)
+
+
+def test_probation_attempts_roundtrip(tmp_path):
+    f = tmp_path / "attempts.json"
+    ep.record_probation_attempts([], {"a": ["e1"], "b": ["e2"]}, f)
+    data = ep.record_probation_attempts(["b"], {"a": ["e3"]}, f)
+    assert data == {"a": {"attempts": 2, "last_errors": ["e3"],
+                          "last_attempt_at": data["a"]["last_attempt_at"]}}

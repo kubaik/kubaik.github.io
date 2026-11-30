@@ -162,6 +162,38 @@ def probation_slugs(docs_dir: Path) -> Set[str]:
     return out
 
 
+# ── Probation rewrite attempts (written by improve_posts.py --probation) ────
+PROBATION_ATTEMPTS_FILE = Path(__file__).resolve().parent.parent / "adsense_recovery" / "probation_attempts.json"
+MAX_PROBATION_ATTEMPTS = 3   # failed automated rewrites before a post is deleted
+
+
+def load_probation_attempts(path: Path = PROBATION_ATTEMPTS_FILE) -> Dict[str, Dict]:
+    try:
+        return json.loads(Path(path).read_text("utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def record_probation_attempts(improved: Iterable[str], failed: Dict[str, List[str]],
+                              path: Path = PROBATION_ATTEMPTS_FILE) -> Dict[str, Dict]:
+    """Failed slugs: attempts += 1 (+ last errors). Improved slugs: entry removed."""
+    from datetime import datetime, timezone
+
+    data = load_probation_attempts(path)
+    for slug in improved:
+        data.pop(slug, None)
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    for slug, errs in failed.items():
+        e = data.get(slug, {"attempts": 0})
+        e["attempts"] = int(e.get("attempts", 0)) + 1
+        e["last_errors"] = list(errs)[:5]
+        e["last_attempt_at"] = now
+        data[slug] = e
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    Path(path).write_text(json.dumps(dict(sorted(data.items())), indent=1) + "\n", "utf-8")
+    return data
+
+
 # ── Duplicate search intent ─────────────────────────────────────────────────
 def _intent_text(title: str, slug: str, content: str) -> str:
     h2 = " ".join(re.findall(r"^##\s+(.+)$", content or "", re.M))

@@ -1,0 +1,23 @@
+{
+ "agent-permissions-the-mistake-that-breaks-production": {
+  "attempts": 1,
+  "last_errors": [
+   "only 1 primary-source domain(s); need 2"
+  ],
+  "last_attempt_at": "2026-11-30T08:13:30+00:00"
+ },
+ "ai-errors-hide-in-plain-latency": {
+  "attempts": 1,
+  "last_errors": [
+   "too many 'illustrative' scenarios (max 2)"
+  ],
+  "last_attempt_at": "2026-11-30T08:13:30+00:00"
+ },
+ "ai-experimentation-guardrails-not-gates": {
+  "attempts": 1,
+  "last_errors": [
+   "only 1 primary-source domain(s); need 2"
+  ],
+  "last_attempt_at": "2026-11-30T08:13:30+00:00"
+ }
+}

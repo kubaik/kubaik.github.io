@@ -2,19 +2,19 @@
 
 ## The problem: AI amplifies whatever your team already rewards
 
-AI coding assistants do not create new team dynamics; they amplify existing ones. A team that already rewards raw output over verification will find that AI makes the output side cheaper and the verification side more expensive. A team that already has a small group of senior engineers doing most of the review will find that group absorbing an even larger share of the load.
+AI coding assistants do not create new team dynamics; they amplify existing ones. A team that already rewards raw output over verification will find that AI makes the output side cheaper and the verification side more expensive. A team that already concentrates review in a small group of senior engineers will find that group absorbing an even larger share of the load.
 
 The failure mode is consistent enough to describe generically. A subset of engineers adopts AI assistance and ships features quickly. Because their throughput is visible and their defects are not yet visible, they accumulate social capital. Meanwhile, the engineers who write tests, document interfaces, and wait for CI before merging become the de facto cleanup crew. Review comments shift from technical critique to process complaints. Review latency rises even though individual diffs get smaller. Eventually the reviewers disengage, and the team has two classes of contributors: those who generate code and those who are accountable for it.
 
-This is not a tooling problem, and it is not solved by banning or mandating AI. It is a measurement and incentive problem. The rest of this article describes a concrete approach: pick one metric that captures real-world impact, instrument it cheaply, and make the feedback private to each engineer while keeping the aggregate visible.
+This is not a tooling problem, and it is not solved by banning or mandating AI. It is a measurement and incentive problem. The approach below: pick one metric that captures real-world impact, instrument it cheaply, and make the feedback private to each engineer while keeping the aggregate visible.
 
 ## Why policy-first approaches fail
 
 Three interventions are common and reliably fail. Understanding why is useful before designing anything.
 
-**Blanket review mandates.** A rule like "all AI-assisted code must be reviewed by a human before merge" sounds reasonable. In practice it relocates work rather than reducing it. Engineers who are optimizing for speed will mark a pull request ready for review and let someone else do the cleanup. The review queue grows, the same senior people absorb the load, and review comments become meta-commentary about process instead of substance. The mandate changes nothing about who bears the cost.
+**Blanket review mandates.** A rule like "all AI-assisted code must be reviewed by a human before merge" relocates work rather than reducing it. Engineers optimizing for speed will mark a pull request ready for review and let someone else do the cleanup. The review queue grows, the same senior people absorb the load, and review comments become meta-commentary about process instead of substance. The mandate changes nothing about who bears the cost.
 
-**Automated AI detection.** Tools that flag AI-generated diffs by inspecting commit metadata, watermarking tokens, or stylistic heuristics are brittle by construction. Any signal embedded in the commit can be stripped. Any heuristic based on naming patterns or formatting produces false positives on legitimate code. A false positive that blocks a hotfix during an incident is expensive in a way that is hard to recover from socially—the tool becomes something people route around rather than something they trust.
+**Automated AI detection.** Tools that flag AI-generated diffs by inspecting commit metadata, watermarking tokens, or stylistic heuristics are brittle by construction. Any signal embedded in the commit can be stripped. Any heuristic based on naming patterns or formatting produces false positives on legitimate code. A false positive that blocks a hotfix during an incident is expensive in a way that is hard to recover from socially—the tool becomes something people route around rather than something they trust. Note also that some code assistants produce output that is not reliably detectable in the first place; there is no agreed-upon provenance standard for code diffs comparable to, say, C2PA for media, so any detector is guessing.
 
 **Senior mentorship programs.** Asking senior engineers to coach others on responsible AI use fails on timing. Coaching happens after the code is already in staging and the on-call rotation is already paged. The mentor absorbs the cost of someone else's speed, and burnout follows. When the mentors quietly stop reviewing AI-heavy changes, the two-class split becomes permanent.
 
@@ -49,9 +49,9 @@ Record the exclusions in writing. Ambiguity in the definition is where trust in 
 
 The data you need already exists in most organizations. You are joining two systems that were never designed to talk to each other.
 
-**From your source control host:** merged pull requests in the trailing window, with author identity, merge timestamp, additions, deletions, and the list of files touched. Both GitHub's GraphQL API and GitLab's REST API expose all of this. Use the API rather than scraping the web UI; rate limits are documented and stable.
+**From your source control host:** merged pull requests in the trailing window, with author identity, merge timestamp, additions, deletions, and the list of files touched. Both the GitHub GraphQL API and the GitLab REST API expose all of this. Use the API rather than scraping the web UI; rate limits are documented and stable. GitHub's GraphQL `pullRequests` connection supports `states: MERGED` and filtering, and the `mergedAt` field is documented in the [GitHub GraphQL reference](https://docs.github.com/en/graphql/reference/objects#pullrequest). GitLab documents its merge request list endpoint and its `merged_after`/`merged_before` filters in the [merge requests API reference](https://docs.gitlab.com/ee/api/merge_requests.html).
 
-**From your incident management system:** incidents in the same window, with the responder or assignee identity and creation timestamp. PagerDuty, Opsgenie, and similar tools all expose this via documented REST endpoints.
+**From your incident management system:** incidents in the same window, with the responder or assignee identity and creation timestamp. PagerDuty exposes incidents through a documented REST endpoint with `since` and `until` parameters, described in the [PagerDuty incidents API reference](https://developer.pagerduty.com/api-reference/9d0b4b12e36f9-list-incidents). Opsgenie and similar tools expose comparable endpoints.
 
 **The join key** is a stable identity. Email address is the usual choice, but it only works if the same address is used across both systems. Verify this before building; mismatched identities produce a dashboard that silently under-counts.
 
@@ -63,7 +63,7 @@ The data you need already exists in most organizations. You are joining two syst
 
 ### A minimal handler
 
-The following illustrates the shape of the job. It fetches merged pull requests and incidents for each team member and writes one summary row per person. Error handling is intentionally left as an exercise; in production, wrap each author's processing in a try/except so one failure does not abort the run.
+The following illustrates the shape of the job. It fetches merged pull requests and incidents for each team member and writes one summary row per person. Error handling is intentionally coarse; in production, wrap each author's processing in a try/except so one failure does not abort the run.
 
 ```python
 import os
@@ -122,6 +122,8 @@ def fetch_merged_prs(login, cutoff):
 
         for repo in payload["nodes"]:
             for pr in repo["pullRequests"]["nodes"]:
+                if not pr.get("mergedAt"):
+                    continue
                 merged_at = datetime.fromisoformat(pr["mergedAt"].replace("Z", "+00:00"))
                 if merged_at < cutoff:
                     continue
@@ -162,7 +164,8 @@ def fetch_incidents(email, since):
 
 
 def lambda_handler(event, context):
-    cutoff = datetime.now(timezone.utc) - timedelta(days=WINDOW_DAYS)
+    now = datetime.now(timezone.utc)
+    cutoff = now - timedelta(days=WINDOW_DAYS)
     since = cutoff.isoformat()
 
     ssm = boto3.client("ssm")
@@ -170,7 +173,7 @@ def lambda_handler(event, context):
         Path="/team/emails", Recursive=True, WithDecryption=True
     )["Parameters"]
 
-    period = cutoff.strftime("%Y-%m")
+    period = now.strftime("%Y-%m")
 
     for param in params:
         email = param["Value"]
@@ -193,18 +196,18 @@ def lambda_handler(event, context):
                 "incident_count": len(incidents),
                 "pr_count": len(prs),
                 "avg_pr_size": round(avg_pr_size, 1),
-                "computed_at": datetime.now(timezone.utc).isoformat(),
+                "computed_at": now.isoformat(),
             }
         )
 
     return {"statusCode": 200}
 ```
 
-Two notes on this code. First, deriving the source-control login from the email local part is a shortcut that will break for anyone whose login differs from their email prefix; maintain an explicit mapping instead. Second, the GraphQL query above fetches a bounded page of repositories and pull requests for illustration. In production you would paginate pull requests within each repository and filter server-side by author and merge date where the API supports it.
+Three notes on this code. First, deriving the source-control login from the email local part is a shortcut that will break for anyone whose login differs from their email prefix; maintain an explicit mapping instead. Second, the GraphQL query above fetches a bounded page of repositories and pull requests for illustration. In production you would paginate pull requests within each repository and filter server-side by author and merge date where the API supports it; the `pullRequests` connection accepts a `filterBy` argument with `since` and `author` fields. Third, the PagerDuty `assignments` field reflects who is assigned, not necessarily who authored the implicated code; treat it as a coarse signal.
 
 ### The weekly summary
 
-A scheduled message that posts aggregate, anonymized movement to a team channel keeps the metric present without putting individuals on the spot. The following posts the five largest incident counts without naming authors.
+A scheduled message that posts aggregate, anonymized movement to a team channel keeps the metric present without putting individuals on the spot. The following posts only aggregates.
 
 ```javascript
 const { App } = require("@slack/bolt");
@@ -229,6 +232,11 @@ app.message("weekly-metrics", async ({ say }) => {
     period: item.period.S,
   }));
 
+  if (items.length === 0) {
+    await say("No metrics rows found for the current period.");
+    return;
+  }
+
   const totalIncidents = items.reduce((sum, i) => sum + i.incidents, 0);
   const totalPrs = items.reduce((sum, i) => sum + i.prCount, 0);
   const overallAvgSize = totalPrs
@@ -239,7 +247,7 @@ app.message("weekly-metrics", async ({ say }) => {
 
   await say(
     [
-      `*Weekly engineering metrics* (${items[0]?.period ?? "n/a"})`,
+      `*Weekly engineering metrics* (${items[0].period})`,
       `• Merged PRs: ${totalPrs}`,
       `• Incidents attributed: ${totalIncidents}`,
       `• Contributors with at least one incident: ${withIncidents} of ${items.length}`,
@@ -271,7 +279,7 @@ Metrics alone change attention; they do not change behavior reliably. A single e
 
 A workable example: **every pull request description must contain a test plan, marked with a recognizable prefix.** The content can be minimal. The requirement is that it exists and is specific enough that a reviewer can tell whether it was written after the change or before it.
 
-Enforce it with a CI check rather than human vigilance. A small script that reads the pull request body and fails the check if the marker is absent is enough. This removes the rule from the realm of social enforcement, where it would be applied unevenly, and puts it in the build pipeline, where it is applied identically to everyone.
+Enforce it with a CI check rather than human vigilance. A small script that reads the pull request body and fails the check if the marker is absent is enough. This removes the rule from the realm of social enforcement, where it would be applied unevenly, and puts it in the build pipeline, where it is applied identically to everyone. GitHub documents the mechanics for status checks and required checks in its [protected branches documentation](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches).
 
 The rule should be tied to the metric. If the metric is incidents per author, the rule should be something that plausibly reduces incidents. "Test plan in the description" qualifies. "Be careful with AI" does not, because it is not checkable and creates no shared expectation.
 
@@ -281,11 +289,19 @@ The rule should be tied to the metric. If the metric is incidents per author, th
 
 **Attribution disputes.** The first time someone is told an incident is theirs, they will disagree. Have a written definition of attribution and a documented process for contesting it. If attribution is arbitrary, the metric loses credibility within weeks.
 
-**Metric fixation.** A team that optimizes incident count will eventually under-ship. Pair the incident metric with a throughput signal—merged PRs, deployment frequency, or lead time—so that the two are read together. A team with zero incidents and zero deploys is not healthy.
+**Metric fixation.** A team that optimizes incident count will eventually under-ship. Pair the incident metric with a throughput signal—merged PRs, deployment frequency, or lead time—so that the two are read together. A team with zero incidents and zero deploys is not healthy. The DORA research program documents deployment frequency and lead time as complementary throughput measures; see the [DORA documentation](https://dora.dev/guides/dora-metrics-four-keys/).
 
 **Timezone and handoff effects.** In distributed teams, incidents are often discovered by someone other than the author. If your incident system assigns based on who responded rather than who wrote the code, the metric will attribute incidents to the on-call engineer. Fix the join before you trust the number.
 
 **Silent disengagement.** If per-author data leaks into performance reviews without warning, engineers will stop trusting the tool and stop using it honestly. Decide in advance what the data is and is not used for, and say so explicitly.
+
+## Worked example: reading the numbers
+
+*Illustrative example.* Suppose a team of eight engineers merges 240 pull requests in a 30-day window—an average of 30 per engineer—and logs 12 incidents attributed by the written definition. The aggregate rate is 12 ÷ 240 = 0.05 incidents per merged PR, or roughly one incident per 20 merges.
+
+Now suppose the per-author distribution, visible only to each author, is: six engineers with 0 or 1 incidents, one with 3, and one with 5. The top two contributors account for 8 of 12 incidents, or two-thirds, against a quarter of the merges. That is a signal worth investigating—but not a verdict. Before drawing conclusions, check three things: (a) whether the high-incident authors are working in the riskiest code paths, (b) whether their PRs are larger on average, and (c) whether their changes were reviewed by anyone with context. In many teams the answer to (a) and (c) explains most of the gap, and the right intervention is review routing, not individual coaching.
+
+The step-by-step arithmetic matters here because it shows the metric is legible. Anyone on the team can reproduce 12 ÷ 240 and 8 ÷ 12 from the raw exports. A metric people cannot recompute themselves is a metric they will not trust.
 
 ## How to measure this on your own team
 
@@ -303,6 +319,16 @@ You do not need a dashboard to start. You need one query and one honest conversa
 
 The number itself is not the point. The point is that the conversation moves from opinion to evidence, and that the evidence is about outcomes rather than tooling choices.
 
+## FAQ
+
+**Doesn't attributing incidents to authors punish people for working on hard problems?** It can, which is why the per-author view is private and the aggregate is what gets discussed. If a team finds that one code path generates most incidents, the useful response is usually to change review routing or add tests there, not to change the author's behavior.
+
+**What if our incident tool doesn't record which code change caused the incident?** Then start with the coarse signal: incidents per on-call responder, or incidents per service. Neither is perfect, but both surface imbalance. Add a "linked change" field to your incident template and populate it manually for a month to see whether the data is worth automating.
+
+**Can AI assistants be measured directly instead?** Usage telemetry (acceptance rates, suggestion counts) measures adoption, not outcomes. It tells you whether people are using the tool, not whether the code they ship is better. Use it as a covariate, not a target.
+
+**Is 30 days the right window?** It depends on deploy cadence. A team deploying several times a day will see incidents surface within hours; a team deploying weekly may need a longer window. Pick a window and keep it fixed so trends are comparable.
+
 ## What to do in the next 30 minutes
 
-Open your incident management tool, export the last 30 days of incidents as CSV, and open the result in a spreadsheet. Add a column for the author of the most recent change to the implicated code path, using your source control history. Count incidents per author. Sort descending. If the top contributor has more than twice the incidents of the median, you have found the metric worth instrumenting—and the first conversation worth having.
+Open your incident management tool, export the last 30 days of incidents as CSV, and open the result in a spreadsheet. Add a column for the author of the most recent change to the implicated code path, using your source control history. Count incidents per author, sort descending, and compute the ratio between the top contributor and the median. If the top contributor has more than twice the incidents of the median, you have found the metric worth instrumenting—and the first conversation worth having.

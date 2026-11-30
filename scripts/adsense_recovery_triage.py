@@ -34,7 +34,10 @@ sys.path.insert(0, str(ROOT))
 from adsense_fixes.editorial_policy import (  # noqa: E402
     CAREER_MONEY, CLICKBAIT, EVENT_CLAIM, FIRST_PERSON, NON_POST_DIRS as SKIP_DIRS,
     QUANT_CLAIM, QUANT_CLAIM_2, illustrative_count, index_problem, source_domains,
+    MAX_PROBATION_ATTEMPTS, load_probation_attempts,
 )
+
+_ATTEMPTS = load_probation_attempts()
 
 CLUSTER_DISTANCE = 0.80   # cosine distance; lower = stricter "same intent"
 MAX_ILLUSTRATIVE = 5
@@ -118,7 +121,17 @@ def cluster(feats):
     return groups
 
 
-def verdicts(feats):
+SURVIVORS_FILE = ROOT / "adsense_recovery" / "dedup_survivors.json"
+
+
+def load_survivors(path: Path) -> set:
+    try:
+        return set(json.loads(path.read_text("utf-8")))
+    except (OSError, ValueError):
+        return set()
+
+
+def verdicts(feats, survivors: set = frozenset()):
     for f in feats:
         f["score"] = round(quality_score(f), 2)
         f["reasons"] = []
@@ -138,15 +151,25 @@ def verdicts(feats):
             r.append("Unsourced opinion: no primary sources, no code")
         if f["clickbait"] and f["source_domains"] == 0:
             r.append("Clickbait title with zero sources")
+        if (f["_index_problem"] and int(_ATTEMPTS.get(f["slug"], {}).get("attempts", 0))
+                >= MAX_PROBATION_ATTEMPTS):
+            r.append(f"Could not be sourced after {MAX_PROBATION_ATTEMPTS} automated rewrites")
 
     # Pass 2 — redundancy: one URL per search intent; survivor = best scorer
     # among posts that passed pass 1 (else nobody in the cluster survives).
+    # Posts that already survived an applied dedup pass (dedup_survivors.json)
+    # are never re-flagged as duplicates: removing a sibling changes TF-IDF and
+    # re-forms clusters, which otherwise cascaded 191 -> 20 -> 6 -> 2 -> 2 ...
+    # deletions on every rerun. Only posts published after the pass compete.
     for members in cluster(feats).values():
         if len(members) < 2:
             continue
         alive = [m for m in members if not m["reasons"]] or []
-        keeper = max(alive, key=lambda m: m["score"]) if alive else None
+        settled = [m for m in alive if m["slug"] in survivors]
+        keeper = max(settled or alive, key=lambda m: m["score"]) if alive else None
         for m in members:
+            if m["slug"] in survivors:
+                continue
             if keeper is not None and m is not keeper and not m["reasons"]:
                 m["reasons"].append(f"Duplicate search intent (kept /{keeper['slug']}/)")
 
@@ -187,7 +210,11 @@ def write_reports(feats, out: Path):
     dels = [f for f in feats if f["verdict"] == "DELETE"]
     keeps = [f for f in feats if f["verdict"] == "IMPROVE"]
     (out / "delete.txt").write_text(
-        "".join(f"{f['path']}\t{f['reasons'][0]}\n" for f in sorted(dels, key=lambda x: x["score"])),
+        # delete_posts.targets_from_list() takes Path(col1).parent.name as the
+        # slug, so col1 must be a FILE inside the post dir (same format as
+        # final_triage.py). "docs/<slug>/" resolved to slug "docs" -> 0 deletions.
+        "".join(f"{f['path']}index.html\t{f['reasons'][0]}\n"
+                for f in sorted(dels, key=lambda x: x["score"])),
         "utf-8")
     (out / "improve.txt").write_text(
         "".join(f"{f['path']}\t{','.join(f['fixes'])}\n" for f in sorted(keeps, key=lambda x: -x["score"])),
@@ -209,15 +236,26 @@ def main():
     ap.add_argument("--out", default="adsense_recovery")
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--max", type=int, default=0, help="max deletions when --apply (0=all)")
+    ap.add_argument("--survivors", default=str(SURVIVORS_FILE),
+                    help="committed list of posts that survived an applied dedup pass")
     a = ap.parse_args()
     docs, out = Path(a.docs), Path(a.out)
-    feats = verdicts([features(p) for p in load_posts(docs)])
+    survivors_path = Path(a.survivors)
+    survivors = load_survivors(survivors_path)
+    feats = verdicts([features(p) for p in load_posts(docs)], survivors)
     write_reports(feats, out)
     if a.apply:
         cmd = [sys.executable, str(ROOT / "delete_posts.py"), "--docs", str(docs),
                "--list", str(out / "delete.txt"), "--max", str(a.max),
                "--backup-dir", ".triage_backups", "--confirm"]
-        sys.exit(subprocess.call(cmd))
+        rc = subprocess.call(cmd)
+        if rc == 0:
+            keep = {f["slug"] for f in feats if f["verdict"] == "IMPROVE"}
+            survivors_path.parent.mkdir(parents=True, exist_ok=True)
+            survivors_path.write_text(
+                json.dumps(sorted(survivors | keep), indent=1) + "\n", "utf-8")
+            print(f"dedup survivors recorded: {len(survivors | keep)} -> {survivors_path}")
+        sys.exit(rc)
 
 
 if __name__ == "__main__":

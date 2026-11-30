@@ -1,10 +1,10 @@
 # Agent auth: the silent deployment killer
 
-Agent identity looks simple until it has to survive real traffic. A default configuration is fine right up until it isn't, and the failure usually surfaces as a wall of `403 InvalidToken` responses rather than as an obvious infrastructure error. This article covers what comes after the happy path: the constraints that break textbook identity stacks, the layered fixes that hold up, and how to measure whether any of them actually helped.
+Agent identity looks simple until it has to survive real traffic. A default configuration works right up until it doesn't, and the failure often surfaces as a wall of `403 InvalidToken` responses rather than as an obvious infrastructure error. This article covers what comes after the happy path: the constraints that break textbook identity stacks, the layered fixes that hold up, and how to measure whether any of them actually helped.
 
 ## Why the documented stack breaks in the field
 
-The common starting point is workload identity with short-lived certificates, JWTs with short expiry, and a cache in front of validation. That stack is correct for stateless services on reliable networks. It tends to crack under four constraints that documentation rarely addresses.
+The common starting point is workload identity with short-lived certificates, JWTs with short expiry, and a cache in front of validation. The SPIFFE specification describes this model: workloads obtain short-lived SVIDs from a Workload API, and the API rotates them before expiry ([SPIFFE standards](https://spiffe.io/docs/latest/spiffe-about/spiffe-concepts/)). That stack is correct for stateless services on reliable networks. It tends to crack under four constraints that documentation rarely addresses.
 
 **Network jitter.** An agent on a moving vehicle can lose connectivity for 15–30 seconds and regain it. During that window the workload API client cannot renew its identity, the short-lived JWT expires, and a cache entry may evict. The downstream service sees a 403 and the client retries — precisely when a user is waiting for a reply.
 
@@ -24,7 +24,7 @@ The first conceptual shift is treating identity as stateful. Instead of a fixed 
 - **Battery threshold** — below a configured level, the agent may send heartbeats but not payloads.
 - **Network class** — agents on slow links receive a degraded identity with a shorter expiry.
 
-These become additional claims in the token payload:
+These become additional claims in the token payload. JWT claims are defined by RFC 7519, which reserves a small set of registered claim names and leaves the rest to the application ([RFC 7519](https://www.rfc-editor.org/rfc/rfc7519)):
 
 ```json
 {
@@ -36,6 +36,8 @@ These become additional claims in the token payload:
 ```
 
 The value of this model is that policy decisions move from static configuration into the token itself. A validating service can reject a request for a policy reason without calling back to a central authority, which matters when the authority is the thing that is unreachable.
+
+Two cautions. First, every claim you add is a claim every validator must understand; unknown claims are ignored by default, so a validator that has not been updated will silently skip a `region_lock` check. Second, custom claims are not a substitute for a signature check — they are only as trustworthy as the key that signed them.
 
 ## A sidecar identity provider with a fallback token
 
@@ -65,13 +67,13 @@ On a slow link, multiply the base by 3 before applying the same progression:
 - Attempt 3: 600 ms
 - Attempt 4: 1,200 ms
 
-The point is not these specific numbers but that the client stops hammering a struggling authority. Without backoff, a returning fleet of agents produces the retry storm described earlier.
+The point is not these specific numbers but that the client stops hammering a struggling authority. Without backoff, a returning fleet of agents produces the retry storm described earlier. The general pattern — exponential backoff with a cap — is the one recommended for retrying failed requests in HTTP clients ([RFC 9110, section 15.5](https://www.rfc-editor.org/rfc/rfc9110#section-15.5)), and jitter is worth adding so that agents that went offline together do not come back in lockstep.
 
 ## Cross-region attestation caching
 
 Rather than having every validating service call a remote certificate authority, a cross-region cache replicates identity documents between regions with a short TTL. A service in one region validates against a local cache entry instead of a remote authority. The cache is refreshed by a low-bandwidth gossip protocol between regional proxies.
 
-This reduces authority load and removes a network round trip from the validation path, but it introduces a consistency window. A revoked identity may remain valid in a remote cache until the TTL expires. Choose the TTL with that in mind: shorter TTLs tighten revocation but increase gossip traffic.
+This reduces authority load and removes a network round trip from the validation path, but it introduces a consistency window. A revoked identity may remain valid in a remote cache until the TTL expires. Choose the TTL with that in mind: shorter TTLs tighten revocation but increase gossip traffic. If revocation latency matters, the cache should also subscribe to revocation events rather than relying on TTL alone.
 
 ## Battery-aware certificate rotation
 
@@ -163,7 +165,7 @@ func main() {
 }
 ```
 
-Two corrections matter here relative to a naive version. First, custom claims belong in the struct, not in a nested `Claims` map on `RegisteredClaims` — the latter does not serialize as intended. Second, the signing secret must come from a secret store, not a literal in source.
+Two corrections matter here relative to a naive version. First, custom claims belong in the struct, not in a nested `Claims` map on `RegisteredClaims` — the latter does not serialize as intended. Second, the signing secret must come from a secret store, not a literal in source. Note also that HMAC signing only makes sense if every validator shares the secret; in a multi-region deployment where validators are not all trusted with the key, asymmetric signing is the correct choice.
 
 ## An agent client with fallback and backoff
 
@@ -268,7 +270,7 @@ func (a *Agent) adaptiveRetry(ctx context.Context, url string, payload []byte) e
 }
 ```
 
-The important behavioral change is that a 4xx response stops the loop. Retrying a request that was rejected for a policy reason will never succeed and only adds load.
+The important behavioral change is that a 4xx response stops the loop. Retrying a request that was rejected for a policy reason will never succeed and only adds load. The one exception is `401`/`403` caused by an expired token, which is worth exactly one retry after fetching a fresh token — and that retry should be distinguished in logs from a network retry.
 
 ## A cross-region attestation cache
 
@@ -302,7 +304,7 @@ class AttestationCache:
         self.redis.setex(f"attestation:{spiffe_id}", self.ttl, json.dumps(data))
 ```
 
-Note that `get_svid` reads the local cache only. Replicating from the stream belongs in a background consumer, not in the request path — reading the stream on every lookup defeats the purpose of the cache and adds latency under load.
+Note that `get_svid` reads the local cache only. Replicating from the stream belongs in a background consumer, not in the request path — reading the stream on every lookup defeats the purpose of the cache and adds latency under load. In production, the cached value should be the public key material needed to verify a token, not a private key or a bearer credential; caching secrets in a shared store widens the blast radius of a compromise.
 
 ## Battery-aware rotation
 
@@ -323,7 +325,7 @@ else
 fi
 ```
 
-The `-ttl` flag shown in some examples is not a documented argument for this command; rotation timing should be controlled by the agent's configured SVID TTL and by when this script runs.
+The `-ttl` flag shown in some examples is not a documented argument for this command; rotation timing should be controlled by the agent's configured SVID TTL and by when this script runs. Also check the exit status of `spire-agent api rotate` — under `set -e` a failure aborts the script, which is the right behavior, but only if the failure is logged somewhere a fleet operator will see it.
 
 ## How to measure whether any of this helped
 
@@ -339,7 +341,7 @@ No table of results belongs here, because results depend entirely on the deploym
 
 **Rotation failures correlated with battery level.** Log battery state alongside every rotation attempt.
 
-To compare before and after a change, capture these five metrics for a fixed window, apply one change, and capture the same window again. Comparing a single latency number before and after a change tells you almost nothing on its own.
+To compare before and after a change, capture these five metrics for a fixed window, apply one change, and capture the same window again. Comparing a single latency number before and after a change tells you almost nothing on its own. If you need a load generator, a script that replays recorded request timings against a staging identity server is usually more informative than synthetic traffic, because it preserves the real inter-arrival pattern that produces storms.
 
 ## Failure modes worth designing for
 
@@ -353,9 +355,20 @@ To compare before and after a change, capture these five metrics for a fixed win
 
 **Gossip storms after partition healing.** When a partition heals, all regions may replicate at once. Jittered backoff of 0–5 seconds between publishers spreads the load.
 
+**Silent claim skipping.** A validator that does not know about `region_lock` will accept a token from the wrong region without error. Treat unknown claims as a validation failure, or version the claim set and reject tokens whose version the validator does not implement.
+
 ## When this stack is the wrong choice
 
 The layered approach is overkill when agents run on well-provisioned devices with stable power and fast networks, when there is a single region with no cross-border traffic, or when occasional multi-second latency spikes during outages are acceptable. In those cases the simpler stack — workload identity, short-lived tokens, a validation cache — is sufficient and much easier to operate. The added layers exist to handle unreliable power, slow links, and constrained devices. If none of those apply, they are pure complexity.
+
+A quick decision checklist:
+
+- Do agents ever lose connectivity for longer than the token lifetime? If no, skip the fallback token.
+- Do agents run on battery or unreliable grid power? If no, skip battery-gated rotation.
+- Is there more than one region, with agents crossing between them? If no, skip the cross-region cache.
+- Do any clients have hard limits on handshake time or chain size? If no, skip the chain-trimming work.
+
+Each "yes" earns one layer. Each "no" is a layer you do not have to operate.
 
 ## FAQ
 

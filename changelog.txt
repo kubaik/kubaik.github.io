@@ -93,3 +93,34 @@ Rollout
 Not automatable (needs a fact from the author)
 ----------------------------------------------
 - config.author_career_start_year is empty -> About shows no years of experience.
+
+Review of the destructive dispatch (2026-11-30)
+-----------------------------------------------
+Dry-run of every destructive step on a copy of main (457 posts) found three bugs:
+* scripts/adsense_recovery_triage.py wrote "docs/<slug>/" in delete.txt;
+  delete_posts.targets_from_list() reads Path(col1).parent.name, so every slug
+  became "docs" and the run would have deleted 0 posts while reporting success.
+  Now writes "docs/<slug>/index.html" (same format as final_triage.py).
+* delete_posts.py LINK_RX did not match https://kubailabs.com/<slug>/ (1,151 body
+  links use that form): 296 links in 189 kept posts would have pointed at 404s.
+  Now matches kubailabs.com, www., blog., kubaik.github.io, relative, and #anchors.
+* Duplicate-intent clustering cascaded on every rerun (191 -> 20 -> 6 -> 2 -> 2 ...)
+  because removing siblings re-forms TF-IDF clusters. --apply now records the kept
+  set in adsense_recovery/dedup_survivors.json (committed); survivors are never
+  re-flagged as duplicates. Second and third runs: 0 deletions.
+* scripts/generate_sitemap.py --validate-only now counts probation posts as
+  noindex (was 149 false "indexable post not in sitemap" warnings).
+Simulated result: 457 -> 266 posts, 296 links repaired, 0 references to deleted
+slugs in docs/, build OK, sitemap 120 URLs, indexing hygiene 0 errors.
+
+First probation rewrite run (2026-11-30)
+----------------------------------------
+* 8 posts rewritten with 2-7 live-verified primary-source domains each (were 0);
+  all 8 left probation. 3 failed (1 source domain x2, too many illustrative
+  scenarios x1) and were left untouched.
+* Fix: failed probation posts sorted first (fewest sources) and would have taken
+  3 of the 5 slots on every run. improve_posts.py --probation now records
+  attempts in adsense_recovery/probation_attempts.json (committed), orders
+  never-tried posts first, and stops after 3 failed attempts.
+* adsense_recovery_triage.py marks a probation post DELETE after 3 failed
+  automated rewrites, so no post stays hidden-but-live indefinitely.

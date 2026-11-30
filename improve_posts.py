@@ -280,8 +280,27 @@ async def improve_one(bs, d: dict, attempts: int, verify_online: bool):
 def load_probation_candidates(docs: Path, slugs):
     """Kept-but-noindexed posts (editorial_policy.probation_slugs), fewest sources first.
     llm_improved_at is ignored: an earlier rewrite is exactly what removed the links."""
+    # Skip anything the recovery triage would delete (duplicate intent,
+    # clickbait with no sources, ...): same verdicts the destructive dispatch
+    # applies, so scheduled runs never spend LLM calls on posts about to go.
+    sys.path.insert(0, str(Path(__file__).resolve().parent / "scripts"))
+    import adsense_recovery_triage as art
+
+    feats = art.verdicts(
+        [art.features(p) for p in art.load_posts(docs)],
+        art.load_survivors(art.SURVIVORS_FILE),
+    )
+    doomed = {f["slug"] for f in feats if f["verdict"] == "DELETE"}
+    if doomed:
+        print(f"skipping {len(doomed)} post(s) the recovery triage marks DELETE")
+    attempts = editorial_policy.load_probation_attempts()
+    exhausted = {s for s, e in attempts.items()
+                 if int(e.get("attempts", 0)) >= editorial_policy.MAX_PROBATION_ATTEMPTS}
+    if exhausted:
+        print(f"skipping {len(exhausted)} post(s) that failed "
+              f"{editorial_policy.MAX_PROBATION_ATTEMPTS} rewrites (recovery triage deletes them)")
     out = []
-    for slug in sorted(editorial_policy.probation_slugs(docs)):
+    for slug in sorted(editorial_policy.probation_slugs(docs) - doomed - exhausted):
         if slugs and slug not in set(slugs):
             continue
         pj = docs / slug / "post.json"
@@ -298,7 +317,10 @@ def load_probation_candidates(docs: Path, slugs):
         n = len(editorial_policy.source_domains(d.get("content", "")))
         r = {"slug": slug, "fab_density": 0, "fixes": "add_primary_sources", "_n": n}
         out.append((r, d, pj))
-    out.sort(key=lambda t: t[0]["_n"])
+    # Never-attempted posts first, then fewest sources. Without the attempt key,
+    # posts that keep failing (fewest sources) took the first --limit slots on
+    # every run and starved the rest of the queue.
+    out.sort(key=lambda t: (int(attempts.get(t[0]["slug"], {}).get("attempts", 0)), t[0]["_n"]))
     return out
 
 
@@ -486,6 +508,11 @@ def main():
             + (f"; retitled → {d['title']}" if d["title"] != old_title else "")
         )
     Path("improve_report.json").write_text(json.dumps(report, indent=2))
+    if PROBATION_MODE:
+        editorial_policy.record_probation_attempts(
+            [r["slug"] for r in report["improved"]],
+            {r["slug"]: r["errors"] for r in report["failed"]},
+        )
     print(
         f"\nDone: {len(report['improved'])} improved, {len(report['failed'])} left unchanged (see improve_report.json)"
     )

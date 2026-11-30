@@ -1,18 +1,20 @@
 # African fintech agents: the compliance cliff most miss
 
-Autonomous agents are increasingly used for dispute triage, fraud-claim review and escalation routing in African fintech. A common failure mode is not in the agent's decision logic but in its audit trail. The agent behaves correctly in the simple case and then breaks in a specific way under regulatory scrutiny: the decision cannot be reconstructed per country, within the required latency, from the required jurisdiction.
+Autonomous agents are increasingly used for dispute triage, fraud-claim review and escalation routing in fintech. A common failure mode is not in the agent's decision logic but in its audit trail. The agent behaves correctly in the simple case and then breaks in a specific way under regulatory scrutiny: the decision cannot be reconstructed per country, within the required latency, from the required jurisdiction.
 
-This article covers why compliance tends to be a data-governance problem rather than a storage problem, how a regionalized audit pipeline is structured, what the code looks like, and how to measure whether your pipeline actually meets the constraint.
+This article covers why compliance tends to be a data-governance problem rather than a storage problem, how a regionalized audit pipeline is structured, what the code looks like, and how to measure whether a pipeline actually meets the constraint.
 
 ## Why compliance is a design constraint, not a post-deployment checklist
 
-Regulators in different African markets impose different obligations on automated decision systems, and those obligations attach to the decision record, not just the decision. Typical requirement categories include:
+Regulators in different markets impose different obligations on automated decision systems, and those obligations attach to the decision record, not just the decision. Typical requirement categories include:
 
 - **Explainability**: the ability to reconstruct which rule version produced a decision and with what confidence.
 - **Human-in-the-loop**: a documented escalation path for certain dispute classes.
 - **Data residency**: the audit record must be stored and processed in the jurisdiction.
 - **Retention**: a minimum retention period that may exceed a cloud provider's default log retention.
 - **Access**: a defined retrieval method for the regulator, often with a latency expectation.
+
+These categories are not abstract. Nigeria's data protection framework, administered by the Nigeria Data Protection Commission, governs cross-border transfer of personal data ([NDPC](https://ndpc.gov.ng/)). Kenya's Data Protection Act imposes its own transfer and localization conditions ([ODPC](https://www.odpc.go.ke/)). South Africa's Protection of Personal Information Act restricts transfer of personal information outside the country unless specified conditions are met ([Information Regulator](https://inforegulator.org.za/)). The exact obligations differ and change; the engineering point is that residency and retention are per-jurisdiction inputs to the design, not global defaults.
 
 The trap is treating these as storage questions. "Where do we put the logs?" produces a centralized bucket, which then violates residency in at least one market and fails latency in others. The correct question is: "How do we make the audit trail queryable, region-resident and regulator-ready at the moment the agent writes the decision?"
 
@@ -28,9 +30,9 @@ A frequent starting pattern is centralized logging: route all agent events to on
 
 This pattern fails in three distinct ways, and it is worth separating them because they have different fixes.
 
-**Semantic failure.** Native cloud audit services record infrastructure API calls, not business decisions. Their event schemas do not carry `transaction_id`, `user_id`, `rule_version`, `confidence` or `escalation_path`. When a regulator requests a specific dispute's full trail, the team ends up stitching JSON blobs by hand. This is the failure that costs the most time, because it recurs on every request.
+**Semantic failure.** Native cloud audit services record infrastructure API calls, not business decisions. For example, AWS CloudTrail records API activity in an account ([CloudTrail docs](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html)); its event schema does not carry `transaction_id`, `rule_version`, `confidence` or `escalation_path`. When a regulator requests a specific dispute's full trail, the team ends up stitching JSON blobs by hand. This is the failure that costs the most time, because it recurs on every request.
 
-**Residency failure.** A single-region bucket or cluster means audit records for one market are stored in another. Cross-region replication can partially address availability but does not address residency, and it adds write latency.
+**Residency failure.** A single-region bucket or cluster means audit records for one market are stored in another. Cross-region replication can partially address availability but does not address residency, and it adds write latency. Cloud providers expose region as a first-class deployment dimension precisely because it is not a detail ([AWS regions](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.RegionsAndAvailabilityZones.html)).
 
 **Latency failure.** Cross-region writes from agent clusters to a distant region add round-trip time that may exceed a regulator's near-real-time expectation. Cross-region replication compounds this.
 
@@ -69,7 +71,7 @@ Two components matter most: the validator that enforces the schema at ingestion,
 
 ### Event schema validator
 
-Using `pydantic` 2.x:
+Using `pydantic` 2.x ([pydantic docs](https://docs.pydantic.dev/latest/)):
 
 ```python
 from pydantic import BaseModel, field_validator, ValidationError
@@ -124,11 +126,11 @@ def lambda_handler(event, context):
     return {'statusCode': 200, 'body': json.dumps({'count': len(validated)})}
 ```
 
-Note the `field_validator` decorator and `model_dump()` call: `pydantic` 1.x used `@validator` and `.dict()`, and mixing the two APIs in one codebase is a common source of confusing errors.
+Note the `field_validator` decorator and `model_dump()` call: `pydantic` 1.x used `@validator` and `.dict()`, and mixing the two APIs in one codebase is a common source of confusing errors. The `put_record` call follows the documented Kinesis API ([Kinesis PutRecord](https://docs.aws.amazon.com/kinesis/latest/APIReference/API_PutRecord.html)); `partition_key` routes all events for one transaction to the same shard, which preserves per-transaction ordering.
 
 ### Columnar writer
 
-Using `pandas` and a columnar writer (for example, `pyarrow`) to produce partitioned Parquet:
+Using `pandas` and `pyarrow` to produce partitioned Parquet ([pyarrow filesystems](https://arrow.apache.org/docs/python/filesystems.html)):
 
 ```python
 import pyarrow as pa
@@ -185,14 +187,14 @@ def lambda_handler(event, context):
 
 Two corrections relative to a naive version of this code:
 
-- Use `datetime.now(timezone.utc)` rather than `datetime.utcnow()`, which returns a naive datetime and produces inconsistent partitioning near day boundaries.
+- Use `datetime.now(timezone.utc)` rather than `datetime.utcnow()`, which returns a naive datetime and produces inconsistent partitioning near day boundaries. The Python documentation notes that `utcnow()` is deprecated in favour of timezone-aware constructors ([datetime](https://docs.python.org/3/library/datetime.html)).
 - Write through the columnar library's own S3 filesystem rather than a private client attribute; the private attribute is not a stable API and will break on upgrades.
 
 ### Access control
 
-Scope IAM roles per market bucket. For example, the Lagos agent role can write only to `s3://audit-ng`, and an organization-level policy blocks cross-region writes to audit buckets. Regulator access is granted through a separate role with read-only, row-filtered permissions on the query layer.
+Scope IAM roles per market bucket. For example, the Lagos agent role can write only to `s3://audit-ng`, and an organization-level policy blocks cross-region writes to audit buckets. Regulator access is granted through a separate role with read-only, row-filtered permissions on the query layer. S3 bucket policies support condition keys such as `aws:RequestedRegion`, which is the mechanism for expressing a residency assertion in policy ([S3 bucket policies](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-policies.html)).
 
-## How to measure whether your pipeline actually complies
+## How to measure whether a pipeline actually complies
 
 Do not rely on a single benchmark run. Instrument these four measurements, because each maps to a distinct regulatory obligation.
 
@@ -218,7 +220,7 @@ The following failure modes are common enough to design against explicitly.
 
 **Cross-region fallback.** An availability-driven fallback route writes to another region during an outage, silently violating residency. Mitigation: fail closed. A rejected write is recoverable; a residency violation may not be.
 
-**Retention gap.** A storage lifecycle rule expires records before the market's retention period. Mitigation: encode retention per market in the bucket lifecycle configuration and test it.
+**Retention gap.** A storage lifecycle rule expires records before the market's retention period. Mitigation: encode retention per market in the bucket lifecycle configuration and test it. S3 lifecycle rules are expressed per prefix, which maps naturally onto one prefix per market ([lifecycle configuration](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html)).
 
 ## A decision checklist
 

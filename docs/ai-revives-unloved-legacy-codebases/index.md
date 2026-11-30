@@ -1,8 +1,8 @@
 # AI revives unloved legacy codebases
 
-Legacy codebases rarely rot because the language is old or the patterns are dated. They rot because the context around them disappears: the original developers leave, product priorities shift, and the infrastructure that ran the tests gets decommissioned. What remains is a repo with a README that says "run `docker-compose up` and you're good," a pinned runtime nobody has installed locally, and a CI job that last ran eighteen months ago.
+Legacy codebases rarely rot because the language is old or the patterns are dated. They rot because the context around them disappears: the original developers leave, product priorities shift, and the infrastructure that ran the tests gets decommissioned. What remains is a repository with a README that says "run `docker-compose up` and you're good," a pinned runtime nobody has installed locally, and a CI job that last ran eighteen months ago.
 
-The gap is not primarily technical. It is cognitive. Maintenance teams inherit systems where the only shared understanding lives in someone's head or in a chat thread from two years ago. AI tools are often pitched as a way to bridge that gap, but most tutorials assume a clean repo, a recent runtime, and a maintainer who still believes in tests. The realistic starting point is a repo nobody has touched in six months, an outage that just happened, and a stakeholder asking about a missing invoice.
+The gap is not primarily technical. It is cognitive. Maintenance teams inherit systems where the only shared understanding lives in someone's head or in a chat thread from two years ago. AI tools are often pitched as a way to bridge that gap, but most tutorials assume a clean repository, a recent runtime, and a maintainer who still believes in tests. The realistic starting point is a repository nobody has touched in six months, an outage that just happened, and a stakeholder asking about a missing invoice.
 
 Treating a single AI assistant as a replacement for all that missing context rarely works. What works better is treating AI as a force multiplier for the genuinely scarce resource: human attention. Instead of asking a model to write a new feature, ask tooling to surface the parts of the system most likely to break, explain why they are risky, and suggest the smallest change that reduces risk. The goal is not to replace developers. It is to give them a map when the trail has been overgrown.
 
@@ -17,11 +17,11 @@ Treating a single AI assistant as a replacement for all that missing context rar
 
 The glue between these is ordinary scripting. None of the individual pieces is novel; the value comes from running them together on every change and routing the output to a human who can triage it.
 
-A key property makes this tractable: the tooling does not need to understand the entire codebase. It only needs to understand the slice of code that is changing. That is why the approach scales to repos that are far too large to reason about end to end.
+A key property makes this tractable: the tooling does not need to understand the entire codebase. It only needs to understand the slice of code that is changing. That is why the approach scales to repositories that are far too large to reason about end to end.
 
 ## Step 1: Bootstrap a minimal CI pipeline
 
-Most legacy repos either have no CI or have a single job whose tests are already broken. The first useful step is a pipeline that runs analysis and uploads results as artifacts, without gating merges yet.
+Most legacy repositories either have no CI or have a single job whose tests are already broken. The first useful step is a pipeline that runs analysis and uploads results as artifacts, without gating merges yet. GitHub Actions workflows are defined in YAML under `.github/workflows` and triggered by events such as `push` and `pull_request` ([GitHub Actions workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)).
 
 ```yaml
 name: Legacy Maintenance
@@ -58,7 +58,7 @@ jobs:
           path: psalm.json
 ```
 
-The important detail is pinning the runtime to match production. If the analyzer runs under a newer PHP than the application, it will parse syntax the application cannot execute and miss the errors that actually matter. This is also why a static analyzer that requires a modern runtime is often unusable on a legacy PHP codebase: the analyzer's own requirements become the blocker.
+The important detail is pinning the runtime to match production. If the analyzer runs under a newer PHP than the application, it will parse syntax the application cannot execute and miss the errors that actually matter. This is also why a static analyzer that requires a modern runtime is often unusable on a legacy PHP codebase: the analyzer's own requirements become the blocker. Psalm documents which PHP versions it supports and how to configure its analysis level in its own documentation ([Psalm documentation](https://psalm.dev/docs/)). CodeQL's PHP support and query packs are described in the CodeQL documentation ([CodeQL supported languages](https://docs.github.com/en/code-security/code-scanning/introduction-to-code-scanning/about-code-scanning-with-codeql)).
 
 ## Step 2: Generate characterization tests
 
@@ -130,7 +130,7 @@ if __name__ == "__main__":
             print(result["exception"])
 ```
 
-Two things matter here. First, `repr()` is used when building the call so that strings are quoted correctly; naive string interpolation produces invalid PHP for any string parameter. Second, the generator runs application code, so it must never touch a real database, filesystem, or network. The failure-mode section below covers containment.
+Two things matter here. First, `repr()` is used when building the call so that strings are quoted correctly; naive string interpolation produces invalid PHP for any string parameter. Second, the generator runs application code, so it must never touch a real database, filesystem, or network. The failure-mode section below covers containment. The `subprocess.run` behavior used here — capturing stdout and stderr separately and returning a non-zero `returncode` on failure — is documented in the Python standard library ([subprocess documentation](https://docs.python.org/3/library/subprocess.html)).
 
 In practice, most generated cases are trivial, a minority fail because the function throws or returns an unexpected type, and those failures become the seed for real tests written by a human.
 
@@ -165,7 +165,7 @@ result = subprocess.run(
 print(result.stdout)
 ```
 
-The output is noisy and should be treated as a draft. Its value is that it gives a product owner something concrete to correct, which is faster than asking them to describe the system from memory. The instruction to say "too vague" rather than guess is deliberate: models will otherwise invent a plausible requirement that nobody ever asked for.
+The output is noisy and should be treated as a draft. Its value is that it gives a product owner something concrete to correct, which is faster than asking them to describe the system from memory. The instruction to say "too vague" rather than guess is deliberate: models will otherwise invent a plausible requirement that nobody ever asked for. OpenAPI 3.0 has a published specification if you want the draft fragments to be structurally valid ([OpenAPI Specification 3.0.3](https://spec.openapis.org/oas/v3.0.3.html)).
 
 ## Step 4: Glue the outputs into a single summary
 
@@ -181,7 +181,7 @@ The point of the pipeline is to produce one short, opinionated summary per pull 
     GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 ```
 
-The filtering rules matter more than the formatting. A useful default is to show only analyzer findings on lines the pull request actually changed, plus any characterization test that flipped from pass to fail. Everything else stays in the artifact for later.
+The filtering rules matter more than the formatting. A useful default is to show only analyzer findings on lines the pull request actually changed, plus any characterization test that flipped from pass to fail. Everything else stays in the artifact for later. The `gh pr comment` command and its `--body-file` flag are part of the GitHub CLI manual ([GitHub CLI `gh pr comment`](https://cli.github.com/manual/gh_pr_comment)).
 
 ## How to measure whether this is working
 
@@ -189,13 +189,15 @@ Claims about AI-assisted maintenance are easy to make and hard to verify. Rather
 
 What to record, per week:
 
-- **Analyzer findings on changed lines.** Count only findings that touch code in the diff. Total repo findings will fall slowly and is a misleading metric.
+- **Analyzer findings on changed lines.** Count only findings that touch code in the diff. Total repository findings will fall slowly and is a misleading metric.
 - **Characterization tests that flipped.** A test going from pass to fail on an unchanged function is a signal worth investigating; a test that never runs is not.
 - **Time from PR open to first human review.** This measures whether the summary is helping or adding noise.
 - **Incidents by category.** Classify each production incident by the file or subsystem involved, then check whether any analyzer finding had already flagged that location. This is the only honest way to evaluate "prediction" claims.
 - **CI wall-clock time for the fast job.** If the fast job exceeds a few minutes, developers will stop reading its output.
 
 A concrete comparison method: pick a four-week baseline before enabling the pipeline, record the metrics above, then enable the pipeline and record the same metrics for four weeks. Compare medians, not totals, and note any confounders such as a release freeze or a staffing change. A pipeline that shortens review time but does not reduce incidents is still useful; a pipeline that does neither is overhead.
+
+To make the incident metric concrete, the join is mechanical. Export the incident list with the file path recorded in each report, export the analyzer findings with their file and line, and compute the intersection over the baseline window. The output is a count, not a percentage, and that count is what a team can defend in a review.
 
 ## Failure modes and how to contain them
 
@@ -209,7 +211,7 @@ Containment: use models for narrow, verifiable tasks such as drafting a test cas
 
 Static analyzers infer types from docblocks and usage. A function documented as returning `array` but returning `array|string` in practice will be analyzed as if it always returns an array, producing false negatives on the union case. The tool is not lying; it is reasoning from the annotations it was given.
 
-Containment: treat a clean analyzer run as "no findings under these assumptions," not "no bugs." Where a type is intentionally dynamic, add a suppression with a comment explaining why, so the suppression is itself documented.
+Containment: treat a clean analyzer run as "no findings under these assumptions," not "no bugs." Where a type is intentionally dynamic, add a suppression with a comment explaining why, so the suppression is itself documented. Psalm's own docs cover `@psalm-suppress` and the reasoning behind baseline files for adopting an analyzer on an existing codebase ([Psalm issue handling](https://psalm.dev/docs/running_psalm/dealing_with_code_issues/)).
 
 ### Destructive generated tests
 
@@ -225,7 +227,7 @@ docker run --rm --read-only \
   python:3.11 python scripts/test_generator.py
 ```
 
-Even with `--read-only`, any network access should be blocked, since a function that posts to a webhook will otherwise fire during test generation.
+Even with `--read-only`, any network access should be blocked, since a function that posts to a webhook will otherwise fire during test generation. The `--read-only` and `-v` flags are documented in the Docker CLI reference ([Docker run reference](https://docs.docker.com/reference/cli/docker/container/run/)).
 
 ### The pipeline becomes the bottleneck
 
@@ -246,7 +248,7 @@ The categories matter more than specific products, because availability and vers
 - **Static analysis for legacy PHP.** The analyzer must run under a PHP version the codebase can actually parse, and must emit machine-readable output. Verify this before committing: an analyzer that requires a modern runtime cannot analyze code pinned to an old one.
 - **Security analysis.** Look for one that integrates with the existing CI provider, supports the application's language, and allows custom queries for patterns specific to the codebase, such as a homegrown template engine.
 - **Local model runtime.** A local runtime avoids per-token costs and keeps source code off third-party servers, which matters for regulated codebases. The tradeoff is that local models are weaker than hosted frontier models on complex reasoning.
-- **AST parsing library.** Choose one that is actively maintained and handles the exact language version in the repo. Parser correctness determines whether generated tests are meaningful.
+- **AST parsing library.** Choose one that is actively maintained and handles the exact language version in the repository. Parser correctness determines whether generated tests are meaningful.
 - **CI provider.** Any provider with artifact upload and pull-request comments will do.
 
 A small model (roughly 3B parameters) is adequate for summarization and comment extraction. A mid-size model (roughly 8B) handles drafting test cases better. Neither is reliable for architectural reasoning, and neither should be given write access to production systems.
@@ -261,7 +263,7 @@ AI tooling cannot rescue a codebase that is fundamentally unmaintainable, and ad
 - The architecture is a ball of mud with no module boundaries. Analysis findings will be correct and useless, because every change touches everything.
 - The team has already decided the system must be replaced. In that case, effort is better spent on a strangler-fig migration, where AI tooling can help generate the seam tests but cannot decide the boundaries.
 
-The approach is also a poor fit when the codebase is small and healthy. If a repo has tests, a working build, and a maintainer who understands it, the overhead of an analysis pipeline exceeds the benefit.
+The approach is also a poor fit when the codebase is small and healthy. If a repository has tests, a working build, and a maintainer who understands it, the overhead of an analysis pipeline exceeds the benefit.
 
 For teams with limited infrastructure budgets, the stack is viable on commodity hardware: a small VPS running a local model runtime and a hosted CI account are sufficient. No GPU cluster is required for the summarization and comment-extraction tasks described here.
 
@@ -278,7 +280,7 @@ This sequence takes perhaps twenty minutes for six findings. The value is not th
 
 ## A note on cost and latency
 
-Costs depend entirely on choices: a hosted CI provider's free tier for public repos, a local model runtime on existing hardware, and open-source analyzers can bring marginal cost close to zero. Hosted model APIs and larger runners add up quickly. Before adopting, estimate the per-pull-request cost of each component and multiply by the team's merge frequency.
+Costs depend entirely on choices: a hosted CI provider's free tier for public repositories, a local model runtime on existing hardware, and open-source analyzers can bring marginal cost close to zero. Hosted model APIs and larger runners add up quickly. Before adopting, estimate the per-pull-request cost of each component and multiply by the team's merge frequency.
 
 The same applies to latency. Static analysis on a mid-sized codebase typically completes in under a minute; security analysis is slower on first run because it downloads and compiles query packs, then faster on subsequent runs with a warm cache. Test generation is the slowest component and should not block merges.
 
@@ -293,4 +295,3 @@ docker run --rm -v "$(pwd):/app" -w /app \
 ```
 
 Then count the findings by file and open the file with the most. Fix the top three findings that are unambiguous — unused variables, undefined variables, obviously wrong types — and commit. Do not attempt to fix everything; the goal of the first session is to prove that the analyzer runs, that its output is readable, and that at least one finding was real. Everything else in this article builds on that first result.
-===

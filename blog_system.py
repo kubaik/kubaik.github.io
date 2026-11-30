@@ -4383,9 +4383,8 @@ class BlogSystem:
                     line += f" | {score:.0%} vs {match!r}"
                 print(line)
         if kept:
-            cfg["content_topics"] = current + kept
-            with open(config_path, "w", encoding="utf-8") as f:
-                yaml.safe_dump(cfg, f, sort_keys=True, allow_unicode=True)
+            cfg["content_topics"] = _format_topics(current + kept)
+            _write_config(cfg, config_path)
             # Also record them in this script's NEW_TOPICS seed block so that
             # 'python blog_system.py init' restores them into config.yaml.
             try:
@@ -5627,6 +5626,85 @@ def _remove_near_duplicate_topics(
     return kept, removed
 
 
+# Author's first professional year (verifiable on LinkedIn). Rendered on /about/
+# as "Years in production" / "Started professionally" (E-E-A-T).
+AUTHOR_CAREER_START_YEAR = 2014
+
+
+def _format_topic(topic) -> str:
+    """Normalise one content_topics entry to a single clean line:
+    collapsed whitespace, straight quotes, no wrapping quotes or trailing
+    period, spaced em dashes, capitalised first letter (brand casing kept)."""
+    t = str(topic or "")
+    t = (
+        t.replace("\u2018", "'").replace("\u2019", "'")
+        .replace("\u201c", '"').replace("\u201d", '"')
+    )
+    t = re.sub(r"\s+", " ", t).strip()
+    if len(t) >= 2 and t[0] == t[-1] and t[0] in "'\"":
+        t = t[1:-1].strip()
+    t = re.sub(r"\s*(—|--)\s*", " — ", t)
+    t = re.sub(r"\s+([,:;?!])", r"\1", t)
+    t = t.rstrip(" .")
+    # Capitalise only a plain lowercase first word: "eBPF", "gRPC", "iOS" stay.
+    first = t.split(" ", 1)[0]
+    if first.islower() and first.isalpha():
+        t = t[:1].upper() + t[1:]
+    return t
+
+
+def _format_topics(topics) -> list:
+    """Format every topic and drop blanks / case-insensitive exact duplicates."""
+    out, seen = [], set()
+    for raw in topics or []:
+        t = _format_topic(raw)
+        key = t.lower()
+        if t and key not in seen:
+            seen.add(key)
+            out.append(t)
+    return out
+
+
+class _ConfigDumper(yaml.SafeDumper):
+    """Indent list items under their key (matches the repo's config.yaml style)."""
+
+    def increase_indent(self, flow=False, indentless=False):
+        return super().increase_indent(flow, False)
+
+
+def _represent_str(dumper, value):
+    # Strings YAML cannot leave plain (": ", " #", leading indicator) are
+    # double-quoted so "doesn't" stays readable instead of 'doesn''t'.
+    needs_quotes = (
+        ": " in value
+        or " #" in value
+        or value.endswith(":")
+        or (value[:1] in "!&*?|>'\"%@`{}[],-#")
+    )
+    return dumper.represent_scalar(
+        "tag:yaml.org,2002:str", value, style='"' if needs_quotes and value else None
+    )
+
+
+_ConfigDumper.add_representer(str, _represent_str)
+
+
+def _write_config(config: dict, path: str) -> None:
+    """One topic per line: width is effectively unlimited so long strings are
+    never folded across lines (yaml.dump's default wraps at 80 chars)."""
+    with open(path, "w", encoding="utf-8") as fh:
+        yaml.dump(
+            config,
+            fh,
+            Dumper=_ConfigDumper,
+            default_flow_style=False,
+            indent=4,
+            width=10_000,
+            allow_unicode=True,
+            sort_keys=True,
+        )
+
+
 def create_sample_config(config_path: str = "config.yaml"):
     CONFIG_FILE = config_path
 
@@ -5659,7 +5737,7 @@ def create_sample_config(config_path: str = "config.yaml"):
         "google_adsense_id": "",
         "google_search_console_key": "",
         "hook_style": "auto",
-        "author_career_start_year": "",  # shown on /about/ only; set only if verifiable on LinkedIn
+        "author_career_start_year": AUTHOR_CAREER_START_YEAR,  # shown on /about/
     }
 
     changed_keys: list[str] = []
@@ -5694,6 +5772,12 @@ def create_sample_config(config_path: str = "config.yaml"):
     if "adsense_slots" not in existing:
         existing["adsense_slots"] = {}
         changed_keys.append("adsense_slots")
+
+    # init always pins the author's career start year (an empty/legacy "" value
+    # hid the experience stats on /about/).
+    if existing.get("author_career_start_year") != AUTHOR_CAREER_START_YEAR:
+        existing["author_career_start_year"] = AUTHOR_CAREER_START_YEAR
+        changed_keys.append(f"author_career_start_year = {AUTHOR_CAREER_START_YEAR}")
 
     config = existing
 
@@ -6020,7 +6104,10 @@ def create_sample_config(config_path: str = "config.yaml"):
         "Refactoring safely in systems without tests",
         "Choosing observability signals for new services",
     ]
-    raw_topics: list = config.get("content_topics") or []
+    _before = list(config.get("content_topics") or [])
+    raw_topics: list = _format_topics(_before)
+    if raw_topics != _before:
+        changed_keys.append("content_topics (formatted: one clean line per topic)")
     # Remove near-duplicates (Jaccard >= 0.70 on content words). Keep earlier
     # occurrence; drop later ones. This is what previously reduced 338 -> 318.
     cleaned_topics, removed_topics = _remove_near_duplicate_topics(
@@ -6039,7 +6126,9 @@ def create_sample_config(config_path: str = "config.yaml"):
 
     existing_topic_set = set(cleaned_topics)
     appended_topics = [
-        t for t in filter_safe_topics(NEW_TOPICS) if t not in existing_topic_set
+        t
+        for t in _format_topics(filter_safe_topics(NEW_TOPICS))
+        if t not in existing_topic_set
     ]
     # Also drop any NEW_TOPICS entry that is a near-duplicate of something already kept
     final_new: list = []
@@ -6062,8 +6151,7 @@ def create_sample_config(config_path: str = "config.yaml"):
             f"content_topics ({len(cleaned_topics)} after near-duplicate removal)"
         )
 
-    with open(CONFIG_FILE, "w", encoding="utf-8") as _f:
-        yaml.dump(config, _f, default_flow_style=False, indent=2, allow_unicode=True)
+    _write_config(config, CONFIG_FILE)
 
     if is_new_file:
         print(f"Created {CONFIG_FILE} with default configuration.")
