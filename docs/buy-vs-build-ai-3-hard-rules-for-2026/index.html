@@ -4,17 +4,17 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Buy vs build AI: 3 hard rules for 2026 - Kubai Kevin</title>
-        <meta name="description" content="A framework for deciding which AI components to build versus buy, with failure modes, measurement methods, and code for caching and retries.">
+        <meta name="description" content="A framework for deciding which AI components to build and which to buy, with instrumentation, failure modes, and worked cost arithmetic.">
         <meta name="keywords" content="Ai, Saas">
         <meta name="author" content="Kubai Kevin">
         <meta name="base-path" content="">
         <meta property="article:author" content="Kubai Kevin">
         <meta property="article:published_time" content="2026-08-11T13:13:49.802757">
-        <meta property="article:modified_time" content="2026-10-03T12:49:32.878022+00:00">
+        <meta property="article:modified_time" content="2026-11-30T08:37:01.483831+00:00">
         <meta property="article:section" content="Technology">
         <meta property="og:type" content="article">
         <meta property="og:title" content="Buy vs build AI: 3 hard rules for 2026">
-        <meta property="og:description" content="A framework for deciding which AI components to build versus buy, with failure modes, measurement methods, and code for caching and retries.">
+        <meta property="og:description" content="A framework for deciding which AI components to build and which to buy, with instrumentation, failure modes, and worked cost arithmetic.">
         <meta property="og:url" content="https://kubailabs.com/buy-vs-build-ai-3-hard-rules-for-2026/">
         <meta property="og:site_name" content="Kubai Kevin">
         <meta property="og:locale" content="en_US">
@@ -24,17 +24,21 @@
         <meta property="og:image:height" content="630">
         <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:title" content="Buy vs build AI: 3 hard rules for 2026">
-        <meta name="twitter:description" content="A framework for deciding which AI components to build versus buy, with failure modes, measurement methods, and code for caching and retries.">
+        <meta name="twitter:description" content="A framework for deciding which AI components to build and which to buy, with instrumentation, failure modes, and worked cost arithmetic.">
         <meta name="twitter:image" content="https://kubailabs.com/static/og/buy-vs-build-ai-3-hard-rules-for-2026.png">
         <meta name="twitter:site" content="@KubaiKevin">
 
         <link rel="canonical" href="https://kubailabs.com/buy-vs-build-ai-3-hard-rules-for-2026/">
-        <meta name="robots" content="noindex, follow">
+        <meta name="robots" content="index, follow">
+
+        <link rel="preconnect" href="https://pagead2.googlesyndication.com">
         <link rel="preconnect" href="https://googleads.g.doubleclick.net">
         <link rel="preconnect" href="https://www.google-analytics.com">
 
         <script>window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}window.gtag=window.gtag||gtag;(function(){var EU_EEA_UK=['AT','BE','BG','CY','CZ','DE','DK','EE','ES','FI','FR','GB','GR','HR','HU','IE','IS','IT','LI','LT','LU','LV','MT','NL','NO','PL','PT','RO','SE','SI','SK'];var mm=document.cookie.match(/(?:^|;) *cookie_consent_v1=([^;]*)/);var g=mm&&decodeURIComponent(mm[1])==='accepted';var s=g?'granted':'denied';gtag('consent','default',{region:EU_EEA_UK,ad_storage:s,ad_user_data:s,ad_personalization:s,analytics_storage:s,functionality_storage:s,personalization_storage:s,wait_for_update:g?0:500});})();</script>
         <script src="/static/consent.js" defer></script>
+
+            <meta name="google-adsense-account" content="ca-pub-4477679588953789">
     <meta name="google-site-verification" content="GAh_7S5n0fb7zkvYaKlkw_YS1PUDwCpOYs4E7-cZ4VI">
     <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DST4PJYK6V"></script>
@@ -44,8 +48,11 @@
     gtag('js', new Date());
     gtag('config', 'G-DST4PJYK6V', {anonymize_ip: true});
     </script>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4477679588953789" crossorigin="anonymous"></script>
 
-        
+            <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
         <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -54,10 +61,10 @@
       "@type": "Article",
       "@id": "https://kubailabs.com/buy-vs-build-ai-3-hard-rules-for-2026/#article",
       "headline": "Buy vs build AI: 3 hard rules for 2026",
-      "description": "A framework for deciding which AI components to build versus buy, with failure modes, measurement methods, and code for caching and retries.",
+      "description": "A framework for deciding which AI components to build and which to buy, with instrumentation, failure modes, and worked cost arithmetic.",
       "datePublished": "2026-08-11T13:13:49+00:00",
-      "dateModified": "2026-10-03T12:49:32+00:00",
-      "wordCount": 3070,
+      "dateModified": "2026-11-30T08:37:01+00:00",
+      "wordCount": 3082,
       "timeRequired": "PT15M",
       "articleSection": "Technology",
       "inLanguage": "en-US",
@@ -246,7 +253,7 @@
             <header class="post-header">
                 <h1 itemprop="headline">Buy vs build AI: 3 hard rules for 2026</h1>
                 
-                <p class="post-lead">A framework for deciding which AI components to build versus buy, with failure modes, measurement methods, and code for caching and retries.</p>
+                <p class="post-lead">A framework for deciding which AI components to build and which to buy, with instrumentation, failure modes, and worked cost arithmetic.</p>
                 
                 
                 <div class="tags">
@@ -287,24 +294,24 @@
                     </p>
                     <p class="author-meta" style="margin:0.4rem 0 0;font-size:0.82rem;color:#888;">
                         15 min read
-                        &nbsp;·&nbsp; 3070 words
+                        &nbsp;·&nbsp; 3082 words
                         
-                        &nbsp;·&nbsp; Updated 2026-10-03
+                        &nbsp;·&nbsp; Updated 2026-11-30
                         
                         &nbsp;·&nbsp; <span title="Drafted by AI, topic-selected by the author — see the AI content policy">AI-assisted</span>
                     </p>
                 </div>
             </div>
             <div class="post-content" itemprop="articleBody">
-                <h2 id="the-real-question-behind-build-vs-buy">The real question behind "build vs buy"</h2>
-<p>Most teams frame the decision as a binary, then discover the cost sits in the 30–40% of work nobody scoped: token budgeting, retry storms, cache eviction, and the behaviour of mobile networks that drop to a few kilobytes per second mid-request. The algorithmic part of an AI feature is usually the cheap part. The operational envelope around it is where budgets and on-call rotations go.</p>
+                <h2 id="the-decision-is-rarely-binary">The decision is rarely binary</h2>
+<p>"Build vs buy" is usually framed as a single choice about an entire AI feature. In practice the feature decomposes into components — retrieval, prompt assembly, retry handling, webhook ingestion, tone adaptation, transcription — and each component has a different build/buy answer. The algorithmic core is often the cheap part. The operational envelope around it — token budgeting, retry storms, cache eviction, and the behaviour of mobile networks that drop to a few kilobytes per second mid-request — is where budgets and on-call rotations go.</p>
 <p>Three failure patterns recur often enough to treat as archetypes:</p>
 <ul>
-<li>A service passes local tests but dies on first deploy because retry logic fires every 50 ms for 30 seconds against a throttled endpoint, burning a large token budget on a single failed call.</li>
+<li>A service passes local tests but fails on first deploy because retry logic fires every 50 ms for 30 seconds against a throttled endpoint, spending a large token budget on a single failed call.</li>
 <li>A self-hosted embedding model shows acceptable p99 latency until the cache layer evicts keys under memory pressure, at which point every miss triggers a cold rebuild of a 512- or 768-dimension vector.</li>
 <li>A messaging bot that looks trivial accumulates a webhook queue backlog whenever the payment provider's rate limit is lower than documented, and each retry re-sends the full payload.</li>
 </ul>
-<p>None of these are model-quality problems. They are infrastructure and edge-case costs that only appear under real load and real network conditions.</p>
+<p>None of these are model-quality problems. They are infrastructure and edge-case costs that only appear under real load and real network conditions. That is why the decision framework below is built around measurement rather than around vendor comparisons.</p>
 <h2 id="four-axes-for-scoring-each-component">Four axes for scoring each component</h2>
 <p>Score every candidate component along the same four axes. The point is not to produce a single number but to expose which axis dominates, because that determines build-versus-buy.</p>
 <ul>
@@ -315,10 +322,10 @@
 </ul>
 <p>Two filters are worth applying early. Anything requiring a specific GPU class should be deprioritised unless the team already runs that hardware continuously, because idle GPU cost dominates the arithmetic. Anything requiring a cluster orchestrator should be deprioritised unless a managed option hides the cluster entirely.</p>
 <h3 id="how-to-measure-instead-of-guess">How to measure instead of guess</h3>
-<p>Vendor benchmarks and blog-post latency numbers rarely transfer. Instrument your own path:</p>
+<p>Vendor benchmarks and blog-post latency numbers rarely transfer to your workload. Instrument your own path:</p>
 <ul>
-<li><strong>Latency:</strong> record timestamps at request receipt, first byte from the provider, and final token. Emit a histogram, not an average. Compare p50 and p95 separately, because cold starts and retries show up almost entirely in the tail.</li>
-<li><strong>Token spend:</strong> log prompt tokens and completion tokens per request with a request ID and a feature tag. Aggregate daily. This is the only way to catch retry storms, since they inflate token counts without inflating successful-request counts.</li>
+<li><strong>Latency:</strong> record timestamps at request receipt, first byte from the provider, and final token. Emit a histogram, not an average. Compare p50 and p95 separately, because cold starts and retries show up almost entirely in the tail. OpenTelemetry's metrics data model defines histogram instruments suitable for this and is a reasonable neutral choice of instrumentation standard (<a href="https://opentelemetry.io/docs/specs/otel/metrics/">OpenTelemetry metrics specification</a>).</li>
+<li><strong>Token spend:</strong> log prompt tokens and completion tokens per request with a request ID and a feature tag. Aggregate daily. This is the only way to catch retry storms, since they inflate token counts without inflating successful-request counts. Most hosted APIs report usage per response; see, for example, the <code>usage</code> object in the <a href="https://platform.openai.com/docs/api-reference/chat">OpenAI chat completions API reference</a>.</li>
 <li><strong>Cache effectiveness:</strong> instrument hit rate, miss rate, and rebuild time per miss. A cache with a 90% hit rate and a 1.2-second rebuild still produces bad p99 if misses cluster.</li>
 <li><strong>Network conditions:</strong> replay recorded mobile traces through your stack, or at minimum throttle a staging environment to a realistic profile. Testing on office wifi hides the entire class of failures this article is about.</li>
 </ul>
@@ -336,7 +343,7 @@
 <h3 id="3-webhook-parsing-and-validation">3. Webhook parsing and validation</h3>
 <p><strong>What it does:</strong> converts raw business-messaging and payment callbacks into structured events.</p>
 <p><strong>Why it usually wins:</strong> a focused parser replaces a large body of hand-written regular expressions, and the correctness gain is usually larger than the latency gain.</p>
-<p><strong>Failure mode:</strong> the upstream API returns a 503 with a <code>Retry-After</code> header during load spikes, and naive exponential backoff re-sends the full payload on every attempt. Retry cost scales with payload size, so a large payload plus an aggressive backoff schedule is the worst combination.</p>
+<p><strong>Failure mode:</strong> the upstream API returns a 503 with a <code>Retry-After</code> header during load spikes, and naive exponential backoff re-sends the full payload on every attempt. Retry cost scales with payload size, so a large payload plus an aggressive backoff schedule is the worst combination. The <code>Retry-After</code> header semantics are defined in <a href="https://www.rfc-editor.org/rfc/rfc9110#name-retry-after">RFC 9110, section 10.2.3</a>.</p>
 <p><strong>Build if:</strong> you operate in a market where the payment or messaging rail is central to the product and no library handles it well.</p>
 <h3 id="4-llm-fallbacks-and-retry-orchestration">4. LLM fallbacks and retry orchestration</h3>
 <p><strong>What it does:</strong> routes to a secondary model when the primary throttles or errors, under a bounded retry budget.</p>
@@ -448,6 +455,7 @@
 </table>
 <p>The one-line rule: if the component's integration and localisation debt exceeds the cost of running it locally, build it; otherwise buy the API and wrap it in a thin local cache or queue.</p>
 <h2 id="worked-example-sizing-an-embedding-cache">Worked example: sizing an embedding cache</h2>
+<p><em>Illustrative example. All figures below are stated assumptions, not measured results.</em></p>
 <p>Take a hypothetical product with 100,000 daily active users, each issuing 5 search queries per day, for 500,000 queries daily. Assume 40% of queries are exact repeats of a query already seen that day, and that a hosted embedding call costs $0.02 per 1,000 tokens with an average of 200 tokens per query.</p>
 <ul>
 <li>Daily embedding tokens without cache: 500,000 × 200 = 100,000,000 tokens.</li>
@@ -456,7 +464,7 @@
 <li>Daily cost with cache: 300,000 × 200 / 1,000 × $0.02 = $1,200.</li>
 <li>Daily saving: $800. Monthly saving: roughly $24,000.</li>
 </ul>
-<p>Now the infrastructure side. A single mid-size ARM instance with an in-memory vector index can plausibly serve this query volume, at a cost that is a small fraction of the monthly saving. The arithmetic is illustrative and depends on your repeat rate, token counts, and provider pricing, but the structure is what matters: the decision turns on repeat-query rate and token price, both of which you can measure in a day.</p>
+<p>Now the infrastructure side. A single mid-size ARM instance with an in-memory vector index can plausibly serve this query volume, at a cost that is a small fraction of the monthly saving. The arithmetic depends on your repeat rate, token counts, and provider pricing, but the structure is what matters: the decision turns on repeat-query rate and token price, both of which you can measure in a day.</p>
 <p>If the repeat rate is 5% instead of 40%, the same calculation produces a monthly saving of roughly $3,000, and the build case weakens considerably. Measure before you build.</p>
 <h2 id="failure-mode-analysis-cache-eviction-under-pressure">Failure-mode analysis: cache eviction under pressure</h2>
 <p>The most common way an embedding cache stops helping is eviction. A cache configured with a least-recently-used policy will, under memory pressure, evict entries that are frequently accessed but not recently accessed. In a workload with a small hot set and a large cold tail, this produces a cache that appears healthy in hit-rate dashboards but degrades sharply during traffic spikes.</p>
@@ -468,7 +476,7 @@
 </ul>
 <p>Mitigations:</p>
 <ul>
-<li>Switch to a frequency-based eviction policy if your store supports it, so frequently accessed entries survive.</li>
+<li>Switch to a frequency-based eviction policy if your store supports it, so frequently accessed entries survive. Redis documents its approximate LRU, LFU, and volatile eviction policies and their trade-offs in its <a href="https://redis.io/docs/latest/develop/reference/eviction/">key eviction documentation</a>.</li>
 <li>Reserve headroom so the process does not hit the system OOM killer, which produces a full cache loss rather than a partial one.</li>
 <li>Pre-warm the cache after deploy with a synthetic workload drawn from your real query distribution.</li>
 <li>Alert on miss rate, not just hit rate, and alert on rebuild time separately.</li>
@@ -527,17 +535,11 @@ No. A cache adds an operational component, a cold-start period, and an eviction 
 <p><strong>How do I decide between a vector database and an in-process index?</strong>
 In-process indexes are simpler and faster for corpora that fit in memory. External vector stores are necessary when the corpus exceeds available memory or when you need independent scaling and persistence guarantees. Start in-process and move when you hit a limit you can measure.</p>
 <p><strong>Should retries use exponential backoff?</strong>
-For interactive requests, a bounded fixed delay with a hard attempt cap is often better, because exponential schedules can outlast the outage and re-send payloads after they are stale. For background jobs where latency does not matter, exponential backoff with jitter is reasonable.</p>
+For interactive requests, a bounded fixed delay with a hard attempt cap is often better, because exponential schedules can outlast the outage and re-send payloads after they are stale. For background jobs where latency does not matter, exponential backoff with jitter is reasonable. If the server supplies <code>Retry-After</code>, honour it rather than computing your own delay (<a href="https://www.rfc-editor.org/rfc/rfc9110#name-retry-after">RFC 9110, section 10.2.3</a>).</p>
 <p><strong>When is fine-tuning worth it over prompt engineering?</strong>
 When you have enough in-domain data that the accuracy gain exceeds the regression on general inputs, and when you have the distribution infrastructure to ship the artifact. If your corpus is small, prompt templates usually capture most of the gain at a fraction of the cost.</p>
 <h2 id="do-this-in-the-next-30-minutes">Do this in the next 30 minutes</h2>
 <p>Add per-request token logging to your primary AI endpoint. Log prompt tokens, completion tokens, feature tag, and request ID to a table you can query. Without this, every build-versus-buy decision is a guess, and retry storms remain invisible until the invoice arrives. Once the data exists, you can compute your repeat rate, your cache break-even point, and your real cost per feature — which is the only sound basis for deciding what to build.</p>
-<h2 id="related-reading">Related reading</h2>
-<ul>
-<li><a href="https://kubailabs.com/ai-errors-hide-in-plain-latency/">AI errors hide in plain latency</a></li>
-<li><a href="https://kubailabs.com/ai-agents-eat-your-budget-3-ways/">AI agents eat your budget 3 ways</a></li>
-<li><a href="https://kubailabs.com/self-service-ai-tooling-where-it-breaks-first/">Self-service AI tooling: where it breaks first</a></li>
-</ul>
                 
                 
             </div>
@@ -551,7 +553,7 @@ When you have enough in-domain data that the accuracy gain exceeds the regressio
                     <strong>How this article was made:</strong> Drafted with AI assistance
                     under <a href="/about/#editorial">Kubai Kevin's editorial rules</a>
                     and published by an automated pipeline without line-by-line human editing.
-                    It cites 0 primary-source
+                    It cites 4 primary-source
                     domains; before publishing it passed
                     automated checks for topical scope, near-duplicate content, unsupported
                     claims and broken links. Verify figures against the linked sources before
@@ -566,22 +568,22 @@ When you have enough in-domain data that the accuracy gain exceeds the regressio
                 <h2>Related Articles</h2>
                 <div class="related-grid">
                     
-                    <a class="related-card" href="/rag-pipelines-4-silent-prod-killers/">
-                        <h3>RAG pipelines: 4 silent prod killers</h3>
-                        <p>A practical guide to the silent failure modes that break RAG pipelines at scale: tokenizer drift, GPU fragmentation, index skew, and cache stampedes.</p>
-                        <span class="related-meta">13 min read · 8 June 2026</span>
+                    <a class="related-card" href="/big-model-api-vs-fine-tune-the-2026-math/">
+                        <h3>Big model API vs fine-tune: the 2026 math</h3>
+                        <p>A decision framework for hosted large-model APIs versus fine-tuning small models, with instrumentation recipes, cost arithmetic and failure modes to plan for.</p>
+                        <span class="related-meta">15 min read · 3 July 2026</span>
                     </a>
                     
-                    <a class="related-card" href="/3-llm-context-techniques-when-each-fails/">
-                        <h3>3 LLM context techniques: when each fails</h3>
-                        <p>How fine-tuning, retrieval-augmented generation and long context each fail, and a measurement-driven way to choose between them for LLM features.</p>
-                        <span class="related-meta">15 min read · 1 November 2026</span>
+                    <a class="related-card" href="/ai-cost-attribution-without-the-spreadsheet-hell/">
+                        <h3>AI cost attribution without the spreadsheet hell</h3>
+                        <p>How to build per-feature, per-tenant AI cost attribution: cardinality budgeting, identity propagation, sampling error, and reconciliation against provider usage.</p>
+                        <span class="related-meta">15 min read · 7 August 2026</span>
                     </a>
                     
-                    <a class="related-card" href="/ai-in-slow-networks-why-models-flop-where-data-costs-rise/">
-                        <h3>AI in slow networks: why models flop where data costs rise</h3>
-                        <p>How to cut payload size, round-trips and cost for AI features on 2G/3G networks, with a worked ASR example, failure modes and a measurement checklist.</p>
-                        <span class="related-meta">14 min read · 5 July 2026</span>
+                    <a class="related-card" href="/rag-is-not-enough-hybrid-search-reranking-in-2026/">
+                        <h3>RAG is not enough: hybrid search + reranking in 2026</h3>
+                        <p>Dense retrieval alone ranks poorly. A two-stage pipeline of BM25 plus a cross-encoder reranker fixes it. Architecture, code, and how to measure it.</p>
+                        <span class="related-meta">12 min read · 27 June 2026</span>
                     </a>
                     
                 </div>

@@ -447,8 +447,8 @@ redis-cli info stats | grep -E &quot;evicted_keys|keyspace_hits|keyspace_misses&
 <p>If <code>maxmemory</code> is <code>0</code>, the store has no memory ceiling and will consume the host's RAM until the OS intervenes. If <code>maxmemory-policy</code> is <code>noeviction</code> and the store holds session state, writes will begin failing under pressure. If <code>evicted_keys</code> is nonzero and climbing, the store is discarding data you asked it to keep. Note the three values, then decide whether the current policy matches what the data in that instance actually is.</p>
 <h2 id="related-reading">Related reading</h2>
 <ul>
-<li><a href="https://kubailabs.com/multi-agent-systems-break-first/">Multi-agent systems break first</a></li>
-<li><a href="https://kubailabs.com/stop-guessing-tech-stacks-validate-tools-in-2-hours/">Stop guessing tech stacks: validate tools in 2 hours</a></li>
+<li>Multi-agent systems break first</li>
+<li>Stop guessing tech stacks: validate tools in 2 hours</li>
 <li><a href="https://kubailabs.com/ai-memory-systems-context-that-survives-sessions/">AI memory systems: context that survives sessions</a></li>
 </ul>
 <h2 id="official-documentation">Official documentation</h2>
@@ -497,10 +497,10 @@ redis-cli info stats | grep -E &quot;evicted_keys|keyspace_hits|keyspace_misses&
                         <span class="related-meta">12 min read · 25 June 2026</span>
                     </a>
                     
-                    <a class="related-card" href="/supervisor-vs-swarm-vs-debate-vs-pipeline/">
-                        <h3>Supervisor vs swarm vs debate vs pipeline</h3>
-                        <p>Compare four multi-agent orchestration patterns: supervisor, swarm, debate, and pipeline. Covers failure modes, backpressure, retries, and how to measure each.</p>
-                        <span class="related-meta">19 min read · 3 August 2026</span>
+                    <a class="related-card" href="/ai-memory-systems-context-that-survives-sessions/">
+                        <h3>AI memory systems: context that survives sessions</h3>
+                        <p>Why AI agents silently lose memory across restarts, how to scope memory to a session, and how to test persistence before production.</p>
+                        <span class="related-meta">12 min read · 2 July 2026</span>
                     </a>
                     
                 </div>

@@ -489,7 +489,7 @@ psql $DATABASE_URL -c &quot;SELECT COUNT(*) FROM mobile_money_transactions WHERE
 <p><strong>Your next step:</strong> Open your production database and run a query to count transactions stuck in <code>pending</code> for more than 10 minutes. If that number is greater than zero, you have orphaned payments. Pick one of those transaction IDs and trace it through your logs and the provider's dashboard. That single investigation will tell you whether your problem is callback delivery, idempotency, or provider outage — and that determines which fix to apply first.</p>
 <h2 id="related-reading">Related reading</h2>
 <ul>
-<li><a href="https://kubailabs.com/ai-features-m-pesa-paystack-flutterwave-traps/">AI features: M-Pesa, Paystack, Flutterwave traps</a></li>
+<li>AI features: M-Pesa, Paystack, Flutterwave traps</li>
 <li><a href="https://kubailabs.com/agents-keep-breaking-prod-3-boundary-rules-you-still-need/">Agents keep breaking prod: 3 boundary rules you still need</a></li>
 <li><a href="https://kubailabs.com/mobile-money-agent-fees-why-your-bot-keeps-failing/">Mobile money agent fees: why your bot keeps failing</a></li>
 </ul>
@@ -529,12 +529,6 @@ psql $DATABASE_URL -c &quot;SELECT COUNT(*) FROM mobile_money_transactions WHERE
                 <h2>Related Articles</h2>
                 <div class="related-grid">
                     
-                    <a class="related-card" href="/papss-and-mobile-money-where-integration-breaks/">
-                        <h3>PAPSS and mobile money: where integration breaks</h3>
-                        <p>Why cross-border PAPSS and mobile money integrations break: hold-and-resolve state machines, identifier resolution, and pending-set reconciliation.</p>
-                        <span class="related-meta">19 min read · 4 November 2026</span>
-                    </a>
-                    
                     <a class="related-card" href="/reconciling-mobile-money-edge-cases-banks-ignore/">
                         <h3>Reconciling mobile money: edge cases banks ignore</h3>
                         <p>Why provider webhooks are only approximate signals, and how to reconcile them against MNO ledgers with tolerance windows, dedup keys and batch jobs.</p>
@@ -545,6 +539,12 @@ psql $DATABASE_URL -c &quot;SELECT COUNT(*) FROM mobile_money_transactions WHERE
                         <h3>Stop assuming payment APIs never fail</h3>
                         <p>How to combine AI recommendations with M-Pesa, Paystack and Flutterwave calls so gateway timeouts, rate limits and duplicate charges don&#39;t break checkout.</p>
                         <span class="related-meta">13 min read · 13 September 2026</span>
+                    </a>
+                    
+                    <a class="related-card" href="/agents-keep-breaking-prod-3-boundary-rules-you-still-need/">
+                        <h3>Agents keep breaking prod: 3 boundary rules you still need</h3>
+                        <p>Agents that mutate external state fail silently when 2xx is mistaken for completion. Three boundary rules: outcome polling, schema drift gates, atomic claims.</p>
+                        <span class="related-meta">14 min read · 17 July 2026</span>
                     </a>
                     
                 </div>

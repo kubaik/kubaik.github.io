@@ -392,9 +392,9 @@ Tie every approval token to the approver's identity, the exact action and parame
 No. Requiring approval for everything defeats the purpose of an agent and trains reviewers to rubber-stamp. Approve only the actions that are irreversible, financial, or change permissions. For everything else, use idempotency keys, rate limits, and logging so you can detect and reverse problems after the fact.</p>
 <h2 id="related-reading">Related reading</h2>
 <ul>
-<li><a href="https://kubailabs.com/self-service-ai-tooling-the-permission-trap/">Self-service AI tooling: the permission trap</a></li>
+<li>Self-service AI tooling: the permission trap</li>
 <li><a href="https://kubailabs.com/agents-keep-breaking-prod-3-boundary-rules-you-still-need/">Agents keep breaking prod: 3 boundary rules you still need</a></li>
-<li><a href="https://kubailabs.com/agent-reliability-7-metrics-users-trust/">Agent reliability: 7 metrics users trust</a></li>
+<li>Agent reliability: 7 metrics users trust</li>
 </ul>
 <h2 id="official-documentation">Official documentation</h2>
 <ul>
@@ -434,16 +434,16 @@ No. Requiring approval for everything defeats the purpose of an agent and trains
                         <span class="related-meta">14 min read · 17 July 2026</span>
                     </a>
                     
-                    <a class="related-card" href="/agent-architecture-the-new-model-trap/">
-                        <h3>Designing agent architectures with a deterministic policy layer</h3>
-                        <p>Frontier models are good planners but poor guarantors. Add a deterministic policy layer for permissions, iteration caps and audit before consequential tool calls.</p>
-                        <span class="related-meta">15 min read · 27 September 2026</span>
+                    <a class="related-card" href="/scope-agent-permissions-per-task/">
+                        <h3>Scope agent permissions per task</h3>
+                        <p>Most agent permission models fail because credentials are scoped to the agent, not the task. Here is how to issue short-lived, task-scoped tokens and what to measure.</p>
+                        <span class="related-meta">20 min read · 19 September 2026</span>
                     </a>
                     
-                    <a class="related-card" href="/agent-compliance-the-layer-you-build-after-failure/">
-                        <h3>Agent compliance: the layer you build after failure</h3>
-                        <p>Why pre-execution policy alone misses most agent compliance failures, and how to design a decision trace that reconstructs them.</p>
-                        <span class="related-meta">16 min read · 22 September 2026</span>
+                    <a class="related-card" href="/audit-trails-for-ai-agents-what-breaks-first/">
+                        <h3>Audit trails for AI agents: what breaks first</h3>
+                        <p>Design append-only decision records for AI agents: write-ahead ordering, policy snapshots, idempotency keys, and reconstruction drills that expose gaps.</p>
+                        <span class="related-meta">15 min read · 5 November 2026</span>
                     </a>
                     
                 </div>

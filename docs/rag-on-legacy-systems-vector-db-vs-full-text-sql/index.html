@@ -402,7 +402,7 @@ Recall at a fixed index parameter setting tends to degrade as the dataset grows,
 <p>Open a connection to a copy of your target database and run <code>CREATE EXTENSION IF NOT EXISTS vector;</code>. If it succeeds, you have confirmed that in-database vector search is at least technically possible in your environment, and you can proceed to size the instance and measure latency on a representative sample. If it fails, you have confirmed that the dedicated vector service is the path, and you can start scoping the integration layer. Either result is more useful than any benchmark you will read.</p>
 <h2 id="related-reading">Related reading</h2>
 <ul>
-<li><a href="https://kubailabs.com/why-our-schema-survived-ai-scaling/">Why our schema survived AI scaling</a></li>
+<li>Why our schema survived AI scaling</li>
 <li><a href="https://kubailabs.com/postgres-vector-search-what-breaks-first/">Postgres vector search: what breaks first</a></li>
 <li><a href="https://kubailabs.com/rag-rots-if-you-dont-refresh-indexes/">RAG rots if you don’t refresh indexes</a></li>
 </ul>
@@ -445,16 +445,16 @@ Recall at a fixed index parameter setting tends to degrade as the dataset grows,
                         <span class="related-meta">13 min read · 24 July 2026</span>
                     </a>
                     
-                    <a class="related-card" href="/rag-pipelines-4-silent-prod-killers/">
-                        <h3>RAG pipelines: 4 silent prod killers</h3>
-                        <p>A practical guide to the silent failure modes that break RAG pipelines at scale: tokenizer drift, GPU fragmentation, index skew, and cache stampedes.</p>
-                        <span class="related-meta">13 min read · 8 June 2026</span>
+                    <a class="related-card" href="/rag-is-not-enough-hybrid-search-reranking-in-2026/">
+                        <h3>RAG is not enough: hybrid search + reranking in 2026</h3>
+                        <p>Dense retrieval alone ranks poorly. A two-stage pipeline of BM25 plus a cross-encoder reranker fixes it. Architecture, code, and how to measure it.</p>
+                        <span class="related-meta">12 min read · 27 June 2026</span>
                     </a>
                     
-                    <a class="related-card" href="/one-misconfigured-vector-db-killed-our-rag-pipeline/">
-                        <h3>One misconfigured vector DB killed our RAG pipeline</h3>
-                        <p>Vector DB misconfigurations cause RAG outages that look like app bugs. Learn to detect index errors, add circuit breakers, and instrument query latency.</p>
-                        <span class="related-meta">11 min read · 29 July 2026</span>
+                    <a class="related-card" href="/build-a-search-system-in-2026-semantic-keyword/">
+                        <h3>Build a search system in 2026: semantic, keyword</h3>
+                        <p>How to build a hybrid search service with PostgreSQL, pgvector, and Redis: schema, keyword and semantic queries, reranking, caching, and how to measure recall.</p>
+                        <span class="related-meta">13 min read · 10 June 2026</span>
                     </a>
                     
                 </div>

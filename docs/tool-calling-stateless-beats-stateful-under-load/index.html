@@ -390,7 +390,7 @@ async function batchLookup(keys: string[]) {
 <p>Note the number. Then run the same load test with a client-side concurrency cap equal to your expected peak rate multiplied by the upstream p99 latency in seconds. Note the number again. If the second number is materially lower and your latency did not regress, you have found a cheap improvement: bound the concurrency rather than changing the pattern. If the number is unchanged and your p99 is already acceptable, leave the pattern alone and spend the time on something else.</p>
 <h2 id="related-reading">Related reading</h2>
 <ul>
-<li><a href="https://kubailabs.com/7-skills-senior-engineers-need-now-agents-are-live/">7 skills senior engineers need now agents are live</a></li>
+<li>7 skills senior engineers need now agents are live</li>
 <li><a href="https://kubailabs.com/mobile-money-agent-fees-why-your-bot-keeps-failing/">Mobile money agent fees: why your bot keeps failing</a></li>
 <li><a href="https://kubailabs.com/mcp-servers-the-3-hidden-costs-nobody-quotes/">MCP servers: the 3 hidden costs nobody quotes</a></li>
 </ul>
@@ -431,6 +431,18 @@ async function batchLookup(keys: string[]) {
                         <h3>Tool calls: why retries stampede</h3>
                         <p>Why per-client backoff fails under fan-out tool use, and how shared token buckets, single-flight and one-layer retries fix it.</p>
                         <span class="related-meta">12 min read · 22 September 2026</span>
+                    </a>
+                    
+                    <a class="related-card" href="/ai-agents-circuit-breakers-are-not-optional/">
+                        <h3>AI agents: circuit breakers are not optional</h3>
+                        <p>AI agents fail by hanging and returning plausible garbage, not by crashing. Here is how to add a circuit breaker that catches semantic failures.</p>
+                        <span class="related-meta">13 min read · 3 July 2026</span>
+                    </a>
+                    
+                    <a class="related-card" href="/tool-calls-under-load-async-batch-vs-fire-and-forget/">
+                        <h3>Tool calls under load: async batch vs fire-and-forget</h3>
+                        <p>Compare async batch and fire-and-forget tool-calling patterns: when each fits, how to instrument latency and queue depth, and how to pick a batch size.</p>
+                        <span class="related-meta">16 min read · 13 June 2026</span>
                     </a>
                     
                 </div>

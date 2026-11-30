@@ -893,5 +893,960 @@
     "removed_at": "2026-10-26T08:52:49.551462+00:00",
     "reason": "quarantined_unverifiable_claims (noindexed, regeneration unresolved)",
     "source": "delete_posts.py"
+  },
+  "ai-reshaped-my-engineering-principles": {
+    "removed_at": "2026-11-30T08:33:45.744208+00:00",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "source": "delete_posts.py"
+  },
+  "circleci-still-beats-github-actions-at-50k-builds": {
+    "removed_at": "2026-11-30T08:33:45.747944+00:00",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "source": "delete_posts.py"
+  },
+  "cut-cold-starts-70-lambda-cost-hack": {
+    "removed_at": "2026-11-30T08:33:45.750975+00:00",
+    "reason": "Clickbait title with zero sources",
+    "source": "delete_posts.py"
+  },
+  "save-12kmonth-cloud-egress-costs-in-2026": {
+    "removed_at": "2026-11-30T08:33:45.753960+00:00",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "source": "delete_posts.py"
+  },
+  "why-platform-metrics-lie": {
+    "removed_at": "2026-11-30T08:33:45.757023+00:00",
+    "reason": "Clickbait title with zero sources",
+    "source": "delete_posts.py"
+  },
+  "small-language-models-the-classifier-trap": {
+    "removed_at": "2026-11-30T08:33:45.759962+00:00",
+    "reason": "Clickbait title with zero sources",
+    "source": "delete_posts.py"
+  },
+  "cloud-agents-burned-18k-8-tools-that-didnt-work": {
+    "removed_at": "2026-11-30T08:33:45.762918+00:00",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "source": "delete_posts.py"
+  },
+  "tame-python-asyncs-hidden-traps": {
+    "removed_at": "2026-11-30T08:33:45.765847+00:00",
+    "reason": "Clickbait title with zero sources",
+    "source": "delete_posts.py"
+  },
+  "2026-tech-salaries-where-cuts-stopped-where-raises": {
+    "removed_at": "2026-11-30T08:33:45.768884+00:00",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "source": "delete_posts.py"
+  },
+  "ship-logs-at-50k-eps-opentelemetry-fluent-bit-clickhouse": {
+    "removed_at": "2026-11-30T08:33:45.771850+00:00",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "source": "delete_posts.py"
+  },
+  "marketing-without-budget-5k-mrr-in-18-months": {
+    "removed_at": "2026-11-30T08:33:45.774882+00:00",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "source": "delete_posts.py"
+  },
+  "technical-debt-defend-priorities-to-stakeholders": {
+    "removed_at": "2026-11-30T08:33:45.777859+00:00",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "source": "delete_posts.py"
+  },
+  "agent-audit-trails-event-log-vs-state-snapshots": {
+    "removed_at": "2026-11-30T08:33:45.780833+00:00",
+    "reason": "Substance is invented scenarios (5 'illustrative' markers)",
+    "source": "delete_posts.py"
+  },
+  "nigerias-2026-api-rules-broke-our-microservices": {
+    "removed_at": "2026-11-30T08:33:45.783866+00:00",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "source": "delete_posts.py"
+  },
+  "ai-static-analysis-vs-legacy-sast-5x-faster-scans": {
+    "removed_at": "2026-11-30T08:33:45.786850+00:00",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "source": "delete_posts.py"
+  },
+  "remote-premium-rates-skills-ai-cant-copy": {
+    "removed_at": "2026-11-30T08:33:45.789829+00:00",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "source": "delete_posts.py"
+  },
+  "computer-use-agents-the-permission-trap": {
+    "removed_at": "2026-11-30T08:33:45.792836+00:00",
+    "reason": "Clickbait title with zero sources",
+    "source": "delete_posts.py"
+  },
+  "open-banking-apis-the-integration-traps": {
+    "removed_at": "2026-11-30T08:33:45.795842+00:00",
+    "reason": "Clickbait title with zero sources",
+    "source": "delete_posts.py"
+  },
+  "ai-code-traps-copilot-vs-cursor-smackdown": {
+    "removed_at": "2026-11-30T08:33:45.798819+00:00",
+    "reason": "Clickbait title with zero sources",
+    "source": "delete_posts.py"
+  },
+  "choose-no-code-only-when": {
+    "removed_at": "2026-11-30T08:33:45.801851+00:00",
+    "reason": "Unsourced opinion: no primary sources, no code",
+    "source": "delete_posts.py"
+  },
+  "observability-agents-lied-to-us": {
+    "removed_at": "2026-11-30T08:33:45.804841+00:00",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "source": "delete_posts.py"
+  },
+  "why-monoliths-die-slowly-in-2026": {
+    "removed_at": "2026-11-30T08:33:45.807830+00:00",
+    "reason": "Unsourced opinion: no primary sources, no code",
+    "source": "delete_posts.py"
+  },
+  "ai-micro-saas-under-150month-the-real-infra-choices": {
+    "removed_at": "2026-11-30T08:33:45.810792+00:00",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "source": "delete_posts.py"
+  },
+  "ai-supply-chain-attacks-what-actually-broke": {
+    "removed_at": "2026-11-30T08:33:45.813730+00:00",
+    "reason": "Unsourced event claim in title (hallucination risk)",
+    "source": "delete_posts.py"
+  },
+  "trim-llm-bills-3-finops-moves-that-work": {
+    "removed_at": "2026-11-30T08:33:45.816714+00:00",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "source": "delete_posts.py"
+  },
+  "multi-agent-handoffs-the-latency-tax-nobody-measures": {
+    "removed_at": "2026-11-30T08:33:45.819677+00:00",
+    "reason": "Clickbait title with zero sources",
+    "source": "delete_posts.py"
+  },
+  "freelance-vs-full-time-african-devs-real-tradeoffs": {
+    "removed_at": "2026-11-30T08:33:45.822654+00:00",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "source": "delete_posts.py"
+  },
+  "runbooks-vs-ai-which-cuts-outages-50": {
+    "removed_at": "2026-11-30T08:33:45.825619+00:00",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "source": "delete_posts.py"
+  },
+  "multi-agent-systems-when-they-quietly-degrade": {
+    "removed_at": "2026-11-30T08:33:45.828571+00:00",
+    "reason": "Substance is invented scenarios (5 'illustrative' markers)",
+    "source": "delete_posts.py"
+  },
+  "why-ai-interviewers-failed-68-of-us-in-2026": {
+    "removed_at": "2026-11-30T08:33:45.831532+00:00",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "source": "delete_posts.py"
+  },
+  "audit-logs-compliance-vs-performance": {
+    "removed_at": "2026-11-30T08:33:45.834506+00:00",
+    "reason": "Duplicate search intent (kept /audit-logs-ship-them-fast-keep-them-forever/)",
+    "source": "delete_posts.py"
+  },
+  "spot-instances-vs-on-demand-for-ai-experiments": {
+    "removed_at": "2026-11-30T08:33:45.837462+00:00",
+    "reason": "Substance is invented scenarios (6 'illustrative' markers)",
+    "source": "delete_posts.py"
+  },
+  "context-engineering-the-real-fix-for-agent-hallucinations": {
+    "removed_at": "2026-11-30T08:33:45.840401+00:00",
+    "reason": "Clickbait title with zero sources",
+    "source": "delete_posts.py"
+  },
+  "llm-evals-skip-the-hype-track-these-4-metrics": {
+    "removed_at": "2026-11-30T08:33:45.843348+00:00",
+    "reason": "Substance is invented scenarios (5 'illustrative' markers)",
+    "source": "delete_posts.py"
+  },
+  "build-in-public-without-burning-out": {
+    "removed_at": "2026-11-30T08:33:45.846312+00:00",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "source": "delete_posts.py"
+  },
+  "7-async-practices-that-cut-meeting-load": {
+    "removed_at": "2026-11-30T08:33:45.849324+00:00",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "source": "delete_posts.py"
+  },
+  "micro-saas-niches-eaten-by-ai-in-2026": {
+    "removed_at": "2026-11-30T08:33:45.852274+00:00",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "source": "delete_posts.py"
+  },
+  "who-signs-off-on-ai-code": {
+    "removed_at": "2026-11-30T08:33:45.855207+00:00",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "source": "delete_posts.py"
+  },
+  "aws-cost-levers-2026-the-3-that-cut-bills-30": {
+    "removed_at": "2026-11-30T08:33:45.858155+00:00",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "source": "delete_posts.py"
+  },
+  "ai-codebase-onboarding-2-paths-tested": {
+    "removed_at": "2026-11-30T08:33:45.861133+00:00",
+    "reason": "Unsourced opinion: no primary sources, no code",
+    "source": "delete_posts.py"
+  },
+  "why-does-my-agent-version-break-clients": {
+    "removed_at": "2026-11-30T08:33:45.864100+00:00",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "source": "delete_posts.py"
+  },
+  "senior-engineer-the-bar-moved-nobody-updated-the-rubric": {
+    "removed_at": "2026-11-30T08:33:45.867065+00:00",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "source": "delete_posts.py"
+  },
+  "fintech-features-break-in-ghana-the-real-fix": {
+    "removed_at": "2026-11-30T08:33:45.870104+00:00",
+    "reason": "Clickbait title with zero sources",
+    "source": "delete_posts.py"
+  },
+  "nodejs-memory-leak-find-it-in-10-min": {
+    "removed_at": "2026-11-30T08:33:45.873072+00:00",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "source": "delete_posts.py"
+  },
+  "ai-apps-break-when-you-treat-them-like-regular-software": {
+    "removed_at": "2026-11-30T08:33:45.876043+00:00",
+    "reason": "Unsourced opinion: no primary sources, no code",
+    "source": "delete_posts.py"
+  },
+  "ai-in-local-currency-costs-that-surprise": {
+    "removed_at": "2026-11-30T08:33:45.878968+00:00",
+    "reason": "Substance is invented scenarios (6 'illustrative' markers)",
+    "source": "delete_posts.py"
+  },
+  "json-modes-silent-failures-exposed": {
+    "removed_at": "2026-11-30T08:33:45.881945+00:00",
+    "reason": "Duplicate search intent (kept /structured-outputs-schema-vs-reality/)",
+    "source": "delete_posts.py"
+  },
+  "agent-compliance-in-african-fintech-the-cbn-gap": {
+    "removed_at": "2026-11-30T08:33:45.884897+00:00",
+    "reason": "Duplicate search intent (kept /african-fintech-agents-the-compliance-cliff-most-miss/)",
+    "source": "delete_posts.py"
+  },
+  "why-scaling-agents-kills-plain-logs": {
+    "removed_at": "2026-11-30T08:33:45.887870+00:00",
+    "reason": "Clickbait title with zero sources",
+    "source": "delete_posts.py"
+  },
+  "ai-burnout-why-output-pressure-rose-even-as-tools-got": {
+    "removed_at": "2026-11-30T08:33:45.890824+00:00",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "source": "delete_posts.py"
+  },
+  "mentoring-without-formal-authority-the-invisible-mandate": {
+    "removed_at": "2026-11-30T08:33:45.893754+00:00",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "source": "delete_posts.py"
+  },
+  "prompt-injection-got-the-hype-poison-data-ruined-us": {
+    "removed_at": "2026-11-30T08:33:45.896713+00:00",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "source": "delete_posts.py"
+  },
+  "json-modes-hidden-costs-revealed": {
+    "removed_at": "2026-11-30T08:33:45.899646+00:00",
+    "reason": "Clickbait title with zero sources",
+    "source": "delete_posts.py"
+  },
+  "self-healing-ai-agents-vs-rule-based-ops-40-fewer": {
+    "removed_at": "2026-11-30T08:33:45.902536+00:00",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "source": "delete_posts.py"
+  },
+  "agent-code-review-gap-nobody-admits": {
+    "removed_at": "2026-11-30T08:33:45.905489+00:00",
+    "reason": "Clickbait title with zero sources",
+    "source": "delete_posts.py"
+  },
+  "open-source-contributions-the-credibility-trap": {
+    "removed_at": "2026-11-30T08:33:45.908377+00:00",
+    "reason": "Clickbait title with zero sources",
+    "source": "delete_posts.py"
+  },
+  "ai-steals-junior-tasks-3-skills-that-protect-pay": {
+    "removed_at": "2026-11-30T08:33:45.911583+00:00",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "source": "delete_posts.py"
+  },
+  "self-service-ai-tooling-the-permission-trap": {
+    "removed_at": "2026-11-30T08:33:45.914529+00:00",
+    "reason": "Duplicate search intent (kept /self-service-ai-tooling-where-it-breaks-first/)",
+    "source": "delete_posts.py"
+  },
+  "replace-managed-services-with-postgres-17": {
+    "removed_at": "2026-11-30T08:33:45.917426+00:00",
+    "reason": "Duplicate search intent (kept /postgres-17-swallowed-redis-kafka-timescale/)",
+    "source": "delete_posts.py"
+  },
+  "ai-pair-prompts-9-setups-we-tried-in-2026": {
+    "removed_at": "2026-11-30T08:33:45.920335+00:00",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "source": "delete_posts.py"
+  },
+  "7-idp-shifts-for-ai-feature-delivery": {
+    "removed_at": "2026-11-30T08:33:45.923250+00:00",
+    "reason": "Duplicate search intent (kept /agent-code-review-7-traps-that-slip-through/)",
+    "source": "delete_posts.py"
+  },
+  "offline-first-apps-what-3g-markets-taught-us": {
+    "removed_at": "2026-11-30T08:33:45.926163+00:00",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "source": "delete_posts.py"
+  },
+  "agent-reliability-7-metrics-users-trust": {
+    "removed_at": "2026-11-30T08:33:45.929084+00:00",
+    "reason": "Duplicate search intent (kept /agent-code-review-7-traps-that-slip-through/)",
+    "source": "delete_posts.py"
+  },
+  "mcp-vs-a2a-pick-the-wrong-layer": {
+    "removed_at": "2026-11-30T08:33:45.932004+00:00",
+    "reason": "Duplicate search intent (kept /mcp-servers-the-3-hidden-costs-nobody-quotes/)",
+    "source": "delete_posts.py"
+  },
+  "dependency-pinning-the-lockfile-lie": {
+    "removed_at": "2026-11-30T08:33:45.934889+00:00",
+    "reason": "Clickbait title with zero sources",
+    "source": "delete_posts.py"
+  },
+  "ai-agent-postmortem-human-loop-vs-blind-replay": {
+    "removed_at": "2026-11-30T08:33:45.937780+00:00",
+    "reason": "Substance is invented scenarios (7 'illustrative' markers)",
+    "source": "delete_posts.py"
+  },
+  "two-engineer-classes-the-ai-tool-norm-trap": {
+    "removed_at": "2026-11-30T08:33:45.940641+00:00",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "source": "delete_posts.py"
+  },
+  "promotions-in-the-ai-era-the-mechanism": {
+    "removed_at": "2026-11-30T08:33:45.943902+00:00",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "source": "delete_posts.py"
+  },
+  "negotiate-2026-pay-when-ai-steals-40-of-your-job": {
+    "removed_at": "2026-11-30T08:33:45.946851+00:00",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "source": "delete_posts.py"
+  },
+  "pr-checklists-are-dead-ai-agents-do-reviews-now": {
+    "removed_at": "2026-11-30T08:33:45.949767+00:00",
+    "reason": "Clickbait title with zero sources",
+    "source": "delete_posts.py"
+  },
+  "3-ways-container-builds-got-3x-faster-in-2026": {
+    "removed_at": "2026-11-30T08:33:45.952682+00:00",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "source": "delete_posts.py"
+  },
+  "ai-ui-tools-broke-my-react-flow-heres-why": {
+    "removed_at": "2026-11-30T08:33:45.955650+00:00",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "source": "delete_posts.py"
+  },
+  "who-owns-ai-generated-code": {
+    "removed_at": "2026-11-30T08:33:45.958601+00:00",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "source": "delete_posts.py"
+  },
+  "ai-ate-the-niches-first": {
+    "removed_at": "2026-11-30T08:33:45.961562+00:00",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "source": "delete_posts.py"
+  },
+  "world-models-wont-replace-your-backend": {
+    "removed_at": "2026-11-30T08:33:45.964464+00:00",
+    "reason": "Substance is invented scenarios (5 'illustrative' markers)",
+    "source": "delete_posts.py"
+  },
+  "llm-output-metrics-that-actually-move-the-needle": {
+    "removed_at": "2026-11-30T08:33:45.967399+00:00",
+    "reason": "Substance is invented scenarios (5 'illustrative' markers)",
+    "source": "delete_posts.py"
+  },
+  "which-ai-wrappers-made-money-in-2026": {
+    "removed_at": "2026-11-30T08:33:45.970318+00:00",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "source": "delete_posts.py"
+  },
+  "kubernetes-or-nomad-the-real-experiment-cost-split": {
+    "removed_at": "2026-11-30T08:33:45.973312+00:00",
+    "reason": "Duplicate search intent (kept /cicd-pipelines-stall-with-gpu-pods-2026-benchmarks/)",
+    "source": "delete_posts.py"
+  },
+  "pypi-poisoned-models-hit-prod-in-2025": {
+    "removed_at": "2026-11-30T08:33:45.976325+00:00",
+    "reason": "Unsourced event claim in title (hallucination risk)",
+    "source": "delete_posts.py"
+  },
+  "found-niche-in-2026-saas-that-ai-cant-copy": {
+    "removed_at": "2026-11-30T08:33:45.979263+00:00",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "source": "delete_posts.py"
+  },
+  "cut-false-positives-85-with-this-ci-security-trick": {
+    "removed_at": "2026-11-30T08:33:45.982233+00:00",
+    "reason": "Duplicate search intent (kept /ai-scanners-overlook-real-vulns/)",
+    "source": "delete_posts.py"
+  },
+  "ai-code-40-how-to-keep-it-from-rotting-your-repo": {
+    "removed_at": "2026-11-30T08:33:45.985171+00:00",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "source": "delete_posts.py"
+  },
+  "thundering-herd-the-hidden-scaling-trap": {
+    "removed_at": "2026-11-30T08:33:45.988063+00:00",
+    "reason": "Duplicate search intent (kept /tool-calls-why-retries-stampede/)",
+    "source": "delete_posts.py"
+  },
+  "prompt-injections-hidden-aws-tax": {
+    "removed_at": "2026-11-30T08:33:45.990960+00:00",
+    "reason": "Clickbait title with zero sources",
+    "source": "delete_posts.py"
+  },
+  "ai-native-apps-break-when-you-copy-old-rules": {
+    "removed_at": "2026-11-30T08:33:45.993842+00:00",
+    "reason": "Duplicate search intent (kept /ai-native-apps-forget-the-old-stack/)",
+    "source": "delete_posts.py"
+  },
+  "bundle-size-70-lighter-with-server-components": {
+    "removed_at": "2026-11-30T08:33:45.996731+00:00",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "source": "delete_posts.py"
+  },
+  "cpu-based-autoscaling-is-mostly-wrong": {
+    "removed_at": "2026-11-30T08:33:45.999622+00:00",
+    "reason": "Duplicate search intent (kept /hpa-vs-keda-vs-karpenter-autoscaling-traps/)",
+    "source": "delete_posts.py"
+  },
+  "ai-agent-postmortems-the-three-surprises": {
+    "removed_at": "2026-11-30T08:33:46.002518+00:00",
+    "reason": "Duplicate search intent (kept /debug-ai-agent-failures-differently/)",
+    "source": "delete_posts.py"
+  },
+  "7-kubernetes-resource-traps-that-bite-in-prod": {
+    "removed_at": "2026-11-30T08:33:46.005393+00:00",
+    "reason": "Duplicate search intent (kept /cicd-pipelines-stall-with-gpu-pods-2026-benchmarks/)",
+    "source": "delete_posts.py"
+  },
+  "7-skills-senior-engineers-need-now-agents-are-live": {
+    "removed_at": "2026-11-30T08:33:46.008314+00:00",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "source": "delete_posts.py"
+  },
+  "ai-agents-killed-dev-tool-sales-cycles": {
+    "removed_at": "2026-11-30T08:33:46.011227+00:00",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "source": "delete_posts.py"
+  },
+  "react-19-compiler-my-components-changed-how": {
+    "removed_at": "2026-11-30T08:33:46.014141+00:00",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "source": "delete_posts.py"
+  },
+  "senior-engineer-title-inflation-in-2026": {
+    "removed_at": "2026-11-30T08:33:46.017049+00:00",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "source": "delete_posts.py"
+  },
+  "api-abuse-patterns-rising-in-2026": {
+    "removed_at": "2026-11-30T08:33:46.020219+00:00",
+    "reason": "Duplicate search intent (kept /waf-and-bot-management-what-they-miss/)",
+    "source": "delete_posts.py"
+  },
+  "apm-lied-about-our-ai-incidents": {
+    "removed_at": "2026-11-30T08:33:46.023131+00:00",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "source": "delete_posts.py"
+  },
+  "legacy-systems-what-new-hires-find-in-week-one": {
+    "removed_at": "2026-11-30T08:33:46.026043+00:00",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "source": "delete_posts.py"
+  },
+  "ndpr-2026-broke-fintech-apis": {
+    "removed_at": "2026-11-30T08:33:46.028911+00:00",
+    "reason": "Unsourced event claim in title (hallucination risk)",
+    "source": "delete_posts.py"
+  },
+  "rebalance-pay-when-ai-fills-half-your-role": {
+    "removed_at": "2026-11-30T08:33:46.031784+00:00",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "source": "delete_posts.py"
+  },
+  "agent-versioning-the-contract-you-forgot": {
+    "removed_at": "2026-11-30T08:33:46.034639+00:00",
+    "reason": "Duplicate search intent (kept /agent-access-for-non-ai-engineers/)",
+    "source": "delete_posts.py"
+  },
+  "security-engineering-isnt-a-ladder": {
+    "removed_at": "2026-11-30T08:33:46.037549+00:00",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "source": "delete_posts.py"
+  },
+  "stop-false-positives-in-ci-scanning-now": {
+    "removed_at": "2026-11-30T08:33:46.040530+00:00",
+    "reason": "Duplicate search intent (kept /ai-scanners-overlook-real-vulns/)",
+    "source": "delete_posts.py"
+  },
+  "velocity-up-ownership-down-team-scaling-trap": {
+    "removed_at": "2026-11-30T08:33:46.043439+00:00",
+    "reason": "Clickbait title with zero sources",
+    "source": "delete_posts.py"
+  },
+  "ai-sales-cycles-3x-faster-40-less-talk": {
+    "removed_at": "2026-11-30T08:33:46.046358+00:00",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "source": "delete_posts.py"
+  },
+  "envelope-encryption-with-cloud-kms-key-rotation-traps": {
+    "removed_at": "2026-11-30T08:33:46.049250+00:00",
+    "reason": "Clickbait title with zero sources",
+    "source": "delete_posts.py"
+  },
+  "ai-observability-the-metrics-that-matter": {
+    "removed_at": "2026-11-30T08:33:46.052193+00:00",
+    "reason": "Duplicate search intent (kept /ai-observability-isnt-monitoring-heres-why/)",
+    "source": "delete_posts.py"
+  },
+  "feature-flags-became-ai-rollout-platforms": {
+    "removed_at": "2026-11-30T08:33:46.055186+00:00",
+    "reason": "Duplicate search intent (kept /use-feature-flags-to-deploy-ai-models-safely/)",
+    "source": "delete_posts.py"
+  },
+  "bank-apis-broke-under-african-2g": {
+    "removed_at": "2026-11-30T08:33:46.058150+00:00",
+    "reason": "Unsourced event claim in title (hallucination risk)",
+    "source": "delete_posts.py"
+  },
+  "tool-calling-patterns-patterns-that-survive-load-vs": {
+    "removed_at": "2026-11-30T08:33:46.061075+00:00",
+    "reason": "Duplicate search intent (kept /tool-calling-stateless-beats-stateful-under-load/)",
+    "source": "delete_posts.py"
+  },
+  "40-ai-code-meant-60-more-alerts": {
+    "removed_at": "2026-11-30T08:33:46.063990+00:00",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "source": "delete_posts.py"
+  },
+  "stride-is-a-checklist-not-a-threat-model": {
+    "removed_at": "2026-11-30T08:33:46.066859+00:00",
+    "reason": "Duplicate search intent (kept /endpoint-you-forgot-to-threat-model/)",
+    "source": "delete_posts.py"
+  },
+  "5-ai-tools-that-let-us-ship-faster-than-sf-teams": {
+    "removed_at": "2026-11-30T08:33:46.069740+00:00",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "source": "delete_posts.py"
+  },
+  "stay-relevant-when-tools-change-faster-than-you-can": {
+    "removed_at": "2026-11-30T08:33:46.072644+00:00",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "source": "delete_posts.py"
+  },
+  "cdc-pipeline-death-spiral-one-bad-llm-call-can-crash": {
+    "removed_at": "2026-11-30T08:33:46.075560+00:00",
+    "reason": "Unsourced event claim in title (hallucination risk)",
+    "source": "delete_posts.py"
+  },
+  "agentic-finops-is-a-trap": {
+    "removed_at": "2026-11-30T08:33:46.078429+00:00",
+    "reason": "Duplicate search intent (kept /track-ai-agent-costs-in-fractal-workflows/)",
+    "source": "delete_posts.py"
+  },
+  "multi-agent-systems-break-first": {
+    "removed_at": "2026-11-30T08:33:46.081303+00:00",
+    "reason": "Duplicate search intent (kept /memory-systems-for-production-agents/)",
+    "source": "delete_posts.py"
+  },
+  "price-your-remote-job-like-a-new-york-dev": {
+    "removed_at": "2026-11-30T08:33:46.084054+00:00",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "source": "delete_posts.py"
+  },
+  "agent-governance-opa-vs-kyverno-after-our-incident": {
+    "removed_at": "2026-11-30T08:33:46.086916+00:00",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "source": "delete_posts.py"
+  },
+  "ai-era-promotions-hinge-on-this-one-thing": {
+    "removed_at": "2026-11-30T08:33:46.089806+00:00",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "source": "delete_posts.py"
+  },
+  "api-abuse-2026-5-attacks-we-missed-until-costs-spiked": {
+    "removed_at": "2026-11-30T08:33:46.092656+00:00",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "source": "delete_posts.py"
+  },
+  "migrations-stop-running-them-live": {
+    "removed_at": "2026-11-30T08:33:46.095540+00:00",
+    "reason": "Duplicate search intent (kept /stop-the-writes-zero-downtime-db-migrations/)",
+    "source": "delete_posts.py"
+  },
+  "fix-ai-agent-failures-postmortem-guide": {
+    "removed_at": "2026-11-30T08:33:46.098345+00:00",
+    "reason": "Duplicate search intent (kept /debug-ai-agent-failures-differently/)",
+    "source": "delete_posts.py"
+  },
+  "agent-systems-circuit-breakers-are-not-enough": {
+    "removed_at": "2026-11-30T08:33:46.101298+00:00",
+    "reason": "Duplicate search intent (kept /ai-agents-circuit-breakers-are-not-optional/)",
+    "source": "delete_posts.py"
+  },
+  "ai-agent-postmortems-trace-vs-logs-vs-code": {
+    "removed_at": "2026-11-30T08:33:46.104214+00:00",
+    "reason": "Duplicate search intent (kept /debug-ai-agent-failures-differently/)",
+    "source": "delete_posts.py"
+  },
+  "show-real-work-not-ai-clones": {
+    "removed_at": "2026-11-30T08:33:46.107110+00:00",
+    "reason": "Substance is invented scenarios (6 'illustrative' markers)",
+    "source": "delete_posts.py"
+  },
+  "message-queues-vs-event-streams-7-traps": {
+    "removed_at": "2026-11-30T08:33:46.110005+00:00",
+    "reason": "Duplicate search intent (kept /background-jobs-why-restarts-lose-work/)",
+    "source": "delete_posts.py"
+  },
+  "audit-trails-immutabledb-vs-dynamodb-streams": {
+    "removed_at": "2026-11-30T08:33:46.112862+00:00",
+    "reason": "Duplicate search intent (kept /audit-trails-for-ai-agents-what-breaks-first/)",
+    "source": "delete_posts.py"
+  },
+  "negotiate-salaries-with-ai-skills-in-2026": {
+    "removed_at": "2026-11-30T08:33:46.115699+00:00",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "source": "delete_posts.py"
+  },
+  "negotiate-pay-in-2026-with-ai-proof-points": {
+    "removed_at": "2026-11-30T08:33:46.118570+00:00",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "source": "delete_posts.py"
+  },
+  "cqrs-when-it-pays-off-and-when-it-breaks": {
+    "removed_at": "2026-11-30T08:33:46.121434+00:00",
+    "reason": "Duplicate search intent (kept /event-sourcing-pay-the-complexity-tax-only-here/)",
+    "source": "delete_posts.py"
+  },
+  "cicd-for-django-in-20ms-africa-networks": {
+    "removed_at": "2026-11-30T08:33:46.124319+00:00",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "source": "delete_posts.py"
+  },
+  "neon-vs-planetscale-vs-turso-which-broke-first": {
+    "removed_at": "2026-11-30T08:33:46.127175+00:00",
+    "reason": "Unsourced event claim in title (hallucination risk)",
+    "source": "delete_posts.py"
+  },
+  "bm25-vs-dense-embeddings-hybrid-search-reality": {
+    "removed_at": "2026-11-30T08:33:46.130041+00:00",
+    "reason": "Duplicate search intent (kept /rag-is-not-enough-hybrid-search-reranking-in-2026/)",
+    "source": "delete_posts.py"
+  },
+  "remote-salary-negotiate-without-sounding-cheap": {
+    "removed_at": "2026-11-30T08:33:46.132920+00:00",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "source": "delete_posts.py"
+  },
+  "ai-proof-your-mid-level-salary": {
+    "removed_at": "2026-11-30T08:33:46.135835+00:00",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "source": "delete_posts.py"
+  },
+  "ai-ui-generation-what-it-fixed-and-what-still-breaks": {
+    "removed_at": "2026-11-30T08:33:46.138686+00:00",
+    "reason": "Duplicate search intent (kept /ai-ui-tools-promise-vs-production/)",
+    "source": "delete_posts.py"
+  },
+  "senior-without-the-title-what-stalls-engineers": {
+    "removed_at": "2026-11-30T08:33:46.141564+00:00",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "source": "delete_posts.py"
+  },
+  "kill-noisy-alerts-the-triage-system-that-restored-sleep": {
+    "removed_at": "2026-11-30T08:33:46.144413+00:00",
+    "reason": "Clickbait title with zero sources",
+    "source": "delete_posts.py"
+  },
+  "context-windows-live-longer-than-you-think": {
+    "removed_at": "2026-11-30T08:33:46.147256+00:00",
+    "reason": "Duplicate search intent (kept /context-windows-agents-that-run-for-days/)",
+    "source": "delete_posts.py"
+  },
+  "offline-agent-workflows-for-last-mile-ops": {
+    "removed_at": "2026-11-30T08:33:46.150120+00:00",
+    "reason": "Duplicate search intent (kept /offline-first-agents-for-field-teams/)",
+    "source": "delete_posts.py"
+  },
+  "why-our-schema-survived-ai-scaling": {
+    "removed_at": "2026-11-30T08:33:46.152969+00:00",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "source": "delete_posts.py"
+  },
+  "ai-interviews-4-questions-that-caught-80-of-weak": {
+    "removed_at": "2026-11-30T08:33:46.155784+00:00",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "source": "delete_posts.py"
+  },
+  "one-payment-stack-for-kenya-nigeria-ghana": {
+    "removed_at": "2026-11-30T08:33:46.158634+00:00",
+    "reason": "Duplicate search intent (kept /merge-three-payment-apis-into-one-system/)",
+    "source": "delete_posts.py"
+  },
+  "papss-and-mobile-money-where-integration-breaks": {
+    "removed_at": "2026-11-30T08:33:46.161434+00:00",
+    "reason": "Duplicate search intent (kept /mobile-money-agents-when-m-pesa-api-fails/)",
+    "source": "delete_posts.py"
+  },
+  "ai-feature-drift-why-your-model-died-at-midnight": {
+    "removed_at": "2026-11-30T08:33:46.164328+00:00",
+    "reason": "Unsourced event claim in title (hallucination risk)",
+    "source": "delete_posts.py"
+  },
+  "skip-m-pesa-build-one-api-for-3-african-markets": {
+    "removed_at": "2026-11-30T08:33:46.167182+00:00",
+    "reason": "Duplicate search intent (kept /merge-three-payment-apis-into-one-system/)",
+    "source": "delete_posts.py"
+  },
+  "ai-on-slow-networks-nairobi-teams-2026-playbook": {
+    "removed_at": "2026-11-30T08:33:46.170029+00:00",
+    "reason": "Duplicate search intent (kept /ai-in-slow-networks-why-models-flop-where-data-costs-rise/)",
+    "source": "delete_posts.py"
+  },
+  "slos-for-agentic-features-beyond-latency": {
+    "removed_at": "2026-11-30T08:33:46.172825+00:00",
+    "reason": "Duplicate search intent (kept /agent-slos-measure-what-agents-actually-do/)",
+    "source": "delete_posts.py"
+  },
+  "double-the-price-double-the-revenue": {
+    "removed_at": "2026-11-30T08:33:46.175641+00:00",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "source": "delete_posts.py"
+  },
+  "aws-costs-for-nairobi-saas-2026-bill-split": {
+    "removed_at": "2026-11-30T08:33:46.178438+00:00",
+    "reason": "Duplicate search intent (kept /store-data-once-serve-everywhere-cheaper/)",
+    "source": "delete_posts.py"
+  },
+  "api-attacks-rising-40-the-3-patterns-to-block-now": {
+    "removed_at": "2026-11-30T08:33:46.181303+00:00",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "source": "delete_posts.py"
+  },
+  "why-does-my-model-drift-after-deploy": {
+    "removed_at": "2026-11-30T08:33:46.184197+00:00",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "source": "delete_posts.py"
+  },
+  "2026-alert-triage-when-opsgenie-slept-for-you": {
+    "removed_at": "2026-11-30T08:33:46.187843+00:00",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "source": "delete_posts.py"
+  },
+  "multi-agent-dx-langgraph-vs-crewai-gaps": {
+    "removed_at": "2026-11-30T08:33:46.190692+00:00",
+    "reason": "Duplicate search intent (kept /built-a-multi-agent-system-without-langgraph/)",
+    "source": "delete_posts.py"
+  },
+  "ussd-fintech-in-2026-the-300m-user-channel-nobody": {
+    "removed_at": "2026-11-30T08:33:46.193528+00:00",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "source": "delete_posts.py"
+  },
+  "agents-247-vs-on-demand-42k-bill-shock": {
+    "removed_at": "2026-11-30T08:33:46.196378+00:00",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "source": "delete_posts.py"
+  },
+  "ai-freelance-rates-2026-which-stacks-still-pay": {
+    "removed_at": "2026-11-30T08:33:46.199199+00:00",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "source": "delete_posts.py"
+  },
+  "ai-agents-vs-argo-tekton-which-pipeline-heals-itself": {
+    "removed_at": "2026-11-30T08:33:46.202071+00:00",
+    "reason": "Duplicate search intent (kept /self-healing-pipelines-argo-vs-crossplane-in-2026/)",
+    "source": "delete_posts.py"
+  },
+  "ai-sales-cycles-why-dev-tools-now-need-3-demos": {
+    "removed_at": "2026-11-30T08:33:46.204938+00:00",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "source": "delete_posts.py"
+  },
+  "m-pesa-failures-cost-us-40-hours": {
+    "removed_at": "2026-11-30T08:33:46.207806+00:00",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "source": "delete_posts.py"
+  },
+  "ai-features-m-pesa-paystack-flutterwave-traps": {
+    "removed_at": "2026-11-30T08:33:46.210695+00:00",
+    "reason": "Duplicate search intent (kept /stop-assuming-payment-apis-never-fail/)",
+    "source": "delete_posts.py"
+  },
+  "rag-pipelines-4-silent-prod-killers": {
+    "removed_at": "2026-11-30T08:33:46.213580+00:00",
+    "reason": "Duplicate search intent (kept /rag-in-prod-what-tutorials-wont-tell-you/)",
+    "source": "delete_posts.py"
+  },
+  "hire-for-agents-not-autocomplete": {
+    "removed_at": "2026-11-30T08:33:46.216434+00:00",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "source": "delete_posts.py"
+  },
+  "price-ai-proof-skills-in-2026": {
+    "removed_at": "2026-11-30T08:33:46.219280+00:00",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "source": "delete_posts.py"
+  },
+  "postgres-17-buried-redis-s3-cron": {
+    "removed_at": "2026-11-30T08:33:46.222113+00:00",
+    "reason": "Duplicate search intent (kept /postgres-17-swallowed-redis-kafka-timescale/)",
+    "source": "delete_posts.py"
+  },
+  "stop-guessing-tech-stacks-validate-tools-in-2-hours": {
+    "removed_at": "2026-11-30T08:33:46.224934+00:00",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "source": "delete_posts.py"
+  },
+  "ship-1mb-pages-on-4g-starlink-africa-case-study": {
+    "removed_at": "2026-11-30T08:33:46.227843+00:00",
+    "reason": "Duplicate search intent (kept /serve-4g-as-baseline-apps-in-2026/)",
+    "source": "delete_posts.py"
+  },
+  "ai-rollouts-live-or-die-by-flags": {
+    "removed_at": "2026-11-30T08:33:46.230722+00:00",
+    "reason": "Duplicate search intent (kept /use-feature-flags-to-deploy-ai-models-safely/)",
+    "source": "delete_posts.py"
+  },
+  "ai-interviews-now-ask-for-this": {
+    "removed_at": "2026-11-30T08:33:46.233531+00:00",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "source": "delete_posts.py"
+  },
+  "remote-work-in-2026-which-tools-survived": {
+    "removed_at": "2026-11-30T08:33:46.236363+00:00",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "source": "delete_posts.py"
+  },
+  "move-images-50-faster-in-2026-with-starlink-cdn": {
+    "removed_at": "2026-11-30T08:33:46.239207+00:00",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "source": "delete_posts.py"
+  },
+  "deployment-platforms-senior-vs-new-hire": {
+    "removed_at": "2026-11-30T08:33:46.242064+00:00",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "source": "delete_posts.py"
+  },
+  "starlink-4g-fallback-serve-pages-under-800ms": {
+    "removed_at": "2026-11-30T08:33:46.244865+00:00",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "source": "delete_posts.py"
+  },
+  "portfolio-projects-hiring-managers-skip": {
+    "removed_at": "2026-11-30T08:33:46.247704+00:00",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "source": "delete_posts.py"
+  },
+  "one-misconfigured-vector-db-killed-our-rag-pipeline": {
+    "removed_at": "2026-11-30T08:33:46.250617+00:00",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "source": "delete_posts.py"
+  },
+  "price-saas-tools-in-2026-what-we-learned-pricing-a": {
+    "removed_at": "2026-11-30T08:33:46.253399+00:00",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "source": "delete_posts.py"
+  },
+  "starlink-in-production-what-changed-in-our-stack": {
+    "removed_at": "2026-11-30T08:33:46.256198+00:00",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "source": "delete_posts.py"
+  },
+  "portfolio-that-hires-show-constraints-not-code": {
+    "removed_at": "2026-11-30T08:33:46.259032+00:00",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "source": "delete_posts.py"
+  },
+  "ai-interviews-break-systems-5-real-mistakes-in-2026": {
+    "removed_at": "2026-11-30T08:33:46.261858+00:00",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "source": "delete_posts.py"
+  },
+  "ship-a-solo-project-pipeline-under-20month": {
+    "removed_at": "2026-11-30T08:33:46.264663+00:00",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "source": "delete_posts.py"
+  },
+  "webhooks-2026-retries-idempotency-and-the-9995": {
+    "removed_at": "2026-11-30T08:33:46.267459+00:00",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "source": "delete_posts.py"
+  },
+  "observe-llm-features-90-faster": {
+    "removed_at": "2026-11-30T08:33:46.270273+00:00",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "source": "delete_posts.py"
+  },
+  "agent-flooded-our-api-with-bad-calls-overnight": {
+    "removed_at": "2026-11-30T08:33:46.273125+00:00",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "source": "delete_posts.py"
+  },
+  "keep-multi-model-systems-stable-6-rules-that-worked": {
+    "removed_at": "2026-11-30T08:33:46.275984+00:00",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "source": "delete_posts.py"
+  },
+  "ai-alert-triage-cut-pages-80-in-production": {
+    "removed_at": "2026-11-30T08:33:46.278927+00:00",
+    "reason": "Duplicate search intent (kept /alerts-2026-ai-turns-false-alarms-to-silence/)",
+    "source": "delete_posts.py"
+  },
+  "meter-dev-tool-pricing-in-2026": {
+    "removed_at": "2026-11-30T08:33:46.281789+00:00",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "source": "delete_posts.py"
+  },
+  "event-driven-beats-agent-driven-910-times": {
+    "removed_at": "2026-11-30T08:33:46.284612+00:00",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "source": "delete_posts.py"
+  },
+  "ai-interviews-broke-system-design-3-patterns-that": {
+    "removed_at": "2026-11-30T08:33:46.287489+00:00",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "source": "delete_posts.py"
+  },
+  "agentic-workflows-how-we-kept-the-lights": {
+    "removed_at": "2026-11-30T08:33:46.290424+00:00",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "source": "delete_posts.py"
+  },
+  "temporal-changed-our-agent-retries-for-good": {
+    "removed_at": "2026-11-30T08:33:46.293395+00:00",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "source": "delete_posts.py"
+  },
+  "portfolio-projects-that-hire-remote-senior-devs": {
+    "removed_at": "2026-11-30T08:33:46.296262+00:00",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "source": "delete_posts.py"
+  },
+  "senior-role-projects-3-real-paths": {
+    "removed_at": "2026-11-30T08:33:46.299097+00:00",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "source": "delete_posts.py"
   }
 }

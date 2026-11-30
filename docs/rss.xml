@@ -5,7 +5,7 @@
     <link>https://kubailabs.com</link>
     <description>Fintech and payments backends, Python and AWS, and production LLM integration — written from Nairobi.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 30 Nov 2026 08:18:30 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 08:37:21 +0000</lastBuildDate>
     <item>
       <title>Dependency confusion: npm vs PyPI defenses</title>
       <link>https://kubailabs.com/dependency-confusion-npm-vs-pypi-defenses/</link>
@@ -56,13 +56,6 @@
       <guid>https://kubailabs.com/your-health-check-is-lying/</guid>
     </item>
     <item>
-      <title>Legacy systems: what new hires find in week one</title>
-      <link>https://kubailabs.com/legacy-systems-what-new-hires-find-in-week-one/</link>
-      <description>New hires break legacy systems by trusting docs over logs. Map hidden contracts, avoid the rewrite trap, and decide what to leave alone.</description>
-      <pubDate>Wed, 25 Nov 2026 21:20:59 +0000</pubDate>
-      <guid>https://kubailabs.com/legacy-systems-what-new-hires-find-in-week-one/</guid>
-    </item>
-    <item>
       <title>Codebase due diligence: read the tests first</title>
       <link>https://kubailabs.com/codebase-due-diligence-read-the-tests-first/</link>
       <description>Evaluate a codebase before joining by reading tests, CI config, and commit history. Spot red flags like ignored dependency updates and broken builds.</description>
@@ -75,13 +68,6 @@
       <description>Hallucination detection metrics often mislead: class imbalance, annotation noise, and distribution shift can make a 95% accurate detector useless in…</description>
       <pubDate>Tue, 24 Nov 2026 22:06:01 +0000</pubDate>
       <guid>https://kubailabs.com/hallucination-detection-metrics-that-mislead/</guid>
-    </item>
-    <item>
-      <title>Message queues vs event streams: 7 traps</title>
-      <link>https://kubailabs.com/message-queues-vs-event-streams-7-traps/</link>
-      <description>Message queues vs event streams: seven traps around replay, fan-out, backpressure and exactly-once, with a rule for choosing and a 30-minute check.</description>
-      <pubDate>Tue, 24 Nov 2026 09:01:10 +0000</pubDate>
-      <guid>https://kubailabs.com/message-queues-vs-event-streams-7-traps/</guid>
     </item>
     <item>
       <title>Encryption at rest vs in transit: the gap</title>
@@ -112,20 +98,6 @@
       <guid>https://kubailabs.com/backpressure-in-streaming-pipelines-the-silent-killer/</guid>
     </item>
     <item>
-      <title>Mentoring without formal authority: the invisible mandate</title>
-      <link>https://kubailabs.com/mentoring-without-formal-authority-the-invisible-mandate/</link>
-      <description>Mentoring without formal authority fails when advice evaporates after the meeting.</description>
-      <pubDate>Sat, 21 Nov 2026 06:12:20 +0000</pubDate>
-      <guid>https://kubailabs.com/mentoring-without-formal-authority-the-invisible-mandate/</guid>
-    </item>
-    <item>
-      <title>CPU-based autoscaling is mostly wrong</title>
-      <link>https://kubailabs.com/cpu-based-autoscaling-is-mostly-wrong/</link>
-      <description>CPU-based autoscaling under-provisions when work is blocked, not computing.</description>
-      <pubDate>Fri, 20 Nov 2026 19:47:56 +0000</pubDate>
-      <guid>https://kubailabs.com/cpu-based-autoscaling-is-mostly-wrong/</guid>
-    </item>
-    <item>
       <title>Graceful shutdown: SIGKILL is not the enemy</title>
       <link>https://kubailabs.com/graceful-shutdown-sigkill-is-not-the-enemy/</link>
       <description>Graceful shutdown for long-running workers fails when jobs outlast the grace period. Add a deadline check and checkpointing to stop losing work on deploy.</description>
@@ -145,6 +117,34 @@
       <description>On-call rotations erode project delivery when alerts are noisy and capacity isn&apos;t planned.</description>
       <pubDate>Thu, 19 Nov 2026 06:34:43 +0000</pubDate>
       <guid>https://kubailabs.com/on-call-without-derailing-projects/</guid>
+    </item>
+    <item>
+      <title>Object storage lifecycle policies explained</title>
+      <link>https://kubailabs.com/object-storage-lifecycle-policies-explained/</link>
+      <description>Object storage lifecycle policies: avoid early deletion fees, orphaned uploads, and silent data loss.</description>
+      <pubDate>Wed, 18 Nov 2026 20:12:15 +0000</pubDate>
+      <guid>https://kubailabs.com/object-storage-lifecycle-policies-explained/</guid>
+    </item>
+    <item>
+      <title>RBAC vs ABAC: pick by blast radius</title>
+      <link>https://kubailabs.com/rbac-vs-abac-pick-by-blast-radius/</link>
+      <description>RBAC vs ABAC for services: why role explosion and attribute spoofing fail in opposite directions, with runnable policy code and a deny-on-missing test.</description>
+      <pubDate>Tue, 17 Nov 2026 07:08:29 +0000</pubDate>
+      <guid>https://kubailabs.com/rbac-vs-abac-pick-by-blast-radius/</guid>
+    </item>
+    <item>
+      <title>Human-in-the-loop: when agents need a human veto</title>
+      <link>https://kubailabs.com/human-in-the-loop-when-agents-need-a-human-veto/</link>
+      <description>Design agent approval gates that live in the executor, not the prompt: signed single-use tokens, per-action scope, audit trails and anti-rubber-stamp checks.</description>
+      <pubDate>Mon, 16 Nov 2026 05:32:11 +0000</pubDate>
+      <guid>https://kubailabs.com/human-in-the-loop-when-agents-need-a-human-veto/</guid>
+    </item>
+    <item>
+      <title>Multi-region active-active: the hidden costs</title>
+      <link>https://kubailabs.com/multi-region-active-active-the-hidden-costs/</link>
+      <description>Active-active across AWS, Azure and Google Cloud is a distributed-systems build, not a product. Here are its real costs and failure modes.</description>
+      <pubDate>Sun, 15 Nov 2026 18:39:30 +0000</pubDate>
+      <guid>https://kubailabs.com/multi-region-active-active-the-hidden-costs/</guid>
     </item>
   </channel>
 </rss>

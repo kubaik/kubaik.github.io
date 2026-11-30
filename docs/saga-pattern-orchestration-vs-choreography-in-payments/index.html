@@ -401,9 +401,9 @@ No. A durable state machine persisted in the existing database, with a worker th
 <p>Open the service that handles the most common payment path and list every step between "customer clicks pay" and "order confirmed." For each step, write down its compensation and classify it as reversible (void), compensable (refund), or irreversible (payout). If any irreversible step is not last, or if any compensation calls an external API without an idempotency key, that is the first thing to fix — regardless of whether orchestration or choreography is in use. That list is also the input to the orchestration decision: if it has more than two entries, a durable orchestrator is the safer default.</p>
 <h2 id="related-reading">Related reading</h2>
 <ul>
-<li><a href="https://kubailabs.com/temporal-changed-our-agent-retries-for-good/">Durable Execution for Multi-Step Agent Workflows</a></li>
+<li>Durable Execution for Multi-Step Agent Workflows</li>
 <li><a href="https://kubailabs.com/aws-cloudwatch-synthetics-for-ai-pipelines/">AWS CloudWatch Synthetics for AI pipelines</a></li>
-<li><a href="https://kubailabs.com/skip-m-pesa-build-one-api-for-3-african-markets/">Skip M-Pesa: build one API for 3 African markets</a></li>
+<li>Skip M-Pesa: build one API for 3 African markets</li>
 </ul>
                 
                 
@@ -445,10 +445,10 @@ No. A durable state machine persisted in the existing database, with a worker th
                         <span class="related-meta">17 min read · 12 June 2026</span>
                     </a>
                     
-                    <a class="related-card" href="/skip-m-pesa-build-one-api-for-3-african-markets/">
-                        <h3>Skip M-Pesa: build one API for 3 African markets</h3>
-                        <p>How to serve three African mobile-money markets through one orchestrator plus thin provider adapters, with metrics and reconciliation that hold up.</p>
-                        <span class="related-meta">15 min read · 14 June 2026</span>
+                    <a class="related-card" href="/idempotency-keys-what-they-fix-what-they-dont/">
+                        <h3>Idempotency keys: what they fix, what they don&#39;t</h3>
+                        <p>How idempotency keys work, where they fail, and the failure modes they don&#39;t cover: concurrent retries, key reuse, expiry, and partial failures.</p>
+                        <span class="related-meta">14 min read · 21 September 2026</span>
                     </a>
                     
                 </div>

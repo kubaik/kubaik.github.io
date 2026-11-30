@@ -670,5 +670,1151 @@
     "title": "Choosing a JavaScript Test Stack: Playwright and Vitest",
     "reason": "quarantined_unverifiable_claims (noindexed, regeneration unresolved)",
     "deleted_at": "2026-10-26T08:52:49.551462+00:00"
+  },
+  {
+    "slug": "ai-reshaped-my-engineering-principles",
+    "title": "AI Code Generation: Failure Modes and Guardrails",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "deleted_at": "2026-11-30T08:33:45.744208+00:00"
+  },
+  {
+    "slug": "circleci-still-beats-github-actions-at-50k-builds",
+    "title": "When CircleCI's Concurrency Model Beats GitHub Actions",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "deleted_at": "2026-11-30T08:33:45.747944+00:00"
+  },
+  {
+    "slug": "cut-cold-starts-70-lambda-cost-hack",
+    "title": "Serverless Cold Starts: Cost Levers and How to Measure Them",
+    "reason": "Clickbait title with zero sources",
+    "deleted_at": "2026-11-30T08:33:45.750975+00:00"
+  },
+  {
+    "slug": "save-12kmonth-cloud-egress-costs-in-2026",
+    "title": "Cutting cloud egress costs: architecture that works",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "deleted_at": "2026-11-30T08:33:45.753960+00:00"
+  },
+  {
+    "slug": "why-platform-metrics-lie",
+    "title": "Why platform metrics lie",
+    "reason": "Clickbait title with zero sources",
+    "deleted_at": "2026-11-30T08:33:45.757023+00:00"
+  },
+  {
+    "slug": "small-language-models-the-classifier-trap",
+    "title": "Small language models: the classifier trap",
+    "reason": "Clickbait title with zero sources",
+    "deleted_at": "2026-11-30T08:33:45.759962+00:00"
+  },
+  {
+    "slug": "cloud-agents-burned-18k-8-tools-that-didnt-work",
+    "title": "Why Cloud Cost Tools Miss Agent-Driven GPU Spend",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "deleted_at": "2026-11-30T08:33:45.762918+00:00"
+  },
+  {
+    "slug": "tame-python-asyncs-hidden-traps",
+    "title": "Tame Python async’s hidden traps",
+    "reason": "Clickbait title with zero sources",
+    "deleted_at": "2026-11-30T08:33:45.765847+00:00"
+  },
+  {
+    "slug": "2026-tech-salaries-where-cuts-stopped-where-raises",
+    "title": "2026 tech salaries: where cuts stopped, where raises",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "deleted_at": "2026-11-30T08:33:45.768884+00:00"
+  },
+  {
+    "slug": "ship-logs-at-50k-eps-opentelemetry-fluent-bit-clickhouse",
+    "title": "High-Volume Log Pipelines: Shipping 50k Events Per Second",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "deleted_at": "2026-11-30T08:33:45.771850+00:00"
+  },
+  {
+    "slug": "marketing-without-budget-5k-mrr-in-18-months",
+    "title": "Earning Developer Attention Without a Marketing Budget",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "deleted_at": "2026-11-30T08:33:45.774882+00:00"
+  },
+  {
+    "slug": "technical-debt-defend-priorities-to-stakeholders",
+    "title": "Technical debt: defend priorities to stakeholders",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "deleted_at": "2026-11-30T08:33:45.777859+00:00"
+  },
+  {
+    "slug": "agent-audit-trails-event-log-vs-state-snapshots",
+    "title": "Agent audit trails: event log vs state snapshots",
+    "reason": "Substance is invented scenarios (5 'illustrative' markers)",
+    "deleted_at": "2026-11-30T08:33:45.780833+00:00"
+  },
+  {
+    "slug": "nigerias-2026-api-rules-broke-our-microservices",
+    "title": "Designing Fintech Backends Around Audit Deadlines",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "deleted_at": "2026-11-30T08:33:45.783866+00:00"
+  },
+  {
+    "slug": "ai-static-analysis-vs-legacy-sast-5x-faster-scans",
+    "title": "AI Static Analysis vs Rule-Based SAST: A Practical Comparison",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "deleted_at": "2026-11-30T08:33:45.786850+00:00"
+  },
+  {
+    "slug": "remote-premium-rates-skills-ai-cant-copy",
+    "title": "Remote premium rates: skills AI can't copy",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "deleted_at": "2026-11-30T08:33:45.789829+00:00"
+  },
+  {
+    "slug": "computer-use-agents-the-permission-trap",
+    "title": "Computer-use agents: the permission trap",
+    "reason": "Clickbait title with zero sources",
+    "deleted_at": "2026-11-30T08:33:45.792836+00:00"
+  },
+  {
+    "slug": "open-banking-apis-the-integration-traps",
+    "title": "Open banking APIs: the integration traps",
+    "reason": "Clickbait title with zero sources",
+    "deleted_at": "2026-11-30T08:33:45.795842+00:00"
+  },
+  {
+    "slug": "ai-code-traps-copilot-vs-cursor-smackdown",
+    "title": "AI code traps: Copilot vs Cursor smackdown",
+    "reason": "Clickbait title with zero sources",
+    "deleted_at": "2026-11-30T08:33:45.798819+00:00"
+  },
+  {
+    "slug": "choose-no-code-only-when",
+    "title": "Choose no-code only when",
+    "reason": "Unsourced opinion: no primary sources, no code",
+    "deleted_at": "2026-11-30T08:33:45.801851+00:00"
+  },
+  {
+    "slug": "observability-agents-lied-to-us",
+    "title": "Observability Agents as Application Code",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "deleted_at": "2026-11-30T08:33:45.804841+00:00"
+  },
+  {
+    "slug": "why-monoliths-die-slowly-in-2026",
+    "title": "Why monoliths die slowly in 2026",
+    "reason": "Unsourced opinion: no primary sources, no code",
+    "deleted_at": "2026-11-30T08:33:45.807830+00:00"
+  },
+  {
+    "slug": "ai-micro-saas-under-150month-the-real-infra-choices",
+    "title": "Cost-Effective AI Infrastructure for Micro-SaaS",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "deleted_at": "2026-11-30T08:33:45.810792+00:00"
+  },
+  {
+    "slug": "ai-supply-chain-attacks-what-actually-broke",
+    "title": "AI Supply Chain Security: Trust Boundaries for Model Artifacts",
+    "reason": "Unsourced event claim in title (hallucination risk)",
+    "deleted_at": "2026-11-30T08:33:45.813730+00:00"
+  },
+  {
+    "slug": "trim-llm-bills-3-finops-moves-that-work",
+    "title": "Trim LLM bills: 3 FinOps moves that work",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "deleted_at": "2026-11-30T08:33:45.816714+00:00"
+  },
+  {
+    "slug": "multi-agent-handoffs-the-latency-tax-nobody-measures",
+    "title": "Multi-agent handoffs: the latency tax nobody measures",
+    "reason": "Clickbait title with zero sources",
+    "deleted_at": "2026-11-30T08:33:45.819677+00:00"
+  },
+  {
+    "slug": "freelance-vs-full-time-african-devs-real-tradeoffs",
+    "title": "Freelance vs full-time: African devs' real tradeoffs",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "deleted_at": "2026-11-30T08:33:45.822654+00:00"
+  },
+  {
+    "slug": "runbooks-vs-ai-which-cuts-outages-50",
+    "title": "Runbooks vs AI Runbooks: A Decision Framework",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "deleted_at": "2026-11-30T08:33:45.825619+00:00"
+  },
+  {
+    "slug": "multi-agent-systems-when-they-quietly-degrade",
+    "title": "Multi-agent systems: when they quietly degrade",
+    "reason": "Substance is invented scenarios (5 'illustrative' markers)",
+    "deleted_at": "2026-11-30T08:33:45.828571+00:00"
+  },
+  {
+    "slug": "why-ai-interviewers-failed-68-of-us-in-2026",
+    "title": "Why AI Interview Graders Reward Keywords Over Correct Design",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "deleted_at": "2026-11-30T08:33:45.831532+00:00"
+  },
+  {
+    "slug": "audit-logs-compliance-vs-performance",
+    "title": "Audit logs: compliance vs performance",
+    "reason": "Duplicate search intent (kept /audit-logs-ship-them-fast-keep-them-forever/)",
+    "deleted_at": "2026-11-30T08:33:45.834506+00:00"
+  },
+  {
+    "slug": "spot-instances-vs-on-demand-for-ai-experiments",
+    "title": "Spot instances vs on-demand for AI experiments",
+    "reason": "Substance is invented scenarios (6 'illustrative' markers)",
+    "deleted_at": "2026-11-30T08:33:45.837462+00:00"
+  },
+  {
+    "slug": "context-engineering-the-real-fix-for-agent-hallucinations",
+    "title": "Context engineering: the real fix for agent hallucinations",
+    "reason": "Clickbait title with zero sources",
+    "deleted_at": "2026-11-30T08:33:45.840401+00:00"
+  },
+  {
+    "slug": "llm-evals-skip-the-hype-track-these-4-metrics",
+    "title": "LLM evals: skip the hype, track these 4 metrics",
+    "reason": "Substance is invented scenarios (5 'illustrative' markers)",
+    "deleted_at": "2026-11-30T08:33:45.843348+00:00"
+  },
+  {
+    "slug": "build-in-public-without-burning-out",
+    "title": "Build in public without burning out",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "deleted_at": "2026-11-30T08:33:45.846312+00:00"
+  },
+  {
+    "slug": "7-async-practices-that-cut-meeting-load",
+    "title": "Async practices that reduce meeting load",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "deleted_at": "2026-11-30T08:33:45.849324+00:00"
+  },
+  {
+    "slug": "micro-saas-niches-eaten-by-ai-in-2026",
+    "title": "Micro-SaaS niches eaten by AI in 2026",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "deleted_at": "2026-11-30T08:33:45.852274+00:00"
+  },
+  {
+    "slug": "who-signs-off-on-ai-code",
+    "title": "Who signs off on AI code?",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "deleted_at": "2026-11-30T08:33:45.855207+00:00"
+  },
+  {
+    "slug": "aws-cost-levers-2026-the-3-that-cut-bills-30",
+    "title": "AWS Cost Levers: Savings Plans vs. Compute Optimizer",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "deleted_at": "2026-11-30T08:33:45.858155+00:00"
+  },
+  {
+    "slug": "ai-codebase-onboarding-2-paths-tested",
+    "title": "AI codebase onboarding: 2 paths compared",
+    "reason": "Unsourced opinion: no primary sources, no code",
+    "deleted_at": "2026-11-30T08:33:45.861133+00:00"
+  },
+  {
+    "slug": "why-does-my-agent-version-break-clients",
+    "title": "Agent API versioning: why clients break on upgrade",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "deleted_at": "2026-11-30T08:33:45.864100+00:00"
+  },
+  {
+    "slug": "senior-engineer-the-bar-moved-nobody-updated-the-rubric",
+    "title": "Senior engineer: the bar moved, nobody updated the rubric",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "deleted_at": "2026-11-30T08:33:45.867065+00:00"
+  },
+  {
+    "slug": "fintech-features-break-in-ghana-the-real-fix",
+    "title": "Fintech features break in Ghana: the real fix",
+    "reason": "Clickbait title with zero sources",
+    "deleted_at": "2026-11-30T08:33:45.870104+00:00"
+  },
+  {
+    "slug": "nodejs-memory-leak-find-it-in-10-min",
+    "title": "Node.js memory leak: find it in 10 min",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "deleted_at": "2026-11-30T08:33:45.873072+00:00"
+  },
+  {
+    "slug": "ai-apps-break-when-you-treat-them-like-regular-software",
+    "title": "AI apps break when you treat them like regular software",
+    "reason": "Unsourced opinion: no primary sources, no code",
+    "deleted_at": "2026-11-30T08:33:45.876043+00:00"
+  },
+  {
+    "slug": "ai-in-local-currency-costs-that-surprise",
+    "title": "AI in local currency: costs that surprise…",
+    "reason": "Substance is invented scenarios (6 'illustrative' markers)",
+    "deleted_at": "2026-11-30T08:33:45.878968+00:00"
+  },
+  {
+    "slug": "json-modes-silent-failures-exposed",
+    "title": "JSON mode’s silent failures exposed",
+    "reason": "Duplicate search intent (kept /structured-outputs-schema-vs-reality/)",
+    "deleted_at": "2026-11-30T08:33:45.881945+00:00"
+  },
+  {
+    "slug": "agent-compliance-in-african-fintech-the-cbn-gap",
+    "title": "Agent compliance in African fintech: the CBN gap",
+    "reason": "Duplicate search intent (kept /african-fintech-agents-the-compliance-cliff-most-miss/)",
+    "deleted_at": "2026-11-30T08:33:45.884897+00:00"
+  },
+  {
+    "slug": "why-scaling-agents-kills-plain-logs",
+    "title": "Why scaling agents kills plain logs",
+    "reason": "Clickbait title with zero sources",
+    "deleted_at": "2026-11-30T08:33:45.887870+00:00"
+  },
+  {
+    "slug": "ai-burnout-why-output-pressure-rose-even-as-tools-got",
+    "title": "AI burnout: why output pressure rose even as tools got",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "deleted_at": "2026-11-30T08:33:45.890824+00:00"
+  },
+  {
+    "slug": "mentoring-without-formal-authority-the-invisible-mandate",
+    "title": "Mentoring without formal authority: the invisible mandate",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "deleted_at": "2026-11-30T08:33:45.893754+00:00"
+  },
+  {
+    "slug": "prompt-injection-got-the-hype-poison-data-ruined-us",
+    "title": "Prompt Injection Is Not Your Biggest LLM Data Risk",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "deleted_at": "2026-11-30T08:33:45.896713+00:00"
+  },
+  {
+    "slug": "json-modes-hidden-costs-revealed",
+    "title": "JSON mode's hidden costs revealed",
+    "reason": "Clickbait title with zero sources",
+    "deleted_at": "2026-11-30T08:33:45.899646+00:00"
+  },
+  {
+    "slug": "self-healing-ai-agents-vs-rule-based-ops-40-fewer",
+    "title": "Self-healing agents vs rule-based deployment rollback",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "deleted_at": "2026-11-30T08:33:45.902536+00:00"
+  },
+  {
+    "slug": "agent-code-review-gap-nobody-admits",
+    "title": "agent code review gap nobody admits",
+    "reason": "Clickbait title with zero sources",
+    "deleted_at": "2026-11-30T08:33:45.905489+00:00"
+  },
+  {
+    "slug": "open-source-contributions-the-credibility-trap",
+    "title": "Open source contributions: the credibility trap",
+    "reason": "Clickbait title with zero sources",
+    "deleted_at": "2026-11-30T08:33:45.908377+00:00"
+  },
+  {
+    "slug": "ai-steals-junior-tasks-3-skills-that-protect-pay",
+    "title": "AI steals junior tasks: 3 skills that protect pay",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "deleted_at": "2026-11-30T08:33:45.911583+00:00"
+  },
+  {
+    "slug": "self-service-ai-tooling-the-permission-trap",
+    "title": "Self-service AI tooling: the permission trap",
+    "reason": "Duplicate search intent (kept /self-service-ai-tooling-where-it-breaks-first/)",
+    "deleted_at": "2026-11-30T08:33:45.914529+00:00"
+  },
+  {
+    "slug": "replace-managed-services-with-postgres-17",
+    "title": "Replace managed services with Postgres 17",
+    "reason": "Duplicate search intent (kept /postgres-17-swallowed-redis-kafka-timescale/)",
+    "deleted_at": "2026-11-30T08:33:45.917426+00:00"
+  },
+  {
+    "slug": "ai-pair-prompts-9-setups-we-tried-in-2026",
+    "title": "Choosing an AI Pair Programming Setup: A Practical Guide",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "deleted_at": "2026-11-30T08:33:45.920335+00:00"
+  },
+  {
+    "slug": "7-idp-shifts-for-ai-feature-delivery",
+    "title": "7 IDP shifts for AI feature delivery",
+    "reason": "Duplicate search intent (kept /agent-code-review-7-traps-that-slip-through/)",
+    "deleted_at": "2026-11-30T08:33:45.923250+00:00"
+  },
+  {
+    "slug": "offline-first-apps-what-3g-markets-taught-us",
+    "title": "Designing Offline-First Apps for Unreliable Networks",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "deleted_at": "2026-11-30T08:33:45.926163+00:00"
+  },
+  {
+    "slug": "agent-reliability-7-metrics-users-trust",
+    "title": "Agent reliability: 7 metrics users trust",
+    "reason": "Duplicate search intent (kept /agent-code-review-7-traps-that-slip-through/)",
+    "deleted_at": "2026-11-30T08:33:45.929084+00:00"
+  },
+  {
+    "slug": "mcp-vs-a2a-pick-the-wrong-layer",
+    "title": "MCP vs A2A: pick the wrong layer",
+    "reason": "Duplicate search intent (kept /mcp-servers-the-3-hidden-costs-nobody-quotes/)",
+    "deleted_at": "2026-11-30T08:33:45.932004+00:00"
+  },
+  {
+    "slug": "dependency-pinning-the-lockfile-lie",
+    "title": "Dependency pinning: the lockfile lie",
+    "reason": "Clickbait title with zero sources",
+    "deleted_at": "2026-11-30T08:33:45.934889+00:00"
+  },
+  {
+    "slug": "ai-agent-postmortem-human-loop-vs-blind-replay",
+    "title": "Postmortems for AI agents: human review vs blind replay",
+    "reason": "Substance is invented scenarios (7 'illustrative' markers)",
+    "deleted_at": "2026-11-30T08:33:45.937780+00:00"
+  },
+  {
+    "slug": "two-engineer-classes-the-ai-tool-norm-trap",
+    "title": "Two engineer classes: the AI tool norm trap",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "deleted_at": "2026-11-30T08:33:45.940641+00:00"
+  },
+  {
+    "slug": "promotions-in-the-ai-era-the-mechanism",
+    "title": "Promotions in the AI era: the mechanism",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "deleted_at": "2026-11-30T08:33:45.943902+00:00"
+  },
+  {
+    "slug": "negotiate-2026-pay-when-ai-steals-40-of-your-job",
+    "title": "Turn AI coding telemetry into a salary negotiation case",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "deleted_at": "2026-11-30T08:33:45.946851+00:00"
+  },
+  {
+    "slug": "pr-checklists-are-dead-ai-agents-do-reviews-now",
+    "title": "PR checklists are dead: AI agents do reviews now",
+    "reason": "Clickbait title with zero sources",
+    "deleted_at": "2026-11-30T08:33:45.949767+00:00"
+  },
+  {
+    "slug": "3-ways-container-builds-got-3x-faster-in-2026",
+    "title": "Container Build Caching: What Actually Speeds Up CI",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "deleted_at": "2026-11-30T08:33:45.952682+00:00"
+  },
+  {
+    "slug": "ai-ui-tools-broke-my-react-flow-heres-why",
+    "title": "AI UI Generators: Production Constraints and Fixes",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "deleted_at": "2026-11-30T08:33:45.955650+00:00"
+  },
+  {
+    "slug": "who-owns-ai-generated-code",
+    "title": "Who owns AI-generated code?",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "deleted_at": "2026-11-30T08:33:45.958601+00:00"
+  },
+  {
+    "slug": "ai-ate-the-niches-first",
+    "title": "AI ate the niches first",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "deleted_at": "2026-11-30T08:33:45.961562+00:00"
+  },
+  {
+    "slug": "world-models-wont-replace-your-backend",
+    "title": "World models won't replace your backend",
+    "reason": "Substance is invented scenarios (5 'illustrative' markers)",
+    "deleted_at": "2026-11-30T08:33:45.964464+00:00"
+  },
+  {
+    "slug": "llm-output-metrics-that-actually-move-the-needle",
+    "title": "LLM output metrics that actually move the needle",
+    "reason": "Substance is invented scenarios (5 'illustrative' markers)",
+    "deleted_at": "2026-11-30T08:33:45.967399+00:00"
+  },
+  {
+    "slug": "which-ai-wrappers-made-money-in-2026",
+    "title": "Which AI wrappers made money in 2026",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "deleted_at": "2026-11-30T08:33:45.970318+00:00"
+  },
+  {
+    "slug": "kubernetes-or-nomad-the-real-experiment-cost-split",
+    "title": "Kubernetes or Nomad: the real experiment cost split",
+    "reason": "Duplicate search intent (kept /cicd-pipelines-stall-with-gpu-pods-2026-benchmarks/)",
+    "deleted_at": "2026-11-30T08:33:45.973312+00:00"
+  },
+  {
+    "slug": "pypi-poisoned-models-hit-prod-in-2025",
+    "title": "PyPI poisoned models hit prod in 2025",
+    "reason": "Unsourced event claim in title (hallucination risk)",
+    "deleted_at": "2026-11-30T08:33:45.976325+00:00"
+  },
+  {
+    "slug": "found-niche-in-2026-saas-that-ai-cant-copy",
+    "title": "Found niche in 2026: SaaS that AI can’t copy",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "deleted_at": "2026-11-30T08:33:45.979263+00:00"
+  },
+  {
+    "slug": "cut-false-positives-85-with-this-ci-security-trick",
+    "title": "Context-aware security gates that cut CI alert noise",
+    "reason": "Duplicate search intent (kept /ai-scanners-overlook-real-vulns/)",
+    "deleted_at": "2026-11-30T08:33:45.982233+00:00"
+  },
+  {
+    "slug": "ai-code-40-how-to-keep-it-from-rotting-your-repo",
+    "title": "Keeping AI-Generated Code from Rotting Your Repository",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "deleted_at": "2026-11-30T08:33:45.985171+00:00"
+  },
+  {
+    "slug": "thundering-herd-the-hidden-scaling-trap",
+    "title": "Thundering Herd: The Hidden Scaling Trap",
+    "reason": "Duplicate search intent (kept /tool-calls-why-retries-stampede/)",
+    "deleted_at": "2026-11-30T08:33:45.988063+00:00"
+  },
+  {
+    "slug": "prompt-injections-hidden-aws-tax",
+    "title": "Prompt injection’s hidden AWS tax",
+    "reason": "Clickbait title with zero sources",
+    "deleted_at": "2026-11-30T08:33:45.990960+00:00"
+  },
+  {
+    "slug": "ai-native-apps-break-when-you-copy-old-rules",
+    "title": "AI-native apps break when you copy old rules",
+    "reason": "Duplicate search intent (kept /ai-native-apps-forget-the-old-stack/)",
+    "deleted_at": "2026-11-30T08:33:45.993842+00:00"
+  },
+  {
+    "slug": "bundle-size-70-lighter-with-server-components",
+    "title": "Cutting Client Bundle Size with React Server Components",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "deleted_at": "2026-11-30T08:33:45.996731+00:00"
+  },
+  {
+    "slug": "cpu-based-autoscaling-is-mostly-wrong",
+    "title": "CPU-based autoscaling is mostly wrong",
+    "reason": "Duplicate search intent (kept /hpa-vs-keda-vs-karpenter-autoscaling-traps/)",
+    "deleted_at": "2026-11-30T08:33:45.999622+00:00"
+  },
+  {
+    "slug": "ai-agent-postmortems-the-three-surprises",
+    "title": "AI agent postmortems: the three surprises",
+    "reason": "Duplicate search intent (kept /debug-ai-agent-failures-differently/)",
+    "deleted_at": "2026-11-30T08:33:46.002518+00:00"
+  },
+  {
+    "slug": "7-kubernetes-resource-traps-that-bite-in-prod",
+    "title": "Kubernetes Requests and Limits: Seven Production Traps",
+    "reason": "Duplicate search intent (kept /cicd-pipelines-stall-with-gpu-pods-2026-benchmarks/)",
+    "deleted_at": "2026-11-30T08:33:46.005393+00:00"
+  },
+  {
+    "slug": "7-skills-senior-engineers-need-now-agents-are-live",
+    "title": "7 skills senior engineers need now agents are live",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "deleted_at": "2026-11-30T08:33:46.008314+00:00"
+  },
+  {
+    "slug": "ai-agents-killed-dev-tool-sales-cycles",
+    "title": "AI agents killed dev tool sales cycles",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "deleted_at": "2026-11-30T08:33:46.011227+00:00"
+  },
+  {
+    "slug": "react-19-compiler-my-components-changed-how",
+    "title": "React 19 Compiler: What It Rewrites and Where It Breaks",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "deleted_at": "2026-11-30T08:33:46.014141+00:00"
+  },
+  {
+    "slug": "senior-engineer-title-inflation-in-2026",
+    "title": "Senior engineer title inflation in 2026",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "deleted_at": "2026-11-30T08:33:46.017049+00:00"
+  },
+  {
+    "slug": "api-abuse-patterns-rising-in-2026",
+    "title": "API abuse patterns rising in 2026",
+    "reason": "Duplicate search intent (kept /waf-and-bot-management-what-they-miss/)",
+    "deleted_at": "2026-11-30T08:33:46.020219+00:00"
+  },
+  {
+    "slug": "apm-lied-about-our-ai-incidents",
+    "title": "Why APM Misses GPU-Bound LLM Incidents",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "deleted_at": "2026-11-30T08:33:46.023131+00:00"
+  },
+  {
+    "slug": "legacy-systems-what-new-hires-find-in-week-one",
+    "title": "Legacy systems: what new hires find in week one",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "deleted_at": "2026-11-30T08:33:46.026043+00:00"
+  },
+  {
+    "slug": "ndpr-2026-broke-fintech-apis",
+    "title": "NDPR 2026 broke fintech APIs",
+    "reason": "Unsourced event claim in title (hallucination risk)",
+    "deleted_at": "2026-11-30T08:33:46.028911+00:00"
+  },
+  {
+    "slug": "rebalance-pay-when-ai-fills-half-your-role",
+    "title": "Rebalance pay when AI fills half your role",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "deleted_at": "2026-11-30T08:33:46.031784+00:00"
+  },
+  {
+    "slug": "agent-versioning-the-contract-you-forgot",
+    "title": "Agent versioning: the contract you forgot",
+    "reason": "Duplicate search intent (kept /agent-access-for-non-ai-engineers/)",
+    "deleted_at": "2026-11-30T08:33:46.034639+00:00"
+  },
+  {
+    "slug": "security-engineering-isnt-a-ladder",
+    "title": "Security engineering isn't a ladder",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "deleted_at": "2026-11-30T08:33:46.037549+00:00"
+  },
+  {
+    "slug": "stop-false-positives-in-ci-scanning-now",
+    "title": "Stop false positives in CI scanning now",
+    "reason": "Duplicate search intent (kept /ai-scanners-overlook-real-vulns/)",
+    "deleted_at": "2026-11-30T08:33:46.040530+00:00"
+  },
+  {
+    "slug": "velocity-up-ownership-down-team-scaling-trap",
+    "title": "Velocity Up, Ownership Down: Team Scaling Trap",
+    "reason": "Clickbait title with zero sources",
+    "deleted_at": "2026-11-30T08:33:46.043439+00:00"
+  },
+  {
+    "slug": "ai-sales-cycles-3x-faster-40-less-talk",
+    "title": "Designing AI-Assisted Sales for Developer Tools",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "deleted_at": "2026-11-30T08:33:46.046358+00:00"
+  },
+  {
+    "slug": "envelope-encryption-with-cloud-kms-key-rotation-traps",
+    "title": "Envelope encryption with cloud KMS: key rotation traps",
+    "reason": "Clickbait title with zero sources",
+    "deleted_at": "2026-11-30T08:33:46.049250+00:00"
+  },
+  {
+    "slug": "ai-observability-the-metrics-that-matter",
+    "title": "AI observability: the metrics that matter",
+    "reason": "Duplicate search intent (kept /ai-observability-isnt-monitoring-heres-why/)",
+    "deleted_at": "2026-11-30T08:33:46.052193+00:00"
+  },
+  {
+    "slug": "feature-flags-became-ai-rollout-platforms",
+    "title": "Feature flags became AI rollout platforms",
+    "reason": "Duplicate search intent (kept /use-feature-flags-to-deploy-ai-models-safely/)",
+    "deleted_at": "2026-11-30T08:33:46.055186+00:00"
+  },
+  {
+    "slug": "bank-apis-broke-under-african-2g",
+    "title": "Bank APIs broke under African 2G",
+    "reason": "Unsourced event claim in title (hallucination risk)",
+    "deleted_at": "2026-11-30T08:33:46.058150+00:00"
+  },
+  {
+    "slug": "tool-calling-patterns-patterns-that-survive-load-vs",
+    "title": "Tool calling patterns: patterns that survive load vs",
+    "reason": "Duplicate search intent (kept /tool-calling-stateless-beats-stateful-under-load/)",
+    "deleted_at": "2026-11-30T08:33:46.061075+00:00"
+  },
+  {
+    "slug": "40-ai-code-meant-60-more-alerts",
+    "title": "Validating AI-Generated Code Before It Reaches Production",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "deleted_at": "2026-11-30T08:33:46.063990+00:00"
+  },
+  {
+    "slug": "stride-is-a-checklist-not-a-threat-model",
+    "title": "STRIDE is a checklist, not a threat model",
+    "reason": "Duplicate search intent (kept /endpoint-you-forgot-to-threat-model/)",
+    "deleted_at": "2026-11-30T08:33:46.066859+00:00"
+  },
+  {
+    "slug": "5-ai-tools-that-let-us-ship-faster-than-sf-teams",
+    "title": "Choosing AI Coding Assistants for Cloud-Heavy Stacks",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "deleted_at": "2026-11-30T08:33:46.069740+00:00"
+  },
+  {
+    "slug": "stay-relevant-when-tools-change-faster-than-you-can",
+    "title": "Stay relevant when tools change faster than you can",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "deleted_at": "2026-11-30T08:33:46.072644+00:00"
+  },
+  {
+    "slug": "cdc-pipeline-death-spiral-one-bad-llm-call-can-crash",
+    "title": "CDC pipeline death spiral: one bad LLM call can crash…",
+    "reason": "Unsourced event claim in title (hallucination risk)",
+    "deleted_at": "2026-11-30T08:33:46.075560+00:00"
+  },
+  {
+    "slug": "agentic-finops-is-a-trap",
+    "title": "Agentic FinOps is a trap",
+    "reason": "Duplicate search intent (kept /track-ai-agent-costs-in-fractal-workflows/)",
+    "deleted_at": "2026-11-30T08:33:46.078429+00:00"
+  },
+  {
+    "slug": "multi-agent-systems-break-first",
+    "title": "Multi-agent systems break first",
+    "reason": "Duplicate search intent (kept /memory-systems-for-production-agents/)",
+    "deleted_at": "2026-11-30T08:33:46.081303+00:00"
+  },
+  {
+    "slug": "price-your-remote-job-like-a-new-york-dev",
+    "title": "Price your remote job like a New York dev",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "deleted_at": "2026-11-30T08:33:46.084054+00:00"
+  },
+  {
+    "slug": "agent-governance-opa-vs-kyverno-after-our-incident",
+    "title": "Agent Governance: OPA vs Kyverno in Kubernetes",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "deleted_at": "2026-11-30T08:33:46.086916+00:00"
+  },
+  {
+    "slug": "ai-era-promotions-hinge-on-this-one-thing",
+    "title": "AI-era promotions hinge on this one thing",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "deleted_at": "2026-11-30T08:33:46.089806+00:00"
+  },
+  {
+    "slug": "api-abuse-2026-5-attacks-we-missed-until-costs-spiked",
+    "title": "Tiered API abuse defense: match cost to attacker economics",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "deleted_at": "2026-11-30T08:33:46.092656+00:00"
+  },
+  {
+    "slug": "migrations-stop-running-them-live",
+    "title": "Migrations? Stop running them live",
+    "reason": "Duplicate search intent (kept /stop-the-writes-zero-downtime-db-migrations/)",
+    "deleted_at": "2026-11-30T08:33:46.095540+00:00"
+  },
+  {
+    "slug": "fix-ai-agent-failures-postmortem-guide",
+    "title": "Postmortems for AI agents: drift, cost, replay",
+    "reason": "Duplicate search intent (kept /debug-ai-agent-failures-differently/)",
+    "deleted_at": "2026-11-30T08:33:46.098345+00:00"
+  },
+  {
+    "slug": "agent-systems-circuit-breakers-are-not-enough",
+    "title": "Agent Systems: Circuit Breakers Are Not Enough",
+    "reason": "Duplicate search intent (kept /ai-agents-circuit-breakers-are-not-optional/)",
+    "deleted_at": "2026-11-30T08:33:46.101298+00:00"
+  },
+  {
+    "slug": "ai-agent-postmortems-trace-vs-logs-vs-code",
+    "title": "AI agent postmortems: trace vs logs vs code",
+    "reason": "Duplicate search intent (kept /debug-ai-agent-failures-differently/)",
+    "deleted_at": "2026-11-30T08:33:46.104214+00:00"
+  },
+  {
+    "slug": "show-real-work-not-ai-clones",
+    "title": "Show real work, not AI clones",
+    "reason": "Substance is invented scenarios (6 'illustrative' markers)",
+    "deleted_at": "2026-11-30T08:33:46.107110+00:00"
+  },
+  {
+    "slug": "message-queues-vs-event-streams-7-traps",
+    "title": "Message queues vs event streams: 7 traps",
+    "reason": "Duplicate search intent (kept /background-jobs-why-restarts-lose-work/)",
+    "deleted_at": "2026-11-30T08:33:46.110005+00:00"
+  },
+  {
+    "slug": "audit-trails-immutabledb-vs-dynamodb-streams",
+    "title": "Audit trails: ImmutableDB vs DynamoDB Streams",
+    "reason": "Duplicate search intent (kept /audit-trails-for-ai-agents-what-breaks-first/)",
+    "deleted_at": "2026-11-30T08:33:46.112862+00:00"
+  },
+  {
+    "slug": "negotiate-salaries-with-ai-skills-in-2026",
+    "title": "Negotiate salaries with AI skills in 2026",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "deleted_at": "2026-11-30T08:33:46.115699+00:00"
+  },
+  {
+    "slug": "negotiate-pay-in-2026-with-ai-proof-points",
+    "title": "Negotiate pay in 2026 with AI proof points",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "deleted_at": "2026-11-30T08:33:46.118570+00:00"
+  },
+  {
+    "slug": "cqrs-when-it-pays-off-and-when-it-breaks",
+    "title": "CQRS: when it pays off and when it breaks",
+    "reason": "Duplicate search intent (kept /event-sourcing-pay-the-complexity-tax-only-here/)",
+    "deleted_at": "2026-11-30T08:33:46.121434+00:00"
+  },
+  {
+    "slug": "cicd-for-django-in-20ms-africa-networks",
+    "title": "CI/CD for Django in 20ms Africa networks",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "deleted_at": "2026-11-30T08:33:46.124319+00:00"
+  },
+  {
+    "slug": "neon-vs-planetscale-vs-turso-which-broke-first",
+    "title": "Neon vs PlanetScale vs Turso: which broke first?",
+    "reason": "Unsourced event claim in title (hallucination risk)",
+    "deleted_at": "2026-11-30T08:33:46.127175+00:00"
+  },
+  {
+    "slug": "bm25-vs-dense-embeddings-hybrid-search-reality",
+    "title": "BM25 vs dense embeddings: hybrid search reality",
+    "reason": "Duplicate search intent (kept /rag-is-not-enough-hybrid-search-reranking-in-2026/)",
+    "deleted_at": "2026-11-30T08:33:46.130041+00:00"
+  },
+  {
+    "slug": "remote-salary-negotiate-without-sounding-cheap",
+    "title": "Remote salary: negotiate without sounding cheap",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "deleted_at": "2026-11-30T08:33:46.132920+00:00"
+  },
+  {
+    "slug": "ai-proof-your-mid-level-salary",
+    "title": "AI-proof your mid-level salary",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "deleted_at": "2026-11-30T08:33:46.135835+00:00"
+  },
+  {
+    "slug": "ai-ui-generation-what-it-fixed-and-what-still-breaks",
+    "title": "AI UI generation: what it fixed and what still breaks",
+    "reason": "Duplicate search intent (kept /ai-ui-tools-promise-vs-production/)",
+    "deleted_at": "2026-11-30T08:33:46.138686+00:00"
+  },
+  {
+    "slug": "senior-without-the-title-what-stalls-engineers",
+    "title": "Senior without the title: what stalls engineers",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "deleted_at": "2026-11-30T08:33:46.141564+00:00"
+  },
+  {
+    "slug": "kill-noisy-alerts-the-triage-system-that-restored-sleep",
+    "title": "Designing Alert Triage That Suppresses Noise Safely",
+    "reason": "Clickbait title with zero sources",
+    "deleted_at": "2026-11-30T08:33:46.144413+00:00"
+  },
+  {
+    "slug": "context-windows-live-longer-than-you-think",
+    "title": "Context windows live longer than you think",
+    "reason": "Duplicate search intent (kept /context-windows-agents-that-run-for-days/)",
+    "deleted_at": "2026-11-30T08:33:46.147256+00:00"
+  },
+  {
+    "slug": "offline-agent-workflows-for-last-mile-ops",
+    "title": "Offline agent workflows for last-mile ops",
+    "reason": "Duplicate search intent (kept /offline-first-agents-for-field-teams/)",
+    "deleted_at": "2026-11-30T08:33:46.150120+00:00"
+  },
+  {
+    "slug": "why-our-schema-survived-ai-scaling",
+    "title": "Designing a Schema That Survives Embedding Model Upgrades",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "deleted_at": "2026-11-30T08:33:46.152969+00:00"
+  },
+  {
+    "slug": "ai-interviews-4-questions-that-caught-80-of-weak",
+    "title": "AI Interviews: Four Resilience Questions That Matter",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "deleted_at": "2026-11-30T08:33:46.155784+00:00"
+  },
+  {
+    "slug": "one-payment-stack-for-kenya-nigeria-ghana",
+    "title": "One payment stack for Kenya, Nigeria, Ghana",
+    "reason": "Duplicate search intent (kept /merge-three-payment-apis-into-one-system/)",
+    "deleted_at": "2026-11-30T08:33:46.158634+00:00"
+  },
+  {
+    "slug": "papss-and-mobile-money-where-integration-breaks",
+    "title": "PAPSS and mobile money: where integration breaks",
+    "reason": "Duplicate search intent (kept /mobile-money-agents-when-m-pesa-api-fails/)",
+    "deleted_at": "2026-11-30T08:33:46.161434+00:00"
+  },
+  {
+    "slug": "ai-feature-drift-why-your-model-died-at-midnight",
+    "title": "AI feature drift: why your model died at midnight",
+    "reason": "Unsourced event claim in title (hallucination risk)",
+    "deleted_at": "2026-11-30T08:33:46.164328+00:00"
+  },
+  {
+    "slug": "skip-m-pesa-build-one-api-for-3-african-markets",
+    "title": "Skip M-Pesa: build one API for 3 African markets",
+    "reason": "Duplicate search intent (kept /merge-three-payment-apis-into-one-system/)",
+    "deleted_at": "2026-11-30T08:33:46.167182+00:00"
+  },
+  {
+    "slug": "ai-on-slow-networks-nairobi-teams-2026-playbook",
+    "title": "AI on slow networks: Nairobi teams' 2026 playbook",
+    "reason": "Duplicate search intent (kept /ai-in-slow-networks-why-models-flop-where-data-costs-rise/)",
+    "deleted_at": "2026-11-30T08:33:46.170029+00:00"
+  },
+  {
+    "slug": "slos-for-agentic-features-beyond-latency",
+    "title": "SLOs for agentic features: beyond latency",
+    "reason": "Duplicate search intent (kept /agent-slos-measure-what-agents-actually-do/)",
+    "deleted_at": "2026-11-30T08:33:46.172825+00:00"
+  },
+  {
+    "slug": "double-the-price-double-the-revenue",
+    "title": "Double the price, double the revenue",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "deleted_at": "2026-11-30T08:33:46.175641+00:00"
+  },
+  {
+    "slug": "aws-costs-for-nairobi-saas-2026-bill-split",
+    "title": "AWS costs for Nairobi SaaS: 2026 bill split",
+    "reason": "Duplicate search intent (kept /store-data-once-serve-everywhere-cheaper/)",
+    "deleted_at": "2026-11-30T08:33:46.178438+00:00"
+  },
+  {
+    "slug": "api-attacks-rising-40-the-3-patterns-to-block-now",
+    "title": "Defending APIs Against Amplification, Stuffing and Smuggling",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "deleted_at": "2026-11-30T08:33:46.181303+00:00"
+  },
+  {
+    "slug": "why-does-my-model-drift-after-deploy",
+    "title": "Why ML Models Drift After Deployment",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "deleted_at": "2026-11-30T08:33:46.184197+00:00"
+  },
+  {
+    "slug": "2026-alert-triage-when-opsgenie-slept-for-you",
+    "title": "2026 alert triage: when Opsgenie slept for you",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "deleted_at": "2026-11-30T08:33:46.187843+00:00"
+  },
+  {
+    "slug": "multi-agent-dx-langgraph-vs-crewai-gaps",
+    "title": "Multi-agent DX: LangGraph vs CrewAI gaps",
+    "reason": "Duplicate search intent (kept /built-a-multi-agent-system-without-langgraph/)",
+    "deleted_at": "2026-11-30T08:33:46.190692+00:00"
+  },
+  {
+    "slug": "ussd-fintech-in-2026-the-300m-user-channel-nobody",
+    "title": "Designing USSD fintech flows that survive live networks",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "deleted_at": "2026-11-30T08:33:46.193528+00:00"
+  },
+  {
+    "slug": "agents-247-vs-on-demand-42k-bill-shock",
+    "title": "Always-On vs On-Demand Agents: Real Cost Trade-offs",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "deleted_at": "2026-11-30T08:33:46.196378+00:00"
+  },
+  {
+    "slug": "ai-freelance-rates-2026-which-stacks-still-pay",
+    "title": "AI freelance rates 2026: which stacks still pay",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "deleted_at": "2026-11-30T08:33:46.199199+00:00"
+  },
+  {
+    "slug": "ai-agents-vs-argo-tekton-which-pipeline-heals-itself",
+    "title": "AI agents vs Argo, Tekton: which pipeline heals itself?",
+    "reason": "Duplicate search intent (kept /self-healing-pipelines-argo-vs-crossplane-in-2026/)",
+    "deleted_at": "2026-11-30T08:33:46.202071+00:00"
+  },
+  {
+    "slug": "ai-sales-cycles-why-dev-tools-now-need-3-demos",
+    "title": "AI sales cycles: why dev tools now need 3 demos",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "deleted_at": "2026-11-30T08:33:46.204938+00:00"
+  },
+  {
+    "slug": "m-pesa-failures-cost-us-40-hours",
+    "title": "Designing Reliable Webhook Pipelines for African Payment APIs",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "deleted_at": "2026-11-30T08:33:46.207806+00:00"
+  },
+  {
+    "slug": "ai-features-m-pesa-paystack-flutterwave-traps",
+    "title": "AI features: M-Pesa, Paystack, Flutterwave traps",
+    "reason": "Duplicate search intent (kept /stop-assuming-payment-apis-never-fail/)",
+    "deleted_at": "2026-11-30T08:33:46.210695+00:00"
+  },
+  {
+    "slug": "rag-pipelines-4-silent-prod-killers",
+    "title": "RAG pipelines: 4 silent prod killers",
+    "reason": "Duplicate search intent (kept /rag-in-prod-what-tutorials-wont-tell-you/)",
+    "deleted_at": "2026-11-30T08:33:46.213580+00:00"
+  },
+  {
+    "slug": "hire-for-agents-not-autocomplete",
+    "title": "Hire for agents, not autocomplete",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "deleted_at": "2026-11-30T08:33:46.216434+00:00"
+  },
+  {
+    "slug": "price-ai-proof-skills-in-2026",
+    "title": "Price AI-proof skills in 2026",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "deleted_at": "2026-11-30T08:33:46.219280+00:00"
+  },
+  {
+    "slug": "postgres-17-buried-redis-s3-cron",
+    "title": "Postgres 17 buried Redis, S3, cron",
+    "reason": "Duplicate search intent (kept /postgres-17-swallowed-redis-kafka-timescale/)",
+    "deleted_at": "2026-11-30T08:33:46.222113+00:00"
+  },
+  {
+    "slug": "stop-guessing-tech-stacks-validate-tools-in-2-hours",
+    "title": "Stop guessing tech stacks: validate tools in 2 hours",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "deleted_at": "2026-11-30T08:33:46.224934+00:00"
+  },
+  {
+    "slug": "ship-1mb-pages-on-4g-starlink-africa-case-study",
+    "title": "Ship 1MB pages on 4G: Starlink Africa case study",
+    "reason": "Duplicate search intent (kept /serve-4g-as-baseline-apps-in-2026/)",
+    "deleted_at": "2026-11-30T08:33:46.227843+00:00"
+  },
+  {
+    "slug": "ai-rollouts-live-or-die-by-flags",
+    "title": "AI rollouts live or die by flags",
+    "reason": "Duplicate search intent (kept /use-feature-flags-to-deploy-ai-models-safely/)",
+    "deleted_at": "2026-11-30T08:33:46.230722+00:00"
+  },
+  {
+    "slug": "ai-interviews-now-ask-for-this",
+    "title": "AI interviews now ask for this",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "deleted_at": "2026-11-30T08:33:46.233531+00:00"
+  },
+  {
+    "slug": "remote-work-in-2026-which-tools-survived",
+    "title": "Remote work in 2026: which tools still hold up",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "deleted_at": "2026-11-30T08:33:46.236363+00:00"
+  },
+  {
+    "slug": "move-images-50-faster-in-2026-with-starlink-cdn",
+    "title": "Resize Images at the Edge: A CloudFront and Lambda Guide",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "deleted_at": "2026-11-30T08:33:46.239207+00:00"
+  },
+  {
+    "slug": "deployment-platforms-senior-vs-new-hire",
+    "title": "Deployment platforms: senior vs new hire",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "deleted_at": "2026-11-30T08:33:46.242064+00:00"
+  },
+  {
+    "slug": "starlink-4g-fallback-serve-pages-under-800ms",
+    "title": "Starlink 4G fallback: serve pages under 800ms",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "deleted_at": "2026-11-30T08:33:46.244865+00:00"
+  },
+  {
+    "slug": "portfolio-projects-hiring-managers-skip",
+    "title": "Portfolio projects hiring managers skip",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "deleted_at": "2026-11-30T08:33:46.247704+00:00"
+  },
+  {
+    "slug": "one-misconfigured-vector-db-killed-our-rag-pipeline",
+    "title": "When a vector DB misconfiguration breaks RAG silently",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "deleted_at": "2026-11-30T08:33:46.250617+00:00"
+  },
+  {
+    "slug": "price-saas-tools-in-2026-what-we-learned-pricing-a",
+    "title": "Pricing SaaS tools by real cost, not seat count",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "deleted_at": "2026-11-30T08:33:46.253399+00:00"
+  },
+  {
+    "slug": "starlink-in-production-what-changed-in-our-stack",
+    "title": "Designing APIs for High-Latency Satellite Links",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "deleted_at": "2026-11-30T08:33:46.256198+00:00"
+  },
+  {
+    "slug": "portfolio-that-hires-show-constraints-not-code",
+    "title": "Portfolio that hires: show constraints, not code",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "deleted_at": "2026-11-30T08:33:46.259032+00:00"
+  },
+  {
+    "slug": "ai-interviews-break-systems-5-real-mistakes-in-2026",
+    "title": "AI interviews break systems: 5 real mistakes in 2026",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "deleted_at": "2026-11-30T08:33:46.261858+00:00"
+  },
+  {
+    "slug": "ship-a-solo-project-pipeline-under-20month",
+    "title": "A Solo-Project Deploy Pipeline That Stays Under $20/Month",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "deleted_at": "2026-11-30T08:33:46.264663+00:00"
+  },
+  {
+    "slug": "webhooks-2026-retries-idempotency-and-the-9995",
+    "title": "Webhook Delivery: Retries, Idempotency, and Durability",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "deleted_at": "2026-11-30T08:33:46.267459+00:00"
+  },
+  {
+    "slug": "observe-llm-features-90-faster",
+    "title": "Observability for LLM Features: Metrics That Drive Decisions",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "deleted_at": "2026-11-30T08:33:46.270273+00:00"
+  },
+  {
+    "slug": "agent-flooded-our-api-with-bad-calls-overnight",
+    "title": "Stopping a runaway polling agent from flooding your API",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "deleted_at": "2026-11-30T08:33:46.273125+00:00"
+  },
+  {
+    "slug": "keep-multi-model-systems-stable-6-rules-that-worked",
+    "title": "Stabilize multi-model agent routers: six production rules",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "deleted_at": "2026-11-30T08:33:46.275984+00:00"
+  },
+  {
+    "slug": "ai-alert-triage-cut-pages-80-in-production",
+    "title": "Designing an AI Alert Triage Layer That Reduces Pages",
+    "reason": "Duplicate search intent (kept /alerts-2026-ai-turns-false-alarms-to-silence/)",
+    "deleted_at": "2026-11-30T08:33:46.278927+00:00"
+  },
+  {
+    "slug": "meter-dev-tool-pricing-in-2026",
+    "title": "Meter dev-tool pricing in 2026",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "deleted_at": "2026-11-30T08:33:46.281789+00:00"
+  },
+  {
+    "slug": "event-driven-beats-agent-driven-910-times",
+    "title": "Event-driven systems avoid agent-driven contention",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "deleted_at": "2026-11-30T08:33:46.284612+00:00"
+  },
+  {
+    "slug": "ai-interviews-broke-system-design-3-patterns-that",
+    "title": "AI interviews broke system design: 3 patterns that",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "deleted_at": "2026-11-30T08:33:46.287489+00:00"
+  },
+  {
+    "slug": "agentic-workflows-how-we-kept-the-lights",
+    "title": "Observability for Long-Running LLM Agent Workflows",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "deleted_at": "2026-11-30T08:33:46.290424+00:00"
+  },
+  {
+    "slug": "temporal-changed-our-agent-retries-for-good",
+    "title": "Durable Execution for Multi-Step Agent Workflows",
+    "reason": "Misleading title/URL: unsupported first-person or numeric claim",
+    "deleted_at": "2026-11-30T08:33:46.293395+00:00"
+  },
+  {
+    "slug": "portfolio-projects-that-hire-remote-senior-devs",
+    "title": "Portfolio projects that hire remote senior devs",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "deleted_at": "2026-11-30T08:33:46.296262+00:00"
+  },
+  {
+    "slug": "senior-role-projects-3-real-paths",
+    "title": "Senior role projects: 3 real paths",
+    "reason": "Off-expertise YMYL/career advice with invented figures",
+    "deleted_at": "2026-11-30T08:33:46.299097+00:00"
   }
 ]

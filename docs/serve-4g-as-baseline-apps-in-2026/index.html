@@ -586,7 +586,7 @@ export default function () {
 <p>Pick your slowest endpoint and measure it under a realistic profile. Run <code>curl -w '%{time_total}\n' -o /dev/null -s https://your-api/v1/your-endpoint</code> ten times and note the spread, not just the average. Then run <code>MONITOR</code> in the Redis CLI for two minutes while you drive traffic at that endpoint, and count the <code>GET</code> misses and <code>SET</code> commands. If misses cluster, add jitter to your TTL and a small probabilistic early refresh, then repeat the measurement. You will have a before-and-after you can trust, and a baseline you can defend.</p>
 <h2 id="related-reading">Related reading</h2>
 <ul>
-<li><a href="https://kubailabs.com/ship-1mb-pages-on-4g-starlink-africa-case-study/">Ship 1MB pages on 4G: Starlink Africa case study</a></li>
+<li>Ship 1MB pages on 4G: Starlink Africa case study</li>
 <li><a href="https://kubailabs.com/why-progressive-web-apps-fail-on-2g-and-how-to-fix/">Why progressive web apps fail on 2G and how to fix…</a></li>
 <li><a href="https://kubailabs.com/websockets-vs-server-sent-events-latency-over-3g/">WebSockets vs Server-Sent Events: latency over 3G</a></li>
 </ul>
@@ -626,22 +626,22 @@ export default function () {
                 <h2>Related Articles</h2>
                 <div class="related-grid">
                     
-                    <a class="related-card" href="/starlink-4g-fallback-serve-pages-under-800ms/">
-                        <h3>Starlink 4G fallback: serve pages under 800ms</h3>
-                        <p>How to build a streaming HTML shell, small client bundle and edge cache that keeps TTFB under 800ms on 4G, satellite and low-end Android devices.</p>
-                        <span class="related-meta">13 min read · 26 June 2026</span>
-                    </a>
-                    
-                    <a class="related-card" href="/ai-on-slow-networks-nairobi-teams-2026-playbook/">
-                        <h3>AI on slow networks: Nairobi teams&#39; 2026 playbook</h3>
-                        <p>How to cut perceived AI latency with multi-tier caching, stampede guards, and edge orchestration, plus how to measure each layer yourself.</p>
-                        <span class="related-meta">13 min read · 26 August 2026</span>
-                    </a>
-                    
                     <a class="related-card" href="/store-data-once-serve-everywhere-cheaper/">
                         <h3>Store data once, serve everywhere: cheaper</h3>
                         <p>How to serve reads from regional caches instead of replicating your database everywhere, with worked cost math, invalidation code, and failure modes.</p>
                         <span class="related-meta">12 min read · 25 June 2026</span>
+                    </a>
+                    
+                    <a class="related-card" href="/cache-stampedes-the-patterns-that-scale-and-the-ones/">
+                        <h3>Cache stampedes: the patterns that scale and the ones that don’t</h3>
+                        <p>How cache stampedes happen, why lazy TTLs fail under load, and how to implement coordinated refresh with locks, stale fallbacks, and jitter.</p>
+                        <span class="related-meta">16 min read · 21 July 2026</span>
+                    </a>
+                    
+                    <a class="related-card" href="/tool-calling-stateless-beats-stateful-under-load/">
+                        <h3>Tool calling: stateless beats stateful under load</h3>
+                        <p>How request-scoped and pooled tool calls behave under load, what to instrument, and a decision checklist for choosing between them.</p>
+                        <span class="related-meta">11 min read · 19 June 2026</span>
                     </a>
                     
                 </div>

@@ -576,9 +576,9 @@ sum(rate(alert_triage_alerts_processed_total[1h]))
 <p>Sort descending. The top entries are your noisiest rules over the last day. For each of the top three, look at the label set and ask whether a single label — a namespace, an environment, a job — distinguishes the noisy instances from the ones you care about. If it does, add that as an exclusion to the rule and stop there. If it does not, that rule is a candidate for the triage layer, and you now have a baseline count to measure against.</p>
 <h2 id="related-reading">Related reading</h2>
 <ul>
-<li><a href="https://kubailabs.com/ai-alert-triage-cut-pages-80-in-production/">Designing an AI Alert Triage Layer That Reduces Pages</a></li>
-<li><a href="https://kubailabs.com/kill-noisy-alerts-the-triage-system-that-restored-sleep/">Designing Alert Triage That Suppresses Noise Safely</a></li>
-<li><a href="https://kubailabs.com/2026-alert-triage-when-opsgenie-slept-for-you/">2026 alert triage: when Opsgenie slept for you</a></li>
+<li>Designing an AI Alert Triage Layer That Reduces Pages</li>
+<li>Designing Alert Triage That Suppresses Noise Safely</li>
+<li>2026 alert triage: when Opsgenie slept for you</li>
 </ul>
 <h2 id="official-documentation">Official documentation</h2>
 <ul>
@@ -615,10 +615,10 @@ sum(rate(alert_triage_alerts_processed_total[1h]))
                 <h2>Related Articles</h2>
                 <div class="related-grid">
                     
-                    <a class="related-card" href="/2026-alert-triage-when-opsgenie-slept-for-you/">
-                        <h3>2026 alert triage: when Opsgenie slept for you</h3>
-                        <p>Build a scoring, deduplication and LLM-summary layer over PagerDuty or Opsgenie, plus how to measure whether it actually reduces wake-ups.</p>
-                        <span class="related-meta">16 min read · 20 June 2026</span>
+                    <a class="related-card" href="/on-call-without-derailing-projects/">
+                        <h3>On-call without derailing projects</h3>
+                        <p>On-call rotations erode project delivery when alerts are noisy and capacity isn&#39;t planned.</p>
+                        <span class="related-meta">13 min read · 19 November 2026</span>
                     </a>
                     
                     <a class="related-card" href="/ai-ops-vs-human-ops-the-incidents-that-broke-them/">
@@ -627,10 +627,10 @@ sum(rate(alert_triage_alerts_processed_total[1h]))
                         <span class="related-meta">12 min read · 23 June 2026</span>
                     </a>
                     
-                    <a class="related-card" href="/on-call-without-derailing-projects/">
-                        <h3>On-call without derailing projects</h3>
-                        <p>On-call rotations erode project delivery when alerts are noisy and capacity isn&#39;t planned.</p>
-                        <span class="related-meta">13 min read · 19 November 2026</span>
+                    <a class="related-card" href="/opentelemetry-collector-pipelines-sampling-batching/">
+                        <h3>OpenTelemetry collector pipelines: sampling, batching, routing</h3>
+                        <p>How receivers, processors, and exporters interact under load, with worked memory arithmetic, sampling trade-offs, routing isolation, and metrics to watch.</p>
+                        <span class="related-meta">13 min read · 30 October 2026</span>
                     </a>
                     
                 </div>

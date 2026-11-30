@@ -672,9 +672,9 @@ Insert or upsert the new row with its embedding, and let the index update increm
 <p>Pick one endpoint — <code>/hybrid</code> is the best candidate — and instrument it. Add a timer around the database call and around the model call separately, run the k6 script for three minutes, and record the two numbers. That split tells you immediately whether the bottleneck is inference (model time dominates) or the vector index (database time dominates), and the two problems have completely different fixes. Do this before tuning any parameter, because tuning the wrong layer is the most common way to spend a week on a problem you don't have.</p>
 <h2 id="related-reading">Related reading</h2>
 <ul>
-<li><a href="https://kubailabs.com/senior-role-projects-3-real-paths/">Senior role projects: 3 real paths</a></li>
+<li>Senior role projects: 3 real paths</li>
 <li><a href="https://kubailabs.com/postgres-vector-search-what-breaks-first/">Postgres vector search: what breaks first</a></li>
-<li><a href="https://kubailabs.com/ship-a-solo-project-pipeline-under-20month/">A Solo-Project Deploy Pipeline That Stays Under $20/Month</a></li>
+<li>A Solo-Project Deploy Pipeline That Stays Under $20/Month</li>
 </ul>
 <h2 id="official-documentation">Official documentation</h2>
 <ul>
@@ -712,16 +712,16 @@ Insert or upsert the new row with its embedding, and let the index update increm
                 <h2>Related Articles</h2>
                 <div class="related-grid">
                     
-                    <a class="related-card" href="/postgres-vector-search-what-breaks-first/">
-                        <h3>Postgres vector search: what breaks first</h3>
-                        <p>pgvector works until load grows. Here is what fails first, how to measure it, and when a dedicated ANN service earns its operational cost.</p>
-                        <span class="related-meta">13 min read · 24 July 2026</span>
-                    </a>
-                    
                     <a class="related-card" href="/rag-is-not-enough-hybrid-search-reranking-in-2026/">
                         <h3>RAG is not enough: hybrid search + reranking in 2026</h3>
                         <p>Dense retrieval alone ranks poorly. A two-stage pipeline of BM25 plus a cross-encoder reranker fixes it. Architecture, code, and how to measure it.</p>
                         <span class="related-meta">12 min read · 27 June 2026</span>
+                    </a>
+                    
+                    <a class="related-card" href="/postgres-vector-search-what-breaks-first/">
+                        <h3>Postgres vector search: what breaks first</h3>
+                        <p>pgvector works until load grows. Here is what fails first, how to measure it, and when a dedicated ANN service earns its operational cost.</p>
+                        <span class="related-meta">13 min read · 24 July 2026</span>
                     </a>
                     
                     <a class="related-card" href="/rag-on-legacy-systems-vector-db-vs-full-text-sql/">

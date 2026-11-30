@@ -1,42 +1,42 @@
 # Big model API vs fine-tune: the 2026 math
 
-The official documentation for fine-tuning small models is good at explaining the mechanics. What it rarely covers is the operational reality six months into production, when prompts have drifted, edge cases have accumulated, and the original cost model no longer describes what is actually being spent. This article fills that gap with a decision framework, instrumentation recipes, and a failure-mode catalogue.
+Vendor documentation for fine-tuning is good at explaining mechanics. It is less good at describing the operational situation months into production, when prompts have drifted, edge cases have accumulated, and the original cost model no longer describes what is actually being spent. This article supplies a decision framework, instrumentation recipes, and a failure-mode catalogue that a team can apply to its own measurements.
 
-## The gap between what the docs say and what production needs
+## Why the documented model diverges from production
 
-Marketing pages tend to present a single curve: larger models are more accurate, smaller ones are cheaper. Production rarely looks like that curve. Teams commonly find that after months of prompt optimisation the bill for a managed API has not fallen much, because the cost driver was never the prompt text — it was the request volume, the retries, and the latency budget.
+Vendor pages tend to present a single curve: larger models are more accurate, smaller ones are cheaper. Production rarely looks like that curve. Teams commonly find that after months of prompt optimisation the bill for a hosted API has not fallen much, because the cost driver was never the prompt text — it was request volume, retries, and the latency budget.
 
 Documentation implicitly assumes a prompt can be tuned until the model behaves. In production, prompts degrade as the domain drifts, user phrasing changes, and new edge cases appear. Fine-tuning on domain-specific data with a parameter-efficient adapter can hold a metric flat for longer, because the behaviour lives in the weights rather than in text that must be re-edited every time the domain shifts. The hidden cost of prompt engineering is maintenance, not just the API calls.
 
-Cost models also tend to ignore cold-start behaviour. Managed large-model endpoints can exhibit elevated first-request latency after an idle period, depending on the provider's warm-pool policy. In a user-facing chat, a latency spike at the wrong moment shows up as abandonment. A small fine-tuned model resident in GPU memory does not suffer the same tax because there is no cold path to warm.
+Cost models also tend to ignore cold-start behaviour. Hosted large-model endpoints can exhibit elevated first-request latency after an idle period, depending on the provider's warm-pool policy. In a user-facing chat, a latency spike at the wrong moment shows up as abandonment. A small fine-tuned model resident in GPU memory does not suffer the same tax because there is no cold path to warm.
 
-Another gap is the compliance surface. If prompts contain personal data, the data path through a managed provider is already inside the audit scope, even with zero-data-retention options enabled. Fine-tuning on infrastructure you control keeps the data path end-to-end inside your own boundary, which can materially shorten a security review. The exact saving depends on the reviewer and the regime, so treat any specific number as illustrative rather than a benchmark.
+Another gap is the compliance surface. If prompts contain personal data, the data path through a hosted provider is already inside the audit scope, even with zero-data-retention options enabled. Fine-tuning on infrastructure you control keeps the data path end-to-end inside your own boundary, which can shorten a security review. The exact saving depends on the reviewer and the regime, so treat any specific number as illustrative rather than a benchmark.
 
-The math changes again when structured output is required. A large model prompted to return JSON often needs retries because a fraction of responses are malformed. Each retry costs the same as the first call. Fine-tuning a small model on strict JSON targets typically reduces retries substantially, because the output format is part of the learned behaviour rather than an instruction the model may ignore.
+The math changes again when structured output is required. A large model prompted to return JSON often needs retries because a fraction of responses are malformed. Each retry costs the same as the first call. Fine-tuning a small model on strict JSON targets typically reduces retries, because the output format is part of the learned behaviour rather than an instruction the model may ignore.
 
-## How the cost-accuracy tradeoff works under the hood
+## The underlying cost-accuracy tradeoff
 
 The tradeoff is not simply model size versus prompt length. It is memory bandwidth versus compute throughput, plus data movement and serialisation overhead.
 
-A 70B parameter model in BF16 occupies roughly 140 GB of parameter memory. Serving it on a single 80 GB accelerator requires tensor parallelism across at least two devices, and the interconnect must keep the pipeline fed. An 8k-token context adds KV cache on top of the weights, and the effective batch size drops before a latency target is reached. The arithmetic is simple: 70 billion parameters times 2 bytes per parameter equals 140 GB, which does not fit in 80 GB.
+A 70B parameter model in BF16 occupies roughly 140 GB of parameter memory, because 70 billion parameters times 2 bytes per parameter equals 140 GB. Serving it on a single 80 GB accelerator requires tensor parallelism across at least two devices, and the interconnect must keep the pipeline fed. An 8k-token context adds KV cache on top of the weights, and the effective batch size drops before a latency target is reached.
 
 A fine-tuned model in the tens-of-millions-of-parameters range, by contrast, can fit comfortably in a single accelerator alongside its KV cache. With quantisation and a modern attention implementation, the active weights occupy a small fraction of memory. The same accelerator can serve a much higher concurrency at lower latency. The compute cost per request is correspondingly lower, though the exact multiple depends on batch size, sequence length and hardware.
 
 Tokenisation is a frequently overlooked tax. Large models often ship with very large vocabularies. Tokenising a long user input can consume measurable CPU time before the accelerator starts work. A tokeniser trained on domain text can reduce token counts and therefore both latency and cost. The size of the win depends on how far the domain vocabulary diverges from the tokeniser's training distribution.
 
-In production traces, KV cache often dominates memory residency rather than the model weights, especially at long context lengths. Quantising the KV cache and using paged attention can reduce memory pressure and improve cold-start behaviour. The magnitude of the improvement is workload-specific.
+In production traces, KV cache often dominates memory residency rather than the model weights, especially at long context lengths. Quantising the KV cache and using paged attention can reduce memory pressure and improve cold-start behaviour. The magnitude of the improvement is workload-specific. Paged attention is described in the vLLM project's own documentation at [docs.vllm.ai](https://docs.vllm.ai/en/latest/).
 
-The networking layer matters too. Prompting a managed model over REST adds round-trip time for each call. A local deployment cuts that to near zero and removes the round trips entirely. For globally distributed users, the latency saving can be substantial.
+The networking layer matters too. Prompting a hosted model over REST adds round-trip time for each call. A local deployment cuts that to near zero and removes the round trips entirely. For globally distributed users, the latency saving can be substantial.
 
-Security boundaries shift as well. With a managed API, prompts traverse the provider's network and appear in their audit logs. With self-hosted inference, data stays inside your VPC and your secrets rotation policy applies directly. That change can reduce the evidence-collection effort for an audit, though the exact reduction depends on the control framework.
+Security boundaries shift as well. With a hosted API, prompts traverse the provider's network and appear in their audit logs. With self-hosted inference, data stays inside your VPC and your secrets rotation policy applies directly. That change can reduce the evidence-collection effort for an audit, though the exact reduction depends on the control framework.
 
-Finally, the lifecycle cost of updates. A managed large-model API may receive model updates on the provider's schedule. Each update can change the output distribution and force a prompt re-engineering cycle. A fine-tuned small model can be updated on your schedule with a targeted adapter while the base weights remain frozen. Over a year, that difference in update cadence can translate into engineering days and avoided rollbacks.
+Finally, the lifecycle cost of updates. A hosted large-model API may receive model updates on the provider's schedule. Each update can change the output distribution and force a prompt re-engineering cycle. A fine-tuned small model can be updated on your schedule with a targeted adapter while the base weights remain frozen. Over a year, that difference in update cadence can translate into engineering days and avoided rollbacks.
 
 ## A worked example: deciding with numbers you can measure
 
 Rather than trusting a vendor benchmark, build a small decision model from your own measurements. The steps below produce the inputs.
 
-First, instrument your current path. Log per-request: input token count, output token count, wall-clock latency, retry count, and whether the response parsed successfully. If you are on a managed API, export these from your own gateway rather than relying on provider dashboards, because you need the retry and parse-failure dimensions.
+First, instrument your current path. Log per-request: input token count, output token count, wall-clock latency, retry count, and whether the response parsed successfully. If you are on a hosted API, export these from your own gateway rather than relying on provider dashboards, because you need the retry and parse-failure dimensions.
 
 Second, compute an effective cost per successful request:
 
@@ -50,13 +50,13 @@ The third term is the one most teams omit. If a prompt requires two hours of mai
 
 Third, estimate the fine-tuning path. The dominant costs are: labelled data creation, one-off training compute, inference compute, and ongoing retraining. Training compute for a parameter-efficient adapter on a small model is typically a few accelerator-hours; the exact figure depends on dataset size and sequence length. Inference compute is dominated by concurrency and sequence length, not by model size once the model fits in memory.
 
-Fourth, compare on the metric that matters to the business. If the metric is cost per successful request, the fine-tuned path usually wins above some volume threshold. If the metric is time-to-first-useful-output, the managed API often wins because there is no data-labelling phase. If the metric is accuracy on a narrow, well-defined task with abundant labelled data, fine-tuning usually wins. If the task requires broad world knowledge or open-ended reasoning, prompting a large model usually wins.
+Fourth, compare on the metric that matters to the business. If the metric is cost per successful request, the fine-tuned path usually wins above some volume threshold. If the metric is time-to-first-useful-output, the hosted API often wins because there is no data-labelling phase. If the metric is accuracy on a narrow, well-defined task with abundant labelled data, fine-tuning usually wins. If the task requires broad world knowledge or open-ended reasoning, prompting a large model usually wins.
 
 To measure the accuracy side honestly, hold out a temporally separated test set. Split by timestamp, not randomly, because random splits leak future phrasing into training and overstate quality. Report per-class precision and recall, not just a single aggregate, because rare classes are where fine-tuned models most often fail.
 
 ## Implementation: training a parameter-efficient adapter
 
-The example below trains a sequence-classification adapter on a small encoder model. It uses a custom tokeniser, a CSV dataset with a temporal split, and a LoRA-style adapter. The code is illustrative; substitute your own model identifier and dataset paths.
+The example below trains a sequence-classification adapter on a small encoder model. It uses a custom tokeniser, a CSV dataset with a temporal split, and a LoRA-style adapter. The code is illustrative; substitute your own model identifier and dataset paths. The adapter technique is documented in the Hugging Face PEFT repository at [huggingface.co/docs/peft](https://huggingface.co/docs/peft/index).
 
 Save as `train_lora.py`.
 
@@ -74,7 +74,8 @@ import evaluate
 
 # Load a domain tokeniser trained on your own text
 tokenizer = AutoTokenizer.from_pretrained("./ticket_tokenizer")
-tokenizer.pad_token = tokenizer.eos_token
+if tokenizer.pad_token is None:
+    tokenizer.pad_token = tokenizer.eos_token
 
 # Temporal split: train on older data, validate on newer data
 raw_datasets = load_dataset(
@@ -108,7 +109,7 @@ lora_config = LoraConfig(
     r=16,
     lora_alpha=32,
     lora_dropout=0.05,
-    target_modules=["query", "value"],
+    target_modules=["query_proj", "value_proj"],
 )
 
 model = get_peft_model(model, lora_config)
@@ -116,7 +117,7 @@ model.print_trainable_parameters()
 
 training_args = TrainingArguments(
     output_dir="./lora_checkpoint",
-    evaluation_strategy="epoch",
+    eval_strategy="epoch",
     save_strategy="epoch",
     learning_rate=3e-4,
     per_device_train_batch_size=32,
@@ -144,7 +145,7 @@ trainer = Trainer(
     args=training_args,
     train_dataset=tokenized_datasets["train"],
     eval_dataset=tokenized_datasets["validation"],
-    tokenizer=tokenizer,
+    processing_class=tokenizer,
     compute_metrics=compute_metrics,
 )
 
@@ -153,11 +154,11 @@ model.save_pretrained("./lora_model_final")
 tokenizer.save_pretrained("./lora_model_final")
 ```
 
-Two notes on correctness. First, `ignore_mismatched_sizes=True` is required when the number of labels differs from the base model's classification head. Second, the adapter is saved separately from the base weights; at inference you must load the base model and then attach the adapter, or merge the adapter into the base weights before saving.
+Several notes on correctness. `ignore_mismatched_sizes=True` is required when the number of labels differs from the base model's classification head. `target_modules` must name the actual attention projection modules of the chosen base model; the names used above match the DeBERTa family, and using names from a different architecture will either error or attach the adapter to the wrong layers. The `eval_strategy` argument replaces the older `evaluation_strategy` spelling in recent Transformers releases, and `processing_class` replaces `tokenizer`; check the installed version's documentation before copying. Finally, the adapter is saved separately from the base weights; at inference you must load the base model and then attach the adapter, or merge the adapter into the base weights before saving.
 
 ## Implementation: serving the adapter
 
-The service below wraps the fine-tuned model behind an HTTP endpoint. It uses a high-throughput inference server with adapter support. Replace the model path and adapter configuration with your own.
+The service below wraps the fine-tuned model behind an HTTP endpoint. It uses vLLM's LoRA support, which is documented in the project repository at [github.com/vllm-project/vllm](https://github.com/vllm-project/vllm). Replace the model path and adapter configuration with your own.
 
 Save as `app.py`.
 
@@ -221,7 +222,7 @@ if __name__ == "__main__":
     uvicorn.run(app, host="0.0.0.0", port=8000)
 ```
 
-Note that the base model and the adapter are loaded separately. Loading the adapter as if it were a full model will fail or produce incorrect results. Also note that `max_model_len` must be at least as large as your longest tokenised input; setting it too high wastes memory, and setting it too low truncates silently.
+Note that the base model and the adapter are loaded separately. Loading the adapter as if it were a full model will fail or produce incorrect results. Also note that `max_model_len` must be at least as large as your longest tokenised input; setting it too high wastes memory, and setting it too low truncates silently. The `LLM` class is intended for offline batch inference; for a latency-sensitive HTTP service, the project's asynchronous server entry point is the better fit, and its adapter-loading flags differ from the Python API shown here.
 
 ## Instrumentation: what to measure and how
 
@@ -239,7 +240,7 @@ Concurrency. Measure the maximum concurrent requests that meet your latency SLA.
 
 Accuracy in production. Sample a fixed number of requests per week, label them, and compute per-class precision and recall. Track the trend, not the absolute value. A downward trend is the signal to retrain.
 
-A minimal Prometheus exposition for these metrics:
+A minimal Prometheus exposition for these metrics, using the client library documented at [prometheus.github.io/client_python](https://prometheus.github.io/client_python/):
 
 ```python
 from prometheus_client import Counter, Histogram, Gauge
@@ -297,7 +298,7 @@ It is the wrong choice when latency is extremely tight and the managed path alre
 
 It is the wrong choice when labelled data is scarce or noisy. Parameter-efficient fine-tuning still needs enough high-quality examples to avoid overfitting. If only a few thousand labelled examples exist, prompting a large model is safer, and the labelling effort is better spent on retrieval quality.
 
-It is the wrong choice when the compliance regime forbids self-hosted compute. Some frameworks require data to remain inside the provider's boundary. In those cases the managed API is the only route, regardless of cost.
+It is the wrong choice when the compliance regime forbids self-hosted compute. Some frameworks require data to remain inside the provider's boundary. In those cases the hosted API is the only route, regardless of cost.
 
 ## A decision checklist
 
@@ -306,7 +307,7 @@ Answer these in order. The first "no" determines the branch.
 1. Is the task text-in, text-out, with a well-defined output space? If no, consider a modality-specific model.
 2. Is the answer derivable from a knowledge base rather than learned behaviour? If yes, prefer retrieval over fine-tuning.
 3. Do you have at least several thousand high-quality labelled examples with a temporal split? If no, improve data before committing to fine-tuning.
-4. Can you host inference on infrastructure you control? If no, the managed API is the only option.
+4. Can you host inference on infrastructure you control? If no, the hosted API is the only option.
 5. Is your monthly request volume high enough that the per-request saving exceeds the amortised engineering cost? Compute this with your own numbers, not a vendor's.
 6. Does your latency budget tolerate the cold-start behaviour of the managed path? If yes, and accuracy is adequate, the managed path is simpler.
 7. Can you retrain on a monthly cadence? If not, plan for accuracy decay and budget for it.
@@ -328,27 +329,3 @@ req, tok_in, tok_out, lat/req, fail}' requests.csv
 ```
 
 Substitute your own column layout. The output gives you the numerator for the cost model. Divide your total monthly spend by the number of successful requests to get the effective cost, then compare that against the fine-tuned path using the checklist above. That single number will tell you whether the rest of this article applies to you.
-
-## Related reading
-
-- [Model router: keep it simple, keep it local](https://kubailabs.com/model-router-keep-it-simple-keep-it-local/)
-- [Route, fine-tune, or scale: pick right](https://kubailabs.com/big-model-api-vs-fine-tune-the-2026-math/)
-- [LLM costs: fine-tune vs route vs bigger model](https://kubailabs.com/big-model-api-vs-fine-tune-the-2026-math/)
-
-## Official documentation
-
-- [Prometheus documentation](https://prometheus.io/docs/)
-
----
-
-### About this article
-
-**Written by:** [Kubai Kevin](/about/), software developer based in Nairobi, Kenya.
-
-**How this article was produced:** This article was drafted by an automated LLM pipeline and passed automated checks (length, uniqueness, citation and claim filters). It has not been individually reviewed or edited line by line by a human before publication. Figures, benchmarks and scenarios are illustrative unless a source is linked; verify against official documentation before relying on them in production. See the [AI content policy](/ai-content-policy/).
-
-**Corrections:** Report errors via the [contact page](/contact/).
-
-**Last generated:** July 2026
-
-<!-- enhanced:v1 -->

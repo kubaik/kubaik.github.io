@@ -514,9 +514,9 @@ No. A WAF blocks known patterns. A zero-day exploit uses a request that does not
 <p>Open the WAF's logging configuration and check whether allowed requests are logged, not just blocked ones. If only blocks are logged, there is no visibility into what the WAF is missing. Enable full request logging to a storage bucket, then write a query to count requests with a 200 response that contain common attack strings in query parameters or body (for example, <code>' OR 1=1</code>, <code>&lt;script&gt;</code>). Any results are concrete gaps the WAF is not catching — and a starting list of controls to add in application code.</p>
 <h2 id="related-reading">Related reading</h2>
 <ul>
-<li><a href="https://kubailabs.com/api-abuse-patterns-rising-in-2026/">API abuse patterns rising in 2026</a></li>
-<li><a href="https://kubailabs.com/api-attacks-rising-40-the-3-patterns-to-block-now/">Defending APIs Against Amplification, Stuffing and Smuggling</a></li>
-<li><a href="https://kubailabs.com/api-abuse-2026-5-attacks-we-missed-until-costs-spiked/">Tiered API abuse defense: match cost to attacker economics</a></li>
+<li>API abuse patterns rising in 2026</li>
+<li>Defending APIs Against Amplification, Stuffing and Smuggling</li>
+<li>Tiered API abuse defense: match cost to attacker economics</li>
 </ul>
 <h2 id="official-documentation">Official documentation</h2>
 <ul>
@@ -552,12 +552,6 @@ No. A WAF blocks known patterns. A zero-day exploit uses a request that does not
                 <h2>Related Articles</h2>
                 <div class="related-grid">
                     
-                    <a class="related-card" href="/api-attacks-rising-40-the-3-patterns-to-block-now/">
-                        <h3>Defending APIs Against Amplification, Stuffing and Smuggling</h3>
-                        <p>How cache-stampede amplification, credential stuffing and HTTP/2 request smuggling work, plus edge admission, idempotency keys and circuit breakers that blunt them.</p>
-                        <span class="related-meta">13 min read · 20 June 2026</span>
-                    </a>
-                    
                     <a class="related-card" href="/secure-file-uploads-where-pipelines-break/">
                         <h3>Secure file uploads: where pipelines break</h3>
                         <p>Secure file upload pipelines fail at the same six points. Spot the Content-Type trust mistake, path traversal, and origin misconfig before a review does.</p>
@@ -568,6 +562,12 @@ No. A WAF blocks known patterns. A zero-day exploit uses a request that does not
                         <h3>endpoint you forgot to threat model</h3>
                         <p>Threat model a new API endpoint before it ships: signature checks, body limits, idempotency, and the trust boundary table that surfaces design changes…</p>
                         <span class="related-meta">12 min read · 27 November 2026</span>
+                    </a>
+                    
+                    <a class="related-card" href="/mobile-money-agents-when-m-pesa-api-fails/">
+                        <h3>Mobile money agents: when M-Pesa API fails</h3>
+                        <p>Mobile money APIs return pending, then settle asynchronously. Learn to poll, deduplicate callbacks, and reconcile orphaned transactions.</p>
+                        <span class="related-meta">14 min read · 18 September 2026</span>
                     </a>
                     
                 </div>

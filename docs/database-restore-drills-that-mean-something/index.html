@@ -408,8 +408,8 @@ The usual causes are missing roles (single-database dumps exclude globals), sequ
 <p>Open the backup job's configuration and find the exact command that produces the artefact — then run <code>pg_restore -l</code> (or the equivalent listing command for the backup tool) against the newest artefact and confirm it is younger than the backup interval and contains the tables expected. If it is not, the failure has been found before an incident did; if it is, the drill harness above has its input.</p>
 <h2 id="related-reading">Related reading</h2>
 <ul>
-<li><a href="https://kubailabs.com/audit-trails-immutabledb-vs-dynamodb-streams/">Audit trails: ImmutableDB vs DynamoDB Streams</a></li>
-<li><a href="https://kubailabs.com/neon-vs-planetscale-vs-turso-which-broke-first/">Neon vs PlanetScale vs Turso: which broke first?</a></li>
+<li>Audit trails: ImmutableDB vs DynamoDB Streams</li>
+<li>Neon vs PlanetScale vs Turso: which broke first?</li>
 <li><a href="https://kubailabs.com/audit-logs-that-scale-skip-the-3am-fire-drills/">Audit logs that scale: skip the 3AM fire drills</a></li>
 </ul>
 <h2 id="official-documentation">Official documentation</h2>
@@ -444,12 +444,6 @@ The usual causes are missing roles (single-database dumps exclude globals), sequ
                 <h2>Related Articles</h2>
                 <div class="related-grid">
                     
-                    <a class="related-card" href="/postgres-17-buried-redis-s3-cron/">
-                        <h3>Postgres 17 buried Redis, S3, cron</h3>
-                        <p>How to evaluate Postgres 17 as a cache, scheduler and blob store, with measurement steps, failure modes and a decision checklist.</p>
-                        <span class="related-meta">11 min read · 26 June 2026</span>
-                    </a>
-                    
                     <a class="related-card" href="/read-replicas-the-bug-factory-you-built/">
                         <h3>Read replicas: the bug factory you built</h3>
                         <p>Read replicas lag by design. Learn how to classify reads, route freshness-critical queries to the primary, and measure your exposure to stale reads.</p>
@@ -460,6 +454,12 @@ The usual causes are missing roles (single-database dumps exclude globals), sequ
                         <h3>Postgres 17 swallowed Redis, Kafka, Timescale</h3>
                         <p>How to evaluate consolidating Redis, Kafka and a time-series database into Postgres extensions, with honest limits, failure modes and a checklist.</p>
                         <span class="related-meta">14 min read · 2 July 2026</span>
+                    </a>
+                    
+                    <a class="related-card" href="/stop-the-writes-zero-downtime-db-migrations/">
+                        <h3>Stop the writes — zero-downtime DB migrations</h3>
+                        <p>Zero-downtime migrations fail when writes keep flowing during the copy. A drain-copy-flip state machine, with instrumentation and a decision checklist.</p>
+                        <span class="related-meta">13 min read · 2 July 2026</span>
                     </a>
                     
                 </div>

@@ -1,16 +1,16 @@
 # Buy vs build AI: 3 hard rules for 2026
 
-## The real question behind "build vs buy"
+## The decision is rarely binary
 
-Most teams frame the decision as a binary, then discover the cost sits in the 30–40% of work nobody scoped: token budgeting, retry storms, cache eviction, and the behaviour of mobile networks that drop to a few kilobytes per second mid-request. The algorithmic part of an AI feature is usually the cheap part. The operational envelope around it is where budgets and on-call rotations go.
+"Build vs buy" is usually framed as a single choice about an entire AI feature. In practice the feature decomposes into components — retrieval, prompt assembly, retry handling, webhook ingestion, tone adaptation, transcription — and each component has a different build/buy answer. The algorithmic core is often the cheap part. The operational envelope around it — token budgeting, retry storms, cache eviction, and the behaviour of mobile networks that drop to a few kilobytes per second mid-request — is where budgets and on-call rotations go.
 
 Three failure patterns recur often enough to treat as archetypes:
 
-- A service passes local tests but dies on first deploy because retry logic fires every 50 ms for 30 seconds against a throttled endpoint, burning a large token budget on a single failed call.
+- A service passes local tests but fails on first deploy because retry logic fires every 50 ms for 30 seconds against a throttled endpoint, spending a large token budget on a single failed call.
 - A self-hosted embedding model shows acceptable p99 latency until the cache layer evicts keys under memory pressure, at which point every miss triggers a cold rebuild of a 512- or 768-dimension vector.
 - A messaging bot that looks trivial accumulates a webhook queue backlog whenever the payment provider's rate limit is lower than documented, and each retry re-sends the full payload.
 
-None of these are model-quality problems. They are infrastructure and edge-case costs that only appear under real load and real network conditions.
+None of these are model-quality problems. They are infrastructure and edge-case costs that only appear under real load and real network conditions. That is why the decision framework below is built around measurement rather than around vendor comparisons.
 
 ## Four axes for scoring each component
 
@@ -25,10 +25,10 @@ Two filters are worth applying early. Anything requiring a specific GPU class sh
 
 ### How to measure instead of guess
 
-Vendor benchmarks and blog-post latency numbers rarely transfer. Instrument your own path:
+Vendor benchmarks and blog-post latency numbers rarely transfer to your workload. Instrument your own path:
 
-- **Latency:** record timestamps at request receipt, first byte from the provider, and final token. Emit a histogram, not an average. Compare p50 and p95 separately, because cold starts and retries show up almost entirely in the tail.
-- **Token spend:** log prompt tokens and completion tokens per request with a request ID and a feature tag. Aggregate daily. This is the only way to catch retry storms, since they inflate token counts without inflating successful-request counts.
+- **Latency:** record timestamps at request receipt, first byte from the provider, and final token. Emit a histogram, not an average. Compare p50 and p95 separately, because cold starts and retries show up almost entirely in the tail. OpenTelemetry's metrics data model defines histogram instruments suitable for this and is a reasonable neutral choice of instrumentation standard ([OpenTelemetry metrics specification](https://opentelemetry.io/docs/specs/otel/metrics/)).
+- **Token spend:** log prompt tokens and completion tokens per request with a request ID and a feature tag. Aggregate daily. This is the only way to catch retry storms, since they inflate token counts without inflating successful-request counts. Most hosted APIs report usage per response; see, for example, the `usage` object in the [OpenAI chat completions API reference](https://platform.openai.com/docs/api-reference/chat).
 - **Cache effectiveness:** instrument hit rate, miss rate, and rebuild time per miss. A cache with a 90% hit rate and a 1.2-second rebuild still produces bad p99 if misses cluster.
 - **Network conditions:** replay recorded mobile traces through your stack, or at minimum throttle a staging environment to a realistic profile. Testing on office wifi hides the entire class of failures this article is about.
 
@@ -60,7 +60,7 @@ Vendor benchmarks and blog-post latency numbers rarely transfer. Instrument your
 
 **Why it usually wins:** a focused parser replaces a large body of hand-written regular expressions, and the correctness gain is usually larger than the latency gain.
 
-**Failure mode:** the upstream API returns a 503 with a `Retry-After` header during load spikes, and naive exponential backoff re-sends the full payload on every attempt. Retry cost scales with payload size, so a large payload plus an aggressive backoff schedule is the worst combination.
+**Failure mode:** the upstream API returns a 503 with a `Retry-After` header during load spikes, and naive exponential backoff re-sends the full payload on every attempt. Retry cost scales with payload size, so a large payload plus an aggressive backoff schedule is the worst combination. The `Retry-After` header semantics are defined in [RFC 9110, section 10.2.3](https://www.rfc-editor.org/rfc/rfc9110#name-retry-after).
 
 **Build if:** you operate in a market where the payment or messaging rail is central to the product and no library handles it well.
 
@@ -153,6 +153,8 @@ The one-line rule: if the component's integration and localisation debt exceeds 
 
 ## Worked example: sizing an embedding cache
 
+*Illustrative example. All figures below are stated assumptions, not measured results.*
+
 Take a hypothetical product with 100,000 daily active users, each issuing 5 search queries per day, for 500,000 queries daily. Assume 40% of queries are exact repeats of a query already seen that day, and that a hosted embedding call costs $0.02 per 1,000 tokens with an average of 200 tokens per query.
 
 - Daily embedding tokens without cache: 500,000 × 200 = 100,000,000 tokens.
@@ -161,7 +163,7 @@ Take a hypothetical product with 100,000 daily active users, each issuing 5 sear
 - Daily cost with cache: 300,000 × 200 / 1,000 × $0.02 = $1,200.
 - Daily saving: $800. Monthly saving: roughly $24,000.
 
-Now the infrastructure side. A single mid-size ARM instance with an in-memory vector index can plausibly serve this query volume, at a cost that is a small fraction of the monthly saving. The arithmetic is illustrative and depends on your repeat rate, token counts, and provider pricing, but the structure is what matters: the decision turns on repeat-query rate and token price, both of which you can measure in a day.
+Now the infrastructure side. A single mid-size ARM instance with an in-memory vector index can plausibly serve this query volume, at a cost that is a small fraction of the monthly saving. The arithmetic depends on your repeat rate, token counts, and provider pricing, but the structure is what matters: the decision turns on repeat-query rate and token price, both of which you can measure in a day.
 
 If the repeat rate is 5% instead of 40%, the same calculation produces a monthly saving of roughly $3,000, and the build case weakens considerably. Measure before you build.
 
@@ -177,7 +179,7 @@ Symptoms to watch for:
 
 Mitigations:
 
-- Switch to a frequency-based eviction policy if your store supports it, so frequently accessed entries survive.
+- Switch to a frequency-based eviction policy if your store supports it, so frequently accessed entries survive. Redis documents its approximate LRU, LFU, and volatile eviction policies and their trade-offs in its [key eviction documentation](https://redis.io/docs/latest/develop/reference/eviction/).
 - Reserve headroom so the process does not hit the system OOM killer, which produces a full cache loss rather than a partial one.
 - Pre-warm the cache after deploy with a synthetic workload drawn from your real query distribution.
 - Alert on miss rate, not just hit rate, and alert on rebuild time separately.
@@ -252,7 +254,7 @@ No. A cache adds an operational component, a cold-start period, and an eviction 
 In-process indexes are simpler and faster for corpora that fit in memory. External vector stores are necessary when the corpus exceeds available memory or when you need independent scaling and persistence guarantees. Start in-process and move when you hit a limit you can measure.
 
 **Should retries use exponential backoff?**
-For interactive requests, a bounded fixed delay with a hard attempt cap is often better, because exponential schedules can outlast the outage and re-send payloads after they are stale. For background jobs where latency does not matter, exponential backoff with jitter is reasonable.
+For interactive requests, a bounded fixed delay with a hard attempt cap is often better, because exponential schedules can outlast the outage and re-send payloads after they are stale. For background jobs where latency does not matter, exponential backoff with jitter is reasonable. If the server supplies `Retry-After`, honour it rather than computing your own delay ([RFC 9110, section 10.2.3](https://www.rfc-editor.org/rfc/rfc9110#name-retry-after)).
 
 **When is fine-tuning worth it over prompt engineering?**
 When you have enough in-domain data that the accuracy gain exceeds the regression on general inputs, and when you have the distribution infrastructure to ship the artifact. If your corpus is small, prompt templates usually capture most of the gain at a fraction of the cost.

@@ -404,9 +404,9 @@ if __name__ == &quot;__main__&quot;:
 <p>Open your metrics configuration and check the scrape interval. If it is longer than the clustering window you intend to use, a clustering-based platform cannot group events reliably. For a Prometheus setup, that means inspecting <code>prometheus.yml</code>, confirming <code>scrape_interval</code> is short enough for your grouping window, and verifying that scrape duration stays well below the interval so scrapes are not routinely missing their deadline. If the interval is too long or scrapes are timing out, fix the metrics pipeline before evaluating either tool, because no AI layer can cluster signals it never receives.</p>
 <h2 id="related-reading">Related reading</h2>
 <ul>
-<li><a href="https://kubailabs.com/2026-alert-triage-when-opsgenie-slept-for-you/">2026 alert triage: when Opsgenie slept for you</a></li>
+<li>2026 alert triage: when Opsgenie slept for you</li>
 <li><a href="https://kubailabs.com/ai-ops-vs-human-ops-the-incidents-that-broke-them/">AI-First vs Human-First Incident Response</a></li>
-<li><a href="https://kubailabs.com/ai-alert-triage-cut-pages-80-in-production/">Designing an AI Alert Triage Layer That Reduces Pages</a></li>
+<li>Designing an AI Alert Triage Layer That Reduces Pages</li>
 </ul>
 <h2 id="official-documentation">Official documentation</h2>
 <ul>
@@ -446,16 +446,16 @@ if __name__ == &quot;__main__&quot;:
                         <span class="related-meta">12 min read · 23 June 2026</span>
                     </a>
                     
-                    <a class="related-card" href="/2026-alert-triage-when-opsgenie-slept-for-you/">
-                        <h3>2026 alert triage: when Opsgenie slept for you</h3>
-                        <p>Build a scoring, deduplication and LLM-summary layer over PagerDuty or Opsgenie, plus how to measure whether it actually reduces wake-ups.</p>
-                        <span class="related-meta">16 min read · 20 June 2026</span>
-                    </a>
-                    
                     <a class="related-card" href="/ai-tools-wont-help-if-everyone-writes-the-same-code/">
                         <h3>AI tools won’t help if everyone writes the same code</h3>
                         <p>How to measure whether AI coding assistants improve or degrade team outcomes, using incident attribution, private per-author views, and public aggregates.</p>
                         <span class="related-meta">16 min read · 29 July 2026</span>
+                    </a>
+                    
+                    <a class="related-card" href="/alerts-2026-ai-turns-false-alarms-to-silence/">
+                        <h3>Alerts 2026: AI turns false alarms to silence</h3>
+                        <p>Build a webhook service that counts alert firings per fingerprint and demotes noisy alerts, plus how to measure whether it works.</p>
+                        <span class="related-meta">15 min read · 24 June 2026</span>
                     </a>
                     
                 </div>

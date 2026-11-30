@@ -1,58 +1,32 @@
 {
   "improved": [
     {
-      "slug": "african-fintech-agents-the-compliance-cliff-most-miss",
+      "slug": "audit-logs-that-scale-skip-the-3am-fire-drills",
       "attempts": 1,
       "retitled": false
     },
     {
-      "slug": "agent-compliance-the-layer-you-build-after-failure",
+      "slug": "big-model-api-vs-fine-tune-the-2026-math",
       "attempts": 3,
       "retitled": false
     },
     {
-      "slug": "ai-codebases-two-onboarding-paths-that-actually-work",
+      "slug": "buy-vs-build-ai-3-hard-rules-for-2026",
       "attempts": 1,
       "retitled": false
     },
     {
-      "slug": "ai-cost-attribution-without-the-spreadsheet-hell",
-      "attempts": 1,
-      "retitled": false
-    },
-    {
-      "slug": "ai-model-poisoning-3-real-attacks-on-datasets",
-      "attempts": 1,
-      "retitled": false
-    },
-    {
-      "slug": "ai-revives-unloved-legacy-codebases",
-      "attempts": 1,
-      "retitled": false
-    },
-    {
-      "slug": "ai-tools-wont-help-if-everyone-writes-the-same-code",
+      "slug": "code-ai-wont-rewrite",
       "attempts": 1,
       "retitled": false
     }
   ],
   "failed": [
     {
-      "slug": "agent-permissions-the-mistake-that-breaks-production",
+      "slug": "aws-local-zones-vs-localstack-ai-microservices-in",
       "errors": [
-        "only 1 primary-source domain(s); need 2"
-      ]
-    },
-    {
-      "slug": "ai-errors-hide-in-plain-latency",
-      "errors": [
-        "too many 'illustrative' scenarios (max 2)"
-      ]
-    },
-    {
-      "slug": "ai-experimentation-guardrails-not-gates",
-      "errors": [
-        "only 1 primary-source domain(s); need 2"
+        "too many 'illustrative' scenarios (max 2)",
+        "dead/unverifiable links: https://docs.aws.amazon.com/local-zones/latest/userguide/features.html, https://docs.aws.amazon.com/local-zones/latest/userguide/landing-page.html"
       ]
     }
   ]

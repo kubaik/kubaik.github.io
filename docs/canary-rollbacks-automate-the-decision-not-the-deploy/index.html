@@ -396,9 +396,9 @@ spec:
 <p>Then change exactly one thing: add the request-count guard from the template above, using <code>sum(increase(...))</code> over the analysis window with a floor of 1000. Deploy the same version as both canary and stable, let the analysis run for a handful of deploys, and record how often it fails. Every failure in that run is a false positive. If the rate is more than a few percent, loosen the threshold before trusting the automation with a real rollout.</p>
 <h2 id="related-reading">Related reading</h2>
 <ul>
-<li><a href="https://kubailabs.com/self-healing-ai-agents-vs-rule-based-ops-40-fewer/">Self-healing agents vs rule-based deployment rollback</a></li>
+<li>Self-healing agents vs rule-based deployment rollback</li>
 <li><a href="https://kubailabs.com/use-feature-flags-to-deploy-ai-models-safely/">Use feature flags to deploy AI models safely</a></li>
-<li><a href="https://kubailabs.com/feature-flags-became-ai-rollout-platforms/">Feature flags became AI rollout platforms</a></li>
+<li>Feature flags became AI rollout platforms</li>
 </ul>
 <h2 id="official-documentation">Official documentation</h2>
 <ul>
@@ -438,16 +438,16 @@ spec:
                         <span class="related-meta">15 min read · 20 June 2026</span>
                     </a>
                     
-                    <a class="related-card" href="/why-does-my-model-drift-after-deploy/">
-                        <h3>Why does my model drift after deploy?</h3>
-                        <p>Offline validation rarely matches production traffic. Learn the evaluation gap, how to measure drift, and concrete checks to add before your next deploy.</p>
-                        <span class="related-meta">16 min read · 11 September 2026</span>
-                    </a>
-                    
                     <a class="related-card" href="/ai-made-self-service-platforms-trivial-in-2026/">
                         <h3>AI made self-service platforms trivial in 2026</h3>
                         <p>AI can draft Terraform and Kubernetes manifests, but correctness still needs policy checks, schema validation, and runtime verification before merge.</p>
                         <span class="related-meta">10 min read · 3 July 2026</span>
+                    </a>
+                    
+                    <a class="related-card" href="/self-healing-pipelines-argo-vs-crossplane-in-2026/">
+                        <h3>Self-healing pipelines: Argo vs Crossplane in 2026</h3>
+                        <p>Compare Argo CD and Crossplane for self-healing infrastructure: reconciliation models, health signals, failure modes, and how to measure detection and recovery yourself.</p>
+                        <span class="related-meta">13 min read · 25 June 2026</span>
                     </a>
                     
                 </div>

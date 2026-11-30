@@ -429,9 +429,9 @@ uv sync
 <p>Open the repository you deploy most often and check whether it has more than one of <code>requirements.txt</code>, <code>poetry.lock</code> or <code>uv.lock</code> at the root. If it does, identify which file CI actually installs from, remove or archive the others in a branch, and add a CI step that fails if the wrong lockfile reappears. That single check prevents the most common class of Python dependency drift before it reaches production.</p>
 <h2 id="related-reading">Related reading</h2>
 <ul>
-<li><a href="https://kubailabs.com/dependency-pinning-the-lockfile-lie/">Dependency pinning: the lockfile lie</a></li>
-<li><a href="https://kubailabs.com/pypi-poisoned-models-hit-prod-in-2025/">PyPI poisoned models hit prod in 2025</a></li>
-<li><a href="https://kubailabs.com/meter-dev-tool-pricing-in-2026/">Meter dev-tool pricing in 2026</a></li>
+<li>Dependency pinning: the lockfile lie</li>
+<li>PyPI poisoned models hit prod in 2025</li>
+<li>Meter dev-tool pricing in 2026</li>
 </ul>
 <h2 id="official-documentation">Official documentation</h2>
 <ul>
@@ -466,12 +466,6 @@ uv sync
                 <h2>Related Articles</h2>
                 <div class="related-grid">
                     
-                    <a class="related-card" href="/ship-a-solo-project-pipeline-under-20month/">
-                        <h3>A Solo-Project Deploy Pipeline That Stays Under $20/Month</h3>
-                        <p>Build a test-and-deploy pipeline with GitHub Actions and a container host, then measure cost, cold start, and rollback time yourself.</p>
-                        <span class="related-meta">16 min read · 15 June 2026</span>
-                    </a>
-                    
                     <a class="related-card" href="/ai-model-poisoning-3-real-attacks-on-datasets/">
                         <h3>AI model poisoning: 3 real attacks on datasets</h3>
                         <p>How dataset, model-weight, and dependency poisoning differ, the failure modes of common controls, and how to measure your own exposure.</p>
@@ -482,6 +476,12 @@ uv sync
                         <h3>Vibe code: works great, fails forever</h3>
                         <p>Ten failure modes that make vibe-coded MVPs unmaintainable, with code fixes, measurement recipes, and a hardening checklist for each.</p>
                         <span class="related-meta">13 min read · 20 June 2026</span>
+                    </a>
+                    
+                    <a class="related-card" href="/duckdb-in-production-when-it-replaces-a-warehouse/">
+                        <h3>DuckDB in production: when it replaces a warehouse</h3>
+                        <p>When an embedded columnar database beats a cloud warehouse for analytics, how to size it, and the failure modes that decide the boundary.</p>
+                        <span class="related-meta">14 min read · 30 September 2026</span>
                     </a>
                     
                 </div>

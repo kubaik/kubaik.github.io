@@ -540,7 +540,7 @@ def test_unknown_tool_rejected():
 <p>The single most useful thing you can do in the next 30 minutes is open your tool-execution code and find the line where a model-supplied tool name and arguments become a function call. If that line looks like <code>globals()[name](**args)</code> or <code>getattr(module, name)(**args)</code>, you have an unguarded execution path. Replace it with a registry lookup and Pydantic schema validation before you do anything else. That one change eliminates the entire class of arbitrary-tool-call injections, and it takes less time than reading the rest of this article.</p>
 <h2 id="related-reading">Related reading</h2>
 <ul>
-<li><a href="https://kubailabs.com/prompt-injections-hidden-aws-tax/">Prompt injection’s hidden AWS tax</a></li>
+<li>Prompt injection’s hidden AWS tax</li>
 <li><a href="https://kubailabs.com/llm-risks-underestimated-in-owasp-top-10/">LLM risks underestimated in OWASP Top 10</a></li>
 <li><a href="https://kubailabs.com/sandboxed-computer-use-agents-with-gvisor/">Sandboxed computer-use agents with gVisor</a></li>
 </ul>
@@ -581,12 +581,6 @@ def test_unknown_tool_rejected():
                         <h3>7 guardrails for safer LLM apps</h3>
                         <p>A practical review of seven guardrail layers for LLM applications: what each catches, where it fails, and which to build first.</p>
                         <span class="related-meta">18 min read · 25 October 2026</span>
-                    </a>
-                    
-                    <a class="related-card" href="/agent-compliance-the-layer-you-build-after-failure/">
-                        <h3>Agent compliance: the layer you build after failure</h3>
-                        <p>Why pre-execution policy alone misses most agent compliance failures, and how to design a decision trace that reconstructs them.</p>
-                        <span class="related-meta">16 min read · 22 September 2026</span>
                     </a>
                     
                 </div>

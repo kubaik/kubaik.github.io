@@ -542,7 +542,7 @@ It can, because providers differ in how they represent tool calls. Normalize too
 <p>The next 30 minutes: open your orchestrator's main entry point and add a <code>RunContext.from_request</code> call at the top, then pass it to your first model call. Do not refactor the whole graph — just make the deadline and budget visible in one place. Once that compiles and the existing tests pass, you have the seam you need to add idempotency keys and bounded fan-out without rewriting the agent logic.</p>
 <h2 id="related-reading">Related reading</h2>
 <ul>
-<li><a href="https://kubailabs.com/keep-multi-model-systems-stable-6-rules-that-worked/">Stabilize multi-model agent routers: six production rules</a></li>
+<li>Stabilize multi-model agent routers: six production rules</li>
 <li><a href="https://kubailabs.com/multi-agent-systems-why-failures-hide/">Multi-agent systems: why failures hide</a></li>
 <li><a href="https://kubailabs.com/platform-teams-agentic-world-struggle/">Platform Teams: Agentic World Struggle</a></li>
 </ul>
@@ -578,16 +578,16 @@ It can, because providers differ in how they represent tool calls. Normalize too
                 <h2>Related Articles</h2>
                 <div class="related-grid">
                     
-                    <a class="related-card" href="/agent-frameworks-stop-rewriting-the-same-glue-code/">
-                        <h3>Agent frameworks: stop rewriting the same glue code</h3>
-                        <p>Agent glue code — retries, credentials, state — is mostly boilerplate. Here are three abstractions, worked examples, and how to measure the savings.</p>
-                        <span class="related-meta">13 min read · 10 August 2026</span>
-                    </a>
-                    
                     <a class="related-card" href="/multi-agent-systems-why-failures-hide/">
                         <h3>Multi-agent systems: why failures hide</h3>
                         <p>Why multi-agent LLM pipelines fail silently, and how per-agent tracing, schema validation, budget enforcement, and loop detection make those failures loud.</p>
                         <span class="related-meta">13 min read · 18 September 2026</span>
+                    </a>
+                    
+                    <a class="related-card" href="/agent-frameworks-stop-rewriting-the-same-glue-code/">
+                        <h3>Agent frameworks: stop rewriting the same glue code</h3>
+                        <p>Agent glue code — retries, credentials, state — is mostly boilerplate. Here are three abstractions, worked examples, and how to measure the savings.</p>
+                        <span class="related-meta">13 min read · 10 August 2026</span>
                     </a>
                     
                     <a class="related-card" href="/track-ai-agent-costs-in-fractal-workflows/">

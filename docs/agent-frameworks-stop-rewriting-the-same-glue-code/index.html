@@ -473,7 +473,7 @@ class VaultCredentials:
 <p>Open your agent codebase and count the places where a retry delay is hard-coded or a credential is fetched inline. Pick the single most-duplicated one. Write a failing test that asserts the retry delay honors a <code>Retry-After</code> header of <code>0</code>, then make it pass by routing that call through one shared adapter function. You now have one adapter, one test, and a baseline count of the remaining call sites — which is exactly the evidence you need to decide whether to continue.</p>
 <h2 id="related-reading">Related reading</h2>
 <ul>
-<li><a href="https://kubailabs.com/keep-multi-model-systems-stable-6-rules-that-worked/">Stabilize multi-model agent routers: six production rules</a></li>
+<li>Stabilize multi-model agent routers: six production rules</li>
 <li><a href="https://kubailabs.com/built-a-multi-agent-system-without-langgraph/">Built a multi-agent system without LangGraph</a></li>
 <li><a href="https://kubailabs.com/build-agent-workflows-that-survive-restarts/">Build agent workflows that survive restarts</a></li>
 </ul>
@@ -511,12 +511,6 @@ class VaultCredentials:
                 <h2>Related Articles</h2>
                 <div class="related-grid">
                     
-                    <a class="related-card" href="/multi-agent-dx-langgraph-vs-crewai-gaps/">
-                        <h3>Multi-agent DX: LangGraph vs CrewAI gaps</h3>
-                        <p>Where LangGraph and CrewAI leave you on your own when debugging multi-agent systems, the failure modes that recur, and how to instrument for causal traces.</p>
-                        <span class="related-meta">16 min read · 28 October 2026</span>
-                    </a>
-                    
                     <a class="related-card" href="/built-a-multi-agent-system-without-langgraph/">
                         <h3>Built a multi-agent system without LangGraph</h3>
                         <p>Build a multi-agent research pipeline with Redis Streams, Step Functions retries and FastAPI, plus the failure modes that matter and how to measure them.</p>
@@ -527,6 +521,12 @@ class VaultCredentials:
                         <h3>Build agent workflows that survive restarts</h3>
                         <p>How to build agent task pipelines that resume after crashes, schema drift and model changes, using Redis streams, idempotent steps and replay.</p>
                         <span class="related-meta">12 min read · 6 July 2026</span>
+                    </a>
+                    
+                    <a class="related-card" href="/replace-env-with-these-in-2026/">
+                        <h3>Replace .env with these in 2026</h3>
+                        <p>Why .env files fail in production and how managed secret stores, vault agents and encrypted-file workflows replace them, with rotation and caching tradeoffs.</p>
+                        <span class="related-meta">15 min read · 18 June 2026</span>
                     </a>
                     
                 </div>

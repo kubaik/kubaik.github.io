@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Messaging Articles — Kubai Kevin</title>
-  <meta name="description" content="Articles on Messaging covering practical, hands-on approaches to messaging for software developers, including &quot;endpoint you forgot to threat model,&quot; &quot;Background jobs: why restarts lose work,&quot; and &quot;Message queues vs event streams: 7 traps&quot;.">
+  <meta name="description" content="Articles on Messaging covering practical, hands-on approaches to messaging for software developers, including &quot;endpoint you forgot to threat model,&quot; &quot;Background jobs: why restarts lose work,&quot; and &quot;Backpressure in Streaming Pipelines: The Silent Killer&quot;.">
   <meta name="robots" content="index, follow">
   <meta name="base-path" content="">
   <link rel="canonical" href="https://kubailabs.com/tag/messaging/">
@@ -13,20 +13,20 @@
   <link rel="stylesheet" href="/static/style.css">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Messaging Articles — Kubai Kevin">
-  <meta property="og:description" content="Articles on Messaging covering practical, hands-on approaches to messaging for software developers, including &quot;endpoint you forgot to threat model,&quot; &quot;Background jobs: why restarts lose work,&quot; and &quot;Message queues vs event streams: 7 traps&quot;.">
+  <meta property="og:description" content="Articles on Messaging covering practical, hands-on approaches to messaging for software developers, including &quot;endpoint you forgot to threat model,&quot; &quot;Background jobs: why restarts lose work,&quot; and &quot;Backpressure in Streaming Pipelines: The Silent Killer&quot;.">
   <meta property="og:url" content="https://kubailabs.com/tag/messaging/">
   <meta property="og:image" content="https://kubailabs.com/static/og-default.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Messaging Articles — Kubai Kevin">
-  <meta name="twitter:description" content="Articles on Messaging covering practical, hands-on approaches to messaging for software developers, including &quot;endpoint you forgot to threat model,&quot; &quot;Background jobs: why restarts lose work,&quot; and &quot;Message queues vs event streams: 7 traps&quot;.">
+  <meta name="twitter:description" content="Articles on Messaging covering practical, hands-on approaches to messaging for software developers, including &quot;endpoint you forgot to threat model,&quot; &quot;Background jobs: why restarts lose work,&quot; and &quot;Backpressure in Streaming Pipelines: The Silent Killer&quot;.">
   <meta name="twitter:image" content="https://kubailabs.com/static/og-default.png">
   <meta name="twitter:site" content="@KubaiKevin">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"CollectionPage",
     "name":"Messaging Articles","url":"https://kubailabs.com/tag/messaging/",
-    "description":"Articles on Messaging covering practical, hands-on approaches to messaging for software developers, including \"endpoint you forgot to threat model,\" \"Background jobs: why restarts lose work,\" and \"Message queues vs event streams: 7 traps\"."}
+    "description":"Articles on Messaging covering practical, hands-on approaches to messaging for software developers, including \"endpoint you forgot to threat model,\" \"Background jobs: why restarts lose work,\" and \"Backpressure in Streaming Pipelines: The Silent Killer\"."}
   </script>
 </head>
 <body>
@@ -44,7 +44,7 @@
       <a href="/tag/">Topics</a> <span aria-hidden="true">›</span>
       <span aria-current="page">Messaging</span>
     </nav>
-    <h2>44 articles tagged <em>Messaging</em></h2>
+    <h2>32 articles tagged <em>Messaging</em></h2>
     <div class="post-grid">
 
       <a class="post-card" href="/endpoint-you-forgot-to-threat-model/">
@@ -56,11 +56,6 @@
         <h3>Background jobs: why restarts lose work</h3>
         <p class="post-excerpt">Background jobs lose work on restart because delivery is not execution. Learn the at-least-once model, idempotency keys, and the ack-after-commit mistake.</p>
         <p class="post-reading-time">13 min read · 26 November 2026</p>
-      </a>
-      <a class="post-card" href="/message-queues-vs-event-streams-7-traps/">
-        <h3>Message queues vs event streams: 7 traps</h3>
-        <p class="post-excerpt">Message queues vs event streams: seven traps around replay, fan-out, backpressure and exactly-once, with a rule for choosing and a 30-minute check.</p>
-        <p class="post-reading-time">14 min read · 24 November 2026</p>
       </a>
       <a class="post-card" href="/backpressure-in-streaming-pipelines-the-silent-killer/">
         <h3>Backpressure in Streaming Pipelines: The Silent Killer</h3>
@@ -102,16 +97,6 @@
         <p class="post-excerpt">Clearing produces obligations; settlement moves money. How to model both ledgers, reconcile them, and avoid the schema mistakes that break finance.</p>
         <p class="post-reading-time">15 min read · 28 September 2026</p>
       </a>
-      <a class="post-card" href="/ai-features-m-pesa-paystack-flutterwave-traps/">
-        <h3>AI features: M-Pesa, Paystack, Flutterwave traps</h3>
-        <p class="post-excerpt">Payment webhooks from M-Pesa, Paystack and Flutterwave disagree on timing, idempotency and error semantics. Here is how to normalize them before an AI feature reads them.</p>
-        <p class="post-reading-time">12 min read · 23 September 2026</p>
-      </a>
-      <a class="post-card" href="/cqrs-when-it-pays-off-and-when-it-breaks/">
-        <h3>CQRS: when it pays off and when it breaks</h3>
-        <p class="post-excerpt">CQRS trades strong consistency for independent read and write scaling. Learn the failure modes, how to measure projection lag, and when a read replica is enough.</p>
-        <p class="post-reading-time">12 min read · 21 September 2026</p>
-      </a>
       <a class="post-card" href="/agent-drift-why-prod-breaks-without-human-checkpoints/">
         <h3>Agent drift: why prod breaks without human checkpoints</h3>
         <p class="post-excerpt">Why agents pass staging and drift in production, and how to add confidence thresholds, escalation queues and compliance guards that make drift visible.</p>
@@ -134,7 +119,7 @@
       </a>
       <a class="post-card" href="/buy-vs-build-ai-3-hard-rules-for-2026/">
         <h3>Buy vs build AI: 3 hard rules for 2026</h3>
-        <p class="post-excerpt">A framework for deciding which AI components to build versus buy, with failure modes, measurement methods, and code for caching and retries.</p>
+        <p class="post-excerpt">A framework for deciding which AI components to build and which to buy, with instrumentation, failure modes, and worked cost arithmetic.</p>
         <p class="post-reading-time">15 min read · 11 August 2026</p>
       </a>
       <a class="post-card" href="/rag-rots-if-you-dont-refresh-indexes/">
@@ -147,40 +132,10 @@
         <p class="post-excerpt">Compare four multi-agent orchestration patterns: supervisor, swarm, debate, and pipeline. Covers failure modes, backpressure, retries, and how to measure each.</p>
         <p class="post-reading-time">19 min read · 3 August 2026</p>
       </a>
-      <a class="post-card" href="/cdc-pipeline-death-spiral-one-bad-llm-call-can-crash/">
-        <h3>CDC pipeline death spiral: one bad LLM call can crash…</h3>
-        <p class="post-excerpt">How unconstrained LLM bursts stall CDC pipelines, and how to add backpressure at each layer with metrics, configs, and a worked failure example.</p>
-        <p class="post-reading-time">12 min read · 2 August 2026</p>
-      </a>
-      <a class="post-card" href="/hire-for-agents-not-autocomplete/">
-        <h3>Hire for agents, not autocomplete</h3>
-        <p class="post-excerpt">Constraint-aware hiring tests whether engineers can ship when networks are slow, gateways fail, and CI times out. Includes code, failure modes, and a 30-minute action.</p>
-        <p class="post-reading-time">13 min read · 2 August 2026</p>
-      </a>
-      <a class="post-card" href="/m-pesa-failures-cost-us-40-hours/">
-        <h3>Designing Reliable Webhook Pipelines for African Payment APIs</h3>
-        <p class="post-excerpt">How to build idempotent, resilient webhook pipelines for M-Pesa, Paystack and Flutterwave APIs, including retries, deduplication and failure modes.</p>
-        <p class="post-reading-time">12 min read · 1 August 2026</p>
-      </a>
-      <a class="post-card" href="/event-driven-beats-agent-driven-910-times/">
-        <h3>Event-driven systems avoid agent-driven contention</h3>
-        <p class="post-excerpt">How to tell when scheduled jobs and polling loops quietly turn an event-driven system into an agent-driven one, and how to fix it without a rewrite.</p>
-        <p class="post-reading-time">15 min read · 30 July 2026</p>
-      </a>
       <a class="post-card" href="/red-teaming-agents-without-killing-velocity/">
         <h3>Red-teaming agents without killing velocity</h3>
         <p class="post-excerpt">How to embed lightweight adversarial testing for LLM agents into pull requests: fuzzed payloads, resilience assertions, shadow canaries.</p>
         <p class="post-reading-time">11 min read · 17 July 2026</p>
-      </a>
-      <a class="post-card" href="/cloud-agents-burned-18k-8-tools-that-didnt-work/">
-        <h3>Why Cloud Cost Tools Miss Agent-Driven GPU Spend</h3>
-        <p class="post-excerpt">Agent-driven GPU spend breaks assumptions in standard cloud cost tools. Learn why they miss it, how to measure detection latency, and what to build instead.</p>
-        <p class="post-reading-time">12 min read · 10 July 2026</p>
-      </a>
-      <a class="post-card" href="/nigerias-2026-api-rules-broke-our-microservices/">
-        <h3>Designing Fintech Backends Around Audit Deadlines</h3>
-        <p class="post-excerpt">Regulatory audit deadlines change how you should split services. A worked example of transaction boundaries, outbox patterns and WAL-based audit reads.</p>
-        <p class="post-reading-time">13 min read · 3 July 2026</p>
       </a>
       <a class="post-card" href="/stop-the-writes-zero-downtime-db-migrations/">
         <h3>Stop the writes — zero-downtime DB migrations</h3>
@@ -222,11 +177,6 @@
         <p class="post-excerpt">Why payment APIs need durable state machines, explicit retry policies, and status endpoints that survive restarts — and when the old synchronous playbook still works.</p>
         <p class="post-reading-time">13 min read · 20 June 2026</p>
       </a>
-      <a class="post-card" href="/webhooks-2026-retries-idempotency-and-the-9995/">
-        <h3>Webhook Delivery: Retries, Idempotency, and Durability</h3>
-        <p class="post-excerpt">Design reliable webhook ingestion with durable buffering, idempotency keys, bounded retries, and circuit breakers, plus how to measure each guarantee.</p>
-        <p class="post-reading-time">11 min read · 19 June 2026</p>
-      </a>
       <a class="post-card" href="/7-patterns-for-systems-that-wont-die-when-networks/">
         <h3>7 patterns for systems that won’t die when networks</h3>
         <p class="post-excerpt">Concrete patterns for building services that tolerate network partitions: retries, idempotency, outbox, sagas, and how to measure each trade-off.</p>
@@ -236,11 +186,6 @@
         <h3>Compare Kafka, Redpanda, NATS for event-driven systems</h3>
         <p class="post-excerpt">Compare Kafka, Redpanda and NATS on durability, tail latency and cost, with config defaults, failure modes and a bake-off checklist you can run yourself.</p>
         <p class="post-reading-time">14 min read · 14 June 2026</p>
-      </a>
-      <a class="post-card" href="/ai-freelance-rates-2026-which-stacks-still-pay/">
-        <h3>AI freelance rates 2026: which stacks still pay</h3>
-        <p class="post-excerpt">AI code generation shifts effort from writing components to compliance, observability and edge cases. Here is how to price and instrument that hidden work.</p>
-        <p class="post-reading-time">12 min read · 13 June 2026</p>
       </a>
       <a class="post-card" href="/tool-calls-under-load-async-batch-vs-fire-and-forget/">
         <h3>Tool calls under load: async batch vs fire-and-forget</h3>
@@ -261,11 +206,6 @@
         <h3>Observability 2026: ditch the three pillars</h3>
         <p class="post-excerpt">Why the logs-metrics-traces split breaks under load, and how to design a single event store with schemas, queries and migration steps.</p>
         <p class="post-reading-time">14 min read · 10 June 2026</p>
-      </a>
-      <a class="post-card" href="/multi-agent-systems-break-first/">
-        <h3>Multi-agent systems break first</h3>
-        <p class="post-excerpt">Why multi-agent systems break in production: non-determinism, state bloat, silent data loss, and how to instrument and fix each failure mode.</p>
-        <p class="post-reading-time">13 min read · 8 June 2026</p>
       </a>
     </div>
   </main>

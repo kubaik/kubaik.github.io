@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Observability Articles — Kubai Kevin</title>
-  <meta name="description" content="Articles on Observability covering practical, hands-on approaches to observability for software developers, including &quot;Legacy systems: what new hires find in week one,&quot; &quot;Object storage lifecycle policies explained,&quot; and &quot;Structured logging: searchable at scale&quot;.">
+  <meta name="description" content="Articles on Observability covering practical, hands-on approaches to observability for software developers, including &quot;Object storage lifecycle policies explained,&quot; &quot;Structured logging: searchable at scale,&quot; and &quot;Canary rollbacks: automate the decision, not the deploy&quot;.">
   <meta name="robots" content="index, follow">
   <meta name="base-path" content="">
   <link rel="canonical" href="https://kubailabs.com/tag/observability/">
@@ -13,20 +13,20 @@
   <link rel="stylesheet" href="/static/style.css">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Observability Articles — Kubai Kevin">
-  <meta property="og:description" content="Articles on Observability covering practical, hands-on approaches to observability for software developers, including &quot;Legacy systems: what new hires find in week one,&quot; &quot;Object storage lifecycle policies explained,&quot; and &quot;Structured logging: searchable at scale&quot;.">
+  <meta property="og:description" content="Articles on Observability covering practical, hands-on approaches to observability for software developers, including &quot;Object storage lifecycle policies explained,&quot; &quot;Structured logging: searchable at scale,&quot; and &quot;Canary rollbacks: automate the decision, not the deploy&quot;.">
   <meta property="og:url" content="https://kubailabs.com/tag/observability/">
   <meta property="og:image" content="https://kubailabs.com/static/og-default.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Observability Articles — Kubai Kevin">
-  <meta name="twitter:description" content="Articles on Observability covering practical, hands-on approaches to observability for software developers, including &quot;Legacy systems: what new hires find in week one,&quot; &quot;Object storage lifecycle policies explained,&quot; and &quot;Structured logging: searchable at scale&quot;.">
+  <meta name="twitter:description" content="Articles on Observability covering practical, hands-on approaches to observability for software developers, including &quot;Object storage lifecycle policies explained,&quot; &quot;Structured logging: searchable at scale,&quot; and &quot;Canary rollbacks: automate the decision, not the deploy&quot;.">
   <meta name="twitter:image" content="https://kubailabs.com/static/og-default.png">
   <meta name="twitter:site" content="@KubaiKevin">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"CollectionPage",
     "name":"Observability Articles","url":"https://kubailabs.com/tag/observability/",
-    "description":"Articles on Observability covering practical, hands-on approaches to observability for software developers, including \"Legacy systems: what new hires find in week one,\" \"Object storage lifecycle policies explained,\" and \"Structured logging: searchable at scale\"."}
+    "description":"Articles on Observability covering practical, hands-on approaches to observability for software developers, including \"Object storage lifecycle policies explained,\" \"Structured logging: searchable at scale,\" and \"Canary rollbacks: automate the decision, not the deploy\"."}
   </script>
 </head>
 <body>
@@ -44,14 +44,9 @@
       <a href="/tag/">Topics</a> <span aria-hidden="true">›</span>
       <span aria-current="page">Observability</span>
     </nav>
-    <h2>79 articles tagged <em>Observability</em></h2>
+    <h2>47 articles tagged <em>Observability</em></h2>
     <div class="post-grid">
 
-      <a class="post-card" href="/legacy-systems-what-new-hires-find-in-week-one/">
-        <h3>Legacy systems: what new hires find in week one</h3>
-        <p class="post-excerpt">New hires break legacy systems by trusting docs over logs. Map hidden contracts, avoid the rewrite trap, and decide what to leave alone.</p>
-        <p class="post-reading-time">12 min read · 25 November 2026</p>
-      </a>
       <a class="post-card" href="/object-storage-lifecycle-policies-explained/">
         <h3>Object storage lifecycle policies explained</h3>
         <p class="post-excerpt">Object storage lifecycle policies: avoid early deletion fees, orphaned uploads, and silent data loss.</p>
@@ -77,40 +72,15 @@
         <p class="post-excerpt">A mechanism-first guide to picking Redis, Valkey or Dragonfly: fork history, single-thread limits, expiry semantics, migration tests and metrics.</p>
         <p class="post-reading-time">17 min read · 7 November 2026</p>
       </a>
-      <a class="post-card" href="/small-language-models-the-classifier-trap/">
-        <h3>Small language models: the classifier trap</h3>
-        <p class="post-excerpt">Why compact classifiers fail on rare inputs, and how per-label thresholds, guardrails and score monitoring contain the damage.</p>
-        <p class="post-reading-time">15 min read · 31 October 2026</p>
-      </a>
       <a class="post-card" href="/opentelemetry-collector-pipelines-sampling-batching/">
         <h3>OpenTelemetry collector pipelines: sampling, batching…</h3>
         <p class="post-excerpt">How receivers, processors, and exporters interact under load, with worked memory arithmetic, sampling trade-offs, routing isolation, and metrics to watch.</p>
         <p class="post-reading-time">13 min read · 30 October 2026</p>
       </a>
-      <a class="post-card" href="/multi-agent-dx-langgraph-vs-crewai-gaps/">
-        <h3>Multi-agent DX: LangGraph vs CrewAI gaps</h3>
-        <p class="post-excerpt">Where LangGraph and CrewAI leave you on your own when debugging multi-agent systems, the failure modes that recur, and how to instrument for causal traces.</p>
-        <p class="post-reading-time">16 min read · 28 October 2026</p>
-      </a>
-      <a class="post-card" href="/remote-premium-rates-skills-ai-cant-copy/">
-        <h3>Remote premium rates: skills AI can&#x27;t copy</h3>
-        <p class="post-excerpt">Four drills for remote engineers: latency budgets, evidence-based diagnosis, decision records and handoff artifacts that outlast the work.</p>
-        <p class="post-reading-time">19 min read · 21 October 2026</p>
-      </a>
-      <a class="post-card" href="/agent-reliability-7-metrics-users-trust/">
-        <h3>Agent reliability: 7 metrics users trust</h3>
-        <p class="post-excerpt">Seven agent reliability metrics that reflect user trust, how to compute each from existing logs, and which to instrument first.</p>
-        <p class="post-reading-time">16 min read · 14 October 2026</p>
-      </a>
       <a class="post-card" href="/detecting-silent-agent-failures/">
         <h3>Detecting silent agent failures</h3>
         <p class="post-excerpt">A layered quality gate that catches well-formed but wrong agent output: schema checks, PII scans, citation grounding, and a model judge, plus how to measure each.</p>
         <p class="post-reading-time">15 min read · 13 October 2026</p>
-      </a>
-      <a class="post-card" href="/slos-for-agentic-features-beyond-latency/">
-        <h3>SLOs for agentic features: beyond latency</h3>
-        <p class="post-excerpt">Define agent SLOs on task success, tool-call validity and clean termination, instrument them with OpenTelemetry, and alert on error-budget burn.</p>
-        <p class="post-reading-time">15 min read · 6 October 2026</p>
       </a>
       <a class="post-card" href="/fraud-detection-rules-vs-scoring-where-they-meet/">
         <h3>Fraud detection: rules vs scoring, where they meet</h3>
@@ -137,11 +107,6 @@
         <p class="post-excerpt">Traditional APM monitors transport, not semantics. See how to instrument retrieval quality, token cost, and answer correctness in AI agent pipelines.</p>
         <p class="post-reading-time">12 min read · 25 September 2026</p>
       </a>
-      <a class="post-card" href="/multi-agent-systems-when-they-quietly-degrade/">
-        <h3>Multi-agent systems: when they quietly degrade</h3>
-        <p class="post-excerpt">Multi-agent LLM systems drift into slow, costly behaviour without failing loudly. Here is what to instrument, what to budget, and how to catch the slide.</p>
-        <p class="post-reading-time">12 min read · 24 September 2026</p>
-      </a>
       <a class="post-card" href="/agentic-ai-cost-control-7-tools-one-backfire/">
         <h3>Agentic AI cost control: 7 tools, one backfire</h3>
         <p class="post-excerpt">How to control agentic AI spend: ground-truth billing data first, attribution second, and why LLM optimizers over billing data backfire.</p>
@@ -166,11 +131,6 @@
         <h3>Platform Teams: Agentic World Struggle</h3>
         <p class="post-excerpt">Platform teams must adapt identity, tooling, and observability for AI agents that call APIs instead of using dashboards, with concrete patterns and failure modes.</p>
         <p class="post-reading-time">13 min read · 12 September 2026</p>
-      </a>
-      <a class="post-card" href="/why-scaling-agents-kills-plain-logs/">
-        <h3>Why scaling agents kills plain logs</h3>
-        <p class="post-excerpt">Why plain-text logs and unpinned models break down past a handful of agents, and how to add structured logging plus hash verification.</p>
-        <p class="post-reading-time">11 min read · 11 September 2026</p>
       </a>
       <a class="post-card" href="/agent-drift-why-it-hurts-ux/">
         <h3>Agent drift: why it hurts UX</h3>
@@ -197,11 +157,6 @@
         <p class="post-excerpt">Async agents break synchronous tracing assumptions. Learn how to model queue spans, propagate context across brokers, and read traces honestly.</p>
         <p class="post-reading-time">10 min read · 28 August 2026</p>
       </a>
-      <a class="post-card" href="/agentic-finops-is-a-trap/">
-        <h3>Agentic FinOps is a trap</h3>
-        <p class="post-excerpt">Standard FinOps tracks per-call cost and latency. Agents with retries, growing state and human hand-offs leak cost that never shows on the dashboard.</p>
-        <p class="post-reading-time">12 min read · 22 August 2026</p>
-      </a>
       <a class="post-card" href="/ai-errors-hide-in-plain-latency/">
         <h3>AI errors hide in plain latency</h3>
         <p class="post-excerpt">Why token counts and GPU utilization miss user-visible AI degradation, and how to instrument end-to-end p95/p99 latency and error rate instead.</p>
@@ -215,11 +170,6 @@
       <a class="post-card" href="/agent-slos-measure-what-agents-actually-do/">
         <h3>Agent SLOs: measure what agents actually do</h3>
         <p class="post-excerpt">Latency and 5xx SLOs miss stuck loops. Define outcome SLOs on completion rate, with schema, PromQL, and failure handling.</p>
-        <p class="post-reading-time">13 min read · 11 August 2026</p>
-      </a>
-      <a class="post-card" href="/observability-agents-lied-to-us/">
-        <h3>Observability Agents as Application Code</h3>
-        <p class="post-excerpt">Why telemetry agents break at scale, how to budget their resources, and when the standard install-and-forget playbook is actually fine.</p>
         <p class="post-reading-time">13 min read · 11 August 2026</p>
       </a>
       <a class="post-card" href="/ebpf-observability-in-2026-what-actually-works/">
@@ -237,21 +187,6 @@
         <p class="post-excerpt">How to build per-feature, per-tenant AI cost attribution: cardinality budgeting, identity propagation, sampling error, and reconciliation against provider usage.</p>
         <p class="post-reading-time">15 min read · 7 August 2026</p>
       </a>
-      <a class="post-card" href="/prompt-injection-got-the-hype-poison-data-ruined-us/">
-        <h3>Prompt Injection Is Not Your Biggest LLM Data Risk</h3>
-        <p class="post-excerpt">Prompt injection dominates LLM security checklists, but poisoned training data and label drift often cause more damage. A pipeline-stage model for triage.</p>
-        <p class="post-reading-time">17 min read · 3 August 2026</p>
-      </a>
-      <a class="post-card" href="/apm-lied-about-our-ai-incidents/">
-        <h3>Why APM Misses GPU-Bound LLM Incidents</h3>
-        <p class="post-excerpt">Application monitoring traces Python calls, not CUDA kernels or batch queues. Here is how to instrument the layers where LLM latency actually hides.</p>
-        <p class="post-reading-time">12 min read · 1 August 2026</p>
-      </a>
-      <a class="post-card" href="/one-misconfigured-vector-db-killed-our-rag-pipeline/">
-        <h3>When a vector DB misconfiguration breaks RAG silently</h3>
-        <p class="post-excerpt">Vector DB misconfigurations cause RAG outages that look like app bugs. Learn to detect index errors, add circuit breakers, and instrument query latency.</p>
-        <p class="post-reading-time">11 min read · 29 July 2026</p>
-      </a>
       <a class="post-card" href="/track-ai-agent-costs-in-fractal-workflows/">
         <h3>Track AI agent costs in fractal workflows</h3>
         <p class="post-excerpt">Standard FinOps dashboards miss sub-agent, idle, and retry costs. A dependency-graph cost model shows where agent spend actually lands.</p>
@@ -262,40 +197,10 @@
         <p class="post-excerpt">When a general AI platform beats a purpose-built stack, how to choose, and how to measure latency, cost and fallback behaviour yourself.</p>
         <p class="post-reading-time">16 min read · 19 July 2026</p>
       </a>
-      <a class="post-card" href="/agentic-workflows-how-we-kept-the-lights/">
-        <h3>Observability for Long-Running LLM Agent Workflows</h3>
-        <p class="post-excerpt">Design an observability stack for agentic LLM workloads: millisecond event timestamps, queue-depth metrics, and bounded buffering that survives outages.</p>
-        <p class="post-reading-time">14 min read · 17 July 2026</p>
-      </a>
-      <a class="post-card" href="/keep-multi-model-systems-stable-6-rules-that-worked/">
-        <h3>Stabilize multi-model agent routers: six production rules</h3>
-        <p class="post-excerpt">Six rules for multi-model agent routers: bounded concurrency, idempotency keys, timeouts, observability, and how to measure each one yourself.</p>
-        <p class="post-reading-time">15 min read · 15 July 2026</p>
-      </a>
-      <a class="post-card" href="/stop-guessing-tech-stacks-validate-tools-in-2-hours/">
-        <h3>Stop guessing tech stacks: validate tools in 2 hours</h3>
-        <p class="post-excerpt">A repeatable two-hour process for validating an unfamiliar library or service before it reaches production, with concrete checks and exit criteria.</p>
-        <p class="post-reading-time">13 min read · 12 July 2026</p>
-      </a>
-      <a class="post-card" href="/kill-noisy-alerts-the-triage-system-that-restored-sleep/">
-        <h3>Designing Alert Triage That Suppresses Noise Safely</h3>
-        <p class="post-excerpt">Classify alerts by shape and downstream impact, then suppress with evidence. Includes PromQL, SQL, breaker logic, and a 30-minute first step.</p>
-        <p class="post-reading-time">12 min read · 11 July 2026</p>
-      </a>
-      <a class="post-card" href="/observe-llm-features-90-faster/">
-        <h3>Observability for LLM Features: Metrics That Drive Decisions</h3>
-        <p class="post-excerpt">Log one structured event per LLM interaction instead of tracing every token, then alert only on user-facing outcomes that justify keeping a feature.</p>
-        <p class="post-reading-time">14 min read · 8 July 2026</p>
-      </a>
       <a class="post-card" href="/7-ways-to-measure-prompt-platform-roi-in-2026/">
         <h3>7 ways to measure prompt platform ROI in 2026</h3>
         <p class="post-excerpt">How to attribute token cost, latency and developer time to prompt and agent platforms, with instrumentation recipes, failure modes and a decision checklist.</p>
         <p class="post-reading-time">14 min read · 8 July 2026</p>
-      </a>
-      <a class="post-card" href="/ai-in-local-currency-costs-that-surprise/">
-        <h3>AI in local currency: costs that surprise…</h3>
-        <p class="post-excerpt">How to choose where to run AI inference: decouple variable compute cost from fixed per-region compliance cost, and measure the trade-off.</p>
-        <p class="post-reading-time">15 min read · 7 July 2026</p>
       </a>
       <a class="post-card" href="/build-agent-workflows-that-survive-restarts/">
         <h3>Build agent workflows that survive restarts</h3>
@@ -307,11 +212,6 @@
         <p class="post-excerpt">Latency and error rate stay flat while LLM output quality quietly degrades. Here is how to log prompts, measure embedding drift, and catch it early.</p>
         <p class="post-reading-time">11 min read · 4 July 2026</p>
       </a>
-      <a class="post-card" href="/ship-logs-at-50k-eps-opentelemetry-fluent-bit-clickhouse/">
-        <h3>High-Volume Log Pipelines: Shipping 50k Events Per Second</h3>
-        <p class="post-excerpt">Compare a columnar-SQL log pipeline against a search-cluster pipeline at 50k EPS: architecture, failure modes, cost drivers, and how to measure both.</p>
-        <p class="post-reading-time">11 min read · 3 July 2026</p>
-      </a>
       <a class="post-card" href="/ai-scanners-overlook-real-vulns/">
         <h3>AI scanners overlook real vulns</h3>
         <p class="post-excerpt">AI scanners catch pattern-level flaws but miss logic bugs. Learn a layered approach using deterministic rules, fuzzing, and runtime monitoring.</p>
@@ -321,21 +221,6 @@
         <h3>Finding Latency Regressions Before They Reach Production</h3>
         <p class="post-excerpt">Five techniques for catching load-dependent and unattributable latency regressions before production, with failure modes, measurement methods and a selection table.</p>
         <p class="post-reading-time">14 min read · 30 June 2026</p>
-      </a>
-      <a class="post-card" href="/fix-ai-agent-failures-postmortem-guide/">
-        <h3>Postmortems for AI agents: drift, cost, replay</h3>
-        <p class="post-excerpt">How to run postmortems on AI agents: capture prompts and model versions, measure drift and cost per session, and choose between log-based and instrumented pipelines.</p>
-        <p class="post-reading-time">12 min read · 29 June 2026</p>
-      </a>
-      <a class="post-card" href="/aws-costs-for-nairobi-saas-2026-bill-split/">
-        <h3>AWS costs for Nairobi SaaS: 2026 bill split</h3>
-        <p class="post-excerpt">How to split an AWS bill by service for a Nairobi-facing SaaS: cost drivers, measurement commands, and a decision checklist for region choice and DR.</p>
-        <p class="post-reading-time">13 min read · 28 June 2026</p>
-      </a>
-      <a class="post-card" href="/ai-observability-the-metrics-that-matter/">
-        <h3>AI observability: the metrics that matter</h3>
-        <p class="post-excerpt">AI observability needs drift, confidence, and attribution metrics. Covers instrumentation, cardinality limits, failure modes, and when not to build it.</p>
-        <p class="post-reading-time">13 min read · 28 June 2026</p>
       </a>
       <a class="post-card" href="/debug-ai-agent-failures-differently/">
         <h3>Debug AI agent failures differently</h3>
@@ -347,11 +232,6 @@
         <p class="post-excerpt">How to combine static analysis, runtime traces, and LLM contextualization to make unowned legacy systems legible, with code and failure modes.</p>
         <p class="post-reading-time">19 min read · 27 June 2026</p>
       </a>
-      <a class="post-card" href="/llm-output-metrics-that-actually-move-the-needle/">
-        <h3>LLM output metrics that actually move the needle</h3>
-        <p class="post-excerpt">A layered approach to measuring LLM output quality in production: structured validation, p95 latency, cost per request, and retention signals.</p>
-        <p class="post-reading-time">10 min read · 26 June 2026</p>
-      </a>
       <a class="post-card" href="/ai-observability-isnt-monitoring-heres-why/">
         <h3>AI observability isn’t monitoring — here’s why</h3>
         <p class="post-excerpt">Traditional monitoring proves a service is up; AI observability proves its outputs are still correct. Layers, code, drift math, and failure modes.</p>
@@ -362,20 +242,10 @@
         <p class="post-excerpt">A constraint-based framework for choosing between Stripe, Paddle and Lemon Squeezy, with latency tests, cost math and a 30-day pilot checklist.</p>
         <p class="post-reading-time">14 min read · 25 June 2026</p>
       </a>
-      <a class="post-card" href="/ai-agent-postmortems-the-three-surprises/">
-        <h3>AI agent postmortems: the three surprises</h3>
-        <p class="post-excerpt">How to run postmortems for AI agents that fail semantically, not just technically: structured semantic logging, live shadowing, and a decision checklist.</p>
-        <p class="post-reading-time">14 min read · 24 June 2026</p>
-      </a>
       <a class="post-card" href="/istio-and-cilium-what-really-breaks-in-production/">
         <h3>Istio and Cilium: what really breaks in production</h3>
         <p class="post-excerpt">Service meshes amplify latent platform failures. Here is what breaks in Istio and Cilium, how to measure it, and when to defer adoption.</p>
         <p class="post-reading-time">13 min read · 24 June 2026</p>
-      </a>
-      <a class="post-card" href="/api-abuse-patterns-rising-in-2026/">
-        <h3>API abuse patterns rising in 2026</h3>
-        <p class="post-excerpt">A layered architecture for stopping credential stuffing and scraping: client integrity tokens, cohort-based rate limiting, and behavioral scoring at the CDN edge.</p>
-        <p class="post-reading-time">12 min read · 24 June 2026</p>
       </a>
       <a class="post-card" href="/map-legacy-code-with-ai-before-it-breaks/">
         <h3>Map legacy code with AI before it breaks</h3>
@@ -392,45 +262,15 @@
         <p class="post-excerpt">Free-threaded Python removes the GIL, but C extensions, shared state and pools break. A practical checklist for migrating a web service safely.</p>
         <p class="post-reading-time">14 min read · 22 June 2026</p>
       </a>
-      <a class="post-card" href="/llm-evals-skip-the-hype-track-these-4-metrics/">
-        <h3>LLM evals: skip the hype, track these 4 metrics</h3>
-        <p class="post-excerpt">A practical guide to production LLM evaluation: four metric classes, code for deterministic validators, and how to detect prompt drift and scorer decay.</p>
-        <p class="post-reading-time">11 min read · 22 June 2026</p>
-      </a>
       <a class="post-card" href="/ai-glue-code-3-ways-to-avoid-duct-taping-models/">
         <h3>AI glue code: 3 ways to avoid duct-taping models</h3>
         <p class="post-excerpt">Low-code AI platforms hide prompt drift, adapter decay and cold starts. Detect each with logged queries, a golden set and pre-warming, wired into CI.</p>
         <p class="post-reading-time">14 min read · 20 June 2026</p>
       </a>
-      <a class="post-card" href="/2026-alert-triage-when-opsgenie-slept-for-you/">
-        <h3>2026 alert triage: when Opsgenie slept for you</h3>
-        <p class="post-excerpt">Build a scoring, deduplication and LLM-summary layer over PagerDuty or Opsgenie, plus how to measure whether it actually reduces wake-ups.</p>
-        <p class="post-reading-time">16 min read · 20 June 2026</p>
-      </a>
-      <a class="post-card" href="/why-monoliths-die-slowly-in-2026/">
-        <h3>Why monoliths die slowly in 2026</h3>
-        <p class="post-excerpt">Monolith decomposition usually fails on data locality, not routing. A step-by-step order for extracting data first, routing traffic later, with checks.</p>
-        <p class="post-reading-time">13 min read · 19 June 2026</p>
-      </a>
       <a class="post-card" href="/compare-kafka-redpanda-nats-for-event-driven-systems/">
         <h3>Compare Kafka, Redpanda, NATS for event-driven systems</h3>
         <p class="post-excerpt">Compare Kafka, Redpanda and NATS on durability, tail latency and cost, with config defaults, failure modes and a bake-off checklist you can run yourself.</p>
         <p class="post-reading-time">14 min read · 14 June 2026</p>
-      </a>
-      <a class="post-card" href="/ai-agent-postmortems-trace-vs-logs-vs-code/">
-        <h3>AI agent postmortems: trace vs logs vs code</h3>
-        <p class="post-excerpt">Traces, evaluation logs, and code debugging reveal different AI agent failures. Compare overhead, cost, and coverage, then pick the right tool.</p>
-        <p class="post-reading-time">13 min read · 14 June 2026</p>
-      </a>
-      <a class="post-card" href="/ship-1mb-pages-on-4g-starlink-africa-case-study/">
-        <h3>Ship 1MB pages on 4G: Starlink Africa case study</h3>
-        <p class="post-excerpt">How to cut page weight with Brotli, fallback encoding, CDN caching and QUIC, plus how to measure transfer, TTFB and Core Web Vitals honestly.</p>
-        <p class="post-reading-time">13 min read · 12 June 2026</p>
-      </a>
-      <a class="post-card" href="/save-12kmonth-cloud-egress-costs-in-2026/">
-        <h3>Cutting cloud egress costs: architecture that works</h3>
-        <p class="post-excerpt">Egress costs come from small, frequent cross-boundary calls. Learn the architecture patterns that reduce data transfer and how to verify savings.</p>
-        <p class="post-reading-time">13 min read · 11 June 2026</p>
       </a>
       <a class="post-card" href="/build-a-search-system-in-2026-semantic-keyword/">
         <h3>Build a search system in 2026: semantic, keyword</h3>

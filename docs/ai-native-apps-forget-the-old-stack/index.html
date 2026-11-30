@@ -425,8 +425,8 @@ When the operational burden of GPU capacity planning, cold starts, and model upd
 <p>Add token logging to your LLM endpoint. For every request, record the model name, the input token count from the model's tokenizer, the output token count, the cache status (hit, miss, or bypass), and the wall-clock latency of the LLM call. Write these to a structured log line. Once a day of traffic has accumulated, aggregate by endpoint and sort by total tokens. The top endpoint is where the next optimization should go.</p>
 <h2 id="related-reading">Related reading</h2>
 <ul>
-<li><a href="https://kubailabs.com/ai-native-apps-break-when-you-copy-old-rules/">AI-native apps break when you copy old rules</a></li>
-<li><a href="https://kubailabs.com/keep-multi-model-systems-stable-6-rules-that-worked/">Stabilize multi-model agent routers: six production rules</a></li>
+<li>AI-native apps break when you copy old rules</li>
+<li>Stabilize multi-model agent routers: six production rules</li>
 <li><a href="https://kubailabs.com/ai-features-rot-faster-than-you-build-them/">AI features rot faster than you build them</a></li>
 </ul>
 <h2 id="official-documentation">Official documentation</h2>
@@ -471,6 +471,12 @@ When the operational burden of GPU capacity planning, cold starts, and model upd
                         <h3>AI features rot faster than you build them</h3>
                         <p>Model APIs, prompts and schemas change under you. Here is how to make AI feature contracts explicit, versioned and reversible without a rewrite.</p>
                         <span class="related-meta">15 min read · 27 August 2026</span>
+                    </a>
+                    
+                    <a class="related-card" href="/context-windows-agents-that-run-for-days/">
+                        <h3>Context windows: agents that run for days</h3>
+                        <p>Long-running agents fail when context is treated as a log. Keep constraints verbatim, checkpoint durable state, and cap the working set per cycle.</p>
+                        <span class="related-meta">17 min read · 19 September 2026</span>
                     </a>
                     
                 </div>

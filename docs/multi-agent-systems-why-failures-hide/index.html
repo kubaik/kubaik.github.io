@@ -484,8 +484,8 @@ async def test_no_loop_on_typical_query():
 <p>The one thing to do in the next 30 minutes: open your coordinator (or wherever you dispatch agent calls) and add a wall-clock deadline check before every dispatch. If there is no coordinator, add the check at your top-level handler. The exact line is a comparison of <code>time.monotonic()</code> against a deadline captured at request start, raising if exceeded. That single check catches deadlocks and runaway fan-out, which together account for most of the expensive agent failures described in postmortems. Do it before you add anything else.</p>
 <h2 id="related-reading">Related reading</h2>
 <ul>
-<li><a href="https://kubailabs.com/multi-agent-systems-break-first/">Multi-agent systems break first</a></li>
-<li><a href="https://kubailabs.com/multi-agent-systems-when-they-quietly-degrade/">Multi-agent systems: when they quietly degrade</a></li>
+<li>Multi-agent systems break first</li>
+<li>Multi-agent systems: when they quietly degrade</li>
 <li><a href="https://kubailabs.com/ai-agents-circuit-breakers-are-not-optional/">AI agents: circuit breakers are not optional</a></li>
 </ul>
 <h2 id="official-documentation">Official documentation</h2>
@@ -524,16 +524,16 @@ async def test_no_loop_on_typical_query():
                 <h2>Related Articles</h2>
                 <div class="related-grid">
                     
-                    <a class="related-card" href="/multi-agent-dx-langgraph-vs-crewai-gaps/">
-                        <h3>Multi-agent DX: LangGraph vs CrewAI gaps</h3>
-                        <p>Where LangGraph and CrewAI leave you on your own when debugging multi-agent systems, the failure modes that recur, and how to instrument for causal traces.</p>
-                        <span class="related-meta">16 min read · 28 October 2026</span>
-                    </a>
-                    
                     <a class="related-card" href="/apm-is-blind-to-your-ai-agents/">
                         <h3>APM is blind to your AI agents</h3>
                         <p>Traditional APM monitors transport, not semantics. See how to instrument retrieval quality, token cost, and answer correctness in AI agent pipelines.</p>
                         <span class="related-meta">12 min read · 25 September 2026</span>
+                    </a>
+                    
+                    <a class="related-card" href="/debug-ai-agent-failures-differently/">
+                        <h3>Debug AI agent failures differently</h3>
+                        <p>Structured logs catch infrastructure faults; behavior traces catch hallucinations and prompt drift. How to instrument both, measure detection time, and pick a stack.</p>
+                        <span class="related-meta">13 min read · 27 June 2026</span>
                     </a>
                     
                     <a class="related-card" href="/build-agent-workflows-that-survive-restarts/">

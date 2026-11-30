@@ -537,9 +537,9 @@ cat /tmp/out.json
 <p>Pick one existing Lambda function that imports from a layer via a hard-coded ARN. Run <code>aws lambda get-function-configuration --function-name &lt;name&gt; --query 'Layers[].Arn' --output text</code> to capture the current ARN, then replace the literal in its template with <code>!Sub 'arn:${AWS::Partition}:lambda:${AWS::Region}:${AWS::AccountId}:layer:${LayerName}:${LayerVersion}'</code> and add <code>LayerName</code> and <code>LayerVersion</code> parameters with the current values as defaults. Deploy, then re-run the same command and confirm the resolved ARN is unchanged. You have now made that function survive a region move and a runtime upgrade without a code edit.</p>
 <h2 id="related-reading">Related reading</h2>
 <ul>
-<li><a href="https://kubailabs.com/ai-rollouts-live-or-die-by-flags/">AI rollouts live or die by flags</a></li>
-<li><a href="https://kubailabs.com/keep-multi-model-systems-stable-6-rules-that-worked/">Stabilize multi-model agent routers: six production rules</a></li>
-<li><a href="https://kubailabs.com/move-images-50-faster-in-2026-with-starlink-cdn/">Resize Images at the Edge: A CloudFront and Lambda Guide</a></li>
+<li>AI rollouts live or die by flags</li>
+<li>Stabilize multi-model agent routers: six production rules</li>
+<li>Resize Images at the Edge: A CloudFront and Lambda Guide</li>
 </ul>
 <h2 id="official-documentation">Official documentation</h2>
 <ul>
@@ -573,12 +573,6 @@ cat /tmp/out.json
                 <h2>Related Articles</h2>
                 <div class="related-grid">
                     
-                    <a class="related-card" href="/move-images-50-faster-in-2026-with-starlink-cdn/">
-                        <h3>Resize Images at the Edge: A CloudFront and Lambda Guide</h3>
-                        <p>Build an on-the-fly image resizing pipeline with CloudFront, Lambda@Edge, S3 and Terraform, including streaming, format negotiation and observability.</p>
-                        <span class="related-meta">13 min read · 18 June 2026</span>
-                    </a>
-                    
                     <a class="related-card" href="/aws-cloudwatch-synthetics-for-ai-pipelines/">
                         <h3>AWS CloudWatch Synthetics for AI pipelines</h3>
                         <p>Build CloudWatch Synthetics canaries that exercise a full AI pipeline journey, not just an endpoint ping, and alarm on whole-flow failure.</p>
@@ -589,6 +583,12 @@ cat /tmp/out.json
                         <h3>IDP for AI: 2026 stack evolution</h3>
                         <p>How to wire embedding model changes into an internal developer platform so dimension drift fails loudly instead of silently shipping broken indexes.</p>
                         <span class="related-meta">14 min read · 2 September 2026</span>
+                    </a>
+                    
+                    <a class="related-card" href="/offline-first-money-apps-with-dynamodb-streams/">
+                        <h3>Offline-first money apps with DynamoDB Streams</h3>
+                        <p>Design an offline-first mobile-money sync pipeline on DynamoDB Streams: idempotency keys, conditional balance writes, DLQ handling, and how to measure it.</p>
+                        <span class="related-meta">15 min read · 8 August 2026</span>
                     </a>
                     
                 </div>

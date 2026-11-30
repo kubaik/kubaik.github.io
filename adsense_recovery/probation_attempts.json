@@ -19,5 +19,13 @@
    "only 1 primary-source domain(s); need 2"
   ],
   "last_attempt_at": "2026-11-30T08:13:30+00:00"
+ },
+ "aws-local-zones-vs-localstack-ai-microservices-in": {
+  "attempts": 1,
+  "last_errors": [
+   "too many 'illustrative' scenarios (max 2)",
+   "dead/unverifiable links: https://docs.aws.amazon.com/local-zones/latest/userguide/features.html, https://docs.aws.amazon.com/local-zones/latest/userguide/landing-page.html"
+  ],
+  "last_attempt_at": "2026-11-30T08:37:13+00:00"
  }
 }

@@ -491,8 +491,8 @@ con.execute(open(&quot;your_query.sql&quot;).read()).fetchall()
 <p>Open <code>/tmp/profile.json</code> and look at the total wall-clock time and the peak memory. If the query completes in under two seconds on a sample that's roughly 10% of production size, you have a concrete, defensible case for removing a warehouse dependency from that workload — and you'll have the profile JSON to prove it.</p>
 <h2 id="related-reading">Related reading</h2>
 <ul>
-<li><a href="https://kubailabs.com/neon-vs-planetscale-vs-turso-which-broke-first/">Neon vs PlanetScale vs Turso: which broke first?</a></li>
-<li><a href="https://kubailabs.com/ship-logs-at-50k-eps-opentelemetry-fluent-bit-clickhouse/">High-Volume Log Pipelines: Shipping 50k Events Per Second</a></li>
+<li>Neon vs PlanetScale vs Turso: which broke first?</li>
+<li>High-Volume Log Pipelines: Shipping 50k Events Per Second</li>
 <li><a href="https://kubailabs.com/log-audit-costs-without-breaking-compliance/">Log audit costs without breaking compliance</a></li>
 </ul>
 <h2 id="official-documentation">Official documentation</h2>
@@ -529,10 +529,22 @@ con.execute(open(&quot;your_query.sql&quot;).read()).fetchall()
                 <h2>Related Articles</h2>
                 <div class="related-grid">
                     
+                    <a class="related-card" href="/event-sourcing-pay-the-complexity-tax-only-here/">
+                        <h3>Event sourcing: pay the complexity tax only here</h3>
+                        <p>When an append-only event log earns its cost, when a temporal table is enough, and how to measure replay and projection lag before committing.</p>
+                        <span class="related-meta">10 min read · 9 June 2026</span>
+                    </a>
+                    
                     <a class="related-card" href="/postgres-17-swallowed-redis-kafka-timescale/">
                         <h3>Postgres 17 swallowed Redis, Kafka, Timescale</h3>
                         <p>How to evaluate consolidating Redis, Kafka and a time-series database into Postgres extensions, with honest limits, failure modes and a checklist.</p>
                         <span class="related-meta">14 min read · 2 July 2026</span>
+                    </a>
+                    
+                    <a class="related-card" href="/audit-logs-that-scale-skip-the-3am-fire-drills/">
+                        <h3>Audit logs that scale: skip the 3AM fire drills</h3>
+                        <p>How to size, measure and architect audit logging for completeness, integrity and query latency, with hash chains and tiered retention.</p>
+                        <span class="related-meta">17 min read · 17 August 2026</span>
                     </a>
                     
                 </div>

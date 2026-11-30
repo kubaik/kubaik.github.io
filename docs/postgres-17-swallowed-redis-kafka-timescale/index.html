@@ -428,8 +428,8 @@ CREATE TABLE api_metrics_2026_01
 <p>Pick the single highest-traffic code path that currently talks to your external cache, broker or time-series store. Find it in <code>pg_stat_statements</code> if it already touches Postgres, or in your tracing if it does not. Write down its current p99 latency, its request rate, and the size of the data it reads. That one row of numbers is the baseline you need before any consolidation decision is worth making.</p>
 <h2 id="related-reading">Related reading</h2>
 <ul>
-<li><a href="https://kubailabs.com/postgres-17-buried-redis-s3-cron/">Postgres 17 buried Redis, S3, cron</a></li>
-<li><a href="https://kubailabs.com/replace-managed-services-with-postgres-17/">Replace managed services with Postgres 17</a></li>
+<li>Postgres 17 buried Redis, S3, cron</li>
+<li>Replace managed services with Postgres 17</li>
 <li><a href="https://kubailabs.com/compare-kafka-redpanda-nats-for-event-driven-systems/">Compare Kafka, Redpanda, NATS for event-driven systems</a></li>
 </ul>
 <h2 id="official-documentation">Official documentation</h2>
@@ -467,12 +467,6 @@ CREATE TABLE api_metrics_2026_01
                 <h2>Related Articles</h2>
                 <div class="related-grid">
                     
-                    <a class="related-card" href="/postgres-17-buried-redis-s3-cron/">
-                        <h3>Postgres 17 buried Redis, S3, cron</h3>
-                        <p>How to evaluate Postgres 17 as a cache, scheduler and blob store, with measurement steps, failure modes and a decision checklist.</p>
-                        <span class="related-meta">11 min read · 26 June 2026</span>
-                    </a>
-                    
                     <a class="related-card" href="/postgres-vector-search-what-breaks-first/">
                         <h3>Postgres vector search: what breaks first</h3>
                         <p>pgvector works until load grows. Here is what fails first, how to measure it, and when a dedicated ANN service earns its operational cost.</p>
@@ -483,6 +477,12 @@ CREATE TABLE api_metrics_2026_01
                         <h3>Stop the writes — zero-downtime DB migrations</h3>
                         <p>Zero-downtime migrations fail when writes keep flowing during the copy. A drain-copy-flip state machine, with instrumentation and a decision checklist.</p>
                         <span class="related-meta">13 min read · 2 July 2026</span>
+                    </a>
+                    
+                    <a class="related-card" href="/monolith-to-services-without-a-rewrite/">
+                        <h3>Monolith to services without a rewrite</h3>
+                        <p>Most monolith-to-services migrations fail on data coupling, not code structure. Here is how to audit coupling and measure the latency tax before extracting.</p>
+                        <span class="related-meta">14 min read · 27 June 2026</span>
                     </a>
                     
                 </div>

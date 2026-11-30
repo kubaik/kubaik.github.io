@@ -390,8 +390,8 @@ WHERE application_name LIKE 'agent-%';
 <p>Open your proxy or pooler configuration and find the client wait timeout — the setting that governs how long a client waits for a backend connection. In PgBouncer it is <code>query_wait_timeout</code>; in other proxies it has a different name. If the value is greater than 5 seconds or unset, set it to 5 seconds and redeploy. Then check whether you have a metric for client wait time. If you do not, add one. That single metric will tell you whether your proxy is absorbing bursts or queueing them, and it is the first thing to look at when latency degrades under load.</p>
 <h2 id="related-reading">Related reading</h2>
 <ul>
-<li><a href="https://kubailabs.com/agents-247-vs-on-demand-42k-bill-shock/">Always-On vs On-Demand Agents: Real Cost Trade-offs</a></li>
-<li><a href="https://kubailabs.com/cut-cold-starts-70-lambda-cost-hack/">Serverless Cold Starts: Cost Levers and How to Measure Them</a></li>
+<li>Always-On vs On-Demand Agents: Real Cost Trade-offs</li>
+<li>Serverless Cold Starts: Cost Levers and How to Measure Them</li>
 <li><a href="https://kubailabs.com/tool-calling-stateless-beats-stateful-under-load/">Tool calling: stateless beats stateful under load</a></li>
 </ul>
                 
@@ -428,10 +428,16 @@ WHERE application_name LIKE 'agent-%';
                         <span class="related-meta">11 min read · 19 June 2026</span>
                     </a>
                     
-                    <a class="related-card" href="/agents-247-vs-on-demand-42k-bill-shock/">
-                        <h3>Agents 24/7 vs on-demand: $42k bill shock</h3>
-                        <p>Always-on containers bill for idle time; on-demand functions bill per invocation. Compare latency, retries, cold starts, and the failure modes that decide which fits.</p>
-                        <span class="related-meta">12 min read · 5 July 2026</span>
+                    <a class="related-card" href="/always-on-agents-cost-more-than-you-think/">
+                        <h3>Always-on agents cost more than you think</h3>
+                        <p>Always-on agents bill you while idle; on-demand agents bill you at wake-up. A cost model, failure modes, and how to measure both.</p>
+                        <span class="related-meta">15 min read · 30 August 2026</span>
+                    </a>
+                    
+                    <a class="related-card" href="/double-entry-ledger-concurrent-write-errors/">
+                        <h3>Double-entry ledger: concurrent write errors</h3>
+                        <p>Why concurrent writes corrupt double-entry ledgers, and how to enforce the debit-equals-credit invariant with isolation, locks, and triggers.</p>
+                        <span class="related-meta">15 min read · 1 October 2026</span>
                     </a>
                     
                 </div>

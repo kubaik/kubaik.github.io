@@ -536,8 +536,8 @@ done
 <p>If your always-on agent is below 10% CPU for more than 80% of samples, or your on-demand agent is invoked more than 20% of the time with an empty queue, the pattern you chose is mismatched to the workload. The next step is to compute the crossover point from your own utilization curve, not from a blog post's numbers.</p>
 <h2 id="related-reading">Related reading</h2>
 <ul>
-<li><a href="https://kubailabs.com/cut-cold-starts-70-lambda-cost-hack/">Serverless Cold Starts: Cost Levers and How to Measure Them</a></li>
-<li><a href="https://kubailabs.com/agents-247-vs-on-demand-42k-bill-shock/">Always-On vs On-Demand Agents: Real Cost Trade-offs</a></li>
+<li>Serverless Cold Starts: Cost Levers and How to Measure Them</li>
+<li>Always-On vs On-Demand Agents: Real Cost Trade-offs</li>
 <li><a href="https://kubailabs.com/ai-agents-eat-your-budget-3-ways/">AI agents eat your budget 3 ways</a></li>
 </ul>
 <h2 id="official-documentation">Official documentation</h2>
@@ -573,22 +573,22 @@ done
                 <h2>Related Articles</h2>
                 <div class="related-grid">
                     
-                    <a class="related-card" href="/agents-247-vs-on-demand-42k-bill-shock/">
-                        <h3>Agents 24/7 vs on-demand: $42k bill shock</h3>
-                        <p>Always-on containers bill for idle time; on-demand functions bill per invocation. Compare latency, retries, cold starts, and the failure modes that decide which fits.</p>
-                        <span class="related-meta">12 min read · 5 July 2026</span>
-                    </a>
-                    
-                    <a class="related-card" href="/event-driven-beats-agent-driven-910-times/">
-                        <h3>Event-driven systems avoid agent-driven contention</h3>
-                        <p>How to tell when scheduled jobs and polling loops quietly turn an event-driven system into an agent-driven one, and how to fix it without a rewrite.</p>
-                        <span class="related-meta">15 min read · 30 July 2026</span>
-                    </a>
-                    
                     <a class="related-card" href="/supervisor-vs-swarm-vs-debate-vs-pipeline/">
                         <h3>Supervisor vs swarm vs debate vs pipeline</h3>
                         <p>Compare four multi-agent orchestration patterns: supervisor, swarm, debate, and pipeline. Covers failure modes, backpressure, retries, and how to measure each.</p>
                         <span class="related-meta">19 min read · 3 August 2026</span>
+                    </a>
+                    
+                    <a class="related-card" href="/built-a-multi-agent-system-without-langgraph/">
+                        <h3>Built a multi-agent system without LangGraph</h3>
+                        <p>Build a multi-agent research pipeline with Redis Streams, Step Functions retries and FastAPI, plus the failure modes that matter and how to measure them.</p>
+                        <span class="related-meta">13 min read · 27 July 2026</span>
+                    </a>
+                    
+                    <a class="related-card" href="/tool-calls-why-retries-stampede/">
+                        <h3>Tool calls: why retries stampede</h3>
+                        <p>Why per-client backoff fails under fan-out tool use, and how shared token buckets, single-flight and one-layer retries fix it.</p>
+                        <span class="related-meta">12 min read · 22 September 2026</span>
                     </a>
                     
                 </div>

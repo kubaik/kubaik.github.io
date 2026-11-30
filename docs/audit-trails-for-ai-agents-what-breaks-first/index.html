@@ -405,9 +405,9 @@ Not necessarily, but the write-ahead insert and the side effect must share a fai
 <p>Open your agent's main decision path and find the line where the side effect happens — the payment call, the ticket creation, the email send. Check whether an audit row is written <em>before</em> that line with a <code>pending</code> outcome. If it is not, add the write-ahead insert and the reconciliation job that closes pending decisions against the provider's verify endpoint. That single change converts your audit trail from a log of what happened into evidence that a decision was made, under a known policy, with a reference you can reconcile.</p>
 <h2 id="related-reading">Related reading</h2>
 <ul>
-<li><a href="https://kubailabs.com/agent-audit-trails-event-log-vs-state-snapshots/">Agent audit trails: event log vs state snapshots</a></li>
+<li>Agent audit trails: event log vs state snapshots</li>
 <li><a href="https://kubailabs.com/african-fintech-agents-the-compliance-cliff-most-miss/">African fintech agents: the compliance cliff most miss</a></li>
-<li><a href="https://kubailabs.com/ai-features-m-pesa-paystack-flutterwave-traps/">AI features: M-Pesa, Paystack, Flutterwave traps</a></li>
+<li>AI features: M-Pesa, Paystack, Flutterwave traps</li>
 </ul>
 <h2 id="official-documentation">Official documentation</h2>
 <ul>
@@ -455,10 +455,10 @@ Not necessarily, but the write-ahead insert and the side effect must share a fai
                         <span class="related-meta">17 min read · 12 June 2026</span>
                     </a>
                     
-                    <a class="related-card" href="/papss-and-mobile-money-where-integration-breaks/">
-                        <h3>PAPSS and mobile money: where integration breaks</h3>
-                        <p>Why cross-border PAPSS and mobile money integrations break: hold-and-resolve state machines, identifier resolution, and pending-set reconciliation.</p>
-                        <span class="related-meta">19 min read · 4 November 2026</span>
+                    <a class="related-card" href="/agents-keep-breaking-prod-3-boundary-rules-you-still-need/">
+                        <h3>Agents keep breaking prod: 3 boundary rules you still need</h3>
+                        <p>Agents that mutate external state fail silently when 2xx is mistaken for completion. Three boundary rules: outcome polling, schema drift gates, atomic claims.</p>
+                        <span class="related-meta">14 min read · 17 July 2026</span>
                     </a>
                     
                 </div>

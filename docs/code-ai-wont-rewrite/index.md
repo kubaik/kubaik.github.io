@@ -4,9 +4,9 @@
 
 Legacy codebases are not simply old. They are codebases that have outlived the people who understood them. The business still depends on them, but nobody remembers why `retryFailedTransactions()` retries exactly three times, or why a cron job runs at `0 3 * * *` in a timezone where nobody is awake to watch it.
 
-The documentation is usually missing, wrong, or written for a different stack. Pull requests sit for weeks because reviewers treat the legacy system as a black box. A common failure mode is a team rewriting an entire module only to discover that the new version broke something subtle — a nightly batch job that depended on a side effect in the old code, for example.
+Documentation is usually missing, wrong, or written for a different stack. Pull requests sit for weeks because reviewers treat the legacy system as a black box. A common failure mode is a team rewriting an entire module only to discover that the new version broke something subtle — a nightly batch job that depended on a side effect in the old code, for example.
 
-Worse, the failure is often silent. A connection pool can drain because threads are stuck waiting on a timeout that never fires, while the logs stay quiet and the metrics dashboard shows nothing. The symptom only becomes visible when you dump the pool state with a tool like VisualVM and see hundreds of threads holding connections. The lesson generalizes: legacy code does not just break, it hides.
+Worse, the failure is often silent. A connection pool can drain because threads are stuck waiting on a timeout that never fires, while logs stay quiet and the metrics dashboard shows nothing. The symptom only becomes visible when the pool state is dumped with a tool such as VisualVM and hundreds of threads are seen holding connections. The lesson generalizes: legacy code does not just break, it hides.
 
 Most teams respond with more meetings, more documentation, and more code review. Meetings do not run the batch job at 3 AM. Documentation does not catch a typo in an endpoint name that has survived since 2018. Code review cannot stop the next engineer from pasting a decade-old snippet into a critical path.
 
@@ -18,10 +18,10 @@ The key is not to ask AI to maintain the code. It is to ask it to help you *unde
 
 A workable loop has four stages:
 
-1. **Static analysis pass.** Run a linter or pattern matcher across the whole codebase to find candidate problems. Semgrep is one common choice; it accepts a custom ruleset and emits JSON. Typical legacy antipatterns worth flagging include `SimpleDateFormat`, `eval()`, and SQL built by string concatenation.
+1. **Static analysis pass.** Run a linter or pattern matcher across the whole codebase to find candidate problems. [Semgrep](https://semgrep.dev/docs/) is one common choice; it accepts a custom ruleset and emits JSON. Typical legacy antipatterns worth flagging include `SimpleDateFormat`, `eval()`, and SQL built by string concatenation.
 2. **Context assembly.** For each finding, collect the surrounding function, its callers, and any relevant deployment facts (timezone, container runtime, database engine).
 3. **Model query.** Ask a model to explain the function, list the top risks of changing it, and propose a safer refactor with the tests that would be needed.
-4. **Human review.** You pick the finding with the highest impact and lowest change risk, then write the test first.
+4. **Human review.** Pick the finding with the highest impact and lowest change risk, then write the test first.
 
 A prompt that works well for step 3 looks like this:
 
@@ -73,6 +73,8 @@ Now reason through what happens at a daylight-saving transition, assuming the re
 
 The arithmetic is simple: one hour of transactions is misclassified, and no exception is thrown. This is the class of bug that `jstack`, `jvisualvm`, and similar tools will never surface, because nothing is stuck and nothing is slow. The tooling is looking at the wrong layer.
 
+The relevant documented behavior is that `new Date()` reads the JVM default time zone, which can be changed at runtime by any code path calling `TimeZone.setDefault`. The `java.time` API is the documented replacement for the legacy date classes; see the [Java SE `java.time` package documentation](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/package-summary.html) for the type hierarchy.
+
 A model given the full class and this prompt:
 
 > Analyze this Java class for timezone-sensitive operations. Return a list of methods that may produce inconsistent results during daylight-saving transitions.
@@ -115,7 +117,7 @@ Work through the arithmetic with a stated assumption. Take a base of `1000000.00
 
 Now scale it. If each of 5,000 employees is off by roughly `0.0000000001` in the stored value, the individual error is negligible. But if the error is larger — say the string conversion itself introduces a cent-level drift — the aggregate can cross a reporting threshold. The point is not the specific magnitude; it is that the error is invisible in the source and only appears in aggregate.
 
-The fix is to use exact decimal arithmetic:
+The fix is to use exact decimal arithmetic. The Python documentation for the [`decimal` module](https://docs.python.org/3/library/decimal.html) states that it is designed for exact decimal arithmetic and is the appropriate type for financial calculations:
 
 ```python
 from decimal import Decimal
@@ -152,7 +154,7 @@ String safeEmail = email.replace("'", "''");
 
 But escaping by doubling quotes is not sufficient across all database engines. An input containing a backslash followed by a quote can defeat naive escaping, because the backslash may itself be treated as an escape character depending on the engine's string-literal rules. The result is a query that matches more rows than intended — effectively an injection.
 
-The fix is to stop building queries from strings:
+The fix is to stop building queries from strings. The [OWASP SQL Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html) recommends parameterized queries as the primary defense:
 
 ```java
 public User findByEmail(String email) {

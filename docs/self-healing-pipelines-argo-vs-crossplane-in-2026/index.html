@@ -490,8 +490,8 @@ Detection latency depends on the controller's reconcile interval, the workload's
 <p>Pick one non-production resource that a controller currently manages. Note its current health or readiness condition. Change one mutable field out of band — through the provider console or <code>kubectl edit</code> — and start a timer. Poll the condition every five seconds and write down when it flips to not-ready and when it flips back. That single measurement tells you more about your pipeline's real detection latency than any comparison table, and it takes less time than reading one more evaluation.</p>
 <h2 id="related-reading">Related reading</h2>
 <ul>
-<li><a href="https://kubailabs.com/self-healing-ai-agents-vs-rule-based-ops-40-fewer/">Self-healing agents vs rule-based deployment rollback</a></li>
-<li><a href="https://kubailabs.com/ai-agents-vs-argo-tekton-which-pipeline-heals-itself/">AI agents vs Argo, Tekton: which pipeline heals itself?</a></li>
+<li>Self-healing agents vs rule-based deployment rollback</li>
+<li>AI agents vs Argo, Tekton: which pipeline heals itself?</li>
 <li><a href="https://kubailabs.com/ai-made-self-service-platforms-trivial-in-2026/">AI made self-service platforms trivial in 2026</a></li>
 </ul>
 <h2 id="official-documentation">Official documentation</h2>
@@ -529,22 +529,22 @@ Detection latency depends on the controller's reconcile interval, the workload's
                 <h2>Related Articles</h2>
                 <div class="related-grid">
                     
-                    <a class="related-card" href="/ai-agents-vs-argo-tekton-which-pipeline-heals-itself/">
-                        <h3>AI agents vs Argo, Tekton: which pipeline heals itself?</h3>
-                        <p>How Argo Workflows and Tekton Pipelines differ for automated failure detection and recovery, with working code and failure-mode analysis.</p>
-                        <span class="related-meta">13 min read · 27 June 2026</span>
-                    </a>
-                    
-                    <a class="related-card" href="/event-driven-beats-agent-driven-910-times/">
-                        <h3>Event-driven systems avoid agent-driven contention</h3>
-                        <p>How to tell when scheduled jobs and polling loops quietly turn an event-driven system into an agent-driven one, and how to fix it without a rewrite.</p>
-                        <span class="related-meta">15 min read · 30 July 2026</span>
-                    </a>
-                    
                     <a class="related-card" href="/ai-made-self-service-platforms-trivial-in-2026/">
                         <h3>AI made self-service platforms trivial in 2026</h3>
                         <p>AI can draft Terraform and Kubernetes manifests, but correctness still needs policy checks, schema validation, and runtime verification before merge.</p>
                         <span class="related-meta">10 min read · 3 July 2026</span>
+                    </a>
+                    
+                    <a class="related-card" href="/platform-teams-in-2026-docs-vs-production-reality/">
+                        <h3>Platform teams in 2026: Docs vs. production reality</h3>
+                        <p>Platform docs describe happy paths; production exposes the gaps. Covers cluster defaults, IDP design by company size, Helm guardrails, and policy enforcement.</p>
+                        <span class="related-meta">18 min read · 27 June 2026</span>
+                    </a>
+                    
+                    <a class="related-card" href="/agent-drift-why-it-hurts-ux/">
+                        <h3>Agent drift: why it hurts UX</h3>
+                        <p>Agent drift degrades latency and error rates without obvious alarms. Learn the four drift classes, detection methods, and a 30-minute audit.</p>
+                        <span class="related-meta">12 min read · 9 September 2026</span>
                     </a>
                     
                 </div>
