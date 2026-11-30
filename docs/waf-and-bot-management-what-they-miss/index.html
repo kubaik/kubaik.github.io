@@ -4,17 +4,17 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>WAF and bot management: what they miss - Kubai Kevin</title>
-        <meta name="description" content="WAFs and bot managers filter known-bad requests, not business logic. Map blind spots, tune rules safely, and add application-layer controls.">
+        <meta name="description" content="What WAFs and bot managers can and cannot see, how to measure rate limits from logs, and which controls belong in application code.">
         <meta name="keywords" content="Waf, BotManagement, WafBypass, BotDetectionGaps, Application, Credential, WafFalsePositives, Webdev, Cybersecurity">
         <meta name="author" content="Kubai Kevin">
         <meta name="base-path" content="">
         <meta property="article:author" content="Kubai Kevin">
         <meta property="article:published_time" content="2026-11-09T22:06:13.878976">
-        <meta property="article:modified_time" content="2026-11-09T22:08:39.748178+00:00">
+        <meta property="article:modified_time" content="2026-11-30T16:32:46.197892+00:00">
         <meta property="article:section" content="Technology">
         <meta property="og:type" content="article">
         <meta property="og:title" content="WAF and bot management: what they miss">
-        <meta property="og:description" content="WAFs and bot managers filter known-bad requests, not business logic. Map blind spots, tune rules safely, and add application-layer controls.">
+        <meta property="og:description" content="What WAFs and bot managers can and cannot see, how to measure rate limits from logs, and which controls belong in application code.">
         <meta property="og:url" content="https://kubailabs.com/waf-and-bot-management-what-they-miss/">
         <meta property="og:site_name" content="Kubai Kevin">
         <meta property="og:locale" content="en_US">
@@ -24,17 +24,21 @@
         <meta property="og:image:height" content="630">
         <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:title" content="WAF and bot management: what they miss">
-        <meta name="twitter:description" content="WAFs and bot managers filter known-bad requests, not business logic. Map blind spots, tune rules safely, and add application-layer controls.">
+        <meta name="twitter:description" content="What WAFs and bot managers can and cannot see, how to measure rate limits from logs, and which controls belong in application code.">
         <meta name="twitter:image" content="https://kubailabs.com/static/og/waf-and-bot-management-what-they-miss.png">
         <meta name="twitter:site" content="@KubaiKevin">
 
         <link rel="canonical" href="https://kubailabs.com/waf-and-bot-management-what-they-miss/">
-        <meta name="robots" content="noindex, follow">
+        <meta name="robots" content="index, follow">
+
+        <link rel="preconnect" href="https://pagead2.googlesyndication.com">
         <link rel="preconnect" href="https://googleads.g.doubleclick.net">
         <link rel="preconnect" href="https://www.google-analytics.com">
 
         <script>window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}window.gtag=window.gtag||gtag;(function(){var EU_EEA_UK=['AT','BE','BG','CY','CZ','DE','DK','EE','ES','FI','FR','GB','GR','HR','HU','IE','IS','IT','LI','LT','LU','LV','MT','NL','NO','PL','PT','RO','SE','SI','SK'];var mm=document.cookie.match(/(?:^|;) *cookie_consent_v1=([^;]*)/);var g=mm&&decodeURIComponent(mm[1])==='accepted';var s=g?'granted':'denied';gtag('consent','default',{region:EU_EEA_UK,ad_storage:s,ad_user_data:s,ad_personalization:s,analytics_storage:s,functionality_storage:s,personalization_storage:s,wait_for_update:g?0:500});})();</script>
         <script src="/static/consent.js" defer></script>
+
+            <meta name="google-adsense-account" content="ca-pub-4477679588953789">
     <meta name="google-site-verification" content="GAh_7S5n0fb7zkvYaKlkw_YS1PUDwCpOYs4E7-cZ4VI">
     <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DST4PJYK6V"></script>
@@ -44,8 +48,11 @@
     gtag('js', new Date());
     gtag('config', 'G-DST4PJYK6V', {anonymize_ip: true});
     </script>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4477679588953789" crossorigin="anonymous"></script>
 
-        
+            <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
         <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -54,11 +61,11 @@
       "@type": "Article",
       "@id": "https://kubailabs.com/waf-and-bot-management-what-they-miss/#article",
       "headline": "WAF and bot management: what they miss",
-      "description": "WAFs and bot managers filter known-bad requests, not business logic. Map blind spots, tune rules safely, and add application-layer controls.",
+      "description": "What WAFs and bot managers can and cannot see, how to measure rate limits from logs, and which controls belong in application code.",
       "datePublished": "2026-11-09T22:06:13+00:00",
-      "dateModified": "2026-11-09T22:08:39+00:00",
-      "wordCount": 3168,
-      "timeRequired": "PT16M",
+      "dateModified": "2026-11-30T16:32:46+00:00",
+      "wordCount": 3075,
+      "timeRequired": "PT15M",
       "articleSection": "Technology",
       "inLanguage": "en-US",
       "author": {
@@ -205,7 +212,7 @@
             <header class="post-header">
                 <h1 itemprop="headline">WAF and bot management: what they miss</h1>
                 
-                <p class="post-lead">WAFs and bot managers filter known-bad requests, not business logic. Map blind spots, tune rules safely, and add application-layer controls.</p>
+                <p class="post-lead">What WAFs and bot managers can and cannot see, how to measure rate limits from logs, and which controls belong in application code.</p>
                 
                 
                 <div class="tags">
@@ -245,10 +252,10 @@
                         <a href="/about/">More about the author →</a>
                     </p>
                     <p class="author-meta" style="margin:0.4rem 0 0;font-size:0.82rem;color:#888;">
-                        16 min read
-                        &nbsp;·&nbsp; 3168 words
+                        15 min read
+                        &nbsp;·&nbsp; 3075 words
                         
-                        &nbsp;·&nbsp; Updated 2026-11-09
+                        &nbsp;·&nbsp; Updated 2026-11-30
                         
                         &nbsp;·&nbsp; <span title="Drafted by AI, topic-selected by the author — see the AI content policy">AI-assisted</span>
                     </p>
@@ -303,7 +310,7 @@
 <p>Before configuring a WAF or bot manager, three things need to be in place. Without them, the team will either block legitimate traffic or miss real attacks.</p>
 <ol>
 <li>
-<p><strong>Request logging with full context.</strong> The raw request (headers, body, TLS fingerprint if available) and the response need to be visible. Most WAFs log blocked requests, but allowed requests must also be logged for a baseline period. With AWS WAF, for example, logging can be sent to S3, CloudWatch Logs, or Kinesis Data Firehose; keep at least 30 days of allowed traffic so that false negatives can be investigated after an incident. For bot management, capture the signals the vendor provides — often a score or a set of detection reasons.</p>
+<p><strong>Request logging with full context.</strong> The raw request (headers, body, TLS fingerprint if available) and the response need to be visible. Most WAFs log blocked requests, but allowed requests must also be logged for a baseline period. AWS WAF, for example, can send logs to Amazon CloudWatch Logs, Amazon S3, or Amazon Data Firehose (<a href="https://docs.aws.amazon.com/waf/latest/developerguide/logging.html">AWS WAF logging documentation</a>); keep at least 30 days of allowed traffic so that false negatives can be investigated after an incident. For bot management, capture the signals the vendor provides — often a score or a set of detection reasons.</p>
 </li>
 <li>
 <p><strong>A staging environment that mirrors production traffic patterns.</strong> WAF rules that work in staging can break production if staging does not see the same mix of API clients, mobile apps, and third-party integrations. Use a traffic mirroring tool or replay a sample of production logs against the staging WAF.</p>
@@ -366,7 +373,8 @@
 <li>Switch to block mode for rules with zero false positives.</li>
 <li>Keep the rest in count mode and add custom rules for specific threats.</li>
 </ol>
-<p>Here is a minimal AWS WAF rule configuration using the AWS CLI to create an IP set and a rate-based rule. This is illustrative — adjust limits to observed traffic.</p>
+<p>AWS WAF supports a <code>Count</code> override action on rule groups specifically so that rules can be observed before they block anything (<a href="https://docs.aws.amazon.com/waf/latest/developerguide/web-acl-rule-group-override-options.html">AWS WAF rule group overrides</a>).</p>
+<p>Here is a minimal AWS WAF rule configuration using the AWS CLI to create an IP set and a rate-based rule. The addresses are from the documentation-reserved <code>203.0.113.0/24</code> range; adjust limits to observed traffic.</p>
 <pre><code class="language-bash"># Create an IP set for known bad actors (example)
 aws wafv2 create-ip-set \
   --name bad-actors \
@@ -399,13 +407,13 @@ LIMIT 100;
 </code></pre>
 <p>The top rows show the heaviest clients — some will be legitimate shared NATs, some will be scanners. That distinction is exactly what a fixed limit cannot make, which is why per-IP limits need a companion per-identity limit (Step 4).</p>
 <h2 id="step-3-add-bot-management-without-breaking-legitimate-automation">Step 3: Add bot management without breaking legitimate automation</h2>
-<p>Bot management products (Cloudflare Bot Management, AWS WAF Bot Control, DataDome, PerimeterX) use a mix of signals: IP reputation, TLS fingerprint, HTTP/2 fingerprint, JavaScript challenges, and behavioural analysis. They output a score or a classification (for example, "human", "likely human", "likely bot", "bot").</p>
-<p>The common trap: treating the bot score as a boolean. A score of 50 does not mean "bot"; it means "uncertain". Blocking all scores below a threshold catches some bots but also blocks legitimate users on unusual browsers or networks.</p>
+<p>Bot management products use a mix of signals: IP reputation, TLS fingerprint, HTTP/2 fingerprint, JavaScript challenges, and behavioural analysis. They output a score or a classification (for example, "human", "likely human", "likely bot", "bot").</p>
+<p>The common trap: treating the bot score as a boolean. A mid-range score does not mean "bot"; it means "uncertain". Blocking all scores below a threshold catches some bots but also blocks legitimate users on unusual browsers or networks.</p>
 <p>A better approach is to use the score to drive different responses:</p>
 <ul>
-<li>High-confidence bot (for example, score &gt; 90): block or serve a CAPTCHA.</li>
-<li>Medium confidence (for example, 50–90): rate-limit more aggressively, require a JavaScript challenge, or serve a degraded experience.</li>
-<li>Low confidence (for example, &lt; 50): allow but log for analysis.</li>
+<li>High-confidence bot: block or serve a CAPTCHA.</li>
+<li>Medium confidence: rate-limit more aggressively, require a JavaScript challenge, or serve a degraded experience.</li>
+<li>Low confidence: allow but log for analysis.</li>
 </ul>
 <p>For API endpoints, JavaScript challenges are not possible. Use request signing, mutual TLS, or strict rate limits instead. Bot management is most effective on browser-facing pages where it can run JavaScript and observe behaviour.</p>
 <p>Here is a Cloudflare Workers snippet that reads the bot score from the request and applies a simple policy. This is a minimal example; production code should handle errors and logging.</p>
@@ -427,12 +435,12 @@ LIMIT 100;
   }
 };
 </code></pre>
-<p>Note: <code>cf-bot-score</code> is a header Cloudflare adds when Bot Management is enabled. The exact header name and availability depend on the plan and configuration. Always check the current documentation.</p>
-<p>There is a second, subtler trap: score thresholds set once and never revisited. As traffic mix changes (new mobile app release, new partner integration, seasonal campaign), the distribution of scores shifts. A threshold that produced zero false positives in January can produce a spike of 403s in a campaign month. The mitigation is to alert on the block rate per bot-score bucket, not just on total blocks, so a shift in the <em>composition</em> of blocked traffic is visible before it becomes an outage.</p>
+<p>Note: <code>cf-bot-score</code> is a header Cloudflare adds when Bot Management is enabled. The exact header name and availability depend on the plan and configuration; Cloudflare documents the field as <code>botManagement.score</code> in its request reference (<a href="https://developers.cloudflare.com/workers/runtime-apis/request/">Cloudflare request fields</a>). Always check the current documentation.</p>
+<p>There is a second, subtler trap: score thresholds set once and never revisited. As traffic mix changes (new mobile app release, new partner integration, seasonal campaign), the distribution of scores shifts. A threshold that produced zero false positives in a quiet month can produce a spike of 403s in a campaign month. The mitigation is to alert on the block rate per bot-score bucket, not just on total blocks, so a shift in the <em>composition</em> of blocked traffic is visible before it becomes an outage.</p>
 <h2 id="step-4-cover-the-gaps-with-application-layer-controls">Step 4: Cover the gaps with application-layer controls</h2>
 <p>WAF and bot management cannot see business logic abuse. Application-layer controls are needed for:</p>
 <ul>
-<li><strong>Authorization checks on every request.</strong> A WAF cannot know that user A should not access user B's invoice. Enforce object-level permissions in code.</li>
+<li><strong>Authorization checks on every request.</strong> A WAF cannot know that user A should not access user B's invoice. Enforce object-level permissions in code. The OWASP Top 10 classifies this as broken access control and ranks it among the most common web application risks (<a href="https://owasp.org/www-project-top-ten/">OWASP Top 10</a>).</li>
 <li><strong>Input validation and output encoding.</strong> WAF signatures catch known payloads, but a logic flaw that accepts a negative quantity and credits the account is not a signature match. Validate at the application boundary.</li>
 <li><strong>Rate limiting per user, not just per IP.</strong> Attackers use distributed IPs. Limit actions per authenticated user (for example, 5 password attempts per hour per account).</li>
 <li><strong>Idempotency and replay protection.</strong> For payment and state-changing endpoints, require idempotency keys and reject replayed requests. A WAF cannot tell a replayed request from a new one.</li>
@@ -475,7 +483,7 @@ function perUserRateLimit(req, res, next) {
 <h3 id="4-third-party-integrations">4. Third-party integrations</h3>
 <p>A WAF may block legitimate requests from a partner's API if the partner's IP ranges change or if their requests look like bots. Maintain an allowlist for known partners and monitor for 403 spikes after any WAF rule change.</p>
 <h3 id="5-false-positives-during-traffic-spikes">5. False positives during traffic spikes</h3>
-<p>Rate-based rules can trigger during legitimate traffic spikes (for example, a flash sale). If the rate limit is per IP and many users share a NAT — common in parts of Southeast Asia and on mobile carrier networks generally — entire groups of users can be blocked at once. Use rate limits per session or per authenticated user where possible, and set thresholds based on observed peak traffic.</p>
+<p>Rate-based rules can trigger during legitimate traffic spikes (for example, a flash sale). If the rate limit is per IP and many users share a NAT — common on mobile carrier networks — entire groups of users can be blocked at once. Use rate limits per session or per authenticated user where possible, and set thresholds based on observed peak traffic.</p>
 <h3 id="6-rule-ordering-and-shadowing">6. Rule ordering and shadowing</h3>
 <p>In WAFs that evaluate rules by priority, an early allow rule can shadow a later block rule, or an early block can shadow an exception. A rule that looks correct in isolation can be dead code because a higher-priority rule already terminated evaluation. This is a silent failure: the dashboard shows the rule enabled and healthy, but sampled requests reveal it never fires. Review rule order whenever adding exceptions.</p>
 <h2 id="verifying-that-controls-actually-work">Verifying that controls actually work</h2>
@@ -511,19 +519,7 @@ Common causes: the client's user-agent matches a bot signature, the client sends
 <p><strong>Can a WAF protect against zero-day exploits?</strong>
 No. A WAF blocks known patterns. A zero-day exploit uses a request that does not match any signature. Virtual patching can help if the vendor releases a rule quickly, but it is not guaranteed. Application-layer controls like input validation and least privilege are the real defence.</p>
 <h2 id="the-next-30-minutes-audit-the-wafs-blind-spots">The next 30 minutes: audit the WAF's blind spots</h2>
-<p>Open the WAF's logging configuration and check whether allowed requests are logged, not just blocked ones. If only blocks are logged, there is no visibility into what the WAF is missing. Enable full request logging to a storage bucket, then write a query to count requests with a 200 response that contain common attack strings in query parameters or body (for example, <code>' OR 1=1</code>, <code>&lt;script&gt;</code>). Any results are concrete gaps the WAF is not catching — and a starting list of controls to add in application code.</p>
-<h2 id="related-reading">Related reading</h2>
-<ul>
-<li>API abuse patterns rising in 2026</li>
-<li>Defending APIs Against Amplification, Stuffing and Smuggling</li>
-<li>Tiered API abuse defense: match cost to attacker economics</li>
-</ul>
-<h2 id="official-documentation">Official documentation</h2>
-<ul>
-<li><a href="https://redis.io/docs/">Redis documentation</a></li>
-<li><a href="https://grpc.io/docs/">gRPC documentation</a></li>
-<li><a href="https://docs.stripe.com/api/idempotent_requests">Stripe: idempotent requests</a></li>
-</ul>
+<p>Open the WAF's logging configuration and check whether allowed requests are logged, not just blocked ones. If only blocks are logged, there is no visibility into what the WAF is missing. Enable full request logging to a storage bucket, then write a query to count requests with a 2xx response that contain common attack strings in query parameters or body (for example, <code>' OR 1=1</code>, <code>&lt;script&gt;</code>). Any results are concrete gaps the WAF is not catching — and a starting list of controls to add in application code.</p>
                 
                 
             </div>
@@ -564,10 +560,10 @@ No. A WAF blocks known patterns. A zero-day exploit uses a request that does not
                         <span class="related-meta">13 min read · 22 November 2026</span>
                     </a>
                     
-                    <a class="related-card" href="/endpoint-you-forgot-to-threat-model/">
-                        <h3>endpoint you forgot to threat model</h3>
-                        <p>Threat model a new API endpoint before it ships: signature checks, body limits, idempotency, and the trust boundary table that surfaces design changes…</p>
-                        <span class="related-meta">12 min read · 27 November 2026</span>
+                    <a class="related-card" href="/mobile-money-agents-when-m-pesa-api-fails/">
+                        <h3>Mobile money agents: when M-Pesa API fails</h3>
+                        <p>Mobile money APIs return pending, then settle asynchronously. Learn to poll, deduplicate callbacks, and reconcile orphaned transactions.</p>
+                        <span class="related-meta">14 min read · 18 September 2026</span>
                     </a>
                     
                 </div>

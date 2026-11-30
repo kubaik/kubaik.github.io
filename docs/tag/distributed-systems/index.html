@@ -69,7 +69,7 @@
       </a>
       <a class="post-card" href="/graceful-shutdown-sigkill-is-not-the-enemy/">
         <h3>Graceful shutdown: SIGKILL is not the enemy</h3>
-        <p class="post-excerpt">Graceful shutdown for long-running workers fails when jobs outlast the grace period. Add a deadline check and checkpointing to stop losing work on deploy.</p>
+        <p class="post-excerpt">Why SIGKILL isn&#x27;t the real problem: design workers around a shutdown deadline, atomic checkpoints and idempotent side effects.</p>
         <p class="post-reading-time">14 min read · 20 November 2026</p>
       </a>
       <a class="post-card" href="/human-in-the-loop-when-agents-need-a-human-veto/">
@@ -78,8 +78,8 @@
         <p class="post-reading-time">14 min read · 16 November 2026</p>
       </a>
       <a class="post-card" href="/multi-region-active-active-the-hidden-costs/">
-        <h3>Multi-region active-active: the hidden costs</h3>
-        <p class="post-excerpt">Active-active across AWS, Azure and Google Cloud is a distributed-systems build, not a product. Here are its real costs and failure modes.</p>
+        <h3>Designing multi-region active-active systems: costs and trade-offs</h3>
+        <p class="post-excerpt">A technical guide to the real costs of multi-region active-active: data conflicts, replication lag, failover measurement, and a decision checklist.</p>
         <p class="post-reading-time">17 min read · 15 November 2026</p>
       </a>
       <a class="post-card" href="/python-deps-uv-vs-poetry-vs-pip-tools/">
@@ -99,8 +99,8 @@
       </a>
       <a class="post-card" href="/waf-and-bot-management-what-they-miss/">
         <h3>WAF and bot management: what they miss</h3>
-        <p class="post-excerpt">WAFs and bot managers filter known-bad requests, not business logic. Map blind spots, tune rules safely, and add application-layer controls.</p>
-        <p class="post-reading-time">16 min read · 9 November 2026</p>
+        <p class="post-excerpt">What WAFs and bot managers can and cannot see, how to measure rate limits from logs, and which controls belong in application code.</p>
+        <p class="post-reading-time">15 min read · 9 November 2026</p>
       </a>
       <a class="post-card" href="/redis-vs-valkey-vs-dragonfly-which-in-memory-store/">
         <h3>Redis vs Valkey vs Dragonfly: which in-memory store?</h3>
@@ -194,8 +194,8 @@
       </a>
       <a class="post-card" href="/agent-access-for-non-ai-engineers/">
         <h3>Agent access for non-AI engineers</h3>
-        <p class="post-excerpt">A backend-first guide to exposing internal tools to LLM agents: typed schemas, dry-run defaults, idempotency, budgets, and replayable traces.</p>
-        <p class="post-reading-time">16 min read · 17 September 2026</p>
+        <p class="post-excerpt">How to expose internal tools to LLM agents safely: typed schemas, dry-run defaults, idempotency keys, wall-clock budgets and replayable traces.</p>
+        <p class="post-reading-time">15 min read · 17 September 2026</p>
       </a>
       <a class="post-card" href="/which-agent-stack-survives-3g/">
         <h3>Which agent stack survives 3G?</h3>
@@ -244,7 +244,7 @@
       </a>
       <a class="post-card" href="/ai-payments-break-in-m-pesa-first/">
         <h3>AI payments break in M-Pesa first</h3>
-        <p class="post-excerpt">Payment webhooks arrive duplicated and out of order. Here is how to normalize provider events, dedupe them, and reconcile an AI feature store safely.</p>
+        <p class="post-excerpt">Payment APIs confirm success, not failure semantics. Build deduplication, reconciliation, and error normalization before AI features trust provider state.</p>
         <p class="post-reading-time">14 min read · 23 August 2026</p>
       </a>
       <a class="post-card" href="/evolve-your-monolith-without-rewriting-in-2026/">
@@ -358,9 +358,9 @@
         <p class="post-reading-time">17 min read · 12 June 2026</p>
       </a>
       <a class="post-card" href="/personal-ai-assistants-avoid-vendor-lock-in-traps/">
-        <h3>Personal AI assistants: avoid vendor lock-in traps</h3>
-        <p class="post-excerpt">How to structure a personal AI assistant as replaceable services: contracts, self-hosted embeddings, retries, failure modes, and a checklist to start.</p>
-        <p class="post-reading-time">15 min read · 11 June 2026</p>
+        <h3>Designing a personal AI assistant to avoid vendor lock-in</h3>
+        <p class="post-excerpt">How to structure a personal AI assistant around your own contracts, self-hosted components and measured latency so no vendor SDK owns your code.</p>
+        <p class="post-reading-time">14 min read · 11 June 2026</p>
       </a>
       <a class="post-card" href="/event-sourcing-pay-the-complexity-tax-only-here/">
         <h3>Event sourcing: pay the complexity tax only here</h3>

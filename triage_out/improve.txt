@@ -135,6 +135,7 @@ docs/self-service-ai-tooling-where-it-breaks-first/	Tags absent from body: LLMs
 docs/self-service-is-broken-without-ai-ops/	Tags absent from body: AI Agents, LLMs, Reliability
 docs/ship-evals-before-your-agent-ships/	Tags absent from body: LLMs, Observability, Distributed Systems
 docs/soft-deletes-fail-what-breaks-first/	Tags absent from body: Databases, Performance
+docs/spot-ais-hidden-cost-spike-in-your-stack/	Tags absent from body: Python, CI/CD
 docs/staging-wont-catch-prod-bugs-make/	Tags absent from body: Reliability, Testing, CI/CD, LLMs
 docs/stop-assuming-payment-apis-never-fail/	Tags absent from body: Mobile Money, API Design
 docs/stop-putting-llm-keys-in-env/	Tags absent from body: LLMs, Containers, Reliability

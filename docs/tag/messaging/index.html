@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Messaging Articles — Kubai Kevin</title>
-  <meta name="description" content="Articles on Messaging covering practical, hands-on approaches to messaging for software developers, including &quot;endpoint you forgot to threat model,&quot; &quot;Background jobs: why restarts lose work,&quot; and &quot;Backpressure in Streaming Pipelines: The Silent Killer&quot;.">
+  <meta name="description" content="Articles on Messaging covering practical, hands-on approaches to messaging for software developers, including &quot;endpoint you forgot to threat model,&quot; &quot;Background jobs: why restarts lose work,&quot; and &quot;Backpressure in Streaming Pipelines: Design and Failure Modes&quot;.">
   <meta name="robots" content="index, follow">
   <meta name="base-path" content="">
   <link rel="canonical" href="https://kubailabs.com/tag/messaging/">
@@ -13,20 +13,20 @@
   <link rel="stylesheet" href="/static/style.css">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Messaging Articles — Kubai Kevin">
-  <meta property="og:description" content="Articles on Messaging covering practical, hands-on approaches to messaging for software developers, including &quot;endpoint you forgot to threat model,&quot; &quot;Background jobs: why restarts lose work,&quot; and &quot;Backpressure in Streaming Pipelines: The Silent Killer&quot;.">
+  <meta property="og:description" content="Articles on Messaging covering practical, hands-on approaches to messaging for software developers, including &quot;endpoint you forgot to threat model,&quot; &quot;Background jobs: why restarts lose work,&quot; and &quot;Backpressure in Streaming Pipelines: Design and Failure Modes&quot;.">
   <meta property="og:url" content="https://kubailabs.com/tag/messaging/">
   <meta property="og:image" content="https://kubailabs.com/static/og-default.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Messaging Articles — Kubai Kevin">
-  <meta name="twitter:description" content="Articles on Messaging covering practical, hands-on approaches to messaging for software developers, including &quot;endpoint you forgot to threat model,&quot; &quot;Background jobs: why restarts lose work,&quot; and &quot;Backpressure in Streaming Pipelines: The Silent Killer&quot;.">
+  <meta name="twitter:description" content="Articles on Messaging covering practical, hands-on approaches to messaging for software developers, including &quot;endpoint you forgot to threat model,&quot; &quot;Background jobs: why restarts lose work,&quot; and &quot;Backpressure in Streaming Pipelines: Design and Failure Modes&quot;.">
   <meta name="twitter:image" content="https://kubailabs.com/static/og-default.png">
   <meta name="twitter:site" content="@KubaiKevin">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"CollectionPage",
     "name":"Messaging Articles","url":"https://kubailabs.com/tag/messaging/",
-    "description":"Articles on Messaging covering practical, hands-on approaches to messaging for software developers, including \"endpoint you forgot to threat model,\" \"Background jobs: why restarts lose work,\" and \"Backpressure in Streaming Pipelines: The Silent Killer\"."}
+    "description":"Articles on Messaging covering practical, hands-on approaches to messaging for software developers, including \"endpoint you forgot to threat model,\" \"Background jobs: why restarts lose work,\" and \"Backpressure in Streaming Pipelines: Design and Failure Modes\"."}
   </script>
 </head>
 <body>
@@ -58,8 +58,8 @@
         <p class="post-reading-time">13 min read · 26 November 2026</p>
       </a>
       <a class="post-card" href="/backpressure-in-streaming-pipelines-the-silent-killer/">
-        <h3>Backpressure in Streaming Pipelines: The Silent Killer</h3>
-        <p class="post-excerpt">Backpressure in streaming pipelines: why unbounded queues cause OOM, how Kafka consumers lose the signal, and the pause/resume fix that avoids rebalance…</p>
+        <h3>Backpressure in Streaming Pipelines: Design and Failure Modes</h3>
+        <p class="post-excerpt">How bounded queues, pause/resume, and honest lag metrics prevent streaming consumers from buffering themselves to death.</p>
         <p class="post-reading-time">16 min read · 22 November 2026</p>
       </a>
       <a class="post-card" href="/virtual-threads-what-actually-changes/">
@@ -109,7 +109,7 @@
       </a>
       <a class="post-card" href="/ai-payments-break-in-m-pesa-first/">
         <h3>AI payments break in M-Pesa first</h3>
-        <p class="post-excerpt">Payment webhooks arrive duplicated and out of order. Here is how to normalize provider events, dedupe them, and reconcile an AI feature store safely.</p>
+        <p class="post-excerpt">Payment APIs confirm success, not failure semantics. Build deduplication, reconciliation, and error normalization before AI features trust provider state.</p>
         <p class="post-reading-time">14 min read · 23 August 2026</p>
       </a>
       <a class="post-card" href="/spot-evictions-the-retry-logic-that-holds-up/">

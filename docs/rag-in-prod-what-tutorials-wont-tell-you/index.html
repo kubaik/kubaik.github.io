@@ -4,17 +4,17 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>RAG in prod: what tutorials won’t tell you - Kubai Kevin</title>
-        <meta name="description" content="Why nightly embedding refreshes break RAG latency, and how a hot/cold retrieval split with partial vector updates fixes it.">
+        <meta name="description" content="Why nightly vector re-indexing stalls RAG retrieval, and how splitting hot and cold tiers fixes latency, memory and refresh cost.">
         <meta name="keywords" content="RagPipelineProduction, FaissLatencyTuning, PgvectorNightlyJob, RagCostOptimization, SentenceTransformersOnnx, RedisCacheRag, Redis, Rag, Techjobs">
         <meta name="author" content="Kubai Kevin">
         <meta name="base-path" content="">
         <meta property="article:author" content="Kubai Kevin">
         <meta property="article:published_time" content="2026-06-08T17:45:22.815623">
-        <meta property="article:modified_time" content="2026-10-04T10:34:53.384710+00:00">
+        <meta property="article:modified_time" content="2026-11-30T16:36:16.174006+00:00">
         <meta property="article:section" content="Technology">
         <meta property="og:type" content="article">
         <meta property="og:title" content="RAG in prod: what tutorials won’t tell you">
-        <meta property="og:description" content="Why nightly embedding refreshes break RAG latency, and how a hot/cold retrieval split with partial vector updates fixes it.">
+        <meta property="og:description" content="Why nightly vector re-indexing stalls RAG retrieval, and how splitting hot and cold tiers fixes latency, memory and refresh cost.">
         <meta property="og:url" content="https://kubailabs.com/rag-in-prod-what-tutorials-wont-tell-you/">
         <meta property="og:site_name" content="Kubai Kevin">
         <meta property="og:locale" content="en_US">
@@ -24,17 +24,21 @@
         <meta property="og:image:height" content="630">
         <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:title" content="RAG in prod: what tutorials won’t tell you">
-        <meta name="twitter:description" content="Why nightly embedding refreshes break RAG latency, and how a hot/cold retrieval split with partial vector updates fixes it.">
+        <meta name="twitter:description" content="Why nightly vector re-indexing stalls RAG retrieval, and how splitting hot and cold tiers fixes latency, memory and refresh cost.">
         <meta name="twitter:image" content="https://kubailabs.com/static/og/rag-in-prod-what-tutorials-wont-tell-you.png">
         <meta name="twitter:site" content="@KubaiKevin">
 
         <link rel="canonical" href="https://kubailabs.com/rag-in-prod-what-tutorials-wont-tell-you/">
-        <meta name="robots" content="noindex, follow">
+        <meta name="robots" content="index, follow">
+
+        <link rel="preconnect" href="https://pagead2.googlesyndication.com">
         <link rel="preconnect" href="https://googleads.g.doubleclick.net">
         <link rel="preconnect" href="https://www.google-analytics.com">
 
         <script>window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}window.gtag=window.gtag||gtag;(function(){var EU_EEA_UK=['AT','BE','BG','CY','CZ','DE','DK','EE','ES','FI','FR','GB','GR','HR','HU','IE','IS','IT','LI','LT','LU','LV','MT','NL','NO','PL','PT','RO','SE','SI','SK'];var mm=document.cookie.match(/(?:^|;) *cookie_consent_v1=([^;]*)/);var g=mm&&decodeURIComponent(mm[1])==='accepted';var s=g?'granted':'denied';gtag('consent','default',{region:EU_EEA_UK,ad_storage:s,ad_user_data:s,ad_personalization:s,analytics_storage:s,functionality_storage:s,personalization_storage:s,wait_for_update:g?0:500});})();</script>
         <script src="/static/consent.js" defer></script>
+
+            <meta name="google-adsense-account" content="ca-pub-4477679588953789">
     <meta name="google-site-verification" content="GAh_7S5n0fb7zkvYaKlkw_YS1PUDwCpOYs4E7-cZ4VI">
     <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DST4PJYK6V"></script>
@@ -44,8 +48,11 @@
     gtag('js', new Date());
     gtag('config', 'G-DST4PJYK6V', {anonymize_ip: true});
     </script>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4477679588953789" crossorigin="anonymous"></script>
 
-        
+            <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
         <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -54,10 +61,10 @@
       "@type": "Article",
       "@id": "https://kubailabs.com/rag-in-prod-what-tutorials-wont-tell-you/#article",
       "headline": "RAG in prod: what tutorials won’t tell you",
-      "description": "Why nightly embedding refreshes break RAG latency, and how a hot/cold retrieval split with partial vector updates fixes it.",
+      "description": "Why nightly vector re-indexing stalls RAG retrieval, and how splitting hot and cold tiers fixes latency, memory and refresh cost.",
       "datePublished": "2026-06-08T17:45:22+00:00",
-      "dateModified": "2026-10-04T10:34:53+00:00",
-      "wordCount": 2854,
+      "dateModified": "2026-11-30T16:36:16+00:00",
+      "wordCount": 2797,
       "timeRequired": "PT14M",
       "articleSection": "Technology",
       "inLanguage": "en-US",
@@ -205,7 +212,7 @@
             <header class="post-header">
                 <h1 itemprop="headline">RAG in prod: what tutorials won’t tell you</h1>
                 
-                <p class="post-lead">Why nightly embedding refreshes break RAG latency, and how a hot/cold retrieval split with partial vector updates fixes it.</p>
+                <p class="post-lead">Why nightly vector re-indexing stalls RAG retrieval, and how splitting hot and cold tiers fixes latency, memory and refresh cost.</p>
                 
                 
                 <div class="tags">
@@ -246,9 +253,9 @@
                     </p>
                     <p class="author-meta" style="margin:0.4rem 0 0;font-size:0.82rem;color:#888;">
                         14 min read
-                        &nbsp;·&nbsp; 2854 words
+                        &nbsp;·&nbsp; 2797 words
                         
-                        &nbsp;·&nbsp; Updated 2026-10-04
+                        &nbsp;·&nbsp; Updated 2026-11-30
                         
                         &nbsp;·&nbsp; <span title="Drafted by AI, topic-selected by the author — see the AI content policy">AI-assisted</span>
                     </p>
@@ -256,18 +263,19 @@
             </div>
             <div class="post-content" itemprop="articleBody">
                 <p>Most RAG pipeline guides assume a clean environment and a patient timeline. Production gives you neither. The interesting failures in a retrieval-augmented generation feature rarely come from the model or the prompt. They come from the retrieval layer's interaction with write concurrency, memory limits, and data freshness.</p>
-<p>This article walks through a common failure mode for a B2B SaaS copilot — a feature that answers questions like <em>"Why did my conversion drop 20% last week?"</em> using a customer's historical order data — and the two-tier retrieval design that resolves it. The scenario is representative rather than reported: the numbers below are labelled either as documented defaults, as arithmetic from stated assumptions, or as illustrative.</p>
+<p>This article walks through a common failure mode for a B2B SaaS copilot — a feature that answers questions like <em>"Why did my conversion drop 20% last week?"</em> using a customer's historical order data — and the two-tier retrieval design that resolves it. The scenario is representative rather than reported: every number below is either a documented default, arithmetic shown from stated assumptions, or explicitly labelled illustrative.</p>
+<p>A note on the term "vector index" throughout: pgvector supports index types including IVFFlat and HNSW, documented in the <a href="https://github.com/pgvector/pgvector">pgvector repository</a>. The contention behaviour described below is a property of how those indexes are built and maintained, not of one specific type.</p>
 <h2 id="the-situation">The situation</h2>
 <p>A typical stack for this kind of build:</p>
 <ul>
 <li>Python 3.11</li>
-<li>A RAG orchestration framework (LangChain is common; version pinning matters less than knowing which components it lazy-loads)</li>
+<li>A RAG orchestration framework (version pinning matters less than knowing which components it lazy-loads)</li>
 <li>PostgreSQL 15 with pgvector for vector storage</li>
 <li>A hosted embedding API, or a local sentence-transformers model</li>
 <li>FastAPI for the HTTP layer, behind an ASGI server with multiple workers</li>
 <li>A change-data-capture (CDC) runner that refreshes embeddings nightly</li>
 </ul>
-<p>A lean illustrative deployment might be two ARM-based application instances, one memory-optimised instance for PostgreSQL/pgvector, and one small general-purpose instance for the CDC runner.</p>
+<p>A lean deployment might be two ARM-based application instances, one memory-optimised instance for PostgreSQL/pgvector, and one small general-purpose instance for the CDC runner.</p>
 <p>Typical targets for this kind of feature:</p>
 <ul>
 <li><strong>P99 latency under 800ms</strong> for retrieval plus generation</li>
@@ -275,13 +283,13 @@
 <li><strong>No manual retraining</strong> — embeddings refresh nightly from CDC</li>
 </ul>
 <p>That setup looks ready. Then production traffic arrives, and the failure mode is almost always the same shape.</p>
-<p><strong>The failure mode:</strong> a nightly CDC job that refreshes embeddings takes hours to process a large table. During that window, the vector index is effectively unavailable for reads at normal latency, and retrieval latency spikes into the seconds. Users get timeouts. The connection-pool errors that dominate the debugging session are usually a symptom — the real cause is write contention on the index, hidden behind a timeout that looks like a pool exhaustion problem.</p>
+<p><strong>The failure mode:</strong> a nightly CDC job that refreshes embeddings takes hours to process a large table. During that window, retrieval latency spikes into the seconds. Users get timeouts. The connection-pool errors that dominate the debugging session are usually a symptom — the real cause is write contention on the index, hidden behind a timeout that looks like a pool exhaustion problem.</p>
 <p>The diagnostic question is not "is my index fast?" It is "what happens to read latency while the index is being written?"</p>
 <h2 id="why-the-obvious-fixes-dont-work">Why the obvious fixes don't work</h2>
 <h3 id="attempt-1-more-postgresql-resources">Attempt 1: more PostgreSQL resources</h3>
-<p>Scaling the database instance up and raising <code>shared_buffers</code> is the first move most teams make. Latency improves modestly, but the index lock still happens during CDC, and the nightly job still takes the same wall-clock time. The bottleneck is not buffer cache; it is serialised writes to the index.</p>
-<p>Parallelising the CDC job with more workers does not help either, because pgvector does not support concurrent writes to the same index. Inserts serialise regardless of how many workers you throw at them. This is documented behaviour rather than a bug, but it is easy to miss when the tutorial only shows a single-writer example.</p>
-<p><strong>How to verify this for your own workload:</strong> instrument the CDC job to log <code>pg_stat_activity.wait_event</code> for the embedding writer session, and log read latency percentiles from the application side on the same timeline. If read p99 spikes correlate with write-wait events, you have confirmed index-level write contention rather than a query-plan problem.</p>
+<p>Scaling the database instance up and raising <code>shared_buffers</code> is the first move most teams make. Latency improves modestly, but the nightly job still takes the same wall-clock time. The bottleneck is not buffer cache; it is the cost of writing to and maintaining the index structure.</p>
+<p>Parallelising the CDC job with more workers is also a common disappointment. pgvector's index build behaviour and its maintenance on writes are documented in the <a href="https://github.com/pgvector/pgvector">pgvector README</a>; the practical consequence is that adding workers increases write pressure on the same index rather than reducing total time proportionally. This is easy to miss when the tutorial only shows a single-writer example.</p>
+<p><strong>How to verify this for your own workload:</strong> instrument the CDC job to log <code>pg_stat_activity.wait_event</code> for the embedding writer session, and log read latency percentiles from the application side on the same timeline. <code>pg_stat_activity</code> and its wait-event columns are documented in the <a href="https://www.postgresql.org/docs/current/monitoring-stats.html">PostgreSQL monitoring views chapter</a>. If read p99 spikes correlate with write-wait events, you have confirmed index-level write contention rather than a query-plan problem.</p>
 <h3 id="attempt-2-an-in-memory-index-behind-a-cache">Attempt 2: an in-memory index behind a cache</h3>
 <p>Moving the vector index into an in-memory library loaded into a cache cluster is the next common step. Pre-computing embeddings nightly and loading them into memory at process startup drops latency dramatically. Two costs appear immediately:</p>
 <ul>
@@ -328,7 +336,7 @@ def route_query(query: str) -&gt; str:
 <p>The cold tier stays in PostgreSQL/pgvector, but with <strong>partial indexing</strong> to shrink the nightly CDC window. Instead of rebuilding the entire vector index, only vectors for rows changed in the last 24 hours are updated.</p>
 <h2 id="implementation-details">Implementation details</h2>
 <h3 id="hot-tier-in-memory-index">Hot tier: in-memory index</h3>
-<p>Using <code>faiss-cpu</code> with AVX2 support, the index is built with an HNSW graph:</p>
+<p>Using <code>faiss-cpu</code> with AVX2 support, the index is built with an HNSW graph. The HNSW parameters and their meaning are documented in the <a href="https://github.com/facebookresearch/faiss/wiki">FAISS wiki</a>:</p>
 <pre><code class="language-python">import faiss
 
 # Dimension after the embedding model
@@ -358,6 +366,13 @@ async def generate_answer(query: str, store_id: str) -&gt; str:
     await r.set(cache_key, answer, ex=300)  # 5 minutes TTL
     return answer
 </code></pre>
+<p>Python's built-in <code>hash()</code> is salted per process, so two workers will compute different keys for the same query and the shared cache will mostly miss. Use a stable hash (<code>hashlib.sha256(query.encode()).hexdigest()</code>) or the framework's own cache key so every worker agrees:</p>
+<pre><code class="language-python">import hashlib
+
+def cache_key_for(query: str, store_id: str) -&gt; str:
+    digest = hashlib.sha256(query.encode(&quot;utf-8&quot;)).hexdigest()
+    return f&quot;answer:{store_id}:{digest}&quot;
+</code></pre>
 <p>Two operational requirements are easy to skip and expensive to skip:</p>
 <ul>
 <li><strong>Cap index memory.</strong> Monitor process RSS and set a hard ceiling at roughly 80% of the node's RAM. When the ceiling is reached, rebuild the index on a fresh process and swap traffic over, rather than growing in place.</li>
@@ -365,21 +380,7 @@ async def generate_answer(query: str, store_id: str) -&gt; str:
 </ul>
 <p><strong>How to measure the warm-up cost:</strong> time a query immediately after index load, then time the same query again after 10, 100, and 1000 warm-up queries. Plot p50 against warm-up count. If the curve flattens after a few hundred queries, schedule that many synthetic queries before the process accepts traffic.</p>
 <h3 id="cold-tier-postgresqlpgvector-with-partial-updates">Cold tier: PostgreSQL/pgvector with partial updates</h3>
-<p>Add a recency flag to the orders table and maintain it with a trigger:</p>
-<pre><code class="language-sql">CREATE OR REPLACE FUNCTION mark_recent_orders()
-RETURNS TRIGGER AS $$
-BEGIN
-    NEW.is_recent = (NEW.updated_at &gt;= NOW() - INTERVAL '24 hours');
-    RETURN NEW;
-END;
-$$ LANGUAGE plpgsql;
-
-CREATE TRIGGER mark_recent_trigger
-BEFORE UPDATE OR INSERT ON orders
-FOR EACH ROW EXECUTE FUNCTION mark_recent_orders();
-</code></pre>
-<p>Note that a <code>BEFORE</code> trigger only fires on the row being written. Rows that were recent yesterday but are not recent today will not be re-flagged by this trigger alone. In practice you need either a scheduled job that clears stale flags, or a <code>WHERE updated_at &gt;= NOW() - INTERVAL '24 hours'</code> predicate in the CDC query itself, which is simpler and avoids the trigger entirely for this purpose.</p>
-<p>The nightly CDC job then only rebuilds vectors for recently changed rows:</p>
+<p>The simplest version of partial refresh needs no trigger at all: select the changed rows by timestamp in the CDC query itself.</p>
 <pre><code class="language-python"># Pseudocode for the CDC job
 changed_orders = db.query(&quot;&quot;&quot;
     SELECT id, order_data
@@ -396,6 +397,7 @@ for order_id, vector in zip([o.id for o in changed_orders], vectors):
         vector, order_id
     )
 </code></pre>
+<p>A trigger-based alternative is tempting but has a trap. A <code>BEFORE</code> trigger only fires on the row being written, so rows that were recent yesterday but are not recent today are never re-flagged. If you maintain a <code>is_recent</code> column, you also need a scheduled job that clears stale flags; the timestamp predicate above avoids the whole problem. Trigger semantics are documented in the <a href="https://www.postgresql.org/docs/current/sql-createtrigger.html">PostgreSQL CREATE TRIGGER reference</a>.</p>
 <p>The size of the win depends entirely on what fraction of rows change daily. If 5% of a 2-million-row table changes per night, the CDC job processes 100,000 rows instead of 2,000,000 — a 20x reduction in work. If 80% changes, the partial update buys you almost nothing and you should reconsider whether the cold tier is worth maintaining.</p>
 <h2 id="monitoring-what-to-instrument">Monitoring: what to instrument</h2>
 <p>The metrics that matter for this architecture, and how to read them:</p>
@@ -450,6 +452,7 @@ for order_id, vector in zip([o.id for o in changed_orders], vectors):
 <li><strong>Skipping the warm-up after a rebuild.</strong> The cold-start penalty is real and shows up as a p99 spike, not a p50 one.</li>
 <li><strong>Trusting default HNSW parameters.</strong> The defaults are tuned for general use, not for your recall/latency trade-off. Measure recall against a labelled set before and after any parameter change.</li>
 <li><strong>Letting an orchestration framework hide the retrieval path.</strong> Framework overhead is measurable; if you cannot see where time goes inside the framework, you cannot tune it.</li>
+<li><strong>Using Python's salted <code>hash()</code> for a shared cache key.</strong> Different workers produce different keys and the hit rate collapses.</li>
 </ol>
 <h2 id="faq">FAQ</h2>
 <p><strong>How do I know if my RAG pipeline needs a two-tier system?</strong></p>
@@ -466,7 +469,7 @@ ORDER BY 1;
 <p><strong>How do I handle multilingual embeddings in production?</strong></p>
 <p>Pick a multilingual sentence-transformer model and run it through an ONNX runtime for CPU inference. Verify the language coverage you actually need against the model card before committing — "multilingual" claims vary in how well they cover lower-resource languages. Quantising to FP16 reduces memory at a small, measurable accuracy cost that you should quantify on your own evaluation set rather than assume.</p>
 <p><strong>What's the simplest way to cache RAG answers?</strong></p>
-<p>A key-value cache with a short TTL, keyed on a hash of the query plus the tenant ID. Monitor the hit rate; if it is low, the TTL is too short or the queries are more diverse than assumed. Do not cache across tenants.</p>
+<p>A key-value cache with a short TTL, keyed on a stable hash of the query plus the tenant ID. Monitor the hit rate; if it is low, the TTL is too short or the queries are more diverse than assumed. Do not cache across tenants.</p>
 <p><strong>Why might a team move from a hosted embedding API to a local model?</strong></p>
 <p>Cost predictability and rate-limit independence. A hosted API charges per token and can throttle; a local model has a fixed infrastructure cost and no external dependency. The trade-off is operational: you now own model serving, batching, and version management. Measure both against your actual query volume before switching.</p>
 <p><strong>What's the biggest surprise after going live?</strong></p>
@@ -484,19 +487,6 @@ GROUP BY 1
 ORDER BY 1;
 </code></pre>
 <p>If the first bucket dominates, you have a case for a hot tier. If the distribution is flat, you do not — and you have saved yourself an architecture you would have had to maintain.</p>
-<h2 id="related-reading">Related reading</h2>
-<ul>
-<li>When a vector DB misconfiguration breaks RAG silently</li>
-<li>RAG pipelines: 4 silent prod killers</li>
-<li><a href="https://kubailabs.com/rag-on-legacy-systems-vector-db-vs-full-text-sql/">RAG on legacy systems: vector DB vs. full-text SQL</a></li>
-</ul>
-<h2 id="official-documentation">Official documentation</h2>
-<ul>
-<li><a href="https://www.postgresql.org/docs/">PostgreSQL documentation</a></li>
-<li><a href="https://redis.io/docs/">Redis documentation</a></li>
-<li><a href="https://fastapi.tiangolo.com/">FastAPI documentation</a></li>
-<li><a href="https://github.com/pgvector/pgvector">pgvector README</a></li>
-</ul>
                 
                 
             </div>
@@ -510,7 +500,7 @@ ORDER BY 1;
                     <strong>How this article was made:</strong> Drafted with AI assistance
                     under <a href="/about/#editorial">Kubai Kevin's editorial rules</a>
                     and published by an automated pipeline without line-by-line human editing.
-                    It cites 4 primary-source
+                    It cites 2 primary-source
                     domains; before publishing it passed
                     automated checks for topical scope, near-duplicate content, unsupported
                     claims and broken links. Verify figures against the linked sources before
@@ -537,10 +527,10 @@ ORDER BY 1;
                         <span class="related-meta">14 min read · 30 June 2026</span>
                     </a>
                     
-                    <a class="related-card" href="/rag-is-not-enough-hybrid-search-reranking-in-2026/">
-                        <h3>RAG is not enough: hybrid search + reranking in 2026</h3>
-                        <p>Dense retrieval alone ranks poorly. A two-stage pipeline of BM25 plus a cross-encoder reranker fixes it. Architecture, code, and how to measure it.</p>
-                        <span class="related-meta">12 min read · 27 June 2026</span>
+                    <a class="related-card" href="/build-a-search-system-in-2026-semantic-keyword/">
+                        <h3>Build a search system in 2026: semantic, keyword</h3>
+                        <p>How to build a hybrid search service with PostgreSQL, pgvector, and Redis: schema, keyword and semantic queries, reranking, caching, and how to measure recall.</p>
+                        <span class="related-meta">13 min read · 10 June 2026</span>
                     </a>
                     
                 </div>

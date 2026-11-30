@@ -80,7 +80,7 @@
     "reasons": [
       "Tags absent from body: LLMs, Reliability, Distributed Systems"
     ],
-    "words": 3045
+    "words": 2854
   },
   "agent-architecture-the-new-model-trap": {
     "verdict": "IMPROVE",
@@ -354,7 +354,7 @@
     "reasons": [
       "Tags absent from body: Distributed Systems, Messaging"
     ],
-    "words": 2281
+    "words": 2261
   },
   "ai-revives-unloved-legacy-codebases": {
     "verdict": "IMPROVE",
@@ -463,7 +463,7 @@
     "reasons": [
       "Tags absent from body: Messaging, Reliability"
     ],
-    "words": 3019
+    "words": 3040
   },
   "big-model-api-vs-fine-tune-the-2026-math": {
     "verdict": "IMPROVE",
@@ -797,7 +797,7 @@
   "graceful-shutdown-sigkill-is-not-the-enemy": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2679
+    "words": 2723
   },
   "graphql-vs-rest-vs-trpc-2026s-api-fight": {
     "verdict": "IMPROVE",
@@ -1043,7 +1043,7 @@
   "multi-region-active-active-the-hidden-costs": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 3447
+    "words": 3536
   },
   "nextjs-15-vs-remix-vs-sveltekit-2026-choices": {
     "verdict": "KEEP",
@@ -1128,7 +1128,7 @@
   "personal-ai-assistants-avoid-vendor-lock-in-traps": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2679
+    "words": 2395
   },
   "pick-one-stripe-lemon-squeezy-paddle-in-2026": {
     "verdict": "KEEP",
@@ -1219,7 +1219,7 @@
   "rag-in-prod-what-tutorials-wont-tell-you": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2611
+    "words": 2602
   },
   "rag-is-not-enough-hybrid-search-reranking-in-2026": {
     "verdict": "KEEP",
@@ -1317,7 +1317,7 @@
   "rust-sdk-vs-fastapi-for-llm-ops-trust-in-2026": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2061
+    "words": 2166
   },
   "saga-pattern-orchestration-vs-choreography-in-payments": {
     "verdict": "IMPROVE",
@@ -1394,9 +1394,11 @@
     "words": 2220
   },
   "spot-ais-hidden-cost-spike-in-your-stack": {
-    "verdict": "KEEP",
-    "reasons": [],
-    "words": 2519
+    "verdict": "IMPROVE",
+    "reasons": [
+      "Tags absent from body: Python, CI/CD"
+    ],
+    "words": 2480
   },
   "spot-evictions-the-retry-logic-that-holds-up": {
     "verdict": "KEEP",
@@ -1542,7 +1544,7 @@
   "waf-and-bot-management-what-they-miss": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2873
+    "words": 2821
   },
   "wasm-servers-beat-containers-here": {
     "verdict": "KEEP",
@@ -1571,7 +1573,7 @@
     "reasons": [
       "Tags absent from body: CI/CD, Containers"
     ],
-    "words": 2881
+    "words": 2791
   },
   "when-velocity-is-hard-to-measure-evaluating-engineering": {
     "verdict": "IMPROVE",

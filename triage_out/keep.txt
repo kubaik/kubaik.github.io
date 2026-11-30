@@ -85,7 +85,6 @@ docs/secure-file-uploads-where-pipelines-break/	-
 docs/self-healing-pipelines-argo-vs-crossplane-in-2026/	-
 docs/serve-4g-as-baseline-apps-in-2026/	-
 docs/settlement-vs-clearing-backend-engineers-guide/	-
-docs/spot-ais-hidden-cost-spike-in-your-stack/	-
 docs/spot-evictions-the-retry-logic-that-holds-up/	-
 docs/sqlalchemy-vs-asyncpg-pooling-in-async-services/	-
 docs/stop-trusting-agents-for-core-logic/	-

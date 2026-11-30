@@ -5,7 +5,7 @@
     <link>https://kubailabs.com</link>
     <description>Fintech and payments backends, Python and AWS, and production LLM integration — written from Nairobi.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 30 Nov 2026 17:22:51 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 17:27:55 +0000</lastBuildDate>
     <item>
       <title>Dependency confusion: npm vs PyPI defenses</title>
       <link>https://kubailabs.com/dependency-confusion-npm-vs-pypi-defenses/</link>
@@ -91,16 +91,16 @@
       <guid>https://kubailabs.com/secure-file-uploads-where-pipelines-break/</guid>
     </item>
     <item>
-      <title>Backpressure in Streaming Pipelines: The Silent Killer</title>
+      <title>Backpressure in Streaming Pipelines: Design and Failure Modes</title>
       <link>https://kubailabs.com/backpressure-in-streaming-pipelines-the-silent-killer/</link>
-      <description>Backpressure in streaming pipelines: why unbounded queues cause OOM, how Kafka consumers lose the signal, and the pause/resume fix that avoids rebalance…</description>
+      <description>How bounded queues, pause/resume, and honest lag metrics prevent streaming consumers from buffering themselves to death.</description>
       <pubDate>Sun, 22 Nov 2026 05:46:56 +0000</pubDate>
       <guid>https://kubailabs.com/backpressure-in-streaming-pipelines-the-silent-killer/</guid>
     </item>
     <item>
       <title>Graceful shutdown: SIGKILL is not the enemy</title>
       <link>https://kubailabs.com/graceful-shutdown-sigkill-is-not-the-enemy/</link>
-      <description>Graceful shutdown for long-running workers fails when jobs outlast the grace period. Add a deadline check and checkpointing to stop losing work on deploy.</description>
+      <description>Why SIGKILL isn&apos;t the real problem: design workers around a shutdown deadline, atomic checkpoints and idempotent side effects.</description>
       <pubDate>Fri, 20 Nov 2026 06:22:38 +0000</pubDate>
       <guid>https://kubailabs.com/graceful-shutdown-sigkill-is-not-the-enemy/</guid>
     </item>
@@ -140,9 +140,9 @@
       <guid>https://kubailabs.com/human-in-the-loop-when-agents-need-a-human-veto/</guid>
     </item>
     <item>
-      <title>Multi-region active-active: the hidden costs</title>
+      <title>Designing multi-region active-active systems: costs and trade-offs</title>
       <link>https://kubailabs.com/multi-region-active-active-the-hidden-costs/</link>
-      <description>Active-active across AWS, Azure and Google Cloud is a distributed-systems build, not a product. Here are its real costs and failure modes.</description>
+      <description>A technical guide to the real costs of multi-region active-active: data conflicts, replication lag, failover measurement, and a decision checklist.</description>
       <pubDate>Sun, 15 Nov 2026 18:39:30 +0000</pubDate>
       <guid>https://kubailabs.com/multi-region-active-active-the-hidden-costs/</guid>
     </item>
