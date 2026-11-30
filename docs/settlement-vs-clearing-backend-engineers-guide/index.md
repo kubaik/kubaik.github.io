@@ -1,6 +1,6 @@
 # Settlement vs clearing: backend engineer's guide
 
-A payment integration that works in staging can still produce a ledger that never balances in production. The usual cause is not a race condition or a missing index. It is that the system has collapsed two distinct phases — clearing and settlement — into a single state transition, and the business now depends on a distinction the schema cannot express.
+A payment integration that passes in staging can still produce a ledger that never balances in production. The usual cause is not a race condition or a missing index. It is that the system has collapsed two distinct phases — clearing and settlement — into a single state transition, and the business now depends on a distinction the schema cannot express.
 
 ## The one-paragraph version
 
@@ -10,7 +10,7 @@ Clearing is the process of matching, netting, and confirming what two parties ow
 
 Most backend engineers encounter payments through a gateway SDK. A call creates a payment intent, a webhook arrives, and an order is marked paid. The gateway abstracts away everything between "customer clicked pay" and "money is in the bank account." That abstraction is a feature, but it hides a two-phase process that exists everywhere money moves between institutions.
 
-In card payments, authorization, clearing, and settlement are three distinct phases. Authorization checks the card and holds funds. Clearing — often called presentment — is when the merchant's acquirer sends the transaction to the issuer for confirmation. Settlement is when the issuer transfers funds to the acquirer, who then pays the merchant. These happen on different timelines: authorization is real-time, clearing can be same-day or next-day, and settlement is typically T+1 or T+2.
+In card payments, authorization, clearing, and settlement are three distinct phases. Authorization checks the card and holds funds. Clearing — often called presentment — is when the merchant's acquirer sends the transaction to the issuer for confirmation. Settlement is when the issuer transfers funds to the acquirer, who then pays the merchant. These happen on different timelines: authorization is real-time, clearing can be same-day or next-day, and settlement is typically T+1 or T+2. Card network rules govern these windows; for example, the Visa Core Rules and Visa Product and Service Rules define presentment and settlement timing obligations for acquirers ([Visa Core Rules](https://usa.visa.com/dam/VCOM/download/about-visa/visa-rules-public.pdf)).
 
 A common failure mode: a developer builds an internal wallet where a user's balance is updated immediately on a "payment success" webhook. Finance then asks why bank reconciliation shows a persistent mismatch every month. The webhook fired on authorization, not settlement — and some authorizations never clear. The code treated an obligation as settled funds.
 
@@ -146,7 +146,7 @@ The mapping is not perfect, but it is close enough to make the domain legible. T
 
 **Misconception 4: Netting is an optimization, not a requirement.** For high-volume systems, netting is a regulatory requirement in many jurisdictions. Institutions moving money between each other may be legally required to net before settling.
 
-**Misconception 5: ISO 20022 is just a message format.** It is a data model that encodes clearing and settlement semantics. The `pacs.008` message is a clearing instruction; the `camt.053` message is a settlement statement. Anything that talks to a bank will parse these, and the work is mostly schema-specific validation rather than XML plumbing.
+**Misconception 5: ISO 20022 is just a message format.** It is a data model that encodes clearing and settlement semantics. The `pacs.008` message is a clearing instruction; the `camt.053` message is a settlement statement. The ISO 20022 message definitions are published by the standards body ([ISO 20022 message definitions](https://www.iso20022.org/iso-20022-message-definitions)). Anything that talks to a bank will parse these, and the work is mostly schema-specific validation rather than XML plumbing.
 
 ## The advanced version
 

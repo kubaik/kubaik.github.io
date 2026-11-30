@@ -2,20 +2,20 @@
 
 Agent authentication looks simple on paper: issue a token, verify a signature, rotate keys on a schedule. That model holds up when the agent runs on a cloud VM with a stable clock, uninterruptible power, and a network that does not drop packets mid-handshake. It degrades in interesting ways when the agent is a USSD gateway on a battery-backed single-board computer, a feature phone with no real-time clock, or a device sitting behind a carrier gateway that rewrites your payload.
 
-This article walks through the three layers that actually determine whether agent authentication survives production — device anchoring, network-level binding, and token lifecycle design — then gives a worked implementation, a failure-mode analysis, and a decision checklist for when the standard advice is the wrong choice.
+The three layers that determine whether agent authentication survives production are device anchoring, network-level binding, and token lifecycle design. Each has a different anchor of trust, and each fails differently. What follows covers each layer, a worked sizing example, a reference implementation, a failure-mode analysis, and a checklist for when the standard advice is the wrong choice.
 
 ## Why the documented stack assumes more than you have
 
-The standard guidance for public clients is OAuth2 with PKCE, short-lived access tokens, and periodic key rotation. That guidance is correct. It simply carries hidden preconditions:
+The standard guidance for public clients is OAuth 2.0 with PKCE, short-lived access tokens, and periodic key rotation. That guidance is correct, and it is specified in [RFC 6749](https://www.rfc-editor.org/rfc/rfc6749) and [RFC 7636](https://www.rfc-editor.org/rfc/rfc7636). It simply carries hidden preconditions:
 
-- A clock that is accurate to within the token's validity window.
+- A clock accurate to within the token's validity window.
 - Storage that an attacker with physical access cannot trivially read.
-- A transport that delivers your full payload without truncation or rewriting.
+- A transport that delivers the full payload without truncation or rewriting.
 - A runtime you control end to end.
 
 Each precondition maps to a specific failure mode when violated. Clock drift breaks `exp` and `iat` validation. Removable or readable storage breaks key confidentiality. SMS and USSD transports impose hard payload limits that fragment or truncate tokens. Carrier gateways may rewrite headers. None of these are exotic in constrained deployments; they are the default.
 
-The useful mental model is that agent authentication is not one problem but three, and each has a different anchor of trust.
+The JSON Web Token specification defines `exp` and `iat` as NumericDate values and requires that a token be rejected if the current time is after `exp` ([RFC 7519, section 4.1](https://www.rfc-editor.org/rfc/rfc7519)). That is a hard dependency on an accurate clock, and it is worth stating explicitly because it is the precondition most often violated in the field.
 
 ## Layer 1: Device anchoring
 
@@ -60,7 +60,7 @@ Note `salt_id` rather than the salt itself. The salt lives server-side; the toke
 
 Short-lived tokens and periodic key rotation are correct defaults. On constrained transports they collide with payload limits. A JWT signed with RSA-2048 and carrying `iss`, `sub`, `iat`, `exp`, `jti`, plus five custom claims is already in the high hundreds of bytes. Adding a nonce and several device identifiers pushes it past a kilobyte.
 
-USSD and SMS impose much smaller practical limits. SMS is 140 bytes of payload in a single GSM-7 message, or 160 characters for a 7-bit message; concatenation is possible but multiplies loss probability. USSD session payloads are smaller still and vary by carrier.
+SMS and USSD impose much smaller practical limits. A single SMS delivers 140 octets of user data for GSM 7-bit encoding, and concatenation is possible but multiplies loss probability; the encoding and segmentation rules are specified in the 3GPP SMS technical specification [TS 23.040](https://www.3gpp.org/ftp/Specs/archive/23_series/23.040/). USSD session payloads are smaller still and vary by carrier.
 
 The pattern that resolves this is the **split token**:
 
@@ -88,11 +88,11 @@ The server verifies the signature over a server-issued challenge, checks the dev
 
 Suppose a design has a payload token of 900 bytes and the transport is single-message SMS with a 140-byte payload limit. Naive delivery requires `ceil(900 / 140) = 7` concatenated messages.
 
-Assume, illustratively, that each individual SMS has a 3% delivery failure probability and that concatenated messages fail if any segment fails. The probability a 7-segment message is delivered intact is `0.97^7 ≈ 0.809`, so about 19% of OTP deliveries fail. For a 2-segment message it is `0.97^2 ≈ 0.941`, about 6% failure. For a single message it is 3%.
+Assume, illustratively, that each individual SMS has a 3% delivery failure probability and that concatenated messages fail if any segment fails. The probability a 7-segment message is delivered intact is `0.97^7 ≈ 0.809`, so about 19% of deliveries fail. For a 2-segment message it is `0.97^2 ≈ 0.941`, about 6% failure. For a single message it is 3%.
 
 That arithmetic is illustrative, not measured; substitute your own carrier's observed per-segment failure rate. The point is that fragmentation cost compounds, which is why shrinking the payload matters more than it first appears.
 
-Now apply the split-token design. The reference token is 16 bytes, well within a single message. The 900-byte payload token is fetched over a data channel, where the failure mode is a retry, not a lost OTP. The transport-level failure probability drops to the single-message case.
+Now apply the split-token design. The reference token is 16 bytes, well within a single message. The 900-byte payload token is fetched over a data channel, where the failure mode is a retry, not a lost message. The transport-level failure probability drops to the single-message case.
 
 **How to measure this for your deployment:** instrument the send path to record, per message, the number of segments and whether the delivery receipt arrived within the timeout. Aggregate to get per-segment failure rate and per-message intact-delivery rate. Compare against the arithmetic above to confirm the model holds.
 
@@ -103,7 +103,7 @@ The following is a reference implementation for an agent running on a 64-bit ARM
 ```bash
 sudo apt update
 sudo apt install -y python3.11 python3-pip redis-server
-pip install fastapi uvicorn redis pynacl pyjwt
+pip install fastapi uvicorn redis pynacl pyjwt pyserial
 ```
 
 ### Device anchor extraction
@@ -116,7 +116,7 @@ import serial
 
 def get_sim_iccid(port='/dev/ttyUSB2'):
     with serial.Serial(port, 115200, timeout=1) as ser:
-        ser.write(b'AT+CICCID\r')
+        ser.write(b'AT+ICCID\r')
         line = ser.readline().decode().strip()
         if line.startswith('+ICCID:'):
             return line.split(':', 1)[1].strip()
@@ -142,7 +142,7 @@ def hash_identifier(value, salt_id, salt_value):
     return hashlib.sha256(material).hexdigest()
 ```
 
-Two things to note. The AT command responses must be validated, not trusted blindly — a modem can return stale or malformed data. And the keyed hash is only as strong as the salt's confidentiality.
+Two things to note. The AT command responses must be validated, not trusted blindly — a modem can return stale or malformed data. And the keyed hash is only as strong as the salt's confidentiality. The `AT+CGSN` request returns the IMEI as defined by the 3GPP AT command set in [TS 27.007](https://www.3gpp.org/ftp/Specs/archive/27_series/27.007/).
 
 ### Token generation with Ed25519
 
@@ -166,7 +166,7 @@ def load_or_create_signing_key():
             return signing.SigningKey(f.read())
     os.makedirs(os.path.dirname(KEY_PATH), exist_ok=True)
     key = signing.SigningKey.generate()
-    write_key_atomically(KEY_PATH, key.encode())
+    write_key_atomically(KEY_PATH, bytes(key))
     return key
 
 
@@ -213,7 +213,7 @@ def generate_tokens(signing_key, device, ttl_seconds=90):
     return ref_token, jwt.encode(payload, SECRET, algorithm='HS256')
 ```
 
-The `write_key_atomically` helper is the part teams most often skip. Without the fsync-then-rename sequence, a power loss during key rotation can leave a truncated key file and a device that can no longer authenticate.
+The `write_key_atomically` helper is the part teams most often skip. Without the fsync-then-rename sequence, a power loss during key rotation can leave a truncated key file and a device that can no longer authenticate. The atomic-rename guarantee is standard POSIX behavior, as described in the [Linux `rename(2)` manual page](https://man7.org/linux/man-pages/man2/rename.2.html).
 
 ### Token fetch endpoint
 
@@ -252,7 +252,7 @@ def fetch_token(
     return payload
 ```
 
-This endpoint is intentionally minimal. In production it should also enforce a per-device rate limit, reject replayed `jti` values, and verify that the signature covers a server-issued nonce rather than a static message.
+This endpoint is intentionally minimal. In production it should also enforce a per-device rate limit, reject replayed `jti` values, and verify that the signature covers a server-issued nonce rather than a static message. The `jti` claim exists precisely so a verifier can detect replay ([RFC 7519, section 4.1.7](https://www.rfc-editor.org/rfc/rfc7519)).
 
 ## Failure modes and how to detect them
 
@@ -284,13 +284,13 @@ Writing a new key in place risks a truncated file if power is lost mid-write. **
 
 ### Trusted-execution key generation limits
 
-Some TEEs do not support RSA key generation above a certain size, and some do not support it at all. Attempting it fails at runtime, often only on the specific hardware revision. **Detection:** generate the key once during provisioning and fail the build if it does not succeed, rather than discovering the limitation in the field. **Mitigation:** Ed25519 keys are 32 bytes and avoid the problem entirely, at the cost of compatibility with legacy clients that only speak RSA.
+Some TEEs do not support RSA key generation above a certain size, and some do not support it at all. Attempting it fails at runtime, often only on the specific hardware revision. **Detection:** generate the key once during provisioning and fail the build if it does not succeed, rather than discovering the limitation in the field. **Mitigation:** Ed25519 keys are 32 bytes and avoid the problem entirely, at the cost of compatibility with legacy clients that only speak RSA. Ed25519 is specified in [RFC 8032](https://www.rfc-editor.org/rfc/rfc8032).
 
 ## Choosing the right stack
 
 | Scenario | Recommended anchor | Token approach | Main residual risk |
 |---|---|---|---|
-| Stable power, reliable network, controlled hardware | Standard OAuth2 + PKCE, short-lived JWTs | Single signed token | Key compromise |
+| Stable power, reliable network, controlled hardware | Standard OAuth 2.0 + PKCE, short-lived JWTs | Single signed token | Key compromise |
 | Constrained transport, intermittent power | Composite device ID + keyed IMSI hash | Split token with device-bound fetch | Clock drift, SIM swap race |
 | High-value transactions | Hardware-backed key storage or certified secure element | Hardware-signed, short-lived | Provisioning cost and complexity |
 | Legacy clients limited to RSA | RSA-2048 with a trusted key store | Single signed token | Larger payloads, slower signing |

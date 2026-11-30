@@ -1,80 +1,83 @@
 {
   "improved": [
     {
-      "slug": "least-privilege-for-agents-the-config-line-nobody-writes",
+      "slug": "self-service-is-broken-without-ai-ops",
+      "attempts": 1,
+      "retitled": false
+    },
+    {
+      "slug": "settlement-vs-clearing-backend-engineers-guide",
+      "attempts": 2,
+      "retitled": false
+    },
+    {
+      "slug": "sqlalchemy-vs-asyncpg-pooling-in-async-services",
+      "attempts": 1,
+      "retitled": false
+    },
+    {
+      "slug": "structured-logging-searchable-at-scale",
+      "attempts": 2,
+      "retitled": false
+    },
+    {
+      "slug": "virtual-threads-what-actually-changes",
+      "attempts": 2,
+      "retitled": true
+    },
+    {
+      "slug": "websockets-vs-server-sent-events-latency-over-3g",
+      "attempts": 1,
+      "retitled": false
+    },
+    {
+      "slug": "which-agent-stack-survives-3g",
+      "attempts": 1,
+      "retitled": false
+    },
+    {
+      "slug": "why-progressive-web-apps-fail-on-2g-and-how-to-fix",
+      "attempts": 2,
+      "retitled": false
+    },
+    {
+      "slug": "why-your-multi-agent-system-degraded-slowly",
+      "attempts": 2,
+      "retitled": false
+    },
+    {
+      "slug": "zig-vs-rust-vs-go-compile-errors-compared",
+      "attempts": 1,
+      "retitled": false
+    },
+    {
+      "slug": "9-vibe-coding-traps-that-break-production-code",
       "attempts": 1,
       "retitled": true
     },
     {
-      "slug": "llm-drift-the-silent-quality-drop-metrics-miss",
-      "attempts": 2,
+      "slug": "agent-auth-where-the-docs-ended-up-lying",
+      "attempts": 1,
       "retitled": false
     },
     {
-      "slug": "llm-eval-drift-that-users-notice-first",
+      "slug": "core-web-vitals-what-actually-moves-the-needle",
       "attempts": 3,
-      "retitled": false
-    },
-    {
-      "slug": "llm-risks-underestimated-in-owasp-top-10",
-      "attempts": 1,
-      "retitled": false
-    },
-    {
-      "slug": "map-legacy-code-with-ai-before-it-breaks",
-      "attempts": 1,
-      "retitled": false
-    },
-    {
-      "slug": "mobile-money-agent-fees-why-your-bot-keeps-failing",
-      "attempts": 2,
-      "retitled": false
-    },
-    {
-      "slug": "oauth-21-migration-what-breaks-in-existing-integrations",
-      "attempts": 1,
-      "retitled": false
-    },
-    {
-      "slug": "object-storage-lifecycle-policies-explained",
-      "attempts": 2,
-      "retitled": false
-    },
-    {
-      "slug": "pagination-for-large-datasets-offset-vs-cursor",
-      "attempts": 1,
-      "retitled": false
-    },
-    {
-      "slug": "purpose-built-beats-general-ai-tools",
-      "attempts": 1,
-      "retitled": false
-    },
-    {
-      "slug": "rate-limiters-burst-vs-abuse-two-designs",
-      "attempts": 1,
-      "retitled": false
-    },
-    {
-      "slug": "run-apis-in-50-spots-what-breaks-first",
-      "attempts": 1,
-      "retitled": false
-    },
-    {
-      "slug": "rust-rewrites-where-they-pay-off-where-they-dont",
-      "attempts": 1,
-      "retitled": false
-    },
-    {
-      "slug": "sbom-attestation-that-gets-used",
-      "attempts": 1,
-      "retitled": false
-    },
-    {
-      "slug": "self-service-ai-tooling-where-it-breaks-first",
-      "attempts": 1,
-      "retitled": false
+      "retitled": true
     }
   ],
-  "failed": []
+  "failed": [
+    {
+      "slug": "ussdsms-fallback-the-session-trap",
+      "errors": [
+        "only 0 primary-source domain(s); need 2"
+      ]
+    },
+    {
+      "slug": "ai-chats-hidden-wcag-fails",
+      "errors": [
+        "only 0 primary-source domain(s); need 2"
+      ]
+    }
+  ]
 }

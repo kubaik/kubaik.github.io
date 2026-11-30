@@ -1,10 +1,10 @@
-# Virtual threads: what actually changes
+# Virtual threads: what changes and what doesn't
 
-## The gap between the tutorial and the load test
+## Where the tutorial stops and the load test begins
 
-Most introductions to virtual threads stop where the interesting part starts. They explain that virtual threads are cheap, show a `Thread.ofVirtual().start(...)` snippet, and imply that a service will get faster. In practice, the first thing a team notices after switching is often that nothing changed, or that latency got worse. Both outcomes are predictable once you understand what virtual threads do and do not remove.
+Most introductions to virtual threads stop where the interesting part starts. They explain that virtual threads are cheap, show a `Thread.ofVirtual().start(...)` snippet, and imply that a service will get faster. In practice, a common first observation after switching is that nothing changed, or that latency got worse. Both outcomes are predictable once you understand what virtual threads do and do not remove.
 
-Java virtual threads (JEP 444, final in JDK 21) are the first change to Java's threading model that genuinely alters how blocking network services are written. They look like threads, behave like threads in a debugger, and yet the rules for using them well differ from the rules for platform threads. This article covers what changes, what does not, and where the sharp edges are when they meet databases, HTTP APIs, and message brokers.
+Java virtual threads ([JEP 444](https://openjdk.org/jeps/444), final in JDK 21) are the first change to Java's threading model that genuinely alters how blocking network services are written. They look like threads, behave like threads in a debugger, and yet the rules for using them well differ from the rules for platform threads. This article covers what changes, what does not, and where the sharp edges are when they meet databases, HTTP APIs, and message brokers.
 
 The decision this article supports: whether virtual threads will simplify a given service, or merely move its bottleneck from threads to connections.
 
@@ -18,7 +18,7 @@ Everything below is about the consequences of that sentence.
 
 A virtual thread is a Java thread scheduled by the JDK, not by the operating system. The JDK runs many virtual threads on a small pool of carrier threads, by default sized to the number of available processors; the `jdk.virtualThreadScheduler.parallelism` system property can change that. When a virtual thread blocks on a supported operation, the JDK unmounts it from its carrier, freeing the carrier to run another virtual thread. When the operation completes, the virtual thread is scheduled again.
 
-That unmounting is the key mechanism. It only works when the blocking call is one the JDK knows how to handle. The list is wide but not universal: `Socket` I/O, `java.nio` channels, `Thread.sleep`, `Object.wait`, most `java.util.concurrent` locks and synchronizers, and `java.net.http.HttpClient` all cooperate. Blocking on `synchronized` pinned the carrier thread in JDK 21 and 22; JDK 24 (JEP 491) removed that limitation, so a virtual thread blocked inside a `synchronized` block no longer holds its carrier. On JDK 21 or 22 this matters a great deal and is the most common source of "virtual threads made things worse" reports.
+That unmounting is the key mechanism. It only works when the blocking call is one the JDK knows how to handle. The list is wide but not universal: `Socket` I/O, `java.nio` channels, `Thread.sleep`, `Object.wait`, most `java.util.concurrent` locks and synchronizers, and `java.net.http.HttpClient` all cooperate. Blocking on `synchronized` pinned the carrier thread in JDK 21 and 22; [JEP 491](https://openjdk.org/jeps/491) removed that limitation in JDK 24, so a virtual thread blocked inside a `synchronized` block no longer holds its carrier. On JDK 21 or 22 this matters a great deal and is the most common source of "virtual threads made things worse" reports.
 
 What virtual threads are not:
 
@@ -33,7 +33,7 @@ A useful analogy is a restaurant. Platform threads are tables: there is a fixed 
 
 This is why the first thing to check when adopting virtual threads is not the thread count. It is every pool between the service and the work:
 
-- The JDBC connection pool. For HikariCP, the documented default `maximumPoolSize` is 10.
+- The JDBC connection pool. For HikariCP, the documented default `maximumPoolSize` is 10 ([HikariCP configuration](https://github.com/brettwooldridge/HikariCP#configuration-knobs-baby)).
 - The HTTP client connection pool. `java.net.http.HttpClient` has its own limits, and so does every HTTP client library.
 - The Redis client pool (Lettuce, Jedis).
 - Any semaphore or bulkhead added to protect a downstream.
@@ -108,7 +108,7 @@ java -XX:StartFlightRecording:filename=recording.jfr \
      -jar service.jar
 ```
 
-`jdk.tracePinnedThreads` prints stack traces when a virtual thread pins; it is a diagnostic, not something to leave on in production. The JFR event is the production-safe option.
+`jdk.tracePinnedThreads` prints stack traces when a virtual thread pins; it is a diagnostic, not something to leave on in production. The JFR event is the production-safe option. The relevant JFR event definitions and configuration are documented in the [JDK Flight Recorder reference](https://docs.oracle.com/en/java/javase/21/jfrc/index.html), and the virtual-thread behavior itself is specified in [JEP 444](https://openjdk.org/jeps/444).
 
 ## How to measure whether it helped
 

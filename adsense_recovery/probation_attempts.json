@@ -28,6 +28,13 @@
   ],
   "last_attempt_at": "2026-11-30T10:32:46+00:00"
  },
+ "ai-chats-hidden-wcag-fails": {
+  "attempts": 1,
+  "last_errors": [
+   "only 0 primary-source domain(s); need 2"
+  ],
+  "last_attempt_at": "2026-11-30T12:57:05+00:00"
+ },
  "ai-errors-hide-in-plain-latency": {
   "attempts": 1,
   "last_errors": [
@@ -135,6 +142,13 @@
    "only 1 primary-source domain(s); need 2"
   ],
   "last_attempt_at": "2026-11-30T10:19:43+00:00"
+ },
+ "ussdsms-fallback-the-session-trap": {
+  "attempts": 1,
+  "last_errors": [
+   "only 0 primary-source domain(s); need 2"
+  ],
+  "last_attempt_at": "2026-11-30T12:57:05+00:00"
  },
  "when-velocity-is-hard-to-measure-evaluating-engineering": {
   "attempts": 1,

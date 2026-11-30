@@ -1,8 +1,8 @@
 # Zig vs Rust vs Go: compile errors compared
 
-Compile errors in systems languages are not just annoyances; they encode a language's philosophy about memory, concurrency, and correctness. For a backend service, a CLI tool, or a network daemon, the errors you stare at daily are a practical signal of how much the language will fight you, and where.
+Compile errors in systems languages are not just annoyances; they encode a language's philosophy about memory, concurrency, and correctness. For a backend service, a CLI tool, or a network daemon, the errors developers encounter daily are a practical signal of how much the language will fight them, and where.
 
-This article compares Go, Rust, and Zig through their most common compile-time and runtime failure modes. It explains what each error means, how to fix it, and when that fix is a sign you picked the wrong tool. The goal is not to crown a winner but to map project constraints to the error profile you can live with.
+This article compares Go, Rust, and Zig through their most common compile-time and runtime failure modes. It explains what each error means, how to fix it, and when that fix is a sign the wrong tool was chosen. The goal is not to crown a winner but to map project constraints to the error profile a team can live with.
 
 ## The same task in three languages
 
@@ -28,21 +28,19 @@ fn read_file(path: &str) -> Result<Vec<u8>, std::io::Error> {
 }
 ```
 
-Also compiles. The `?` operator could shorten it further. Now Zig:
+Also compiles. Now Zig:
 
 ```zig
 const std = @import("std");
 
-fn readFile(path: []const u8) ![]u8 {
-    const file = try std.fs.cwd().openFile(path, .{});
-    defer file.close();
-    return try file.readToEndAlloc(std.heap.page_allocator, 1 << 20);
+fn readFile(allocator: std.mem.Allocator, path: []const u8) ![]u8 {
+    return try std.fs.cwd().readFileAlloc(allocator, path, 1 << 20);
 }
 ```
 
-This compiles too, but only if the author understands `defer`, allocator choice, and the `!` error union. The confusion begins when errors stop being about syntax and start being about the language's core model.
+The Zig version takes the allocator as a parameter rather than reaching for `std.heap.page_allocator` internally. That is the idiomatic shape: the caller decides where memory comes from, and the `!` error union forces the caller to handle failure. The confusion begins when errors stop being about syntax and start being about the language's core model.
 
-For Go, the most common confusing error is `declared and not used`. It appears when a variable is declared and never read. Go treats unused local variables as a compile error, not a warning. That is deliberate: it prevents dead code and forces cleanup. It also means that during refactoring, output like this is routine:
+For Go, the most common confusing error is `declared and not used`. It appears when a variable is declared and never read. The Go specification makes unused variables and imports a compile-time error, not a warning: the compiler reports "it is illegal to import a package or to declare a variable without using it" ([Go spec, "Declarations and scope"](https://go.dev/ref/spec)). That is deliberate: it prevents dead code and forces cleanup. It also means that during refactoring, output like this is routine:
 
 ```
 ./main.go:10:6: x declared and not used
@@ -56,9 +54,9 @@ For Rust, confusion often starts with the borrow checker:
 error[E0502]: cannot borrow `v` as mutable because it is also borrowed as immutable
 ```
 
-This is not a syntax error; it is a semantic error about aliasing and mutation. The compiler is reporting that the code violates Rust's ownership rules. The fix requires restructuring data flow, not adding a semicolon.
+This is not a syntax error; it is a semantic error about aliasing and mutation. The compiler is reporting that the code violates Rust's ownership rules, which the Rust Book describes as the set of rules governing how references and ownership interact ([The Rust Programming Language, "References and Borrowing"](https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html)). The fix requires restructuring data flow, not adding a semicolon.
 
-For Zig, confusion is often about compile-time evaluation and the `comptime` keyword, or about error unions. A typical error:
+For Zig, confusion is often about compile-time evaluation, the `comptime` keyword, or error unions. A typical error:
 
 ```
 error: expected type 'u32', found 'comptime_int'
@@ -70,11 +68,11 @@ The underlying confusion is the same in all three cases: the error is not about 
 
 ## What is actually causing it
 
-When Go reports `x declared and not used`, the real cause is not that `x` was forgotten — it is that the Go compiler is designed to reject code that might indicate a mistake. Unused variables and imports are compile errors to keep code clean and to avoid the drift that leads to bugs. This is a philosophical choice: Go prioritizes readability and maintainability over flexibility. The error is a feature, not a bug.
+When Go reports `x declared and not used`, the real cause is not that `x` was forgotten — it is that the Go compiler is designed to reject code that might indicate a mistake. Unused variables and imports are compile errors to keep code clean and to avoid the drift that leads to bugs. This is a philosophical choice: Go prioritizes readability and maintainability over flexibility.
 
 In Rust, `cannot borrow as mutable` is not a limitation but a consequence of the borrow checker's goal: guaranteeing memory safety and data-race freedom at compile time. The error means the code has a potential data race or use-after-free. The compiler is preventing code that would be undefined behavior in C or C++. The fix is to redesign data ownership — often by using `RefCell`, `Mutex`, or by splitting data into disjoint borrows.
 
-In Zig, `expected type 'u32', found 'comptime_int'` reveals that Zig's type system is stricter than C's about integer widths. Zig does not implicitly convert between integer types, even when the value fits. This prevents a class of bugs where a value silently truncates. The error is a nudge to be explicit about integer sizes, which matters in systems programming where memory layout and overflow behavior are critical.
+In Zig, `expected type 'u32', found 'comptime_int'` reveals that Zig's type system is stricter than C's about integer widths. Zig does not implicitly convert between integer types, even when the value fits. This prevents a class of bugs where a value silently truncates. The error is a nudge to be explicit about integer sizes, which matters in systems programming where memory layout and overflow behavior are critical. Zig's language reference documents the integer coercion rules and the `@intCast` builtin used to make a conversion explicit ([Zig Language Reference, "Type Coercion"](https://ziglang.org/documentation/master/)).
 
 The surface symptom in each case is an error message. The real cause is that the language is enforcing a contract the developer may not have internalized yet. The fix is not just to silence the error but to understand which contract is being violated and whether the developer agrees with it.
 
@@ -111,7 +109,18 @@ for i in 0..v.len() {
 }
 ```
 
-This is not a workaround; it is the correct way to express the algorithm in Rust's ownership model. The index version also grows the vector while iterating, so `v.len()` is re-evaluated each iteration — a detail worth noticing, because it changes the loop's behavior compared with the `collect` version.
+The index version grows the vector while iterating, so `v.len()` is re-evaluated each iteration — a detail worth noticing, because it changes the loop's behavior compared with the `collect` version. The `collect` version terminates because it iterates over a snapshot of the original elements. The index version does not: `v.len()` grows as elements are pushed, so it loops until memory is exhausted. If the intent is to duplicate the original three elements, capture the length first:
+
+```rust
+let mut v = vec![1, 2, 3];
+let n = v.len();
+for i in 0..n {
+    let x = v[i];
+    v.push(x);
+}
+```
+
+This is not a workaround; it is the correct way to express the algorithm in Rust's ownership model. The borrow checker caught a real bug that a garbage-collected language would have let through as an infinite loop.
 
 ## Fix 2 — toolchain and build system mismatches
 
@@ -145,7 +154,7 @@ Systems programming often involves cross-compilation. Go makes this relatively e
 build constraints exclude all Go files in ...
 ```
 
-This means the files in the directory are not compatible with the target OS/arch. The fix is to add build tags or correct `//go:build` directives.
+This means the files in the directory are not compatible with the target OS/arch. The fix is to add build tags or correct `//go:build` directives. The Go documentation on build constraints describes the syntax and the rules for combining tags ([Go "Build Constraints"](https://pkg.go.dev/go/build)).
 
 Rust uses target triples. A common error is:
 
@@ -153,7 +162,7 @@ Rust uses target triples. A common error is:
 error: linking with `cc` failed: exit status: 1
 ```
 
-This often means a cross-compilation toolchain is missing, such as `gcc-aarch64-linux-gnu`. The fix is to install the toolchain and set the linker in `.cargo/config.toml`.
+This often means a cross-compilation toolchain is missing, such as `gcc-aarch64-linux-gnu`. The fix is to install the toolchain and set the linker in `.cargo/config.toml`. The Cargo reference documents the `[target]` table used to configure per-target linkers ([The Cargo Book, "Configuration"](https://doc.rust-lang.org/cargo/reference/config.html)).
 
 Zig is designed for cross-compilation and bundles its own C compiler, but this can still appear:
 
@@ -186,6 +195,21 @@ Claims about which language produces "better" errors are only useful when tied t
 
 The output is a per-project profile, not a universal ranking. A team whose work is mostly I/O-bound network services will see a very different profile from one writing a memory allocator.
 
+A worked example of interpreting such a profile: suppose a team instruments one representative change and records 40 `cargo check` invocations before the change compiles, versus 12 `go build` invocations for the equivalent change in Go. That arithmetic alone does not mean Rust is "worse" — the 40 invocations may each be a genuine aliasing question the compiler resolved before it reached production, while the 12 Go invocations may have let through a data race that only `go test -race` catches later. The useful comparison pairs the invocation count with the number of defects each language's compiler prevented versus deferred to runtime. If the Rust errors were mostly mechanical (unused imports, missing `use` statements), the count overstates the cognitive cost. If they were mostly borrow-checker restructuring, the count understates it.
+
+### Illustrative example: classifying a week of errors
+
+This example is illustrative; the numbers are chosen to show the method, not to report a finding. Assume a developer keeps a log of every compile error over one week on a single service and tags each one:
+
+| Category | Go | Rust | Zig |
+|---|---|---|---|
+| Type / ownership / aliasing | 6 | 31 | 18 |
+| Unused symbol or import | 14 | 9 | 2 |
+| Dependency or toolchain | 5 | 7 | 6 |
+| Build constraint or target | 2 | 4 | 3 |
+
+The method matters more than the numbers. The Go column is dominated by unused-symbol errors, which are cheap to fix and teach little. The Rust column is dominated by ownership errors, which are expensive to fix and teach the language's model. A team that values fast iteration may prefer the Go profile; a team that values catching aliasing bugs before deployment may prefer the Rust profile. Neither column is a verdict; both are inputs to a decision about which friction the team can absorb.
+
 ## Prevention
 
 Prevention starts with understanding the language's invariants and encoding them in the workflow. For Go, enable `go vet` and `staticcheck` in the editor and CI. For Rust, use `clippy` and `rustfmt`. For Zig, use `zig fmt` and consider `zig ast-check`.
@@ -209,7 +233,7 @@ These errors are not random; they are consequences of the same invariants. Recog
 
 ## When the fixes do not work
 
-If the fixes above do not resolve the error, isolate the problem. Create a minimal reproducible example in a new project. For Go, use `go mod init` and copy the failing code. For Rust, use `cargo new` and add dependencies one at a time. For Zig, use `zig init-exe` and strip the code down.
+If the fixes above do not resolve the error, isolate the problem. Create a minimal reproducible example in a new project. For Go, use `go mod init` and copy the failing code. For Rust, use `cargo new` and add dependencies one at a time. For Zig, use `zig init` and strip the code down.
 
 If the minimal example still fails, search for the exact error message in the language's issue tracker or forum. When asking for help, include the full error message, the toolchain version (`go version`, `rustc --version`, `zig version`), the target platform, and the minimal example. This gets a faster response.
 
@@ -221,7 +245,7 @@ If the error is due to a bug in the language or a library, consider filing an is
 Unused local variables and imports are compile errors to prevent dead code and accidental shadowing. Unused functions are allowed because they might be part of an exported API or used via reflection. The design prioritizes local clarity over global completeness.
 
 **How do I fix `cannot borrow as mutable` in Rust when I need to modify a collection while iterating?**
-A collection cannot be mutated while an immutable borrow is live. Collect the changes into a temporary vector and apply them after the loop, or use indices to access elements. Alternatively, use `RefCell` for interior mutability in single-threaded code, or `Mutex` for multi-threaded code.
+A collection cannot be mutated while an immutable borrow is live. Collect the changes into a temporary vector and apply them after the loop, or use indices with a captured length. Alternatively, use `RefCell` for interior mutability in single-threaded code, or `Mutex` for multi-threaded code.
 
 **What does `comptime_int` mean in Zig and how do I resolve the error?**
 `comptime_int` is an arbitrary-precision integer known at compile time. When passed to a function expecting a fixed-width integer such as `u32`, Zig requires an explicit cast. Use `@as(u32, 42)` or annotate the variable: `const x: u32 = 42;`.

@@ -1,6 +1,6 @@
 # Structured logging: searchable at scale
 
-Logs are the most expensive debugging tool most teams own, and the bill arrives whether or not anyone can find anything in them. A typical scenario: a service writes JSON lines to stdout, the platform ships them to a log store, and six months later the monthly invoice is large while a search for a specific request ID takes thirty seconds and returns nothing useful. The volume grew because every request emitted a dozen lines of prose, and the cost grew because those lines were stored as opaque strings with no indexable structure. The fix is not a new log vendor; it is a schema discipline that makes each line both cheap to store and fast to query. This article walks through the mechanism that makes large log volumes unsearchable and expensive, then shows the structured logging practices that reverse both problems.
+Logs are the most expensive debugging tool most teams own, and the bill arrives whether or not anyone can find anything in them. A typical scenario: a service writes JSON lines to stdout, the platform ships them to a log store, and six months later the monthly invoice is large while a search for a specific request ID takes thirty seconds and returns nothing useful. The volume grew because every request emitted a dozen lines of prose, and the cost grew because those lines were stored as opaque strings with no indexable structure. The fix is rarely a new log vendor; it is a schema discipline that makes each line both cheap to store and fast to query. This article walks through the mechanism that makes large log volumes unsearchable and expensive, then shows the structured logging practices that reverse both problems.
 
 ## The situation: logs that are written but never read
 
@@ -12,15 +12,15 @@ A common symptom: an on-call engineer searches for a request ID and gets a timeo
 
 ## The mechanism: why free-text logs are expensive and slow
 
-Log stores fall into two broad categories: full-text search engines (Elasticsearch, OpenSearch, Loki with its label index) and columnar or object-storage-backed systems (ClickHouse, BigQuery, S3+Athena, CloudWatch Logs Insights). Each has a different cost model, but the same underlying mechanism causes trouble: **the fields you filter on must be extracted at write time or indexed at write time; if they are not, the query engine pays the cost at read time.**
+Log stores fall into two broad categories: full-text search engines (Elasticsearch, OpenSearch, and Loki with its label index) and columnar or object-storage-backed systems (ClickHouse, BigQuery, Amazon Athena over S3, CloudWatch Logs Insights). Each has a different cost model, but the same underlying mechanism causes trouble: **the fields you filter on must be extracted at write time or indexed at write time; if they are not, the query engine pays the cost at read time.**
 
-In a full-text engine, every line is tokenized and inverted-indexed by default. That makes grep-style search fast, but the index itself consumes storage and memory. If you log a 2 KB JSON blob per request, the index may be several times larger than the raw line. The engine also has a mapping problem: if a field sometimes appears as a string and sometimes as a number, the index may reject the document or coerce it silently, and queries against that field become unreliable. Elasticsearch's dynamic mapping will create a `text` field for a numeric ID if the first document happens to have a quoted value, and then range queries on that field stop working.
+In a full-text engine, every line is tokenized and inverted-indexed by default. That makes grep-style search fast, but the index itself consumes storage and memory. If a service logs a 2 KB JSON blob per request, the index may be several times larger than the raw line. The engine also has a mapping problem: if a field sometimes appears as a string and sometimes as a number, the index may reject the document or coerce it silently, and queries against that field become unreliable. Elasticsearch's dynamic mapping creates a `text` field for a numeric ID if the first document happens to have a quoted value, and then range queries on that field stop working. The documented remedy is an explicit index template that declares the type of every known field before the first document is indexed; see the [Elasticsearch mapping documentation](https://www.elastic.co/guide/en/elasticsearch/reference/current/mapping.html).
 
-In a columnar system, the cost is different: you pay for the columns you scan. If your log line is a single `message` string, every query scans the entire string column, even if you only want the status code. If you extract `status`, `route`, and `duration_ms` as separate columns, a query that filters on `status = 500` reads only the status column and the columns you project. The difference in scanned bytes can be orders of magnitude, and in systems that bill by bytes scanned (BigQuery, Athena), that difference is the bill.
+In a columnar system, the cost is different: you pay for the columns you scan. If the log line is a single `message` string, every query scans the entire string column, even if you only want the status code. If you extract `status`, `route`, and `duration_ms` as separate columns, a query that filters on `status = 500` reads only the status column and the columns you project. The difference in scanned bytes can be orders of magnitude, and in systems that bill by bytes scanned (BigQuery, Athena), that difference is the bill. BigQuery's pricing page documents on-demand billing as a per-byte-scanned model, so the scanned-column count is directly a cost driver; see the [BigQuery pricing documentation](https://cloud.google.com/bigquery/pricing).
 
 The searchability problem is the same in both cases: **the query engine cannot use an index on a field that was never extracted as a field.** A log line that says `request completed in 230ms` has no `duration_ms` field. A log line that says `user=12345` inside a message has no `user_id` field unless the store parses it with a regex at query time, which is slow and error-prone. The fix is to emit structured fields at write time, so the store can index or columnize them once and every subsequent query is cheap.
 
-There is a second, subtler mechanism: **cardinality**. In Loki, labels are indexed and every unique label combination creates a new stream. If you put `request_id` or `user_id` in a label, you create millions of streams, and the index and ingester memory blow up. Loki's documentation explicitly warns against high-cardinality labels. The same principle applies in Elasticsearch: a `keyword` field with millions of unique values consumes heap for the terms dictionary. The structured logging practice is to separate **indexed fields** (low cardinality, used for filtering: service, environment, level, route, status code) from **payload fields** (high cardinality, used for correlation: request ID, user ID, trace ID) that live in the log body and are searched only when needed.
+There is a second, subtler mechanism: **cardinality**. In Loki, labels are indexed and every unique label combination creates a new stream. If you put `request_id` or `user_id` in a label, you create millions of streams, and the index and ingester memory blow up. Loki's label documentation states that labels should describe a small, bounded set of values and warns against labels whose values change per request; see the [Grafana Loki labels documentation](https://grafana.com/docs/loki/latest/get-started/labels/). The same principle applies in Elasticsearch: a `keyword` field with millions of unique values consumes heap for the terms dictionary. The structured logging practice is to separate **indexed fields** (low cardinality, used for filtering: service, environment, level, route, status code) from **payload fields** (high cardinality, used for correlation: request ID, user ID, trace ID) that live in the log body and are searched only when needed.
 
 ### A worked example of the cost difference
 
@@ -41,7 +41,7 @@ The fix has three parts: define a schema for the fields you will always emit, co
 
 A workable schema for a typical web service has two tiers. The **envelope** fields are present on every line and are low cardinality: `timestamp`, `level`, `service`, `environment`, `version`, `message`. The **context** fields are present when relevant and may be high cardinality: `request_id`, `trace_id`, `user_id`, `tenant_id`, `route`, `method`, `status_code`, `duration_ms`, `error_type`. The envelope goes into indexed fields or columns; the context goes into the log body as JSON, with the most common filters (route, status_code) promoted to indexed fields if the store supports it.
 
-The schema should be enforced in code, not by convention. A shared logger module that accepts a typed context object prevents the drift where one service logs `userId` and another logs `user_id` and a third logs `uid`. In TypeScript, a type like `LogContext` with optional fields and a `logger.info(message, context)` signature makes the schema visible at the call site. In Go, a `slog.Logger` with `With` attributes does the same. In Python, `structlog` binds context to a logger instance.
+The schema should be enforced in code, not by convention. A shared logger module that accepts a typed context object prevents the drift where one service logs `userId` and another logs `user_id` and a third logs `uid`. In TypeScript, a type like `LogContext` with optional fields and a `logger.info(message, context)` signature makes the schema visible at the call site. In Go, a `slog.Logger` with `With` attributes does the same; see the [Go `log/slog` documentation](https://pkg.go.dev/log/slog). In Python, `structlog` binds context to a logger instance.
 
 ### 2. Configure the logger once, not per call site
 
@@ -80,17 +80,19 @@ export const logger = pino({
 logger.info({ request_id, route: '/checkout', method: 'POST', status_code: 200, duration_ms: 42 }, 'request completed');
 ```
 
-This example uses Pino, a widely used Node.js logger that emits JSON lines by default. The important part is not the library but the shape: a constant `message` and a structured object. The same pattern works with `winston`, `bunyan`, Go's `log/slog`, Python's `structlog`, or a hand-rolled JSON encoder. The logger should also redact sensitive fields (authorization headers, passwords, tokens) at the logger level so that no call site can accidentally log them. Pino supports `redact` paths; other loggers have equivalent options.
+This example uses Pino, a widely used Node.js logger that emits JSON lines by default; its configuration options are documented in the [Pino API reference](https://github.com/pinojs/pino/blob/main/docs/api.md). The important part is not the library but the shape: a constant `message` and a structured object. The same pattern works with `winston`, `bunyan`, Go's `log/slog`, Python's `structlog`, or a hand-rolled JSON encoder. The logger should also redact sensitive fields (authorization headers, passwords, tokens) at the logger level so that no call site can accidentally log them. Pino supports `redact` paths; other loggers have equivalent options.
 
 For languages without a mature structured logger, a small helper is enough:
 
 ```python
 # log.py — structured JSON lines with a stable envelope
-import json, os, sys, time
+import json, os, sys, threading, time
 
 SERVICE = os.environ.get("SERVICE_NAME", "unknown")
 ENV = os.environ.get("ENVIRONMENT", "development")
 VERSION = os.environ.get("SERVICE_VERSION", "0.0.0")
+
+_write_lock = threading.Lock()
 
 def log(level: str, message: str, **context):
     record = {
@@ -102,16 +104,19 @@ def log(level: str, message: str, **context):
         "message": message,
     }
     record.update(context)
-    sys.stdout.write(json.dumps(record, separators=(",", ":")) + "\n")
+    line = json.dumps(record, separators=(",", ":")) + "\n"
+    with _write_lock:
+        sys.stdout.write(line)
+        sys.stdout.flush()
 ```
 
 Both examples emit one JSON object per line. That is the format most log shippers and stores expect, and it preserves types: `status_code` is a number, not a string, so range queries work.
 
-One caveat worth stating plainly: the Python helper above writes to stdout without locking. In a multi-threaded program, concurrent calls can interleave at the write boundary and corrupt lines. If the process is multi-threaded, wrap the write in a lock, or use a logging library that handles synchronization.
+The lock in the Python helper is not decoration. `sys.stdout.write` on a buffered stream is not guaranteed to be atomic across threads, and concurrent calls can interleave at the write boundary and corrupt lines. The lock serializes the write; the flush ensures lines reach the shipper promptly rather than sitting in a buffer until the process exits. If throughput becomes a constraint, the alternative is to hand records to a queue and let a single writer thread drain it — the same serialization, with less contention on the call path.
 
 ### 3. Separate indexed fields from payload fields
 
-If you use Loki, the recommendation is to keep labels low-cardinality: `service`, `environment`, `level`, and perhaps `route` if the route set is bounded. Do not put `request_id` in a label. Put it in the JSON body and use Loki's `| json` parser at query time, or use a store that supports structured metadata. If you use Elasticsearch, map `request_id` as `keyword` with `index: false` if you only need to retrieve it, or as `keyword` with an index if you need to search it; the trade-off is heap versus query speed. If you use ClickHouse or BigQuery, define the table schema explicitly so that `status_code` is an integer column and `duration_ms` is a float, not a string inside a message.
+If you use Loki, the recommendation is to keep labels low-cardinality: `service`, `environment`, `level`, and perhaps `route` if the route set is bounded. Do not put `request_id` in a label. Put it in the JSON body and use Loki's JSON parser at query time, or use a store that supports structured metadata. The query syntax for extracting a field from a JSON line is documented in the [LogQL documentation](https://grafana.com/docs/loki/latest/query/). If you use Elasticsearch, map `request_id` as `keyword` with `index: false` if you only need to retrieve it, or as `keyword` with an index if you need to search it; the trade-off is heap versus query speed. If you use ClickHouse or BigQuery, define the table schema explicitly so that `status_code` is an integer column and `duration_ms` is a float, not a string inside a message.
 
 The decision of which fields to index is a cost decision. Indexing a high-cardinality field costs storage and memory; not indexing it costs query time. A useful rule: index fields you filter on in dashboards and alerts (service, environment, level, route, status code); do not index fields you only use for ad-hoc correlation (request_id, user_id). For the latter, a full-text search on the message body or a JSON extraction at query time is usually good enough.
 
@@ -181,7 +186,7 @@ Structured logging is the format of the line: JSON with named fields and types. 
 The usual causes are a log level left at DEBUG, a retry loop logging on every attempt, a new library logging at INFO on every request, or retention set longer than the value of the lines. Check the volume by service and level first; the increase is usually concentrated in one service and one level. Then check retention: debug lines kept for 30 days are often the largest line item and the least read.
 
 **Should request IDs be labels in Loki?**
-No. Loki indexes labels and creates a stream per unique label combination; a request ID label creates millions of streams and destabilizes the ingester. Put request IDs in the log body and use the `| json` parser or structured metadata to filter on them. The same principle applies to any high-cardinality field: keep it out of the index and search it in the body.
+No. Loki indexes labels and creates a stream per unique label combination; a request ID label creates millions of streams and destabilizes the ingester. Put request IDs in the log body and use the JSON parser or structured metadata to filter on them. The same principle applies to any high-cardinality field: keep it out of the index and search it in the body.
 
 **Does structured logging increase storage cost?**
 It can increase raw ingest bytes, because field names and punctuation make each line longer than equivalent prose. The saving comes from query cost: indexed or columnized fields let the store read far less data per query, and per-field retention lets low-value lines expire sooner. Whether the net is a saving depends on query volume and retention policy, which is why both should be measured rather than assumed.

@@ -4,7 +4,7 @@ Self-service platform defaults are fine right up until they aren't. The failure 
 
 ## The core argument in one pass
 
-"Self-service" for platform teams is often treated as an access-control problem: hand engineers a namespace template, a README and a kubectl alias, then step back. That framing worked when the surface area was small. It breaks down when the same engineer is expected to reason correctly about IAM roles across dozens of accounts, VPC CIDR layouts, Lambda concurrency limits tied to downstream database throttling, event-bus schemas with hundreds of types, and CI runners holding ephemeral secrets. A single misconfiguration in any of those can cascade into a production incident.
+"Self-service" for platform teams is often treated as an access-control problem: hand engineers a namespace template, a README and a kubectl alias, then step back. That framing worked when the surface area was small. It breaks down when the same engineer is expected to reason correctly about IAM roles across dozens of accounts, VPC CIDR layouts, function concurrency limits tied to downstream database throttling, event-bus schemas with hundreds of types, and CI runners holding ephemeral secrets. A single misconfiguration in any of those can cascade into a production incident.
 
 The confusion has three common sources. First, teams treat self-service as a permissions problem rather than a cognitive-load and error-prevention problem. Second, teams assume tooling alone solves it — a developer portal with golden-path templates looks like a solution until the templates go stale and nobody trusts them. Third, teams conflate autonomy with safety. A genuinely self-service platform does not just let you deploy; it tells you why a deployment is likely to fail before you merge, and it can often propose the fix.
 
@@ -16,19 +16,23 @@ Permissions answer the question "are you allowed to do this?" They do not answer
 
 Consider the difference in practice. A permissions system grants a developer the right to create an IAM role. A guardrail system reviews the policy document that role will carry and flags that `s3:PutObject` on `Resource: "*"` is almost certainly not what the developer intended. The first system is satisfied. The second system prevents an incident.
 
-The reason this matters more now than it did a few years ago is surface-area growth. Platform teams commonly report that the number of resource types a developer is expected to configure grows faster than the number of platform engineers available to review changes. That is an arithmetic problem, not a cultural one. If review capacity is roughly constant and configuration surface area keeps growing, the fraction of changes a human reviews carefully must fall. Guardrails are how you keep coverage without hiring proportionally.
+The reason this matters more now than it did a few years ago is surface-area growth. Platform teams commonly observe that the number of resource types a developer is expected to configure grows faster than the number of platform engineers available to review changes. That is an arithmetic problem, not a cultural one. If review capacity is roughly constant and configuration surface area keeps growing, the fraction of changes a human reviews carefully must fall. Guardrails are how you keep coverage without hiring proportionally.
+
+It is worth being precise about what a guardrail can and cannot do. A guardrail is a check with a stated invariant, an explanation of why the invariant exists, and ideally a suggested correction. It is not a substitute for understanding the system. The AWS IAM policy grammar is documented in full, including the `Resource` element and its wildcard semantics, and a check on it is only as good as the rule you write against that grammar ([AWS IAM policy elements reference](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements.html)). The guardrail's job is to encode that knowledge once so every developer does not have to rediscover it.
 
 ## The mental model: three layers of guardrails
 
 Think of self-service as a guardrail system with three layers, each catching a different class of error.
 
-**Pre-flight.** Before code reaches CI, a review step checks the deployment manifest against a knowledge base of past failures, cost models and compliance rules. If a Lambda's memory is set far below what the workload needs, the check suggests a corrected value and explains the consequence — for example, that the current setting will cause cold-start timeouts under load. Pre-flight catches intent errors: the developer meant one thing and wrote another.
+**Pre-flight.** Before code reaches CI, a review step checks the deployment manifest against a knowledge base of past failures, cost models and compliance rules. If a function's memory is set far below what the workload needs, the check suggests a corrected value and explains the consequence — for example, that the current setting will cause cold-start timeouts under load. Pre-flight catches intent errors: the developer meant one thing and wrote another.
 
 **Mid-flight.** During rollout, a monitoring agent watches the deployment in real time. If a canary causes a downstream read-capacity spike, the agent can pause the rollout, adjust capacity, and notify the deploying engineer — before user-facing errors appear in your metrics. Mid-flight catches interaction errors: the change is fine in isolation but not in combination with current production state.
 
 **Post-flight.** After deployment, an audit step compares the resource against runtime telemetry. If a queue backlog grows past a threshold, the agent opens a ticket against the team that owns the producer. Post-flight catches drift and slow-burn problems that no single deployment caused.
 
 The important property is that each layer has a different latency budget and a different tolerance for false positives. Pre-flight can afford to be slow and opinionated because it runs on a pull request. Mid-flight must be fast and must never make things worse. Post-flight can be asynchronous and analytical. Designing one agent to do all three usually produces something that is too slow for mid-flight and too shallow for post-flight.
+
+A second property worth designing for explicitly is reversibility. Pre-flight findings are cheap to reverse — the developer edits the pull request. Mid-flight actions are expensive to reverse — a paused rollout has cost, and an automated capacity change may need its own rollback. Post-flight actions are somewhere in between. The rule of thumb: the more automated the remediation, the stronger the rollback story it needs. Kubernetes documents the rollout and rollback primitives that make mid-flight actions recoverable, including `kubectl rollout undo` and the `progressDeadlineSeconds` field that bounds how long a stalled rollout can sit before it is considered failed ([Kubernetes Deployments documentation](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)).
 
 ## A worked example: the over-permissive IAM policy
 
@@ -88,15 +92,17 @@ Action:        reconcile role before resuming
 
 ### Where post-flight adds value
 
-Neither of the above would catch a Lambda whose memory is set at a value that works in staging but times out under production traffic. Post-flight watches the runtime metrics and raises a ticket:
+Neither of the above would catch a function whose memory is set at a value that works in staging but times out under production traffic. Post-flight watches the runtime metrics and raises a ticket:
 
 ```
-[Guardrail] Lambda memory appears undersized for observed workload
+[Guardrail] Function memory appears undersized for observed workload
 - Configured: 128 MB
 - Observed peak working set: ~2 GB
 - Symptom: cold-start timeouts at sustained high request rates
 - Suggested action: review memory_size and re-benchmark
 ```
+
+The configured value above is the AWS Lambda default of 128 MB, which is documented in the Lambda configuration reference ([AWS Lambda function configuration](https://docs.aws.amazon.com/lambda/latest/dg/configuration-function-common.html)). The observed working-set figure is illustrative: it stands in for whatever your own runtime metrics report.
 
 ### What the outcome looks like
 
@@ -114,6 +120,8 @@ Claims about incident reduction are only meaningful if you instrument them. Befo
 Then add one guardrail at a time and re-measure. A guardrail that does not move any of these numbers is either redundant with an existing control or generating noise that reviewers have learned to ignore. Both are reasons to remove it.
 
 Two measurement traps are worth calling out. First, MTTD and MTTR are easy to game by reclassifying incidents; keep the classification rule fixed for the whole measurement period. Second, a drop in incident count can simply mean fewer changes were attempted. Track deployment frequency alongside the failure metrics so you can tell prevention from paralysis.
+
+If you want an externally defined vocabulary for these metrics, the DORA research programme publishes definitions for change failure rate, lead time for changes, deployment frequency and time to restore service, and its guidance on how to compute them is stable enough to cite in your own measurement plan ([DORA software delivery metrics](https://dora.dev/guides/dora-metrics-four-keys/)). Using a published definition rather than an internal one makes it much harder to accidentally redefine the metric mid-experiment.
 
 ## Common misconceptions
 
@@ -143,6 +151,8 @@ Two measurement traps are worth calling out. First, MTTD and MTTR are easy to ga
 | Autonomous remediation | Applies a fix without human approval | Guardrail finding marked auto-fixable | Seconds | Applies a wrong fix at scale; requires strong rollback |
 | Context-aware | Adjusts thresholds based on workload class | Request or job metadata | Sub-second | Unpredictable behaviour; hard to reproduce |
 
+The latency budgets in the "Latency budget" column are illustrative targets, not measured figures. Set your own by recording the observed duration of each check type in your environment before you commit to a threshold.
+
 ## FAQ
 
 **Why does a developer portal catalog go stale?** A catalog of static templates has no way to detect that the templates no longer match reality. The fix is to make the catalog an interface to live checks: when a developer scaffolds a service, run the same validation that pre-flight would run, so the template cannot silently drift out of date.
@@ -158,27 +168,3 @@ Two measurement traps are worth calling out. First, MTTD and MTTR are easy to ga
 ## Do this in the next 30 minutes
 
 Pick the resource type involved in your most recent rollback and write down the single invariant it violated — for example, "this role must not have write access outside its own bucket prefix." Then find the cheapest deterministic check that would have caught it: a policy linter rule, a schema constraint, or a one-line script in your CI pipeline. Add that check to a single repository as a non-blocking warning, and log how often it fires over the next week. That log is your first real data point on whether guardrails will pay for themselves in your environment.
-
-## Related reading
-
-- [Scope agent permissions per task](https://kubailabs.com/scope-agent-permissions-per-task/)
-- [Self-service AI tooling: where it breaks first](https://kubailabs.com/self-service-ai-tooling-where-it-breaks-first/)
-- [Internal developer platform: adoption traps](https://kubailabs.com/internal-platform-adoption-one-metric-kills-velocity/)
-
-## Official documentation
-
-- [AWS Lambda Developer Guide](https://docs.aws.amazon.com/lambda/)
-
----
-
-### About this article
-
-**Written by:** [Kubai Kevin](/about/), software developer based in Nairobi, Kenya.
-
-**How this article was produced:** This article was drafted by an automated LLM pipeline and passed automated checks (length, uniqueness, citation and claim filters). It has not been individually reviewed or edited line by line by a human before publication. Figures, benchmarks and scenarios are illustrative unless a source is linked; verify against official documentation before relying on them in production. See the [AI content policy](/ai-content-policy/).
-
-**Corrections:** Report errors via the [contact page](/contact/).
-
-**Last generated:** August 2026
-
-<!-- enhanced:v1 -->
