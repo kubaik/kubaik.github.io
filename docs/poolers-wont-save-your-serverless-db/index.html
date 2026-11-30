@@ -4,17 +4,17 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Poolers won’t save your serverless DB - Kubai Kevin</title>
-        <meta name="description" content="Why poolers add latency and cost to bursty serverless workloads, and how multiplexing, the Aurora Data API, and direct connections compare.">
+        <meta name="description" content="Why poolers help backend connections but not serverless client latency, and how to measure connect cost, billing, and failure modes yourself.">
         <meta name="keywords" content="Connection, ServerlessDatabase, RdsProxyAlternatives, PgcatVsPgbouncer, Serverless, PostgresMultiplexing, Lambda, Ai, Dataengineering, Postgresql">
         <meta name="author" content="Kubai Kevin">
         <meta name="base-path" content="">
         <meta property="article:author" content="Kubai Kevin">
         <meta property="article:published_time" content="2026-07-19T02:59:58.647198">
-        <meta property="article:modified_time" content="2026-10-04T10:44:30.034032+00:00">
+        <meta property="article:modified_time" content="2026-11-30T10:03:42.968430+00:00">
         <meta property="article:section" content="Technology">
         <meta property="og:type" content="article">
         <meta property="og:title" content="Poolers won’t save your serverless DB">
-        <meta property="og:description" content="Why poolers add latency and cost to bursty serverless workloads, and how multiplexing, the Aurora Data API, and direct connections compare.">
+        <meta property="og:description" content="Why poolers help backend connections but not serverless client latency, and how to measure connect cost, billing, and failure modes yourself.">
         <meta property="og:url" content="https://kubailabs.com/poolers-wont-save-your-serverless-db/">
         <meta property="og:site_name" content="Kubai Kevin">
         <meta property="og:locale" content="en_US">
@@ -24,17 +24,21 @@
         <meta property="og:image:height" content="630">
         <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:title" content="Poolers won’t save your serverless DB">
-        <meta name="twitter:description" content="Why poolers add latency and cost to bursty serverless workloads, and how multiplexing, the Aurora Data API, and direct connections compare.">
+        <meta name="twitter:description" content="Why poolers help backend connections but not serverless client latency, and how to measure connect cost, billing, and failure modes yourself.">
         <meta name="twitter:image" content="https://kubailabs.com/static/og/poolers-wont-save-your-serverless-db.png">
         <meta name="twitter:site" content="@KubaiKevin">
 
         <link rel="canonical" href="https://kubailabs.com/poolers-wont-save-your-serverless-db/">
-        <meta name="robots" content="noindex, follow">
+        <meta name="robots" content="index, follow">
+
+        <link rel="preconnect" href="https://pagead2.googlesyndication.com">
         <link rel="preconnect" href="https://googleads.g.doubleclick.net">
         <link rel="preconnect" href="https://www.google-analytics.com">
 
         <script>window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}window.gtag=window.gtag||gtag;(function(){var EU_EEA_UK=['AT','BE','BG','CY','CZ','DE','DK','EE','ES','FI','FR','GB','GR','HR','HU','IE','IS','IT','LI','LT','LU','LV','MT','NL','NO','PL','PT','RO','SE','SI','SK'];var mm=document.cookie.match(/(?:^|;) *cookie_consent_v1=([^;]*)/);var g=mm&&decodeURIComponent(mm[1])==='accepted';var s=g?'granted':'denied';gtag('consent','default',{region:EU_EEA_UK,ad_storage:s,ad_user_data:s,ad_personalization:s,analytics_storage:s,functionality_storage:s,personalization_storage:s,wait_for_update:g?0:500});})();</script>
         <script src="/static/consent.js" defer></script>
+
+            <meta name="google-adsense-account" content="ca-pub-4477679588953789">
     <meta name="google-site-verification" content="GAh_7S5n0fb7zkvYaKlkw_YS1PUDwCpOYs4E7-cZ4VI">
     <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DST4PJYK6V"></script>
@@ -44,8 +48,11 @@
     gtag('js', new Date());
     gtag('config', 'G-DST4PJYK6V', {anonymize_ip: true});
     </script>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4477679588953789" crossorigin="anonymous"></script>
 
-        
+            <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
         <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -54,10 +61,10 @@
       "@type": "Article",
       "@id": "https://kubailabs.com/poolers-wont-save-your-serverless-db/#article",
       "headline": "Poolers won’t save your serverless DB",
-      "description": "Why poolers add latency and cost to bursty serverless workloads, and how multiplexing, the Aurora Data API, and direct connections compare.",
+      "description": "Why poolers help backend connections but not serverless client latency, and how to measure connect cost, billing, and failure modes yourself.",
       "datePublished": "2026-07-19T02:59:58+00:00",
-      "dateModified": "2026-10-04T10:44:30+00:00",
-      "wordCount": 2791,
+      "dateModified": "2026-11-30T10:03:42+00:00",
+      "wordCount": 2778,
       "timeRequired": "PT14M",
       "articleSection": "Technology",
       "inLanguage": "en-US",
@@ -205,7 +212,7 @@
             <header class="post-header">
                 <h1 itemprop="headline">Poolers won’t save your serverless DB</h1>
                 
-                <p class="post-lead">Why poolers add latency and cost to bursty serverless workloads, and how multiplexing, the Aurora Data API, and direct connections compare.</p>
+                <p class="post-lead">Why poolers help backend connections but not serverless client latency, and how to measure connect cost, billing, and failure modes yourself.</p>
                 
                 
                 <div class="tags">
@@ -246,20 +253,20 @@
                     </p>
                     <p class="author-meta" style="margin:0.4rem 0 0;font-size:0.82rem;color:#888;">
                         14 min read
-                        &nbsp;·&nbsp; 2791 words
+                        &nbsp;·&nbsp; 2778 words
                         
-                        &nbsp;·&nbsp; Updated 2026-10-04
+                        &nbsp;·&nbsp; Updated 2026-11-30
                         
                         &nbsp;·&nbsp; <span title="Drafted by AI, topic-selected by the author — see the AI content policy">AI-assisted</span>
                     </p>
                 </div>
             </div>
             <div class="post-content" itemprop="articleBody">
-                <h2 id="why-pooler-guides-stop-where-the-interesting-part-starts">Why pooler guides stop where the interesting part starts</h2>
-<p>Most connection pooler write-ups assume steady web traffic and long-lived application servers. Serverless and agent workloads break both assumptions, and the guidance rarely gets updated. This article covers what actually changes: where the latency goes, which costs appear, which failure modes are common, and how to measure all of it on your own system rather than trusting a vendor's slide.</p>
+                <h2 id="why-general-pooler-guidance-misses-bursty-workloads">Why general pooler guidance misses bursty workloads</h2>
+<p>Most connection pooler write-ups assume steady web traffic and long-lived application servers. Serverless functions and agent-style workloads break both assumptions, and the guidance rarely gets updated. What changes is where the latency goes, which costs appear, which failure modes are common, and how to measure all of it on a specific system rather than trusting a vendor's slide.</p>
 <p>Two clarifications before going further. First, "pooler" here means a process that keeps persistent backend connections open and hands them to clients — PgBouncer, ProxySQL, Amazon RDS Proxy, and similar. Second, "multiplexer" means a proxy that terminates many logical client connections onto a small number of physical backend connections without per-client TLS renegotiation. The distinction matters because the two designs fail differently.</p>
-<h2 id="what-a-pooler-actually-does-and-why-serverless-flips-the-contract">What a pooler actually does, and why serverless flips the contract</h2>
-<p>A pooler sits between clients and the database and keeps a set of persistent connections open so clients avoid the TCP and TLS handshake on every request. Under steady traffic from long-lived application servers, that is a clear win: the handshake cost is amortized across thousands of queries.</p>
+<h2 id="what-a-pooler-does-and-why-serverless-flips-the-contract">What a pooler does, and why serverless flips the contract</h2>
+<p>A pooler sits between clients and the database and keeps a set of persistent connections open so clients avoid the TCP and TLS handshake on every request. Under steady traffic from long-lived application servers, that is a clear win: the handshake cost is amortized across thousands of queries. PgBouncer's own documentation describes its purpose as reducing the per-connection process overhead PostgreSQL pays for each client, which is the cost a pooler amortizes.</p>
 <p>Serverless runtimes invert the assumptions the design was tuned for:</p>
 <ul>
 <li>Clients are short-lived and appear in bursts. A function instance may run for a few hundred milliseconds and then disappear.</li>
@@ -270,20 +277,20 @@
 <p>A useful way to think about it: a pooler optimizes the <em>backend</em> side of the connection. Serverless latency problems usually live on the <em>client</em> side and in the network path between the client and the pooler. Fixing one does not fix the other.</p>
 <h2 id="where-the-latency-actually-goes">Where the latency actually goes</h2>
 <p>Break a serverless request into phases and measure each one rather than reasoning about the total.</p>
-<p><strong>Connect phase.</strong> The function opens a TCP socket to the pooler endpoint. If TLS is enforced at the pooler or at a load balancer in front of it, the handshake costs one or more round trips. If the pooler is behind an application load balancer, that adds another hop. The exact cost depends on region, availability zone placement, and whether the client and pooler are co-located, so measure it rather than assuming a number.</p>
-<p><strong>Authentication phase.</strong> Some poolers re-authenticate each new client session even when the backend connection is reused. Look for whether your pooler requires client credentials on every new connection and whether that check is cached.</p>
+<p><strong>Connect phase.</strong> The function opens a TCP socket to the pooler endpoint. If TLS is enforced at the pooler or at a load balancer in front of it, the handshake costs one or more round trips. TLS 1.3, as specified in <a href="https://www.rfc-editor.org/rfc/rfc8446">RFC 8446</a>, completes a full handshake in one round trip and resumption in zero, which bounds the client-side cost but does not eliminate it. If the pooler is behind an application load balancer, that adds another hop. The exact cost depends on region, availability-zone placement, and whether the client and pooler are co-located, so measure it rather than assuming a number.</p>
+<p><strong>Authentication phase.</strong> Some poolers re-authenticate each new client session even when the backend connection is reused. PgBouncer documents that in transaction pooling mode it can reuse a client's authentication state across server connections, but only when configured to do so — check whether the pooler requires client credentials on every new connection and whether that check is cached.</p>
 <p><strong>Query phase.</strong> The pooler routes the query to a backend connection. In transaction pooling mode the backend is held only for the duration of a transaction; in session mode it is held for the whole client session. Transaction mode is usually the better fit for short bursts, but it requires care with session-level state such as temporary tables, advisory locks, and <code>SET</code> commands, which do not survive across transactions on a shared backend.</p>
-<p><strong>Idle phase.</strong> If the pooler or your provider meters connection-open time, the idle phase is where cost accumulates. This is invisible in latency graphs and shows up only on the bill.</p>
-<p>To measure the connect phase in isolation, run a trivial <code>SELECT 1</code> in a loop from a cold function and record the time from socket open to first row returned, then compare against the same query issued over an already-open connection. The difference is your per-request connection overhead. Do this in the same region and availability zone as production, because cross-AZ placement can dominate the result.</p>
+<p><strong>Idle phase.</strong> If the pooler or the provider meters connection-open time, the idle phase is where cost accumulates. This is invisible in latency graphs and shows up only on the bill.</p>
+<p>To measure the connect phase in isolation, run a trivial <code>SELECT 1</code> in a loop from a cold function and record the time from socket open to first row returned, then compare against the same query issued over an already-open connection. The difference is the per-request connection overhead. Do this in the same region and availability zone as production, because cross-AZ placement can dominate the result.</p>
 <h2 id="the-costs-that-do-not-appear-in-the-pricing-page">The costs that do not appear in the pricing page</h2>
 <p>Latency is the visible problem; cost is the one that surprises teams at the end of the month. Three cost centers are worth instrumenting:</p>
 <ol>
-<li><strong>Per-connection charges.</strong> Some managed poolers bill per million proxied connections. If your function opens a connection per invocation, that count tracks invocations, not queries.</li>
+<li><strong>Per-connection charges.</strong> Some managed poolers bill per million proxied connections. If the function opens a connection per invocation, that count tracks invocations, not queries.</li>
 <li><strong>Data transfer.</strong> If the pooler runs in a different availability zone or VPC from the client or the database, every byte crosses a boundary that may be billed. This is easy to miss because it is a line item on the network bill, not the database bill.</li>
 <li><strong>Idle connection time.</strong> Where the provider meters open connections, idle time is billed time.</li>
 </ol>
-<p>The honest way to evaluate a pooler's cost is to compute it from your own traffic shape. As a worked example with illustrative numbers: suppose a workload issues 100 million function invocations per month, each opening one connection to a pooler, and the pooler charges $0.02 per million connections. That is 100 × $0.02 = $2 per month in connection charges — small. Now suppose each invocation transfers 8 KB through the pooler and the cross-AZ transfer rate is $0.01 per GB in each direction. That is 100,000,000 × 8 KB = 800,000,000 KB = 800 GB, costing 800 × $0.01 × 2 = $16 per month. Still small at this volume. The point is not that any specific figure is large; it is that you must substitute your own invocation count, payload size, and provider rates, because the relative weight of connection charges versus transfer charges changes completely with payload size. A workload streaming large JSON blobs is dominated by transfer; a workload issuing tiny queries is dominated by connection count.</p>
-<p>Build a small spreadsheet with invocation count, average payload size, connection charge per million, and transfer rate per GB, and compute both. That is more reliable than any published benchmark, including the ones in this article's earlier drafts.</p>
+<p>The honest way to evaluate a pooler's cost is to compute it from the actual traffic shape. As a worked example with illustrative numbers: suppose a workload issues 100 million function invocations per month, each opening one connection to a pooler, and the pooler charges $0.02 per million connections. That is 100 × $0.02 = $2 per month in connection charges — small. Now suppose each invocation transfers 8 KB through the pooler and the cross-AZ transfer rate is $0.01 per GB in each direction. That is 100,000,000 × 8 KB = 800,000,000 KB = 800 GB, costing 800 × $0.01 × 2 = $16 per month. Still small at this volume. The point is not that any specific figure is large; it is that the invocation count, payload size, and provider rates must be substituted, because the relative weight of connection charges versus transfer charges changes completely with payload size. A workload streaming large JSON blobs is dominated by transfer; a workload issuing tiny queries is dominated by connection count.</p>
+<p>Build a small spreadsheet with invocation count, average payload size, connection charge per million, and transfer rate per GB, and compute both. That is more reliable than any published benchmark, including the ones in earlier drafts of this article.</p>
 <h2 id="a-multiplexer-is-not-a-pooler">A multiplexer is not a pooler</h2>
 <p>The alternative to a pooler in a bursty serverless environment is a multiplexer: a lightweight proxy that terminates many logical client connections onto a small number of physical backend connections, without requiring a fresh TLS handshake per client.</p>
 <p>The important properties:</p>
@@ -311,8 +318,8 @@ server_reset_query = DISCARD ALL
 server_idle_timeout = 60
 query_wait_timeout = 5
 </code></pre>
-<p><code>pool_mode = transaction</code> releases the backend connection at the end of each transaction, which matches short bursts. <code>server_reset_query = DISCARD ALL</code> clears session state between clients so one agent cannot see another's temporary tables or settings. <code>query_wait_timeout</code> bounds how long a client waits for a free backend before failing, which prevents unbounded queueing under burst.</p>
-<p>The trade-off is explicit: transaction mode is faster and cheaper under bursty load, but any workload that relies on session-level state — prepared statements held open across transactions, advisory locks, <code>SET</code> applied outside a transaction — will break. Audit your queries for those patterns before switching.</p>
+<p><code>pool_mode = transaction</code> releases the backend connection at the end of each transaction, which matches short bursts. <code>server_reset_query = DISCARD ALL</code> clears session state between clients so one agent cannot see another's temporary tables or settings. <code>query_wait_timeout</code> bounds how long a client waits for a free backend before failing, which prevents unbounded queueing under burst. PgBouncer's documentation notes that <code>DISCARD ALL</code> is the recommended reset query for transaction pooling, and that clients in transaction mode cannot rely on session state persisting between transactions.</p>
+<p>The trade-off is explicit: transaction mode is faster and cheaper under bursty load, but any workload that relies on session-level state — prepared statements held open across transactions, advisory locks, <code>SET</code> applied outside a transaction — will break. Audit queries for those patterns before switching.</p>
 <h3 id="step-3-terminate-tls-at-the-gateway">Step 3: Terminate TLS at the gateway</h3>
 <p>If the function already talks to an API gateway or load balancer, terminate TLS there and connect to the proxy over a private network path. This removes one handshake from the function's critical path. The function code then connects without client-side TLS to the proxy, relying on network isolation for confidentiality.</p>
 <p>This is a real security decision, not a free win. It is only appropriate when the function-to-proxy leg stays inside a private network with no untrusted hops. Document the decision and the network boundary it depends on.</p>
@@ -351,7 +358,7 @@ def lambda_handler(event, context):
 </ul>
 <p>Set an alarm on client wait time, not just on connection count. Connection count rising is normal under load; wait time rising means clients are queuing.</p>
 <h2 id="measuring-whether-any-of-this-helped">Measuring whether any of this helped</h2>
-<p>A comparison table with invented numbers is worse than no table, because it will not match your workload. Build your own with these steps:</p>
+<p>A comparison table with invented numbers is worse than no table, because it will not match the workload. Build your own with these steps:</p>
 <ol>
 <li><strong>Establish a baseline.</strong> Record p50, p95, and p99 latency for a representative endpoint, plus monthly cost broken into compute, database, and data transfer. Keep the raw data, not just the summary.</li>
 <li><strong>Instrument the connect phase separately.</strong> Log the time from function start to first successful query, and the time from connection open to first row. The difference isolates connection overhead from query time.</li>
@@ -361,12 +368,12 @@ def lambda_handler(event, context):
 </ol>
 <p>The metric most likely to improve is p50, because removing a handshake from every request helps the common case. p99 improvements depend on whether the old design was queueing under burst; if it was not, expect little change.</p>
 <h2 id="failure-modes">Failure modes</h2>
-<p><strong>Shared session state.</strong> The most common bug in transaction-mode pooling and multiplexing is assuming session state persists. Temporary tables, <code>SET</code> commands issued outside a transaction, advisory locks, and <code>LISTEN</code>/<code>NOTIFY</code> all break. Run <code>DISCARD ALL</code> between clients and audit your queries for these patterns.</p>
-<p><strong>Long transactions blocking other clients.</strong> In transaction mode, a client holding a transaction open occupies a backend. A slow query or an application bug that leaves a transaction open can starve every other client on that backend. Set <code>idle_in_transaction_session_timeout</code> in PostgreSQL so abandoned transactions are terminated, and set a query timeout in the proxy.</p>
+<p><strong>Shared session state.</strong> The most common bug in transaction-mode pooling and multiplexing is assuming session state persists. Temporary tables, <code>SET</code> commands issued outside a transaction, advisory locks, and <code>LISTEN</code>/<code>NOTIFY</code> all break. Run <code>DISCARD ALL</code> between clients and audit queries for these patterns. PostgreSQL's <a href="https://www.postgresql.org/docs/current/sql-discard.html"><code>DISCARD</code></a> command documents exactly what is reset.</p>
+<p><strong>Long transactions blocking other clients.</strong> In transaction mode, a client holding a transaction open occupies a backend. A slow query or an application bug that leaves a transaction open can starve every other client on that backend. Set <code>idle_in_transaction_session_timeout</code> in PostgreSQL so abandoned transactions are terminated — the parameter is documented in <a href="https://www.postgresql.org/docs/current/runtime-config-client.html">PostgreSQL's runtime configuration reference</a> — and set a query timeout in the proxy.</p>
 <p><strong>Prepared-statement cache growth.</strong> If every client uses a unique query string, a prepared-statement cache keyed by query text can grow without bound. Cap the cache size in the proxy configuration and monitor eviction rate; a rising eviction rate with flat throughput means the cache is thrashing.</p>
 <p><strong>Connection leaks from crashed clients.</strong> A function that exits without closing its connection leaves the proxy holding a slot until a timeout fires. Bound this with an aggressive <code>query_wait_timeout</code> and alert on the gap between active connections and expected concurrency.</p>
 <p><strong>Health-check load during scale-out.</strong> When many proxy instances start at once, health checks can briefly dominate traffic. Use an application-level health endpoint rather than a TCP connect check so the check exercises the same path as real requests.</p>
-<p><strong>Audit-trail gaps.</strong> When many logical clients share one physical connection, the database sees one backend session. If you need per-client attribution, set <code>application_name</code> per client and log it:</p>
+<p><strong>Audit-trail gaps.</strong> When many logical clients share one physical connection, the database sees one backend session. If per-client attribution is required, set <code>application_name</code> per client and log it:</p>
 <pre><code class="language-sql">SET application_name = 'agent-12345';
 SELECT state FROM agents WHERE id = $1;
 </code></pre>
@@ -379,7 +386,7 @@ WHERE application_name LIKE 'agent-%';
 <p><strong>Cross-shard routing.</strong> If the proxy shards by table and a single logical request touches tables on different shards, the proxy must route to more than one backend, adding latency and complicating transactions. Co-locating frequently joined tables on the same shard is a schema decision that is expensive to reverse after launch. Make it before, not after.</p>
 <h2 id="when-not-to-use-a-multiplexer">When not to use a multiplexer</h2>
 <ul>
-<li><strong>Workloads with heavy session state.</strong> If your application relies on temporary tables or session-level settings, transaction-mode multiplexing will break it. Use session pooling and accept the cost.</li>
+<li><strong>Workloads with heavy session state.</strong> If the application relies on temporary tables or session-level settings, transaction-mode multiplexing will break it. Use session pooling and accept the cost.</li>
 <li><strong>High per-client query rates.</strong> A single agent issuing many queries per second will monopolize its backend slot. Pooling with per-client isolation may be more appropriate.</li>
 <li><strong>Strict per-user audit requirements.</strong> If regulations require a distinct database connection per authenticated user, multiplexing is not compatible.</li>
 <li><strong>Reads that must be current.</strong> If the proxy routes reads to replicas, an agent may see stale data. Route reads that must be current to the primary.</li>
@@ -387,13 +394,7 @@ WHERE application_name LIKE 'agent-%';
 </ul>
 <p>In these cases a traditional pooler is the right tool. Isolate it in its own network segment and use private endpoints so traffic does not cross a billed boundary unnecessarily.</p>
 <h2 id="what-to-do-in-the-next-30-minutes">What to do in the next 30 minutes</h2>
-<p>Open your proxy or pooler configuration and find the client wait timeout — the setting that governs how long a client waits for a backend connection. In PgBouncer it is <code>query_wait_timeout</code>; in other proxies it has a different name. If the value is greater than 5 seconds or unset, set it to 5 seconds and redeploy. Then check whether you have a metric for client wait time. If you do not, add one. That single metric will tell you whether your proxy is absorbing bursts or queueing them, and it is the first thing to look at when latency degrades under load.</p>
-<h2 id="related-reading">Related reading</h2>
-<ul>
-<li>Always-On vs On-Demand Agents: Real Cost Trade-offs</li>
-<li>Serverless Cold Starts: Cost Levers and How to Measure Them</li>
-<li><a href="https://kubailabs.com/tool-calling-stateless-beats-stateful-under-load/">Tool calling: stateless beats stateful under load</a></li>
-</ul>
+<p>Open the proxy or pooler configuration and find the client wait timeout — the setting that governs how long a client waits for a backend connection. In PgBouncer it is <code>query_wait_timeout</code>; in other proxies it has a different name. If the value is greater than 5 seconds or unset, set it to 5 seconds and redeploy. Then check whether there is a metric for client wait time. If not, add one. That single metric tells whether the proxy is absorbing bursts or queueing them, and it is the first thing to look at when latency degrades under load.</p>
                 
                 
             </div>
@@ -407,7 +408,7 @@ WHERE application_name LIKE 'agent-%';
                     <strong>How this article was made:</strong> Drafted with AI assistance
                     under <a href="/about/#editorial">Kubai Kevin's editorial rules</a>
                     and published by an automated pipeline without line-by-line human editing.
-                    It cites 0 primary-source
+                    It cites 2 primary-source
                     domains; before publishing it passed
                     automated checks for topical scope, near-duplicate content, unsupported
                     claims and broken links. Verify figures against the linked sources before
@@ -428,10 +429,10 @@ WHERE application_name LIKE 'agent-%';
                         <span class="related-meta">11 min read · 19 June 2026</span>
                     </a>
                     
-                    <a class="related-card" href="/always-on-agents-cost-more-than-you-think/">
-                        <h3>Always-on agents cost more than you think</h3>
-                        <p>Always-on agents bill you while idle; on-demand agents bill you at wake-up. A cost model, failure modes, and how to measure both.</p>
-                        <span class="related-meta">15 min read · 30 August 2026</span>
+                    <a class="related-card" href="/mobile-first-ai-fails-you-didnt-plan/">
+                        <h3>Mobile-first AI fails you didn’t plan for</h3>
+                        <p>Why mobile-first AI features fail on slow, metered networks, what to measure, and which fixes reduce latency and data cost.</p>
+                        <span class="related-meta">13 min read · 26 August 2026</span>
                     </a>
                     
                     <a class="related-card" href="/double-entry-ledger-concurrent-write-errors/">

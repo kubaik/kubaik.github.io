@@ -5,7 +5,7 @@
     <link>https://kubailabs.com</link>
     <description>Fintech and payments backends, Python and AWS, and production LLM integration — written from Nairobi.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 30 Nov 2026 09:43:32 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 12:07:05 +0000</lastBuildDate>
     <item>
       <title>Dependency confusion: npm vs PyPI defenses</title>
       <link>https://kubailabs.com/dependency-confusion-npm-vs-pypi-defenses/</link>
@@ -128,7 +128,7 @@
     <item>
       <title>RBAC vs ABAC: pick by blast radius</title>
       <link>https://kubailabs.com/rbac-vs-abac-pick-by-blast-radius/</link>
-      <description>RBAC vs ABAC for services: why role explosion and attribute spoofing fail in opposite directions, with runnable policy code and a deny-on-missing test.</description>
+      <description>RBAC and ABAC fail in opposite directions. Decide which model carries each check by measuring what a wrong allow costs, not by maturity.</description>
       <pubDate>Tue, 17 Nov 2026 07:08:29 +0000</pubDate>
       <guid>https://kubailabs.com/rbac-vs-abac-pick-by-blast-radius/</guid>
     </item>

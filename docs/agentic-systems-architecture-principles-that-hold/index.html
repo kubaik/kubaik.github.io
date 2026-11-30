@@ -4,17 +4,17 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Agentic systems: architecture principles that hold - Kubai Kevin</title>
-        <meta name="description" content="How to enforce deadlines, token budgets, idempotency keys and bounded fan-out around multi-model agent graphs, with Python code and tests.">
+        <meta name="description" content="Build agentic systems with per-run deadlines, token budgets, stable idempotency keys, and bounded fan-out. Includes Python patterns and tests.">
         <meta name="keywords" content="AgenticArchitecture, MultiModelSystems, IdempotencyKey, TokenBudgetControl, Llm, Generativeai, Agenticai">
         <meta name="author" content="Kubai Kevin">
         <meta name="base-path" content="">
         <meta property="article:author" content="Kubai Kevin">
         <meta property="article:published_time" content="2026-10-23T16:44:39.189493">
-        <meta property="article:modified_time" content="2026-10-23T16:45:25.441003+00:00">
+        <meta property="article:modified_time" content="2026-11-30T10:24:05.840415+00:00">
         <meta property="article:section" content="Technology">
         <meta property="og:type" content="article">
         <meta property="og:title" content="Agentic systems: architecture principles that hold">
-        <meta property="og:description" content="How to enforce deadlines, token budgets, idempotency keys and bounded fan-out around multi-model agent graphs, with Python code and tests.">
+        <meta property="og:description" content="Build agentic systems with per-run deadlines, token budgets, stable idempotency keys, and bounded fan-out. Includes Python patterns and tests.">
         <meta property="og:url" content="https://kubailabs.com/agentic-systems-architecture-principles-that-hold/">
         <meta property="og:site_name" content="Kubai Kevin">
         <meta property="og:locale" content="en_US">
@@ -24,17 +24,21 @@
         <meta property="og:image:height" content="630">
         <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:title" content="Agentic systems: architecture principles that hold">
-        <meta name="twitter:description" content="How to enforce deadlines, token budgets, idempotency keys and bounded fan-out around multi-model agent graphs, with Python code and tests.">
+        <meta name="twitter:description" content="Build agentic systems with per-run deadlines, token budgets, stable idempotency keys, and bounded fan-out. Includes Python patterns and tests.">
         <meta name="twitter:image" content="https://kubailabs.com/static/og/agentic-systems-architecture-principles-that-hold.png">
         <meta name="twitter:site" content="@KubaiKevin">
 
         <link rel="canonical" href="https://kubailabs.com/agentic-systems-architecture-principles-that-hold/">
-        <meta name="robots" content="noindex, follow">
+        <meta name="robots" content="index, follow">
+
+        <link rel="preconnect" href="https://pagead2.googlesyndication.com">
         <link rel="preconnect" href="https://googleads.g.doubleclick.net">
         <link rel="preconnect" href="https://www.google-analytics.com">
 
         <script>window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}window.gtag=window.gtag||gtag;(function(){var EU_EEA_UK=['AT','BE','BG','CY','CZ','DE','DK','EE','ES','FI','FR','GB','GR','HR','HU','IE','IS','IT','LI','LT','LU','LV','MT','NL','NO','PL','PT','RO','SE','SI','SK'];var mm=document.cookie.match(/(?:^|;) *cookie_consent_v1=([^;]*)/);var g=mm&&decodeURIComponent(mm[1])==='accepted';var s=g?'granted':'denied';gtag('consent','default',{region:EU_EEA_UK,ad_storage:s,ad_user_data:s,ad_personalization:s,analytics_storage:s,functionality_storage:s,personalization_storage:s,wait_for_update:g?0:500});})();</script>
         <script src="/static/consent.js" defer></script>
+
+            <meta name="google-adsense-account" content="ca-pub-4477679588953789">
     <meta name="google-site-verification" content="GAh_7S5n0fb7zkvYaKlkw_YS1PUDwCpOYs4E7-cZ4VI">
     <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DST4PJYK6V"></script>
@@ -44,8 +48,11 @@
     gtag('js', new Date());
     gtag('config', 'G-DST4PJYK6V', {anonymize_ip: true});
     </script>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4477679588953789" crossorigin="anonymous"></script>
 
-        
+            <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
         <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -54,10 +61,10 @@
       "@type": "Article",
       "@id": "https://kubailabs.com/agentic-systems-architecture-principles-that-hold/#article",
       "headline": "Agentic systems: architecture principles that hold",
-      "description": "How to enforce deadlines, token budgets, idempotency keys and bounded fan-out around multi-model agent graphs, with Python code and tests.",
+      "description": "Build agentic systems with per-run deadlines, token budgets, stable idempotency keys, and bounded fan-out. Includes Python patterns and tests.",
       "datePublished": "2026-10-23T16:44:39+00:00",
-      "dateModified": "2026-10-23T16:45:25+00:00",
-      "wordCount": 2979,
+      "dateModified": "2026-11-30T10:24:05+00:00",
+      "wordCount": 3065,
       "timeRequired": "PT15M",
       "articleSection": "Technology",
       "inLanguage": "en-US",
@@ -205,7 +212,7 @@
             <header class="post-header">
                 <h1 itemprop="headline">Agentic systems: architecture principles that hold</h1>
                 
-                <p class="post-lead">How to enforce deadlines, token budgets, idempotency keys and bounded fan-out around multi-model agent graphs, with Python code and tests.</p>
+                <p class="post-lead">Build agentic systems with per-run deadlines, token budgets, stable idempotency keys, and bounded fan-out. Includes Python patterns and tests.</p>
                 
                 
                 <div class="tags">
@@ -246,9 +253,9 @@
                     </p>
                     <p class="author-meta" style="margin:0.4rem 0 0;font-size:0.82rem;color:#888;">
                         15 min read
-                        &nbsp;·&nbsp; 2979 words
+                        &nbsp;·&nbsp; 3065 words
                         
-                        &nbsp;·&nbsp; Updated 2026-10-23
+                        &nbsp;·&nbsp; Updated 2026-11-30
                         
                         &nbsp;·&nbsp; <span title="Drafted by AI, topic-selected by the author — see the AI content policy">AI-assisted</span>
                     </p>
@@ -257,7 +264,7 @@
             <div class="post-content" itemprop="articleBody">
                 <p>Evaluation and reliability work has a reputation for being boring, which is exactly why it rarely gets budgeted. The failure mode surfaces later, usually at the worst possible time. This article covers what happens after the happy path: the orchestration concerns that decide whether an agentic system stays operable as it grows.</p>
 <p>Agentic and multi-model systems break the tidy assumptions that microservices and serverless architectures were built on. A single user request can fan out into dozens of model calls, each with its own latency tail, token budget, and failure mode. The principles that survive are the ones that treat nondeterminism as a first-class constraint rather than an exception.</p>
-<p>This walkthrough covers the architecture patterns that hold up when a single model call becomes a graph of agents, tools, and fallback models. You will build a small orchestrator in Python that enforces timeouts, budgets, and idempotency — the three levers that keep agentic systems from becoming unobservable money sinks. The result is a runnable pattern that can be dropped into an existing service.</p>
+<p>This walkthrough covers the architecture patterns that hold up when a single model call becomes a graph of agents, tools, and fallback models. It builds a small orchestrator in Python that enforces timeouts, budgets, and idempotency — the three levers that keep agentic systems from becoming unobservable money sinks. The result is a runnable pattern that can be dropped into an existing service.</p>
 <h2 id="the-problem-this-solves">The problem this solves</h2>
 <p>A typical multi-model system starts as a chain: prompt → model → tool → model → response. Each hop adds latency variance and a new failure surface. When a downstream model times out, a naive retry re-runs every prior step, including side-effecting tool calls. When a model returns a malformed tool call, the orchestrator either crashes or silently drops the step. When traffic spikes, the system burns through token budgets before anyone notices.</p>
 <p>The core problem is that agentic systems lack a built-in notion of a transaction boundary. One has to be imposed — a unit of work with a deadline, a cost ceiling, and a stable identity — before more agents are added.</p>
@@ -314,7 +321,7 @@ class RunContext:
         if self.tokens_used &gt; self.token_budget:
             raise BudgetExceeded(self.tokens_used, self.token_budget)
 </code></pre>
-<p>Why this matters: without a deadline, a single slow model call can hold a worker for minutes. Without a budget, a retry loop can multiply cost silently. Without a stable idempotency key, a step that has already caused a side effect cannot be retried safely.</p>
+<p>Why this matters: without a deadline, a single slow model call can hold a worker for minutes. Without a budget, a retry loop can multiply cost silently. Without a stable idempotency key, a step that has already caused a side effect cannot be retried safely. <code>time.monotonic()</code> is the correct clock for deadlines because it is unaffected by system clock adjustments; the Python documentation describes it as "the reference point of the returned value is undefined, so that only the difference between the results of two calls is valid" (<a href="https://docs.python.org/3/library/time.html#time.monotonic">Python <code>time</code> docs</a>).</p>
 <p><strong>Gotcha:</strong> deriving the idempotency key from the attempt number is a common trap. If the key changes on retry, downstream services treat the retry as a new request and duplicate the side effect. Derive it from the input payload and the step name, and pass it unchanged through every retry.</p>
 <h2 id="step-2-wrap-every-model-and-tool-call-in-a-guarded-step">Step 2 — Wrap every model and tool call in a guarded step</h2>
 <p>A step is the only place where external calls happen. It enforces the context invariants and records a structured outcome. Keep the step generic; the model-specific logic lives in the callable passed in.</p>
@@ -366,7 +373,7 @@ async def guarded_step(
     raise StepFailed(name, &quot;unreachable&quot;)
 </code></pre>
 <p>The <code>asyncio.wait_for</code> call is the enforcement point for the deadline. Passing <code>remaining</code> rather than a fixed timeout means the step cannot outlive the run. The budget check happens after the call returns because token usage is only known then; if the call would exceed the budget, the charge raises and the run aborts before the next step.</p>
-<p><strong>Gotcha:</strong> wrapping a synchronous SDK in <code>asyncio.wait_for</code> does not cancel it. The coroutine returns, but the underlying thread or socket may keep running. Use an async-native client, or run the sync call in a thread pool with <code>asyncio.to_thread</code> and accept that cancellation is cooperative.</p>
+<p><strong>Gotcha:</strong> wrapping a synchronous SDK in <code>asyncio.wait_for</code> does not cancel it. The coroutine returns, but the underlying thread or socket may keep running. Use an async-native client, or run the sync call in a thread pool with <code>asyncio.to_thread</code> and accept that cancellation is cooperative. The <code>asyncio</code> documentation notes that <code>wait_for</code> waits until the future is actually cancelled, so a coroutine that suppresses cancellation can block past the timeout (<a href="https://docs.python.org/3/library/asyncio-task.html#asyncio.wait_for"><code>asyncio</code> task docs</a>).</p>
 <p><strong>A note on retry safety:</strong> the retry loop above retries any exception, including ones raised by non-idempotent tools. If a tool cannot deduplicate, mark it as non-retryable and let the run fail so the caller can decide. Retrying a charge that may have succeeded is worse than failing loudly.</p>
 <h2 id="step-3-make-tool-calls-idempotent-and-observable">Step 3 — Make tool calls idempotent and observable</h2>
 <p>Tool calls are where agentic systems cause real-world side effects: writing rows, sending messages, charging cards. The orchestrator cannot guarantee exactly-once execution across a network boundary, so the tool itself must be idempotent. Pass the run's idempotency key and the step name to the tool, and require the tool to deduplicate on that pair.</p>
@@ -387,6 +394,7 @@ async def guarded_step(
 <li>The key must be stable across retries of the same logical step. Concatenating the run key with the step name and the target resource gives you that.</li>
 <li>The tool must return the original result on a duplicate key, not an error. Most payment APIs and many internal services support this; if yours does not, add a dedupe table keyed on the idempotency string.</li>
 </ul>
+<p>The <code>Idempotency-Key</code> header is a de facto convention rather than a universal standard. Stripe documents that "Stripe's API supports idempotency for safely retrying requests without accidentally performing the same operation twice" and that keys are retained for a limited window (<a href="https://docs.stripe.com/api/idempotent_requests">Stripe idempotent requests</a>). Treat the retention window as a documented limit: a retry outside it is a new request.</p>
 <p>For observability, log every step with the run key, step name, attempt, outcome, and token count. A structured log line per step is enough to reconstruct a run. Avoid logging full prompts by default; log a hash and the token count instead.</p>
 <h2 id="step-4-route-across-models-without-branching-the-whole-graph">Step 4 — Route across models without branching the whole graph</h2>
 <p>Multi-model systems usually start with a single provider and add a fallback later. The mistake is to branch the agent graph per provider. Instead, keep one graph and make the model call a parameterized step. The router decides which model to call based on the remaining budget, the step's required capability, and the provider's current health.</p>
@@ -431,7 +439,7 @@ async def parallel_steps(ctx: RunContext, steps):
     return await asyncio.gather(*tasks, return_exceptions=True)
 </code></pre>
 <p><code>return_exceptions=True</code> is deliberate: one failed sub-step should not cancel its siblings. Collect the exceptions and decide at the graph level whether the run can continue. A common pattern is to require at least one successful step per group and to degrade gracefully otherwise.</p>
-<p><strong>Gotcha:</strong> <code>asyncio.gather</code> with <code>return_exceptions=True</code> swallows <code>CancelledError</code> in some Python versions, which can leave tasks running after the parent is cancelled. Check the Python version's behavior and prefer <code>asyncio.TaskGroup</code> (3.11+) when you want structured cancellation. If you use <code>TaskGroup</code>, a failure in one task cancels the others — the opposite of the fan-out semantics above. Pick one deliberately.</p>
+<p><strong>Gotcha:</strong> <code>asyncio.gather</code> with <code>return_exceptions=True</code> changes cancellation semantics. The <code>asyncio</code> documentation states that if <code>return_exceptions</code> is <code>True</code>, exceptions are treated the same as successful results and aggregated in the result list, and it describes the cancellation behavior of <code>gather</code> in detail (<a href="https://docs.python.org/3/library/asyncio-task.html#asyncio.gather"><code>asyncio.gather</code> docs</a>). On Python 3.11+, <code>asyncio.TaskGroup</code> provides structured cancellation, but a failure in one task cancels the others — the opposite of the fan-out semantics above. Pick one deliberately and test the cancellation path.</p>
 <h2 id="step-6-add-a-verification-harness-before-you-add-agents">Step 6 — Add a verification harness before you add agents</h2>
 <p>Nondeterministic model output cannot be unit-tested directly, but the orchestration around it can. The harness replaces <code>call_model</code> with a scripted fake that returns fixed outputs, raises timeouts, and exceeds budgets on demand. That lets you assert the properties that matter: the run respects its deadline, the budget is never exceeded, and a retried step reuses the same idempotency key.</p>
 <pre><code class="language-python">import pytest
@@ -477,6 +485,7 @@ async def test_key_stable_across_retries():
 <h2 id="how-to-verify-it-works">How to verify it works</h2>
 <p>Run the harness with a deliberately slow fake and a budget smaller than one call. The run should fail fast with <code>StepFailed</code> or <code>BudgetExceeded</code>, not hang. Then run it with a fake that fails once and succeeds on retry; the log should show two attempts with the same <code>key</code> field. If the key differs between attempts, the key derivation is wrong — fix it before wiring in a real provider.</p>
 <p>To measure the system in staging rather than in tests, instrument three things: the wall-clock duration of each run (compare against the deadline), the token count per run (compare against the budget), and the number of attempts per step (a rising retry rate is an early signal of provider degradation). Emit these as structured log fields or metrics, then plot the distribution rather than the mean. The tail — p95 and p99 run duration — is where the deadline is actually doing work.</p>
+<p>If you use an HTTP client that exposes timing, capture connect, read, and total durations separately; a provider that is slow to connect and a provider that is slow to generate tokens need different mitigations. A timeout that fires during connect is a network or capacity problem; a timeout that fires during read is a generation-length problem, which a smaller <code>max_tokens</code> can fix.</p>
 <h2 id="where-the-principles-hold-and-where-they-do-not">Where the principles hold and where they do not</h2>
 <table>
 <thead>
@@ -540,16 +549,6 @@ Bound the number of steps per run and the total token budget. A loop that keeps 
 It can, because providers differ in how they represent tool calls. Normalize tool-call schemas at the step boundary so the graph sees one shape. Test the normalization with a fake for each provider before routing live traffic.</p>
 <h2 id="where-to-go-from-here">Where to go from here</h2>
 <p>The next 30 minutes: open your orchestrator's main entry point and add a <code>RunContext.from_request</code> call at the top, then pass it to your first model call. Do not refactor the whole graph — just make the deadline and budget visible in one place. Once that compiles and the existing tests pass, you have the seam you need to add idempotency keys and bounded fan-out without rewriting the agent logic.</p>
-<h2 id="related-reading">Related reading</h2>
-<ul>
-<li>Stabilize multi-model agent routers: six production rules</li>
-<li><a href="https://kubailabs.com/multi-agent-systems-why-failures-hide/">Multi-agent systems: why failures hide</a></li>
-<li><a href="https://kubailabs.com/platform-teams-agentic-world-struggle/">Platform Teams: Agentic World Struggle</a></li>
-</ul>
-<h2 id="official-documentation">Official documentation</h2>
-<ul>
-<li><a href="https://docs.stripe.com/api/idempotent_requests">Stripe: idempotent requests</a></li>
-</ul>
                 
                 
             </div>
@@ -563,8 +562,8 @@ It can, because providers differ in how they represent tool calls. Normalize too
                     <strong>How this article was made:</strong> Drafted with AI assistance
                     under <a href="/about/#editorial">Kubai Kevin's editorial rules</a>
                     and published by an automated pipeline without line-by-line human editing.
-                    It cites 1 primary-source
-                    domain; before publishing it passed
+                    It cites 2 primary-source
+                    domains; before publishing it passed
                     automated checks for topical scope, near-duplicate content, unsupported
                     claims and broken links. Verify figures against the linked sources before
                     relying on them.
@@ -578,16 +577,16 @@ It can, because providers differ in how they represent tool calls. Normalize too
                 <h2>Related Articles</h2>
                 <div class="related-grid">
                     
+                    <a class="related-card" href="/agentic-workflows-surviving-network-partitions/">
+                        <h3>Agentic workflows: surviving network partitions</h3>
+                        <p>Why retries duplicate agent actions over flaky links, and how idempotency keys, an outbox and reconciliation prevent it.</p>
+                        <span class="related-meta">18 min read · 1 October 2026</span>
+                    </a>
+                    
                     <a class="related-card" href="/multi-agent-systems-why-failures-hide/">
                         <h3>Multi-agent systems: why failures hide</h3>
                         <p>Why multi-agent LLM pipelines fail silently, and how per-agent tracing, schema validation, budget enforcement, and loop detection make those failures loud.</p>
                         <span class="related-meta">13 min read · 18 September 2026</span>
-                    </a>
-                    
-                    <a class="related-card" href="/agent-frameworks-stop-rewriting-the-same-glue-code/">
-                        <h3>Agent frameworks: stop rewriting the same glue code</h3>
-                        <p>Agent glue code — retries, credentials, state — is mostly boilerplate. Here are three abstractions, worked examples, and how to measure the savings.</p>
-                        <span class="related-meta">13 min read · 10 August 2026</span>
                     </a>
                     
                     <a class="related-card" href="/evaluate-agents-with-spark-vs-custom-harness/">

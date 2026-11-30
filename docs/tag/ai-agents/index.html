@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ai Agents Articles — Kubai Kevin</title>
-  <meta name="description" content="Articles on Ai Agents covering practical, hands-on approaches to ai agents for software developers, including &quot;RBAC vs ABAC: pick by blast radius,&quot; &quot;Human-in-the-loop: when agents need a human veto,&quot; and &quot;7 ADR traps that cause stale decisions&quot;.">
+  <meta name="description" content="Articles on Ai Agents covering practical, hands-on approaches to ai agents for software developers, including &quot;RBAC vs ABAC: pick by blast radius,&quot; &quot;Human-in-the-loop: when agents need a human veto,&quot; and &quot;Architecture decision records: seven failure modes and fixes&quot;.">
   <meta name="robots" content="index, follow">
   <meta name="base-path" content="">
   <link rel="canonical" href="https://kubailabs.com/tag/ai-agents/">
@@ -13,20 +13,20 @@
   <link rel="stylesheet" href="/static/style.css">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Ai Agents Articles — Kubai Kevin">
-  <meta property="og:description" content="Articles on Ai Agents covering practical, hands-on approaches to ai agents for software developers, including &quot;RBAC vs ABAC: pick by blast radius,&quot; &quot;Human-in-the-loop: when agents need a human veto,&quot; and &quot;7 ADR traps that cause stale decisions&quot;.">
+  <meta property="og:description" content="Articles on Ai Agents covering practical, hands-on approaches to ai agents for software developers, including &quot;RBAC vs ABAC: pick by blast radius,&quot; &quot;Human-in-the-loop: when agents need a human veto,&quot; and &quot;Architecture decision records: seven failure modes and fixes&quot;.">
   <meta property="og:url" content="https://kubailabs.com/tag/ai-agents/">
   <meta property="og:image" content="https://kubailabs.com/static/og-default.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Ai Agents Articles — Kubai Kevin">
-  <meta name="twitter:description" content="Articles on Ai Agents covering practical, hands-on approaches to ai agents for software developers, including &quot;RBAC vs ABAC: pick by blast radius,&quot; &quot;Human-in-the-loop: when agents need a human veto,&quot; and &quot;7 ADR traps that cause stale decisions&quot;.">
+  <meta name="twitter:description" content="Articles on Ai Agents covering practical, hands-on approaches to ai agents for software developers, including &quot;RBAC vs ABAC: pick by blast radius,&quot; &quot;Human-in-the-loop: when agents need a human veto,&quot; and &quot;Architecture decision records: seven failure modes and fixes&quot;.">
   <meta name="twitter:image" content="https://kubailabs.com/static/og-default.png">
   <meta name="twitter:site" content="@KubaiKevin">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"CollectionPage",
     "name":"Ai Agents Articles","url":"https://kubailabs.com/tag/ai-agents/",
-    "description":"Articles on Ai Agents covering practical, hands-on approaches to ai agents for software developers, including \"RBAC vs ABAC: pick by blast radius,\" \"Human-in-the-loop: when agents need a human veto,\" and \"7 ADR traps that cause stale decisions\"."}
+    "description":"Articles on Ai Agents covering practical, hands-on approaches to ai agents for software developers, including \"RBAC vs ABAC: pick by blast radius,\" \"Human-in-the-loop: when agents need a human veto,\" and \"Architecture decision records: seven failure modes and fixes\"."}
   </script>
 </head>
 <body>
@@ -49,8 +49,8 @@
 
       <a class="post-card" href="/rbac-vs-abac-pick-by-blast-radius/">
         <h3>RBAC vs ABAC: pick by blast radius</h3>
-        <p class="post-excerpt">RBAC vs ABAC for services: why role explosion and attribute spoofing fail in opposite directions, with runnable policy code and a deny-on-missing test.</p>
-        <p class="post-reading-time">12 min read · 17 November 2026</p>
+        <p class="post-excerpt">RBAC and ABAC fail in opposite directions. Decide which model carries each check by measuring what a wrong allow costs, not by maturity.</p>
+        <p class="post-reading-time">14 min read · 17 November 2026</p>
       </a>
       <a class="post-card" href="/human-in-the-loop-when-agents-need-a-human-veto/">
         <h3>Human-in-the-loop: when agents need a human veto</h3>
@@ -58,13 +58,13 @@
         <p class="post-reading-time">14 min read · 16 November 2026</p>
       </a>
       <a class="post-card" href="/7-adr-traps-that-cause-stale-decisions/">
-        <h3>7 ADR traps that cause stale decisions</h3>
-        <p class="post-excerpt">How architecture decision records go stale: template bloat, drifting status fields, hidden storage, broken numbering, missing context, no workflow trigger, no review.</p>
-        <p class="post-reading-time">15 min read · 12 November 2026</p>
+        <h3>Architecture decision records: seven failure modes and fixes</h3>
+        <p class="post-excerpt">Why ADR logs go stale and how to keep them trustworthy: status drift, missing context, supersession, discoverability, and a 30-minute audit.</p>
+        <p class="post-reading-time">14 min read · 12 November 2026</p>
       </a>
       <a class="post-card" href="/model-evals-the-gaps-that-let-drift-slip-through/">
         <h3>Model evals: the gaps that let drift slip through</h3>
-        <p class="post-excerpt">Aggregate eval scores hide subtle model drift. Learn per-example diffing, slice reporting, pinned baselines, and a minimal CI gate that catches behavior changes.</p>
+        <p class="post-excerpt">Aggregate eval scores hide per-example behavior shifts. Learn how to build slice-aware, per-example diff gates that catch model and prompt drift.</p>
         <p class="post-reading-time">15 min read · 11 November 2026</p>
       </a>
       <a class="post-card" href="/waf-and-bot-management-what-they-miss/">
@@ -94,7 +94,7 @@
       </a>
       <a class="post-card" href="/agentic-systems-architecture-principles-that-hold/">
         <h3>Agentic systems: architecture principles that hold</h3>
-        <p class="post-excerpt">How to enforce deadlines, token budgets, idempotency keys and bounded fan-out around multi-model agent graphs, with Python code and tests.</p>
+        <p class="post-excerpt">Build agentic systems with per-run deadlines, token budgets, stable idempotency keys, and bounded fan-out. Includes Python patterns and tests.</p>
         <p class="post-reading-time">15 min read · 23 October 2026</p>
       </a>
       <a class="post-card" href="/agent-code-review-7-traps-that-slip-through/">
@@ -109,7 +109,7 @@
       </a>
       <a class="post-card" href="/prompts-are-code-how-to-measure-their-value/">
         <h3>Prompts are code: how to measure their value</h3>
-        <p class="post-excerpt">Prompts and agent graphs need outcome metrics, not token counts. A practical guide to boundary instrumentation, versioning, and avoiding vanity metrics.</p>
+        <p class="post-excerpt">How to log prompt and graph versions at the model-call boundary so a change can be classified as improvement or regression.</p>
         <p class="post-reading-time">19 min read · 16 October 2026</p>
       </a>
       <a class="post-card" href="/detecting-silent-agent-failures/">
@@ -134,7 +134,7 @@
       </a>
       <a class="post-card" href="/agentic-workflows-surviving-network-partitions/">
         <h3>Agentic workflows: surviving network partitions</h3>
-        <p class="post-excerpt">How to keep agentic workflows correct when networks drop: idempotency keys, an outbox with stable action IDs, and reconciliation on reconnect.</p>
+        <p class="post-excerpt">Why retries duplicate agent actions over flaky links, and how idempotency keys, an outbox and reconciliation prevent it.</p>
         <p class="post-reading-time">18 min read · 1 October 2026</p>
       </a>
       <a class="post-card" href="/prompt-injection-what-breaks-first-in-prod/">
@@ -234,8 +234,8 @@
       </a>
       <a class="post-card" href="/stop-trusting-agents-for-core-logic/">
         <h3>Stop trusting agents for core logic</h3>
-        <p class="post-excerpt">Agent orchestration hides coupling in YAML and makes review harder. Learn contract-first design, policy-as-code, and how to measure the trade-off.</p>
-        <p class="post-reading-time">11 min read · 14 September 2026</p>
+        <p class="post-excerpt">Why agent-orchestrated systems drift into hidden coupling, and how contract-first design, policy as code and boundary instrumentation restore reviewable structure.</p>
+        <p class="post-reading-time">13 min read · 14 September 2026</p>
       </a>
       <a class="post-card" href="/platform-teams-agentic-world-struggle/">
         <h3>Platform Teams: Agentic World Struggle</h3>
@@ -244,7 +244,7 @@
       </a>
       <a class="post-card" href="/llm-agents-why-monoliths-win/">
         <h3>LLM agents: why monoliths win</h3>
-        <p class="post-excerpt">Why splitting an LLM agent into micro-services often costs latency, audit continuity and money, and how to measure before you decompose.</p>
+        <p class="post-excerpt">Why single-process LLM agents are easier to audit and often faster, what to measure before splitting, and when distribution is justified.</p>
         <p class="post-reading-time">11 min read · 10 September 2026</p>
       </a>
       <a class="post-card" href="/agent-drift-why-it-hurts-ux/">
@@ -259,13 +259,13 @@
       </a>
       <a class="post-card" href="/why-do-production-agents-still-need-humans/">
         <h3>Why do production agents still need humans?</h3>
-        <p class="post-excerpt">Why production agents still need humans: designing HITL boundaries, error-code routing, cache fallbacks, and how to measure the results.</p>
-        <p class="post-reading-time">12 min read · 9 September 2026</p>
+        <p class="post-excerpt">Where retry loops, stale config caches, and proxy-rewritten payloads defeat automation, and how to route business-critical failures to human review.</p>
+        <p class="post-reading-time">13 min read · 9 September 2026</p>
       </a>
       <a class="post-card" href="/rogue-agent-api-calls-stop-the-bleeding/">
         <h3>Rogue Agent API Calls: Stop the Bleeding</h3>
-        <p class="post-excerpt">Runaway agents rarely crash — they succeed too often. Diagnose unbounded loops, retry storms, and feedback cycles, then add budgets and breakers.</p>
-        <p class="post-reading-time">10 min read · 7 September 2026</p>
+        <p class="post-excerpt">Diagnose and stop runaway AI agent API calls: bounded pagination, idempotent processing, call budgets, circuit breakers, and metrics.</p>
+        <p class="post-reading-time">12 min read · 7 September 2026</p>
       </a>
       <a class="post-card" href="/offline-agents-local-first-sync-patterns/">
         <h3>Offline Agents: Local-First Sync Patterns</h3>
@@ -333,8 +333,8 @@
         <p class="post-reading-time">13 min read · 11 August 2026</p>
       </a>
       <a class="post-card" href="/agent-followed-instructions-too-literally-the-cron-job-trap/">
-        <h3>Agent followed instructions too literally: the cron job trap</h3>
-        <p class="post-excerpt">Why agents that follow retry instructions literally hang forever, and how to fix it with per-request timeouts, async retries, and DNS limits.</p>
+        <h3>Bounding agent jobs: timeouts, retries, and silent hangs</h3>
+        <p class="post-excerpt">Why agent jobs hang without errors, and how to bound each attempt with client timeouts, DNS limits, and retry structure that fires.</p>
         <p class="post-reading-time">12 min read · 11 August 2026</p>
       </a>
       <a class="post-card" href="/agent-frameworks-stop-rewriting-the-same-glue-code/">
@@ -404,12 +404,12 @@
       </a>
       <a class="post-card" href="/ai-code-in-prod-postmortems-still-work/">
         <h3>AI code in prod? Postmortems still work</h3>
-        <p class="post-excerpt">AI-generated code hides its assumptions. Capture the prompt, model snapshot and runtime context so incident reviews explain decisions, not just stack traces.</p>
-        <p class="post-reading-time">11 min read · 21 July 2026</p>
+        <p class="post-excerpt">Capture prompts, model identifiers, diffs, and runtime assumptions at merge time so AI-code incidents stay reproducible and reviewable.</p>
+        <p class="post-reading-time">13 min read · 21 July 2026</p>
       </a>
       <a class="post-card" href="/poolers-wont-save-your-serverless-db/">
         <h3>Poolers won’t save your serverless DB</h3>
-        <p class="post-excerpt">Why poolers add latency and cost to bursty serverless workloads, and how multiplexing, the Aurora Data API, and direct connections compare.</p>
+        <p class="post-excerpt">Why poolers help backend connections but not serverless client latency, and how to measure connect cost, billing, and failure modes yourself.</p>
         <p class="post-reading-time">14 min read · 19 July 2026</p>
       </a>
       <a class="post-card" href="/agents-keep-breaking-prod-3-boundary-rules-you-still-need/">
@@ -474,7 +474,7 @@
       </a>
       <a class="post-card" href="/cicd-pipelines-stall-with-gpu-pods-2026-benchmarks/">
         <h3>CI/CD pipelines stall with GPU pods: 2026 benchmarks</h3>
-        <p class="post-excerpt">GPU pods stuck Pending are usually a scheduling or quota problem, not a broken container. Learn how to diagnose node selectors, device plugins and quotas.</p>
+        <p class="post-excerpt">Why GPU pods stay Pending in Kubernetes CI/CD pipelines: device plugin registration, selectors, taints, quota, and autoscaling, with commands to confirm each.</p>
         <p class="post-reading-time">13 min read · 28 June 2026</p>
       </a>
       <a class="post-card" href="/debug-ai-agent-failures-differently/">
@@ -519,8 +519,8 @@
       </a>
       <a class="post-card" href="/ai-native-apps-forget-the-old-stack/">
         <h3>AI-native apps: forget the old stack</h3>
-        <p class="post-excerpt">LLM-backed services are token-bound, stateful and failure-prone. Learn the failure modes, how to measure them, and patterns that contain them.</p>
-        <p class="post-reading-time">10 min read · 12 June 2026</p>
+        <p class="post-excerpt">Why token-bound LLM services break conventional web assumptions, with measurement methods, token budgeting, semantic caching, and validation patterns.</p>
+        <p class="post-reading-time">13 min read · 12 June 2026</p>
       </a>
       <a class="post-card" href="/ai-agents-eat-your-budget-3-ways/">
         <h3>AI agents eat your budget 3 ways</h3>

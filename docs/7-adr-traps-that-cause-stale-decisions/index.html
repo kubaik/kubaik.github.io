@@ -3,38 +3,42 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>7 ADR traps that cause stale decisions - Kubai Kevin</title>
-        <meta name="description" content="How architecture decision records go stale: template bloat, drifting status fields, hidden storage, broken numbering, missing context, no workflow trigger, no review.">
+        <title>Architecture decision records: seven failure modes and fixes - Kubai Kevin</title>
+        <meta name="description" content="Why ADR logs go stale and how to keep them trustworthy: status drift, missing context, supersession, discoverability, and a 30-minute audit.">
         <meta name="keywords" content="Adr, DecisionRecord, AdrBestPractices">
         <meta name="author" content="Kubai Kevin">
         <meta name="base-path" content="">
         <meta property="article:author" content="Kubai Kevin">
         <meta property="article:published_time" content="2026-11-12T06:24:11.818109">
-        <meta property="article:modified_time" content="2026-11-12T06:27:10.051912+00:00">
+        <meta property="article:modified_time" content="2026-11-30T10:17:25.368512+00:00">
         <meta property="article:section" content="Technology">
         <meta property="og:type" content="article">
-        <meta property="og:title" content="7 ADR traps that cause stale decisions">
-        <meta property="og:description" content="How architecture decision records go stale: template bloat, drifting status fields, hidden storage, broken numbering, missing context, no workflow trigger, no review.">
+        <meta property="og:title" content="Architecture decision records: seven failure modes and fixes">
+        <meta property="og:description" content="Why ADR logs go stale and how to keep them trustworthy: status drift, missing context, supersession, discoverability, and a 30-minute audit.">
         <meta property="og:url" content="https://kubailabs.com/7-adr-traps-that-cause-stale-decisions/">
         <meta property="og:site_name" content="Kubai Kevin">
         <meta property="og:locale" content="en_US">
         <meta property="og:image" content="https://kubailabs.com/static/og/7-adr-traps-that-cause-stale-decisions.png">
-        <meta property="og:image:alt" content="7 ADR traps that cause stale decisions">
+        <meta property="og:image:alt" content="Architecture decision records: seven failure modes and fixes">
         <meta property="og:image:width" content="1200">
         <meta property="og:image:height" content="630">
         <meta name="twitter:card" content="summary_large_image">
-        <meta name="twitter:title" content="7 ADR traps that cause stale decisions">
-        <meta name="twitter:description" content="How architecture decision records go stale: template bloat, drifting status fields, hidden storage, broken numbering, missing context, no workflow trigger, no review.">
+        <meta name="twitter:title" content="Architecture decision records: seven failure modes and fixes">
+        <meta name="twitter:description" content="Why ADR logs go stale and how to keep them trustworthy: status drift, missing context, supersession, discoverability, and a 30-minute audit.">
         <meta name="twitter:image" content="https://kubailabs.com/static/og/7-adr-traps-that-cause-stale-decisions.png">
         <meta name="twitter:site" content="@KubaiKevin">
 
         <link rel="canonical" href="https://kubailabs.com/7-adr-traps-that-cause-stale-decisions/">
-        <meta name="robots" content="noindex, follow">
+        <meta name="robots" content="index, follow">
+
+        <link rel="preconnect" href="https://pagead2.googlesyndication.com">
         <link rel="preconnect" href="https://googleads.g.doubleclick.net">
         <link rel="preconnect" href="https://www.google-analytics.com">
 
         <script>window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}window.gtag=window.gtag||gtag;(function(){var EU_EEA_UK=['AT','BE','BG','CY','CZ','DE','DK','EE','ES','FI','FR','GB','GR','HR','HU','IE','IS','IT','LI','LT','LU','LV','MT','NL','NO','PL','PT','RO','SE','SI','SK'];var mm=document.cookie.match(/(?:^|;) *cookie_consent_v1=([^;]*)/);var g=mm&&decodeURIComponent(mm[1])==='accepted';var s=g?'granted':'denied';gtag('consent','default',{region:EU_EEA_UK,ad_storage:s,ad_user_data:s,ad_personalization:s,analytics_storage:s,functionality_storage:s,personalization_storage:s,wait_for_update:g?0:500});})();</script>
         <script src="/static/consent.js" defer></script>
+
+            <meta name="google-adsense-account" content="ca-pub-4477679588953789">
     <meta name="google-site-verification" content="GAh_7S5n0fb7zkvYaKlkw_YS1PUDwCpOYs4E7-cZ4VI">
     <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DST4PJYK6V"></script>
@@ -44,8 +48,11 @@
     gtag('js', new Date());
     gtag('config', 'G-DST4PJYK6V', {anonymize_ip: true});
     </script>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4477679588953789" crossorigin="anonymous"></script>
 
-        
+            <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
         <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -53,12 +60,12 @@
     {
       "@type": "Article",
       "@id": "https://kubailabs.com/7-adr-traps-that-cause-stale-decisions/#article",
-      "headline": "7 ADR traps that cause stale decisions",
-      "description": "How architecture decision records go stale: template bloat, drifting status fields, hidden storage, broken numbering, missing context, no workflow trigger, no review.",
+      "headline": "Architecture decision records: seven failure modes and fixes",
+      "description": "Why ADR logs go stale and how to keep them trustworthy: status drift, missing context, supersession, discoverability, and a 30-minute audit.",
       "datePublished": "2026-11-12T06:24:11+00:00",
-      "dateModified": "2026-11-12T06:27:10+00:00",
-      "wordCount": 2932,
-      "timeRequired": "PT15M",
+      "dateModified": "2026-11-30T10:17:25+00:00",
+      "wordCount": 2854,
+      "timeRequired": "PT14M",
       "articleSection": "Technology",
       "inLanguage": "en-US",
       "author": {
@@ -112,7 +119,7 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "7 ADR traps that cause stale decisions",
+          "name": "Architecture decision records: seven failure modes and fixes",
           "item": "https://kubailabs.com/7-adr-traps-that-cause-stale-decisions/"
         }
       ]
@@ -199,13 +206,13 @@
         <nav class="breadcrumb" aria-label="Breadcrumb">
             <a href="/">Home</a>
             <span>›</span>
-            <span>7 ADR traps that cause stale decisions</span>
+            <span>Architecture decision records: seven failure modes and fixes</span>
         </nav>
         <article class="blog-post" itemscope itemtype="https://schema.org/Article">
             <header class="post-header">
-                <h1 itemprop="headline">7 ADR traps that cause stale decisions</h1>
+                <h1 itemprop="headline">Architecture decision records: seven failure modes and fixes</h1>
                 
-                <p class="post-lead">How architecture decision records go stale: template bloat, drifting status fields, hidden storage, broken numbering, missing context, no workflow trigger, no review.</p>
+                <p class="post-lead">Why ADR logs go stale and how to keep them trustworthy: status drift, missing context, supersession, discoverability, and a 30-minute audit.</p>
                 
                 
                 <div class="tags">
@@ -245,30 +252,30 @@
                         <a href="/about/">More about the author →</a>
                     </p>
                     <p class="author-meta" style="margin:0.4rem 0 0;font-size:0.82rem;color:#888;">
-                        15 min read
-                        &nbsp;·&nbsp; 2932 words
+                        14 min read
+                        &nbsp;·&nbsp; 2854 words
                         
-                        &nbsp;·&nbsp; Updated 2026-11-12
+                        &nbsp;·&nbsp; Updated 2026-11-30
                         
                         &nbsp;·&nbsp; <span title="Drafted by AI, topic-selected by the author — see the AI content policy">AI-assisted</span>
                     </p>
                 </div>
             </div>
             <div class="post-content" itemprop="articleBody">
-                <p>Architecture decision records (ADRs) are meant to be the memory of a codebase: a short, dated record of a significant choice, the forces behind it, and what it costs. In practice, many ADR logs become a graveyard of records that are forgotten, contradicted, or silently reversed. The difficulty is not writing an ADR; it is writing one that stays trustworthy two years later.</p>
-<p>This article covers seven specific traps that turn ADRs from a useful tool into documentation debt. Each trap gets the same treatment: what it is, why it feels attractive, how it fails, and a concrete fix. It closes with a prioritisation order, a minimal template, and a 30-minute audit.</p>
+                <p>Architecture decision records (ADRs) are intended to be the memory of a codebase: a short, dated record of a significant choice, the forces behind it, and what it costs. In practice, many ADR logs accumulate records that are forgotten, contradicted, or silently reversed. Writing an ADR is not the hard part; writing one that stays trustworthy two years later is.</p>
+<p>The format itself is deliberately small. Michael Nygard's original ADR proposal describes a record with a title, a status, a context, a decision, and consequences, stored as a text file alongside the code (<a href="https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions">Nygard, "Documenting Architecture Decisions"</a>). The traps below are not about the format; they are about the practices that grow around it.</p>
+<p>Each trap is treated the same way: what it is, why it looks attractive, how it fails, and a concrete fix. The article closes with a prioritisation order, a minimal template, a worked example, and a 30-minute audit.</p>
 <h2 id="1-the-template-trap-a-format-so-heavy-nobody-fills-it-in">1. The template trap: a format so heavy nobody fills it in</h2>
-<p><strong>What it is.</strong> A structured template for capturing decisions, usually with sections like Context, Decision, Status, and Consequences. Michael Nygard's original ADR format is deliberately minimal. Some teams replace it with templates of a dozen or more fields, hoping to capture every nuance.</p>
+<p><strong>What it is.</strong> A structured template for capturing decisions, usually with sections like Context, Decision, Status, and Consequences. The original ADR format is deliberately minimal. Some teams replace it with templates of a dozen or more fields, hoping to capture every nuance.</p>
 <p><strong>Why it looks attractive.</strong> A well-designed template enforces consistency and makes decisions comparable across time. It forces the author to articulate the problem and the trade-offs, which is half the work.</p>
 <p><strong>How it fails.</strong> Overly detailed templates become a barrier to writing at all. Authors procrastinate because filling in fifteen sections feels like writing a full design document. The decision goes undocumented, or the record is padded with boilerplate that adds nothing. The ADR becomes a bureaucratic exercise rather than a communication tool.</p>
 <p><strong>When it applies.</strong> Teams new to ADRs that want guardrails. A minimal template — title, status, context, decision, consequences — is usually enough.</p>
 <p><strong>When it fails.</strong> When the template demands information nobody has at decision time (for example, a precise cost projection for an option that was rejected on qualitative grounds), or when it duplicates a design document. The ADR should be a lightweight index into the reasoning, not the whole story.</p>
-<p><strong>Fix.</strong> Start with the minimal format and add a section only after the same gap has bitten you more than once. If a field is routinely filled with "N/A" or "see design doc", delete the field.</p>
+<p><strong>Fix.</strong> Start with the minimal format and add a section only after the same gap has bitten the team more than once. If a field is routinely filled with "N/A" or "see design doc", delete the field.</p>
 <h2 id="2-the-status-trap-decisions-stuck-in-proposed">2. The status trap: decisions stuck in "Proposed"</h2>
-<p><strong>What it is.</strong> A lifecycle field — proposed, accepted, rejected, deprecated, superseded — that tells a reader whether a decision is binding or historical. This is core to the ADR concept.</p>
+<p><strong>What it is.</strong> A lifecycle field — proposed, accepted, rejected, deprecated, superseded — that tells a reader whether a decision is binding or historical. This is core to the ADR concept, and the status is the single most important piece of metadata in the file.</p>
 <p><strong>Why it looks attractive.</strong> Status makes it immediately clear which decisions are in force. It also gives a clean way to handle reversals: the old record is not deleted, it is marked superseded by a new one.</p>
 <p><strong>How it fails.</strong> Statuses are forgotten. A record stays "proposed" long after the decision shipped, or stays "accepted" after the team quietly reversed it. Without discipline the field becomes actively misleading, which is worse than having no field: a reader who trusts a wrong status makes a wrong assumption about the system.</p>
-<p><strong>When it applies.</strong> Every ADR needs a status. It is the single most important piece of metadata in the file.</p>
 <p><strong>When it fails.</strong> When no one owns the log and no process touches statuses. Drift is the default state, not an exception.</p>
 <p><strong>Fix.</strong> Pick a lightweight review cadence — quarterly is common — and audit statuses. A script that lists every ADR whose status is "proposed" and whose file is older than 30 days is enough to prompt action. Treat "proposed" as an open question with an owner, not a resting state.</p>
 <h2 id="3-the-orphan-trap-storing-adrs-where-nobody-looks">3. The orphan trap: storing ADRs where nobody looks</h2>
@@ -277,7 +284,7 @@
 <p><strong>How it fails.</strong> If ADRs live in a separate wiki or tool, they are quickly orphaned: developers forget they exist and the wiki becomes a graveyard. Even in-repo ADRs are overlooked if the directory is not linked from the README. A new developer who cannot find the decision log within a few minutes will not look again.</p>
 <p><strong>When it applies.</strong> In-repo is generally best for engineering decisions that affect the codebase. Cross-team or organisational decisions may need a shared location, but that location should still be linked from the relevant repositories.</p>
 <p><strong>When it fails.</strong> When the location is undiscoverable, or when there are two locations and neither is authoritative.</p>
-<p><strong>Fix.</strong> Start with <code>/docs/adr</code> and add a prominent link in the README. A command-line helper that scaffolds the directory structure and numbering (the <code>adr-tools</code> family of scripts is one example) reduces the friction of creating a record correctly.</p>
+<p><strong>Fix.</strong> Start with <code>/docs/adr</code> and add a prominent link in the README. A command-line helper that scaffolds the directory structure and numbering reduces the friction of creating a record correctly. The <code>adr-tools</code> project is one example: it creates the directory, assigns the next number, and can generate a superseding record (<a href="https://github.com/npryce/adr-tools">adr-tools repository</a>).</p>
 <h2 id="4-the-numbering-trap-inconsistent-ids-that-break-references">4. The numbering trap: inconsistent IDs that break references</h2>
 <p><strong>What it is.</strong> ADRs are typically numbered sequentially (0001, 0002, …) so they can be cited from commit messages, code comments, and other ADRs ("Supersedes ADR-0005").</p>
 <p><strong>Why it looks attractive.</strong> Sequential numbers are a stable, human-readable identifier and easy to say out loud in a review.</p>
@@ -288,7 +295,7 @@
 <h2 id="5-the-context-trap-writing-the-decision-without-the-problem">5. The context trap: writing the decision without the problem</h2>
 <p><strong>What it is.</strong> The Context section explains the forces at play: the problem, the constraints, and the alternatives considered. It is what makes an ADR useful to someone who was not in the room.</p>
 <p><strong>Why it looks attractive.</strong> A good context section stops future readers from re-litigating a decision without understanding why it was made, and it helps new team members get up to speed.</p>
-<p><strong>How it fails.</strong> Authors skip context because it feels obvious at the time. The record says "we will use PostgreSQL" without saying what problem that solved or which alternatives lost. Months later nobody remembers, and the record cannot answer the only question a reader has: <em>should this still be true?</em></p>
+<p><strong>How it fails.</strong> Authors skip context because it feels obvious at the time. The record says "the service will use PostgreSQL" without saying what problem that solved or which alternatives lost. Months later nobody remembers, and the record cannot answer the only question a reader has: <em>should this still be true?</em></p>
 <p><strong>When it applies.</strong> Every ADR. Even a seemingly trivial decision benefits from a sentence or two of context.</p>
 <p><strong>When it fails.</strong> When context is too vague ("we need a database") or too detailed (the entire design document pasted in). The useful middle is a few paragraphs that capture the essential trade-offs and at least one rejected alternative with the reason it lost.</p>
 <p><strong>Fix.</strong> Review ADRs in pull requests and ask, "What was the alternative, and why did it lose?" Add a checklist item: "Does the Context section name the problem and at least one alternative?"</p>
@@ -307,7 +314,7 @@
 <p><strong>When it fails.</strong> When there is no trigger to revisit. Without a periodic review, stale records accumulate silently.</p>
 <p><strong>Fix.</strong> Schedule a review (quarterly is a reasonable default). For each "accepted" record ask: is this still true? If not, write a new ADR that supersedes it and update the old one's status and a "superseded by" pointer. Listing records by last-modified date is a crude but effective way to spot ones nobody has touched in a year.</p>
 <h2 id="a-worked-example-what-a-stale-record-costs">A worked example: what a stale record costs</h2>
-<p>Consider a common sequence in a service that started small.</p>
+<p><em>Illustrative example.</em> Consider a common sequence in a service that started small.</p>
 <ol>
 <li>A team chooses a single relational database for a new service and writes ADR-0003: "Use PostgreSQL as the primary datastore", status accepted. The context notes that the expected write volume is low and that operational simplicity matters more than horizontal scale.</li>
 <li>Two years later, write volume grows and the team shards the service across three databases. No new ADR is written; the change is visible only in code and infrastructure configuration.</li>
@@ -373,7 +380,7 @@
 </table>
 <p>This order reflects day-to-day usability. A discoverable, current log with thin context is far more valuable than a beautifully formatted log that is out of date.</p>
 <h2 id="a-minimal-template-to-adopt">A minimal template to adopt</h2>
-<p>If you are starting from scratch, a short template like the following is enough. It is based on Nygard's format.</p>
+<p>If you are starting from scratch, a short template like the following is enough. It follows Nygard's section structure.</p>
 <pre><code class="language-markdown"># ADR-0001: Use PostgreSQL for the primary datastore
 
 ## Status
@@ -427,16 +434,6 @@ Fix typos and broken links freely. Do not rewrite the decision or its context af
 done
 </code></pre>
 <p>For each file it prints, make one decision: promote it to accepted, mark it rejected, or supersede it with a new record. Then open the README and confirm there is a link to <code>docs/adr</code>. If there is no ADR directory yet, create one and write a single record for the most recent significant decision the team made — context, decision, consequences, including at least one negative consequence.</p>
-<h2 id="related-reading">Related reading</h2>
-<ul>
-<li>Async practices that reduce meeting load</li>
-<li>Context engineering: the real fix for agent hallucinations</li>
-<li>Postmortems for AI agents: drift, cost, replay</li>
-</ul>
-<h2 id="official-documentation">Official documentation</h2>
-<ul>
-<li><a href="https://www.postgresql.org/docs/">PostgreSQL documentation</a></li>
-</ul>
                 
                 
             </div>
@@ -450,8 +447,8 @@ done
                     <strong>How this article was made:</strong> Drafted with AI assistance
                     under <a href="/about/#editorial">Kubai Kevin's editorial rules</a>
                     and published by an automated pipeline without line-by-line human editing.
-                    It cites 1 primary-source
-                    domain; before publishing it passed
+                    It cites 2 primary-source
+                    domains; before publishing it passed
                     automated checks for topical scope, near-duplicate content, unsupported
                     claims and broken links. Verify figures against the linked sources before
                     relying on them.
@@ -477,10 +474,10 @@ done
                         <span class="related-meta">15 min read · 5 November 2026</span>
                     </a>
                     
-                    <a class="related-card" href="/codebase-due-diligence-read-the-tests-first/">
-                        <h3>Codebase due diligence: read the tests first</h3>
-                        <p>How to read tests, CI config, dependency manifests and git history to judge a codebase&#39;s health before accepting a job offer.</p>
-                        <span class="related-meta">13 min read · 25 November 2026</span>
+                    <a class="related-card" href="/7-code-review-traps-when-ai-writes-half-your-code/">
+                        <h3>Reviewing AI-generated code: seven recurring failure modes</h3>
+                        <p>AI coding assistants fail in predictable ways that standard review misses. Seven traps, detection commands, a worked example, and a PR checklist.</p>
+                        <span class="related-meta">13 min read · 11 June 2026</span>
                     </a>
                     
                 </div>

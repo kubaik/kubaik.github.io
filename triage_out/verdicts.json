@@ -19,9 +19,11 @@
     "words": 2495
   },
   "7-adr-traps-that-cause-stale-decisions": {
-    "verdict": "KEEP",
-    "reasons": [],
-    "words": 2756
+    "verdict": "IMPROVE",
+    "reasons": [
+      "Tags absent from body: Software Architecture, AI Agents"
+    ],
+    "words": 2694
   },
   "7-bundling-decisions-that-still-matter": {
     "verdict": "IMPROVE",
@@ -142,7 +144,7 @@
   "agent-followed-instructions-too-literally-the-cron-job-trap": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2327
+    "words": 2402
   },
   "agent-frameworks-stop-rewriting-the-same-glue-code": {
     "verdict": "IMPROVE",
@@ -187,16 +189,16 @@
   "agentic-systems-architecture-principles-that-hold": {
     "verdict": "IMPROVE",
     "reasons": [
-      "Tags absent from body: Distributed Systems, LLMs"
+      "Tags absent from body: Distributed Systems, Software Architecture, LLMs"
     ],
-    "words": 2473
+    "words": 2580
   },
   "agentic-workflows-surviving-network-partitions": {
     "verdict": "IMPROVE",
     "reasons": [
       "Tags absent from body: LLMs, Messaging"
     ],
-    "words": 3497
+    "words": 3444
   },
   "agents-create-incidents-at-2am": {
     "verdict": "IMPROVE",
@@ -239,9 +241,9 @@
   "ai-code-in-prod-postmortems-still-work": {
     "verdict": "IMPROVE",
     "reasons": [
-      "Tags absent from body: Reliability, LLMs"
+      "Tags absent from body: LLMs, AI Agents"
     ],
-    "words": 2000
+    "words": 2372
   },
   "ai-codebases-two-onboarding-paths-that-actually-work": {
     "verdict": "IMPROVE",
@@ -289,9 +291,9 @@
   "ai-glue-code-3-ways-to-avoid-duct-taping-models": {
     "verdict": "IMPROVE",
     "reasons": [
-      "Tags absent from body: LLMs, CI/CD, Engineering Careers"
+      "Tags absent from body: LLMs, CI/CD, Engineering Careers, Observability"
     ],
-    "words": 2427
+    "words": 2520
   },
   "ai-in-slow-networks-why-models-flop-where-data-costs-rise": {
     "verdict": "IMPROVE",
@@ -324,10 +326,9 @@
   "ai-native-apps-forget-the-old-stack": {
     "verdict": "IMPROVE",
     "reasons": [
-      "Templated outline (50% of H2s reused across corpus)",
       "Tags absent from body: LLMs, AI Agents, Serverless"
     ],
-    "words": 1832
+    "words": 2306
   },
   "ai-observability-isnt-monitoring-heres-why": {
     "verdict": "IMPROVE",
@@ -339,7 +340,7 @@
   "ai-ops-pagerduty-vs-opsgenie-which-burns-your-team": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2474
+    "words": 2410
   },
   "ai-ops-vs-human-ops-the-incidents-that-broke-them": {
     "verdict": "IMPROVE",
@@ -367,7 +368,7 @@
     "reasons": [
       "Tags absent from body: Observability, Reliability"
     ],
-    "words": 2239
+    "words": 2447
   },
   "ai-stole-system-design": {
     "verdict": "IMPROVE",
@@ -388,7 +389,7 @@
     "reasons": [
       "Tags absent from body: LLMs"
     ],
-    "words": 1755
+    "words": 1824
   },
   "ai-unit-costs-the-metric-both-teams-fight-over": {
     "verdict": "KEEP",
@@ -510,7 +511,7 @@
     "reasons": [
       "Tags absent from body: CI/CD"
     ],
-    "words": 2453
+    "words": 2482
   },
   "chaos-engineering-without-an-sre-team": {
     "verdict": "KEEP",
@@ -522,14 +523,14 @@
     "reasons": [
       "Tags absent from body: LLMs, Testing"
     ],
-    "words": 1808
+    "words": 1815
   },
   "cicd-pipelines-stall-with-gpu-pods-2026-benchmarks": {
     "verdict": "IMPROVE",
     "reasons": [
       "Tags absent from body: CI/CD, AI Agents, Containers"
     ],
-    "words": 2445
+    "words": 2440
   },
   "claude-code-after-a-year-daily-wins": {
     "verdict": "IMPROVE",
@@ -860,7 +861,7 @@
     "reasons": [
       "Tags absent from body: Mobile Money"
     ],
-    "words": 3329
+    "words": 3108
   },
   "istio-and-cilium-what-really-breaks-in-production": {
     "verdict": "IMPROVE",
@@ -901,9 +902,9 @@
   "llm-agents-why-monoliths-win": {
     "verdict": "IMPROVE",
     "reasons": [
-      "Tags absent from body: LLMs, Containers"
+      "Tags absent from body: LLMs, Software Architecture, Containers"
     ],
-    "words": 2017
+    "words": 2084
   },
   "llm-drift-the-silent-quality-drop-metrics-miss": {
     "verdict": "IMPROVE",
@@ -929,7 +930,7 @@
     "reasons": [
       "Tags absent from body: LLMs, Reliability, Vector Search"
     ],
-    "words": 2371
+    "words": 2609
   },
   "llm-risks-underestimated-in-owasp-top-10": {
     "verdict": "IMPROVE",
@@ -992,9 +993,9 @@
   "mobile-first-ai-fails-you-didnt-plan": {
     "verdict": "IMPROVE",
     "reasons": [
-      "Tags absent from body: Serverless, Vector Search, AWS"
+      "Tags absent from body: Serverless, Vector Search"
     ],
-    "words": 2285
+    "words": 2417
   },
   "mobile-money-agent-fees-why-your-bot-keeps-failing": {
     "verdict": "KEEP",
@@ -1011,7 +1012,7 @@
     "reasons": [
       "Tags absent from body: LLMs, MLOps, AI Agents"
     ],
-    "words": 2877
+    "words": 2865
   },
   "model-router-keep-it-simple-keep-it-local": {
     "verdict": "IMPROVE",
@@ -1120,11 +1121,9 @@
     "words": 2716
   },
   "pci-dss-architecture-12-requirements-that-matter": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: Payments, Identity & Access"
-    ],
-    "words": 2668
+    "verdict": "KEEP",
+    "reasons": [],
+    "words": 2943
   },
   "personal-ai-assistants-avoid-vendor-lock-in-traps": {
     "verdict": "KEEP",
@@ -1139,7 +1138,7 @@
   "platform-engineering-roi-metrics-that-fund-teams": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2460
+    "words": 2521
   },
   "platform-teams-agentic-world-struggle": {
     "verdict": "KEEP",
@@ -1152,9 +1151,11 @@
     "words": 2926
   },
   "poolers-wont-save-your-serverless-db": {
-    "verdict": "KEEP",
-    "reasons": [],
-    "words": 2727
+    "verdict": "IMPROVE",
+    "reasons": [
+      "Tags absent from body: AI Agents, AWS"
+    ],
+    "words": 2735
   },
   "postgres-17-swallowed-redis-kafka-timescale": {
     "verdict": "IMPROVE",
@@ -1185,7 +1186,7 @@
     "reasons": [
       "Tags absent from body: LLMs, AI Agents, CI/CD"
     ],
-    "words": 3669
+    "words": 3720
   },
   "property-based-testing-vs-example-tests-the-bug-gap": {
     "verdict": "IMPROVE",
@@ -1213,7 +1214,7 @@
     "reasons": [
       "Tags absent from body: Observability"
     ],
-    "words": 2714
+    "words": 3097
   },
   "rag-in-prod-what-tutorials-wont-tell-you": {
     "verdict": "KEEP",
@@ -1231,9 +1232,11 @@
     "words": 2680
   },
   "rag-rots-if-you-dont-refresh-indexes": {
-    "verdict": "KEEP",
-    "reasons": [],
-    "words": 2801
+    "verdict": "IMPROVE",
+    "reasons": [
+      "Tags absent from body: Vector Search, Messaging"
+    ],
+    "words": 3012
   },
   "rate-limiters-burst-vs-abuse-two-designs": {
     "verdict": "KEEP",
@@ -1245,7 +1248,7 @@
     "reasons": [
       "Tags absent from body: AI Agents"
     ],
-    "words": 2059
+    "words": 2523
   },
   "read-replicas-the-bug-factory-you-built": {
     "verdict": "KEEP",
@@ -1295,9 +1298,9 @@
   "rogue-agent-api-calls-stop-the-bleeding": {
     "verdict": "IMPROVE",
     "reasons": [
-      "Tags absent from body: LLMs, Reliability"
+      "Tags absent from body: API Design, LLMs, Reliability"
     ],
-    "words": 1853
+    "words": 2171
   },
   "run-apis-in-50-spots-what-breaks-first": {
     "verdict": "KEEP",
@@ -1321,7 +1324,7 @@
     "reasons": [
       "Tags absent from body: Distributed Systems, Engineering Careers, Identity & Access"
     ],
-    "words": 2937
+    "words": 3035
   },
   "sandboxed-computer-use-agents-with-gvisor": {
     "verdict": "IMPROVE",
@@ -1408,9 +1411,9 @@
   "staging-wont-catch-prod-bugs-make": {
     "verdict": "IMPROVE",
     "reasons": [
-      "Tags absent from body: Reliability, CI/CD, LLMs"
+      "Tags absent from body: Reliability, Testing, CI/CD, LLMs"
     ],
-    "words": 2567
+    "words": 2067
   },
   "stop-assuming-payment-apis-never-fail": {
     "verdict": "IMPROVE",
@@ -1436,7 +1439,7 @@
   "stop-trusting-agents-for-core-logic": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2242
+    "words": 2612
   },
   "store-data-once-serve-everywhere-cheaper": {
     "verdict": "IMPROVE",
@@ -1474,7 +1477,7 @@
     "reasons": [
       "Tags absent from body: LLMs"
     ],
-    "words": 2651
+    "words": 2918
   },
   "tool-calling-stateless-beats-stateful-under-load": {
     "verdict": "KEEP",
@@ -1529,7 +1532,7 @@
     "reasons": [
       "Tags absent from body: Reliability"
     ],
-    "words": 2649
+    "words": 2931
   },
   "virtual-threads-what-actually-changes": {
     "verdict": "KEEP",
@@ -1595,12 +1598,12 @@
   "why-do-production-agents-still-need-humans": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2220
+    "words": 2423
   },
   "why-leader-election-fails-on-cloud-networks": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2528
+    "words": 2436
   },
   "why-progressive-web-apps-fail-on-2g-and-how-to-fix": {
     "verdict": "IMPROVE",

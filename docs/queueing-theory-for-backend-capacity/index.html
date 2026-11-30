@@ -4,17 +4,17 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Queueing theory for backend capacity: the p99 you didn&#39;t plan for - Kubai Kevin</title>
-        <meta name="description" content="Why doubling traffic can quadruple tail latency, how to model each constrained resource as a queue, and how to measure utilisation before you hit the cliff.">
+        <meta name="description" content="Use M/M/1 and M/M/c queueing models to plan backend capacity, find the real bottleneck, and keep p99 latency under its SLO.">
         <meta name="keywords" content="QueueingTheory, CapacityPlanning, P99Latency, BackendPerformance, UtilisationCliff, MMQueue, Backend, Softwareengineering">
         <meta name="author" content="Kubai Kevin">
         <meta name="base-path" content="">
         <meta property="article:author" content="Kubai Kevin">
         <meta property="article:published_time" content="2026-11-08T17:48:03.189777">
-        <meta property="article:modified_time" content="2026-11-08T17:50:47.407411+00:00">
+        <meta property="article:modified_time" content="2026-11-30T10:06:23.600975+00:00">
         <meta property="article:section" content="Technology">
         <meta property="og:type" content="article">
         <meta property="og:title" content="Queueing theory for backend capacity: the p99 you didn&#39;t plan for">
-        <meta property="og:description" content="Why doubling traffic can quadruple tail latency, how to model each constrained resource as a queue, and how to measure utilisation before you hit the cliff.">
+        <meta property="og:description" content="Use M/M/1 and M/M/c queueing models to plan backend capacity, find the real bottleneck, and keep p99 latency under its SLO.">
         <meta property="og:url" content="https://kubailabs.com/queueing-theory-for-backend-capacity/">
         <meta property="og:site_name" content="Kubai Kevin">
         <meta property="og:locale" content="en_US">
@@ -24,17 +24,21 @@
         <meta property="og:image:height" content="630">
         <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:title" content="Queueing theory for backend capacity: the p99 you didn&#39;t plan for">
-        <meta name="twitter:description" content="Why doubling traffic can quadruple tail latency, how to model each constrained resource as a queue, and how to measure utilisation before you hit the cliff.">
+        <meta name="twitter:description" content="Use M/M/1 and M/M/c queueing models to plan backend capacity, find the real bottleneck, and keep p99 latency under its SLO.">
         <meta name="twitter:image" content="https://kubailabs.com/static/og/queueing-theory-for-backend-capacity.png">
         <meta name="twitter:site" content="@KubaiKevin">
 
         <link rel="canonical" href="https://kubailabs.com/queueing-theory-for-backend-capacity/">
-        <meta name="robots" content="noindex, follow">
+        <meta name="robots" content="index, follow">
+
+        <link rel="preconnect" href="https://pagead2.googlesyndication.com">
         <link rel="preconnect" href="https://googleads.g.doubleclick.net">
         <link rel="preconnect" href="https://www.google-analytics.com">
 
         <script>window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}window.gtag=window.gtag||gtag;(function(){var EU_EEA_UK=['AT','BE','BG','CY','CZ','DE','DK','EE','ES','FI','FR','GB','GR','HR','HU','IE','IS','IT','LI','LT','LU','LV','MT','NL','NO','PL','PT','RO','SE','SI','SK'];var mm=document.cookie.match(/(?:^|;) *cookie_consent_v1=([^;]*)/);var g=mm&&decodeURIComponent(mm[1])==='accepted';var s=g?'granted':'denied';gtag('consent','default',{region:EU_EEA_UK,ad_storage:s,ad_user_data:s,ad_personalization:s,analytics_storage:s,functionality_storage:s,personalization_storage:s,wait_for_update:g?0:500});})();</script>
         <script src="/static/consent.js" defer></script>
+
+            <meta name="google-adsense-account" content="ca-pub-4477679588953789">
     <meta name="google-site-verification" content="GAh_7S5n0fb7zkvYaKlkw_YS1PUDwCpOYs4E7-cZ4VI">
     <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DST4PJYK6V"></script>
@@ -44,8 +48,11 @@
     gtag('js', new Date());
     gtag('config', 'G-DST4PJYK6V', {anonymize_ip: true});
     </script>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4477679588953789" crossorigin="anonymous"></script>
 
-        
+            <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
         <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -54,11 +61,11 @@
       "@type": "Article",
       "@id": "https://kubailabs.com/queueing-theory-for-backend-capacity/#article",
       "headline": "Queueing theory for backend capacity: the p99 you didn't plan for",
-      "description": "Why doubling traffic can quadruple tail latency, how to model each constrained resource as a queue, and how to measure utilisation before you hit the cliff.",
+      "description": "Use M/M/1 and M/M/c queueing models to plan backend capacity, find the real bottleneck, and keep p99 latency under its SLO.",
       "datePublished": "2026-11-08T17:48:03+00:00",
-      "dateModified": "2026-11-08T17:50:47+00:00",
-      "wordCount": 2857,
-      "timeRequired": "PT14M",
+      "dateModified": "2026-11-30T10:06:23+00:00",
+      "wordCount": 3248,
+      "timeRequired": "PT16M",
       "articleSection": "Technology",
       "inLanguage": "en-US",
       "author": {
@@ -205,7 +212,7 @@
             <header class="post-header">
                 <h1 itemprop="headline">Queueing theory for backend capacity: the p99 you didn&#39;t plan for</h1>
                 
-                <p class="post-lead">Why doubling traffic can quadruple tail latency, how to model each constrained resource as a queue, and how to measure utilisation before you hit the cliff.</p>
+                <p class="post-lead">Use M/M/1 and M/M/c queueing models to plan backend capacity, find the real bottleneck, and keep p99 latency under its SLO.</p>
                 
                 
                 <div class="tags">
@@ -230,10 +237,10 @@
                         <a href="/about/">More about the author →</a>
                     </p>
                     <p class="author-meta" style="margin:0.4rem 0 0;font-size:0.82rem;color:#888;">
-                        14 min read
-                        &nbsp;·&nbsp; 2857 words
+                        16 min read
+                        &nbsp;·&nbsp; 3248 words
                         
-                        &nbsp;·&nbsp; Updated 2026-11-08
+                        &nbsp;·&nbsp; Updated 2026-11-30
                         
                         &nbsp;·&nbsp; <span title="Drafted by AI, topic-selected by the author — see the AI content policy">AI-assisted</span>
                     </p>
@@ -251,8 +258,8 @@
 <p>W = S / (1 - ρ)</p>
 <p>When ρ = 0.4, W = S / 0.6 ≈ 1.67 S. When ρ = 0.8, W = S / 0.2 = 5 S. So doubling utilisation from 0.4 to 0.8 multiplies the average time in system by 3, not 2. And that is only the average; the tail is worse.</p>
 <p>The p99 latency in an M/M/1 queue scales even more sharply. For an exponential service time distribution, the 99th percentile of time in system is approximately S · ln(100) / (1 - ρ). At ρ = 0.4, that is about 4.6 S / 0.6 ≈ 7.7 S. At ρ = 0.8, it is 4.6 S / 0.2 = 23 S. So p99 grows by a factor of 3 when utilisation doubles—the same factor as the mean in this model, but the absolute numbers are much larger relative to service time.</p>
-<p>Real services are not M/M/1. Service times are not exponential; they usually have lower variance. Arrivals are not Poisson; they burst. But the qualitative shape—latency rising hyperbolically as utilisation approaches 1—holds for any queue with variability. The M/M/1 formula is a conservative approximation that gives the right intuition and a safety margin.</p>
-<p>The practical implication: capacity cannot be planned by linear extrapolation. At 40% utilisation with traffic doubling, the service does not need 80% of current capacity; it needs enough headroom to keep utilisation below a threshold where latency is acceptable. For most interactive services, that threshold is somewhere between 60% and 70% for CPU, and lower for resources with higher variance such as database connections or thread pools.</p>
+<p>Real services are not M/M/1. Service times are not exponential; they usually have lower variance. Arrivals are not Poisson; they burst. But the qualitative shape—latency rising hyperbolically as utilisation approaches 1—holds for any queue with variability. The M/M/1 formula is a conservative approximation that gives the right intuition and a safety margin. The standard reference for these formulas and their derivations is any queueing theory textbook; the practical point is that the shape, not the exact constant, is what planning depends on.</p>
+<p>The practical implication: capacity cannot be planned by linear extrapolation. At 40% utilisation with traffic doubling, the service does not need 80% of current capacity; it needs enough headroom to keep utilisation below a threshold where latency is acceptable. For most interactive services, that threshold is somewhere between 60% and 70% for CPU, and lower for resources with higher variance such as database connections or thread pools. The threshold itself is a policy choice, not a law of nature: it is the utilisation at which the measured p99 curve starts to bend upward.</p>
 <h2 id="where-the-capacity-spreadsheet-goes-wrong">Where the capacity spreadsheet goes wrong</h2>
 <p>A typical capacity planning exercise looks like this: measure current CPU at peak, measure requests per second at peak, compute CPU per request, multiply by forecasted requests, add 20% headroom, file a ticket for more instances. This approach fails for three reasons.</p>
 <p>First, it ignores the queueing nonlinearity described above. Adding 20% headroom on top of 80% utilisation gives 96% utilisation after the traffic increase—a latency disaster. The correct headroom calculation uses the latency target, not a fixed percentage.</p>
@@ -278,6 +285,7 @@
 <p>The queueing model for a fixed pool is M/M/c/c—a system with c servers and no queue (requests that arrive when all servers are busy are dropped). The probability that an arriving request finds all servers busy is given by the Erlang B formula. For a pool of 10 connections, each holding a connection for an average of 5ms, the maximum throughput is 10 / 0.005 = 2000 requests per second. At 1500 rps, utilisation is 0.75, and the Erlang B blocking probability is roughly 0.1—about 10% of requests would be rejected if there were no queue. In practice, there is a queue (the request waits for a connection), so the wait time grows as utilisation approaches 1.</p>
 <p>The key point: a connection pool of size 10 is a queue with 10 servers. If a service handles 200 rps and each request holds a connection for 5ms, the utilisation is 200 × 0.005 / 10 = 0.1—fine. If traffic grows to 1500 rps, utilisation becomes 0.75, and the wait for a connection becomes significant. Adding CPU instances will not help if the database cannot handle more connections; either the pool size must increase (if the database allows) or the connection hold time must drop.</p>
 <p>A common failure mode is a connection pool sized for average load but not peak load. The pool saturates during a traffic spike, requests queue for connections, and latency spikes even though CPU is idle. The fix is to measure pool utilisation (active connections / max connections) at peak and apply the same queueing calculation: keep utilisation below 0.7 at peak to avoid queueing delay.</p>
+<p>Connection pool sizing is also constrained by the database server, not just the client. Most relational databases have a documented maximum connection count, and many managed offerings impose their own limits; exceeding them produces connection errors rather than queueing. Check the documented limit for the specific database engine and the specific managed service tier before raising pool sizes, because the effective capacity of the pool is the minimum of the client-side maximum and the server-side limit.</p>
 <h2 id="monitoring-the-metrics-that-tell-you-youre-near-the-cliff">Monitoring: the metrics that tell you you're near the cliff</h2>
 <p>You can't manage what you don't measure, and the metrics that matter for queueing are not the ones most dashboards show. CPU utilisation is necessary but not sufficient. Utilisation of every constrained resource must be measured, and latency must be measured at the tail, not just the average.</p>
 <p>The metrics to track:</p>
@@ -288,7 +296,7 @@
 <li><strong>Queue depth and wait time</strong>: for any explicit queue (a message queue or a thread pool queue), measure the number of items waiting and the time they wait. A rising queue depth at constant arrival rate is a sign that service time is increasing—often due to a downstream bottleneck.</li>
 </ul>
 <p>The pattern to watch for: as utilisation crosses 0.7, p99 starts to grow faster than p50. That is the queueing effect. If p99 grows while p50 is stable, the service is approaching the cliff. The fix is to add capacity or reduce service time before utilisation hits 0.8.</p>
-<p>A useful dashboard is a scatter plot of utilisation versus p99 latency for each resource, with a fitted curve. The curve should follow the 1/(1-ρ) shape. If it deviates upward, there is a bottleneck that has not been modeled—perhaps lock contention or a garbage collection pause.</p>
+<p>A useful dashboard is a scatter plot of utilisation versus p99 latency for each resource, with a fitted curve. The curve should follow the 1/(1-ρ) shape. If it deviates upward, there is a bottleneck that has not been modeled—perhaps lock contention or a garbage collection pause. Histograms are the right instrument for percentile latency: a Prometheus histogram (or any equivalent histogram type) records observations in buckets and lets the server compute quantiles across instances, whereas averaging per-instance averages produces meaningless numbers. The Prometheus documentation on histograms and summaries describes the trade-offs, including why summary quantiles cannot be aggregated across instances.</p>
 <h2 id="a-minimal-queueing-calculator-in-python">A minimal queueing calculator in Python</h2>
 <p>The M/M/1 and M/M/c latency estimates can be computed with a few lines of Python. This is not a replacement for measurement, but it is useful for quick what-if analysis during design reviews.</p>
 <pre><code class="language-python">import math
@@ -328,7 +336,7 @@ print(mmc_latency(10, 4, 400))  # inf (saturated)
 print(mmc_latency(10, 8, 400))  # ~20ms
 print(mmc_latency(10, 6, 400))  # ~30ms
 </code></pre>
-<p>Run this with your own service time and instance count to see how latency scales with traffic. The numbers will be approximate because real service times are not exponential and arrivals are not Poisson, but the shape is right.</p>
+<p>Run this with your own service time and instance count to see how latency scales with traffic. The numbers will be approximate because real service times are not exponential and arrivals are not Poisson, but the shape is right. Note that the Erlang C implementation above uses the direct summation form; for large c it is numerically better to compute the terms iteratively to avoid overflow in the factorial, but for the instance counts typical of a backend service (tens, not thousands) the direct form is adequate.</p>
 <h2 id="how-to-validate-the-model-against-your-own-service">How to validate the model against your own service</h2>
 <p>The model is only useful if it is checked against reality. A simple validation procedure:</p>
 <ol>
@@ -338,19 +346,24 @@ print(mmc_latency(10, 6, 400))  # ~30ms
 <li>Plot measured p99 against measured utilisation for each minute in the window. If the points cluster along the 1/(1-ρ) curve, the model is a reasonable fit. If they sit above it, look for a hidden queue: retries, lock waits, GC pauses, or a saturated downstream dependency.</li>
 <li>Repeat the same plot for every constrained resource. The resource whose curve is steepest at current utilisation is the next bottleneck.</li>
 </ol>
-<p>This procedure takes an afternoon and produces a defensible answer to "how much headroom do we have?"</p>
+<p>This procedure takes an afternoon and produces a defensible answer to "how much headroom do we have?" The instrumentation is straightforward: record the counters and histograms listed above at a fixed scrape interval, then join them by timestamp in a query. The specific query language depends on the monitoring system, but the join is always "requests per second" against "p99 latency" for the same minute and the same service.</p>
 <h2 id="the-broader-lesson-capacity-is-a-distribution-not-a-number">The broader lesson: capacity is a distribution, not a number</h2>
 <p>The deeper principle is that capacity is not a single number to provision to; it is a relationship between arrival rate, service time, and the tail of the latency distribution. Any capacity plan that says "we need N instances" without specifying the latency target and the utilisation threshold is incomplete. The right question is: "At what utilisation does our p99 exceed the SLO?" And the answer comes from measurement plus a queueing model, not from a spreadsheet that multiplies averages.</p>
 <p>This also changes how autoscaling is designed. A reactive autoscaler that adds instances when CPU exceeds 70% is already too late—by the time CPU hits 70%, the service is on the steep part of the curve, and new instances take time to boot and warm up. A better approach is to scale on a leading indicator: request rate relative to capacity, queue depth, or p99 latency relative to SLO. And to provision a buffer so that normal traffic spikes do not cross the cliff.</p>
 <p>The same reasoning applies to databases, message queues, and any shared resource. Each is a queue. Each has a utilisation curve. The one with the highest utilisation relative to its latency target is the constraint. Find it, measure it, and plan around it.</p>
+<h2 id="decision-checklist">Decision checklist</h2>
+<p>Before signing off on a capacity plan, confirm each of these:</p>
+<ul>
+<li>Every constrained resource has been identified: CPU, memory, connection pools, thread pools, load balancer limits, and downstream rate limits.</li>
+<li>Utilisation at peak (not average) is measured for each, from the same time window as the latency data.</li>
+<li>The p99 SLO is written down, and the projected p99 at forecasted traffic is computed for each resource.</li>
+<li>The scaling priority is the resource whose projected p99 is worst, not the resource whose utilisation is highest in absolute terms.</li>
+<li>The autoscaler triggers on a leading indicator, and the warm-up time of a new instance is shorter than the time it takes for a traffic spike to cross the cliff.</li>
+<li>The plan states the utilisation threshold at which the SLO is breached, so the next person can re-derive it.</li>
+</ul>
 <h2 id="start-here-compute-your-current-utilisation-and-p99">Start here: compute your current utilisation and p99</h2>
 <p>The next step is concrete: pick one service you own, and for its busiest hour, pull the requests per second and the average service time (or CPU time per request) from your metrics. Compute utilisation per instance and compare it to the observed p99 latency. If p99 is more than 3x the average service time, utilisation is likely above 0.6 and capacity should be added or service time reduced before the next traffic increase. Do this for every constrained resource—CPU, connection pools, thread pools—and you will have a capacity model you can defend.</p>
-<h2 id="related-reading">Related reading</h2>
-<ul>
-<li><a href="https://kubailabs.com/k6-vs-locust-traffic-models-that-lie/">k6 vs Locust: traffic models that lie</a></li>
-<li><a href="https://kubailabs.com/spot-ais-hidden-cost-spike-in-your-stack/">Spot AI’s hidden cost spike in your stack</a></li>
-<li><a href="https://kubailabs.com/why-your-routing-layer-will-collapse-at-scale/">Why your routing layer will collapse at scale</a></li>
-</ul>
+<p>For the mechanics of the measurement, the Prometheus documentation on histograms and summaries explains how to record latency percentiles correctly (<a href="https://prometheus.io/docs/practices/histograms/">Prometheus: histograms and summaries</a>). For the utilisation side, the Google SRE book chapter on monitoring distributed systems describes the four golden signals and why latency must be measured at the tail (<a href="https://sre.google/sre-book/monitoring-distributed-systems/">Google SRE Book: Monitoring Distributed Systems</a>). For connection limits, consult the documented maximum for the specific database engine (<a href="https://www.postgresql.org/docs/current/runtime-config-connection.html">PostgreSQL: connections and authentication</a>) and for the specific managed service tier before raising pool sizes.</p>
                 
                 
             </div>
@@ -364,7 +377,7 @@ print(mmc_latency(10, 6, 400))  # ~30ms
                     <strong>How this article was made:</strong> Drafted with AI assistance
                     under <a href="/about/#editorial">Kubai Kevin's editorial rules</a>
                     and published by an automated pipeline without line-by-line human editing.
-                    It cites 0 primary-source
+                    It cites 3 primary-source
                     domains; before publishing it passed
                     automated checks for topical scope, near-duplicate content, unsupported
                     claims and broken links. Verify figures against the linked sources before
@@ -385,16 +398,16 @@ print(mmc_latency(10, 6, 400))  # ~30ms
                         <span class="related-meta">14 min read · 30 June 2026</span>
                     </a>
                     
+                    <a class="related-card" href="/opentelemetry-collector-pipelines-sampling-batching/">
+                        <h3>OpenTelemetry collector pipelines: sampling, batching, routing</h3>
+                        <p>How receivers, processors, and exporters interact under load, with worked memory arithmetic, sampling trade-offs, routing isolation, and metrics to watch.</p>
+                        <span class="related-meta">13 min read · 30 October 2026</span>
+                    </a>
+                    
                     <a class="related-card" href="/unlock-python-313s-free-threaded-gil-for-web-apps/">
                         <h3>Unlock Python 3.13&#39;s free-threaded GIL for web apps</h3>
                         <p>Free-threaded Python removes the GIL, but C extensions, shared state and pools break. A practical checklist for migrating a web service safely.</p>
                         <span class="related-meta">14 min read · 22 June 2026</span>
-                    </a>
-                    
-                    <a class="related-card" href="/tool-calling-stateless-beats-stateful-under-load/">
-                        <h3>Tool calling: stateless beats stateful under load</h3>
-                        <p>How request-scoped and pooled tool calls behave under load, what to instrument, and a decision checklist for choosing between them.</p>
-                        <span class="related-meta">11 min read · 19 June 2026</span>
                     </a>
                     
                 </div>

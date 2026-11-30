@@ -4,17 +4,17 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Saga pattern: orchestration vs choreography in payments - Kubai Kevin</title>
-        <meta name="description" content="How payment sagas coordinate steps, why refunds are not charge reversals, and a decision framework for choosing orchestration or choreography.">
+        <meta name="description" content="How orchestration and choreography differ for payment sagas, where each fails, and a checklist for choosing between a central coordinator and events.">
         <meta name="keywords" content="SagaPattern, Orchestration, Choreography, PaymentSaga, Distributed, Compensating">
         <meta name="author" content="Kubai Kevin">
         <meta name="base-path" content="">
         <meta property="article:author" content="Kubai Kevin">
         <meta property="article:published_time" content="2026-11-10T06:34:03.559543">
-        <meta property="article:modified_time" content="2026-11-10T06:36:39.426019+00:00">
+        <meta property="article:modified_time" content="2026-11-30T10:11:23.258343+00:00">
         <meta property="article:section" content="Technology">
         <meta property="og:type" content="article">
         <meta property="og:title" content="Saga pattern: orchestration vs choreography in payments">
-        <meta property="og:description" content="How payment sagas coordinate steps, why refunds are not charge reversals, and a decision framework for choosing orchestration or choreography.">
+        <meta property="og:description" content="How orchestration and choreography differ for payment sagas, where each fails, and a checklist for choosing between a central coordinator and events.">
         <meta property="og:url" content="https://kubailabs.com/saga-pattern-orchestration-vs-choreography-in-payments/">
         <meta property="og:site_name" content="Kubai Kevin">
         <meta property="og:locale" content="en_US">
@@ -24,17 +24,21 @@
         <meta property="og:image:height" content="630">
         <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:title" content="Saga pattern: orchestration vs choreography in payments">
-        <meta name="twitter:description" content="How payment sagas coordinate steps, why refunds are not charge reversals, and a decision framework for choosing orchestration or choreography.">
+        <meta name="twitter:description" content="How orchestration and choreography differ for payment sagas, where each fails, and a checklist for choosing between a central coordinator and events.">
         <meta name="twitter:image" content="https://kubailabs.com/static/og/saga-pattern-orchestration-vs-choreography-in-payments.png">
         <meta name="twitter:site" content="@KubaiKevin">
 
         <link rel="canonical" href="https://kubailabs.com/saga-pattern-orchestration-vs-choreography-in-payments/">
-        <meta name="robots" content="noindex, follow">
+        <meta name="robots" content="index, follow">
+
+        <link rel="preconnect" href="https://pagead2.googlesyndication.com">
         <link rel="preconnect" href="https://googleads.g.doubleclick.net">
         <link rel="preconnect" href="https://www.google-analytics.com">
 
         <script>window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}window.gtag=window.gtag||gtag;(function(){var EU_EEA_UK=['AT','BE','BG','CY','CZ','DE','DK','EE','ES','FI','FR','GB','GR','HR','HU','IE','IS','IT','LI','LT','LU','LV','MT','NL','NO','PL','PT','RO','SE','SI','SK'];var mm=document.cookie.match(/(?:^|;) *cookie_consent_v1=([^;]*)/);var g=mm&&decodeURIComponent(mm[1])==='accepted';var s=g?'granted':'denied';gtag('consent','default',{region:EU_EEA_UK,ad_storage:s,ad_user_data:s,ad_personalization:s,analytics_storage:s,functionality_storage:s,personalization_storage:s,wait_for_update:g?0:500});})();</script>
         <script src="/static/consent.js" defer></script>
+
+            <meta name="google-adsense-account" content="ca-pub-4477679588953789">
     <meta name="google-site-verification" content="GAh_7S5n0fb7zkvYaKlkw_YS1PUDwCpOYs4E7-cZ4VI">
     <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DST4PJYK6V"></script>
@@ -44,8 +48,11 @@
     gtag('js', new Date());
     gtag('config', 'G-DST4PJYK6V', {anonymize_ip: true});
     </script>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4477679588953789" crossorigin="anonymous"></script>
 
-        
+            <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
         <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -54,10 +61,10 @@
       "@type": "Article",
       "@id": "https://kubailabs.com/saga-pattern-orchestration-vs-choreography-in-payments/#article",
       "headline": "Saga pattern: orchestration vs choreography in payments",
-      "description": "How payment sagas coordinate steps, why refunds are not charge reversals, and a decision framework for choosing orchestration or choreography.",
+      "description": "How orchestration and choreography differ for payment sagas, where each fails, and a checklist for choosing between a central coordinator and events.",
       "datePublished": "2026-11-10T06:34:03+00:00",
-      "dateModified": "2026-11-10T06:36:39+00:00",
-      "wordCount": 3116,
+      "dateModified": "2026-11-30T10:11:23+00:00",
+      "wordCount": 3184,
       "timeRequired": "PT16M",
       "articleSection": "Technology",
       "inLanguage": "en-US",
@@ -205,7 +212,7 @@
             <header class="post-header">
                 <h1 itemprop="headline">Saga pattern: orchestration vs choreography in payments</h1>
                 
-                <p class="post-lead">How payment sagas coordinate steps, why refunds are not charge reversals, and a decision framework for choosing orchestration or choreography.</p>
+                <p class="post-lead">How orchestration and choreography differ for payment sagas, where each fails, and a checklist for choosing between a central coordinator and events.</p>
                 
                 
                 <div class="tags">
@@ -246,16 +253,16 @@
                     </p>
                     <p class="author-meta" style="margin:0.4rem 0 0;font-size:0.82rem;color:#888;">
                         16 min read
-                        &nbsp;·&nbsp; 3116 words
+                        &nbsp;·&nbsp; 3184 words
                         
-                        &nbsp;·&nbsp; Updated 2026-11-10
+                        &nbsp;·&nbsp; Updated 2026-11-30
                         
                         &nbsp;·&nbsp; <span title="Drafted by AI, topic-selected by the author — see the AI content policy">AI-assisted</span>
                     </p>
                 </div>
             </div>
             <div class="post-content" itemprop="articleBody">
-                <p>Payment flows are distributed transactions by nature. A card is charged, inventory is reserved, an order record is written, and a warehouse is notified — each step in a different service, each with its own database. The Saga pattern is the standard answer: break the transaction into a sequence of local transactions, each paired with a compensating action that undoes it if a later step fails. The confusion starts when teams pick <em>how</em> to coordinate those steps. Orchestration (a central coordinator tells each service what to do) and choreography (services react to each other's events) are both valid, but they fail in different ways under the specific constraints of money movement — idempotency, reversal timing, and the fact that a refund is not the inverse of a charge.</p>
+                <p>Payment flows are distributed transactions by nature. A card is authorized, inventory is reserved, an order record is written, and a warehouse is notified — each step in a different service, each with its own database. The Saga pattern is the standard answer: break the transaction into a sequence of local transactions, each paired with a compensating action that semantically undoes it if a later step fails. The confusion starts when teams pick <em>how</em> to coordinate those steps. Orchestration (a central coordinator tells each service what to do) and choreography (services react to each other's events) are both valid, but they fail in different ways under the specific constraints of money movement — idempotency, reversal timing, and the fact that a refund is not the inverse of a charge.</p>
 <p>This article walks through what each style does at the message level, where each breaks in a payment context, and how to choose based on the number of participants, the reversibility of each step, and the team's tolerance for implicit flow logic. It ends with a concrete audit that can be completed in about thirty minutes.</p>
 <h2 id="the-real-question-who-owns-the-state-of-an-unfinished-payment">The real question: who owns the state of an unfinished payment?</h2>
 <p>The orchestration-versus-choreography debate is usually framed as centralization versus decoupling. That framing is too abstract for payments. The concrete question is: when a payment is halfway done — card authorized, inventory reserved, order not yet confirmed — which component knows that this payment exists in a partial state, and how does it find out when something goes wrong?</p>
@@ -264,7 +271,7 @@
 <p>That difference is the whole decision. Everything else — coupling, latency, operational complexity — follows from it.</p>
 <h2 id="the-underlying-model-local-transactions-plus-compensations">The underlying model: local transactions plus compensations</h2>
 <p>Both styles implement the same theoretical model. A saga is a sequence of local transactions T1, T2, ... Tn. Each Ti has a compensating transaction Ci that semantically undoes it. If Tk fails, the saga executes Ck-1, Ck-2, ... C1 in reverse order. The model assumes compensations are always possible and always succeed. In payments, both assumptions are shaky.</p>
-<p>A card authorization can be voided only before capture, and only within the authorization window the processor allows. A captured charge cannot be voided; it must be refunded, which is a new transaction with its own settlement timeline. A refund can fail if the card is closed. A refund can succeed at the processor but fail to record in the ledger if the service crashes between the API call and the database write. These are not edge cases; they are the normal failure surface of money movement.</p>
+<p>Card network rules constrain reversal timing. Visa's rules, for example, define separate concepts for a reversal of an authorization versus a credit (refund) after clearing, with different timing and reporting requirements (<a href="https://usa.visa.com/dam/VCOM/download/about-visa/visa-rules-public.pdf">Visa Core Rules and Visa Product and Service Rules</a>). In practice: a card authorization can be reversed only before capture, and only within the authorization window the processor allows. A captured charge cannot be reversed; it must be refunded, which is a new transaction with its own settlement timeline. A refund can fail if the card is closed. A refund can succeed at the processor but fail to record in the ledger if the service crashes between the API call and the database write. These are not edge cases; they are the normal failure surface of money movement.</p>
 <p>So the model forces a design decision before choosing orchestration or choreography: which steps are <em>reversible</em> (void an auth), which are <em>compensable</em> (refund a capture), and which are <em>irreversible</em> (send a payout to a third-party bank account). Irreversible steps must be placed at the end of the saga, after all reversible steps have succeeded, or they must be guarded by a separate confirmation mechanism. This ordering constraint is independent of coordination style, but choreography makes it harder to enforce because no single component sees the whole sequence.</p>
 <p>A useful analogy: orchestration is a conductor with a score; choreography is a jazz combo listening to each other. Jazz works when the players know the tune and the changes are simple. Payment flows have too many key changes — partial captures, multi-currency, chargebacks arriving days later — for most teams to keep the whole arrangement in their heads.</p>
 <h2 id="what-each-style-looks-like-in-code">What each style looks like in code</h2>
@@ -289,7 +296,7 @@ async function runSaga(state: SagaState): Promise&lt;SagaState&gt; {
     }
     if (state.step === 'confirm') {
       await orders.confirm(state.paymentId);
-      return { ...state, step: 'confirm', completed: [...state.completed, 'confirm'] };
+      return { ...state, step: 'done' as Step, completed: [...state.completed, 'confirm'] };
     }
     return state;
   } catch (err) {
@@ -378,6 +385,7 @@ async function compensate(state: SagaState): Promise&lt;SagaState&gt; {
 <p><strong>"The saga pattern replaces distributed transactions."</strong> It replaces <em>atomic</em> distributed transactions with <em>eventually consistent</em> ones. That means the system must tolerate intermediate states: an authorized-but-not-captured payment, a reserved-but-not-confirmed order. If the product cannot show a "pending" state to users or reconcile it in reporting, no coordination style will save it.</p>
 <h2 id="a-worked-failure-trace">A worked failure trace</h2>
 <p>Consider a four-step saga — authorize, reserve, capture, confirm — where the capture call succeeds at the processor but the orchestrator crashes before persisting the new state. On restart, the orchestrator reads <code>step: 'capture'</code> and calls capture again. Without an idempotency key, the customer is charged twice. With one, the processor returns the original result and the saga proceeds. The same crash in a choreographed design means the <code>PaymentCaptured</code> event was never published; inventory holds a reservation that nothing will ever release, and the payment service has no record that capture was attempted. The orchestrator's persisted state is what makes the retry safe; the idempotency key is what makes it correct. Neither is optional, and both are easier to reason about when one component owns the sequence.</p>
+<p>The mechanics of the key matter. A stable idempotency key is derived from the saga instance and the step (for example, a hash of payment ID and step name), stored before the outbound call, and sent with every retry of that call. If the key is generated fresh on each attempt, it provides no protection. If it is stored only after a successful response, a crash between call and write still allows a duplicate. The correct sequence is: write intent, call with key, record outcome — and make all three steps part of the recovery path.</p>
 <h2 id="how-to-measure-whether-the-choice-is-working">How to measure whether the choice is working</h2>
 <p>Rather than relying on intuition, instrument the flow and compare over a defined window, for example two weeks before and two weeks after a change:</p>
 <ul>
@@ -387,7 +395,7 @@ async function compensate(state: SagaState): Promise&lt;SagaState&gt; {
 <li><strong>Reconciliation exceptions</strong>: rows a daily reconciliation job cannot match between the ledger and the processor. Compare counts and dollar totals per day.</li>
 <li><strong>Time to answer "where is payment X?"</strong>: sample ten real support tickets and time how long an engineer needs to produce a definitive answer. This is the most direct measure of the observability difference between the two styles.</li>
 </ul>
-<p>Run the same queries against both designs if a migration is under consideration; the comparison, not the architecture diagram, is the evidence.</p>
+<p>Run the same queries against both designs if a migration is under consideration; the comparison, not the architecture diagram, is the evidence. For the event-driven side, the transactional outbox pattern is the standard way to make "publish event" atomic with "write local state"; the relational-database implementation of an outbox and relay is documented in the <a href="https://debezium.io/documentation/reference/stable/transformations/outbox-event-router.html">Debezium connector documentation</a>, and a queue-based alternative is described in the <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html">AWS transactional outbox pattern page</a>.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
 <p><strong>How do I choose between orchestration and choreography for a payment saga?</strong>
 Start with the number of steps and the reversibility of each. With three or more steps, any irreversible step, or compensation logic that calls external APIs like refunds, use orchestration with a durable state machine. With two steps and simple compensations, choreography can work. The presence of an irreversible step is the clearest signal: the flow needs a component that can order the sequence and confirm prior success.</p>
@@ -399,12 +407,6 @@ A rollback is an atomic undo within a single database transaction. A saga compen
 No. A durable state machine persisted in the existing database, with a worker that resumes sagas after crashes, is sufficient for most payment flows. Workflow engines add visibility and retry semantics out of the box, but they also add operational surface. Start with a table of saga state and a worker loop; move to an engine if scheduling, timers, and history are being rebuilt from scratch.</p>
 <h2 id="next-step-audit-one-payment-flows-compensations">Next step: audit one payment flow's compensations</h2>
 <p>Open the service that handles the most common payment path and list every step between "customer clicks pay" and "order confirmed." For each step, write down its compensation and classify it as reversible (void), compensable (refund), or irreversible (payout). If any irreversible step is not last, or if any compensation calls an external API without an idempotency key, that is the first thing to fix — regardless of whether orchestration or choreography is in use. That list is also the input to the orchestration decision: if it has more than two entries, a durable orchestrator is the safer default.</p>
-<h2 id="related-reading">Related reading</h2>
-<ul>
-<li>Durable Execution for Multi-Step Agent Workflows</li>
-<li><a href="https://kubailabs.com/aws-cloudwatch-synthetics-for-ai-pipelines/">AWS CloudWatch Synthetics for AI pipelines</a></li>
-<li>Skip M-Pesa: build one API for 3 African markets</li>
-</ul>
                 
                 
             </div>
@@ -418,7 +420,7 @@ No. A durable state machine persisted in the existing database, with a worker th
                     <strong>How this article was made:</strong> Drafted with AI assistance
                     under <a href="/about/#editorial">Kubai Kevin's editorial rules</a>
                     and published by an automated pipeline without line-by-line human editing.
-                    It cites 0 primary-source
+                    It cites 3 primary-source
                     domains; before publishing it passed
                     automated checks for topical scope, near-duplicate content, unsupported
                     claims and broken links. Verify figures against the linked sources before
@@ -445,10 +447,10 @@ No. A durable state machine persisted in the existing database, with a worker th
                         <span class="related-meta">17 min read · 12 June 2026</span>
                     </a>
                     
-                    <a class="related-card" href="/idempotency-keys-what-they-fix-what-they-dont/">
-                        <h3>Idempotency keys: what they fix, what they don&#39;t</h3>
-                        <p>How idempotency keys work, where they fail, and the failure modes they don&#39;t cover: concurrent retries, key reuse, expiry, and partial failures.</p>
-                        <span class="related-meta">14 min read · 21 September 2026</span>
+                    <a class="related-card" href="/agent-context-short-term-vs-long-term-memory/">
+                        <h3>Agent context: short-term vs long-term memory</h3>
+                        <p>Compare Redis-style short-term agent context with Postgres event logs: latency, durability, auditability, cost, and how to measure each.</p>
+                        <span class="related-meta">15 min read · 9 July 2026</span>
                     </a>
                     
                 </div>

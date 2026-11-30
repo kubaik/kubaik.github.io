@@ -1,5 +1,4 @@
 docs/3-llm-context-techniques-when-each-fails/	-
-docs/7-adr-traps-that-cause-stale-decisions/	-
 docs/7-ways-to-measure-prompt-platform-roi-in-2026/	-
 docs/9-vibe-coding-traps-that-break-production-code/	-
 docs/african-fintech-agents-the-compliance-cliff-most-miss/	-
@@ -65,18 +64,17 @@ docs/offline-first-money-apps-with-dynamodb-streams/	-
 docs/only-boring-stacks-survive-ai-services/	-
 docs/opentelemetry-collector-pipelines-sampling-batching/	-
 docs/pagination-for-large-datasets-offset-vs-cursor/	-
+docs/pci-dss-architecture-12-requirements-that-matter/	-
 docs/personal-ai-assistants-avoid-vendor-lock-in-traps/	-
 docs/pick-one-stripe-lemon-squeezy-paddle-in-2026/	-
 docs/platform-engineering-roi-metrics-that-fund-teams/	-
 docs/platform-teams-agentic-world-struggle/	-
 docs/platform-teams-in-2026-docs-vs-production-reality/	-
-docs/poolers-wont-save-your-serverless-db/	-
 docs/postgres-vector-search-what-breaks-first/	-
 docs/prompt-injection-what-breaks-first-in-prod/	-
 docs/rag-in-prod-what-tutorials-wont-tell-you/	-
 docs/rag-is-not-enough-hybrid-search-reranking-in-2026/	-
 docs/rag-on-legacy-systems-vector-db-vs-full-text-sql/	-
-docs/rag-rots-if-you-dont-refresh-indexes/	-
 docs/rate-limiters-burst-vs-abuse-two-designs/	-
 docs/read-replicas-the-bug-factory-you-built/	-
 docs/replace-env-with-these-in-2026/	-

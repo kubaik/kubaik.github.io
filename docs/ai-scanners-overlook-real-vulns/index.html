@@ -4,17 +4,17 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>AI scanners overlook real vulns - Kubai Kevin</title>
-        <meta name="description" content="AI scanners catch pattern-level flaws but miss logic bugs. Learn a layered approach using deterministic rules, fuzzing, and runtime monitoring.">
+        <meta name="description" content="AI scanners catch patterns and known CVEs but miss logic flaws and races. Combine them with deterministic rules, fuzzing, and runtime checks.">
         <meta name="keywords" content="AiSecurityScanners, Vulnerability, Codeql2.14, Afl++4.08, Runtime, Ai, Cybersecurity, Codeql214, Afl408">
         <meta name="author" content="Kubai Kevin">
         <meta name="base-path" content="">
         <meta property="article:author" content="Kubai Kevin">
         <meta property="article:published_time" content="2026-07-02T20:27:23.423767">
-        <meta property="article:modified_time" content="2026-10-03T12:43:34.765568+00:00">
+        <meta property="article:modified_time" content="2026-11-30T10:29:19.258676+00:00">
         <meta property="article:section" content="Technology">
         <meta property="og:type" content="article">
         <meta property="og:title" content="AI scanners overlook real vulns">
-        <meta property="og:description" content="AI scanners catch pattern-level flaws but miss logic bugs. Learn a layered approach using deterministic rules, fuzzing, and runtime monitoring.">
+        <meta property="og:description" content="AI scanners catch patterns and known CVEs but miss logic flaws and races. Combine them with deterministic rules, fuzzing, and runtime checks.">
         <meta property="og:url" content="https://kubailabs.com/ai-scanners-overlook-real-vulns/">
         <meta property="og:site_name" content="Kubai Kevin">
         <meta property="og:locale" content="en_US">
@@ -24,17 +24,21 @@
         <meta property="og:image:height" content="630">
         <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:title" content="AI scanners overlook real vulns">
-        <meta name="twitter:description" content="AI scanners catch pattern-level flaws but miss logic bugs. Learn a layered approach using deterministic rules, fuzzing, and runtime monitoring.">
+        <meta name="twitter:description" content="AI scanners catch patterns and known CVEs but miss logic flaws and races. Combine them with deterministic rules, fuzzing, and runtime checks.">
         <meta name="twitter:image" content="https://kubailabs.com/static/og/ai-scanners-overlook-real-vulns.png">
         <meta name="twitter:site" content="@KubaiKevin">
 
         <link rel="canonical" href="https://kubailabs.com/ai-scanners-overlook-real-vulns/">
-        <meta name="robots" content="noindex, follow">
+        <meta name="robots" content="index, follow">
+
+        <link rel="preconnect" href="https://pagead2.googlesyndication.com">
         <link rel="preconnect" href="https://googleads.g.doubleclick.net">
         <link rel="preconnect" href="https://www.google-analytics.com">
 
         <script>window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}window.gtag=window.gtag||gtag;(function(){var EU_EEA_UK=['AT','BE','BG','CY','CZ','DE','DK','EE','ES','FI','FR','GB','GR','HR','HU','IE','IS','IT','LI','LT','LU','LV','MT','NL','NO','PL','PT','RO','SE','SI','SK'];var mm=document.cookie.match(/(?:^|;) *cookie_consent_v1=([^;]*)/);var g=mm&&decodeURIComponent(mm[1])==='accepted';var s=g?'granted':'denied';gtag('consent','default',{region:EU_EEA_UK,ad_storage:s,ad_user_data:s,ad_personalization:s,analytics_storage:s,functionality_storage:s,personalization_storage:s,wait_for_update:g?0:500});})();</script>
         <script src="/static/consent.js" defer></script>
+
+            <meta name="google-adsense-account" content="ca-pub-4477679588953789">
     <meta name="google-site-verification" content="GAh_7S5n0fb7zkvYaKlkw_YS1PUDwCpOYs4E7-cZ4VI">
     <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DST4PJYK6V"></script>
@@ -44,8 +48,11 @@
     gtag('js', new Date());
     gtag('config', 'G-DST4PJYK6V', {anonymize_ip: true});
     </script>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4477679588953789" crossorigin="anonymous"></script>
 
-        
+            <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
         <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -54,11 +61,11 @@
       "@type": "Article",
       "@id": "https://kubailabs.com/ai-scanners-overlook-real-vulns/#article",
       "headline": "AI scanners overlook real vulns",
-      "description": "AI scanners catch pattern-level flaws but miss logic bugs. Learn a layered approach using deterministic rules, fuzzing, and runtime monitoring.",
+      "description": "AI scanners catch patterns and known CVEs but miss logic flaws and races. Combine them with deterministic rules, fuzzing, and runtime checks.",
       "datePublished": "2026-07-02T20:27:23+00:00",
-      "dateModified": "2026-10-03T12:43:34+00:00",
-      "wordCount": 2437,
-      "timeRequired": "PT12M",
+      "dateModified": "2026-11-30T10:29:19+00:00",
+      "wordCount": 2597,
+      "timeRequired": "PT13M",
       "articleSection": "Technology",
       "inLanguage": "en-US",
       "author": {
@@ -205,7 +212,7 @@
             <header class="post-header">
                 <h1 itemprop="headline">AI scanners overlook real vulns</h1>
                 
-                <p class="post-lead">AI scanners catch pattern-level flaws but miss logic bugs. Learn a layered approach using deterministic rules, fuzzing, and runtime monitoring.</p>
+                <p class="post-lead">AI scanners catch patterns and known CVEs but miss logic flaws and races. Combine them with deterministic rules, fuzzing, and runtime checks.</p>
                 
                 
                 <div class="tags">
@@ -245,24 +252,24 @@
                         <a href="/about/">More about the author →</a>
                     </p>
                     <p class="author-meta" style="margin:0.4rem 0 0;font-size:0.82rem;color:#888;">
-                        12 min read
-                        &nbsp;·&nbsp; 2437 words
+                        13 min read
+                        &nbsp;·&nbsp; 2597 words
                         
-                        &nbsp;·&nbsp; Updated 2026-10-03
+                        &nbsp;·&nbsp; Updated 2026-11-30
                         
                         &nbsp;·&nbsp; <span title="Drafted by AI, topic-selected by the author — see the AI content policy">AI-assisted</span>
                     </p>
                 </div>
             </div>
             <div class="post-content" itemprop="articleBody">
-                <p>AI-powered vulnerability scanners are effective at finding typos, missing braces, and dependencies with known CVEs. They routinely miss the bugs that cause incidents: logic flaws, authentication bypasses, and race conditions. The practical response is to treat an AI scanner as a first pass and combine it with deterministic checks, targeted fuzzing, and runtime monitoring.</p>
-<h2 id="the-one-paragraph-version">The one-paragraph version</h2>
-<p>AI scanners excel at pattern matching and version lookups but struggle with application context—the "why" behind a piece of code. A typical failure mode is a scan that reports dozens of findings, most of them false positives, while a subtle data race or token-reuse flaw sits unflagged. Teams that reduce escaped defects treat AI as one layer among several: AI-assisted rule drafting, deterministic static analysis for invariants, fuzzing for edge cases, and runtime monitoring for what slips through. The rest of this article explains why the layers differ, shows a worked example of finding a file-upload bypass, and gives a checklist for combining them without drowning in noise.</p>
+                <p>AI-assisted vulnerability scanners are effective at finding typos, missing braces, and dependencies with known CVEs. They routinely miss the bugs that cause incidents: logic flaws, authentication bypasses, and race conditions. The practical response is to treat an AI scanner as a first pass and combine it with deterministic checks, targeted fuzzing, and runtime monitoring.</p>
+<h2 id="the-short-version">The short version</h2>
+<p>AI scanners are strong at pattern matching and version lookups but weak on application context—the "why" behind a piece of code. A typical failure mode is a scan that reports dozens of findings, most of them false positives, while a subtle data race or token-reuse flaw sits unflagged. Teams that reduce escaped defects treat AI as one layer among several: AI-assisted rule drafting, deterministic static analysis for invariants, fuzzing for edge cases, and runtime monitoring for what slips through. The rest of this article explains why the layers differ, walks through finding a file-upload bypass, and gives a checklist for combining them without drowning in noise.</p>
 <h2 id="why-ai-powered-doesnt-mean-smarter">Why "AI-powered" doesn't mean "smarter"</h2>
-<p>The intuition is that an AI scanner must reason about code better than a rule-based one. That is only partly true. An LLM-backed scanner is guessing based on patterns in its training data. It does not model your application's state transitions, your authentication boundaries, or the invariants your code is supposed to hold.</p>
-<p>Consider a scanner that flags 47 issues. Suppose 39 are false positives, 6 are real but low-severity, and the subtle data race that later causes an outage is not among them. That distribution is common. The scanner is not broken; it is doing what pattern matching does. It recognizes shapes it has seen before and fails on shapes it has not.</p>
+<p>The intuition is that an AI scanner must reason about code better than a rule-based one. That is only partly true. An LLM-backed scanner is predicting based on patterns in its training data. It does not model your application's state transitions, your authentication boundaries, or the invariants your code is supposed to hold.</p>
+<p>Consider a scanner that flags 47 issues. Suppose 39 are false positives, 6 are real but low-severity, and the subtle data race that later causes an outage is not among them. That distribution is a common failure mode. The scanner is not broken; it is doing what pattern matching does. It recognizes shapes it has seen before and fails on shapes it has not.</p>
 <p>Marketing language compounds the confusion. Products described as "AI-powered security" often combine conventional static analysis with LLM-generated suggestions. The LLM portion is useful for drafting rules and summarizing findings, but it is not reasoning about your system. It is pattern-completing.</p>
-<p>A second trap is assuming the scanner catches everything. AI scanners do not model application state transitions, so they tend to miss flaws that only appear across a sequence of requests—for example, a password reset token that is not invalidated after a second reset. You can feed the scanner every known CVE pattern, and it still will not notice that.</p>
+<p>A second trap is assuming the scanner catches everything. AI scanners do not model application state transitions, so they tend to miss flaws that only appear across a sequence of requests—for example, a password reset token that is not invalidated after a second reset. Feeding the scanner every known CVE pattern still will not make it notice that.</p>
 <h2 id="the-mental-model-spellchecker-versus-grammar-checker">The mental model: spellchecker versus grammar checker</h2>
 <p>Think of an AI scanner as a spellchecker. It catches typos—misused functions, outdated libraries, obvious mistakes—but it does not understand whether a sentence is logically consistent.</p>
 <p>Now add a grammar checker: deterministic rules that enforce structure. Suddenly you have something closer to a real editor. Map that onto security:</p>
@@ -273,13 +280,14 @@
 <li><strong>Runtime monitoring (production behavior)</strong>: catch what slips through the first three layers.</li>
 </ul>
 <p>In practice, AI is most useful for generating candidate rules or queries—for example, asking an LLM to suggest static-analysis queries for your API's input validation—which you then validate against real examples from your codebase. The LLM can draft; the codebase decides whether the draft is correct.</p>
+<p>For background on how these categories differ, the OWASP Top Ten classifies the vulnerability families (broken access control, injection, identification and authentication failures) that most often escape automated tooling, and the OWASP Application Security Verification Standard defines the requirements a layered program is trying to satisfy (<a href="https://owasp.org/www-project-top-ten/">OWASP Top Ten</a>, <a href="https://owasp.org/www-project-application-security-verification-standard/">OWASP ASVS</a>). Neither is a tool recommendation; both are useful as the specification your rules and harnesses should encode.</p>
 <h2 id="a-worked-example-file-upload-bypass">A worked example: file-upload bypass</h2>
 <p>Walk through a Node.js API that handles user uploads. The goal is to find a file-upload bypass that could become a remote code execution (RCE) vector. Three layers are used: an AI-assisted analyzer, a deterministic query engine, and a fuzzer.</p>
 <h3 id="step-1-ai-assisted-rule-generation">Step 1: AI-assisted rule generation</h3>
 <p>A typical AI-assisted analyzer might suggest a rule along the lines of: "Check if the file extension is in the allowed list." That is a reasonable starting point, but it is not sufficient. An attacker can bypass a naive extension check with a double extension (<code>file.png.php</code>) or a null byte (<code>file.jpg\0.php</code>).</p>
 <p>The AI suggestion is a draft. It needs to be turned into something deterministic and testable.</p>
 <h3 id="step-2-turn-the-suggestion-into-a-deterministic-rule">Step 2: Turn the suggestion into a deterministic rule</h3>
-<p>Using a CodeQL-style query language, the suggestion becomes an explicit check:</p>
+<p>Using a CodeQL-style query language, the suggestion becomes an explicit check. The query below is illustrative pseudocode in CodeQL syntax, not a query that compiles against a specific library:</p>
 <pre><code class="language-ql">import javascript
 
 from UploadHandler handler
@@ -312,9 +320,9 @@ server.listen(3000, () =&gt; {
   console.log('Harness listening on port 3000');
 });
 </code></pre>
-<p>Note that this harness is deliberately minimal: it echoes the body size and does not actually persist the upload. That is fine for a first pass, because the goal is to exercise the parsing and handling path, not the storage layer. When a crash appears, replace the echo with the real handler to confirm.</p>
-<p>A fuzzer such as libFuzzer or a general-purpose mutation fuzzer can then be pointed at the harness. A plausible finding is a crash when the filename contains a very large number of null bytes—a pathological case that no pattern-matching scanner would guess. That crash may be a memory-exhaustion bug and a denial-of-service vector.</p>
-<p>The important discipline is scoping. Do not fuzz the entire application. Fuzz the attack surface: parsers, uploads, authentication handlers. A targeted campaign on a single endpoint can run in minutes, not weeks.</p>
+<p>Note that this harness is deliberately minimal: it echoes the body size and does not actually persist the upload. That is fine for a first pass, because the goal is to exercise the parsing and handling path, not the storage layer. When a crash appears, replace the echo with the real handler to confirm. The Node.js HTTP server API used here is documented in the Node.js <code>http</code> module reference (<a href="https://nodejs.org/api/http.html">Node.js http module</a>).</p>
+<p>A fuzzer such as libFuzzer can then be pointed at the harness. libFuzzer expects a target function that consumes a byte buffer and is compiled with coverage instrumentation; the documented entry point and flags are in the LLVM documentation (<a href="https://llvm.org/docs/LibFuzzer.html">libFuzzer</a>). A plausible finding is a crash when the filename contains a very large number of null bytes—a pathological case that no pattern-matching scanner would guess. That crash may be a memory-exhaustion bug and a denial-of-service vector.</p>
+<p>The important discipline is scoping. Do not fuzz the entire application. Fuzz the attack surface: parsers, uploads, authentication handlers. A targeted campaign on a single endpoint runs in minutes, not weeks.</p>
 <h2 id="what-each-layer-is-actually-good-at">What each layer is actually good at</h2>
 <table>
 <thead>
@@ -355,7 +363,7 @@ server.listen(3000, () =&gt; {
 <p>The layers are complementary, not competing. AI is fast but shallow. Deterministic rules and fuzzing are slower but deeper. Runtime monitoring is the backstop.</p>
 <h2 id="common-misconceptions-corrected">Common misconceptions, corrected</h2>
 <p><strong>Misconception 1: AI scanners replace manual review.</strong></p>
-<p>They reduce the volume of low-hanging fruit but they do not replace context. A logic flaw in JWT validation that allows token reuse will not match a known pattern and will not be caught by a rule that does not exist yet. Manual review—or a deliberately written rule—is still required for logic that spans requests.</p>
+<p>They reduce the volume of low-hanging fruit but they do not replace context. A logic flaw in JWT validation that allows token reuse will not match a known pattern and will not be caught by a rule that does not exist yet. Manual review—or a deliberately written rule—is still required for logic that spans requests. The JWT specification itself notes that token revocation and replay handling are implementation concerns rather than properties of the token format, which is exactly why tooling cannot infer them from the format alone (<a href="https://www.rfc-editor.org/rfc/rfc7519">RFC 7519</a>).</p>
 <p><strong>Misconception 2: Fuzzing is too slow to be practical.</strong></p>
 <p>A targeted campaign on a single endpoint can run in under an hour. The trick is scope: fuzz the attack surface, not the whole app. Start with one endpoint per sprint and run it nightly.</p>
 <p><strong>Misconception 3: AI-generated rules are always safe.</strong></p>
@@ -373,14 +381,15 @@ select q
 <p><strong>Misconception 4: Runtime protection is only for production.</strong></p>
 <p>Runtime monitoring can run in staging. Tools that observe system calls and network traffic in a staging cluster can catch behavior invisible to static analysis, at the cost of some tuning to keep alert volume manageable.</p>
 <h2 id="how-to-measure-whether-your-layers-are-working">How to measure whether your layers are working</h2>
-<p>Claims about "fewer incidents" are easy to make and hard to verify. If you want to know whether a layered approach is helping, instrument the following and compare over time:</p>
+<p>Claims about "fewer incidents" are easy to make and hard to verify. To know whether a layered approach is helping, instrument the following and compare over time:</p>
 <ul>
 <li><strong>Findings by layer</strong>: how many issues each layer reports, and how many are confirmed real. Track the false-positive ratio per layer.</li>
 <li><strong>Escaped defects</strong>: issues found in production that a layer should have caught. For each one, record which layer missed it and why.</li>
 <li><strong>Time to first finding</strong>: how long after a code change each layer reports something.</li>
 <li><strong>Rule churn</strong>: how often deterministic rules are added, modified, or retired. High churn suggests the rules are not capturing the right invariants.</li>
 </ul>
-<p>A simple starting point: pick a recent incident or a public CVE from the last six months. Try to reproduce the vulnerability against your scanner. If the scanner does not flag it, you have found a gap. Record the gap and decide which layer should close it.</p>
+<p>A concrete measurement procedure: take a recent incident or a public CVE that affected code similar to yours. Check out the vulnerable revision, run each layer against it, and record whether the layer reports the vulnerable line, a related line, or nothing. Run the same procedure against the fixed revision and record false positives introduced by the fix. The four counts per layer—caught, related, missed, false positive—give you a comparable table without relying on vendor claims. Repeat quarterly; the numbers move as rules and harnesses change.</p>
+<p>For dependency-layer coverage specifically, the OSV database publishes machine-readable advisories keyed by ecosystem and package version, so a scanner's version-matching claims can be checked directly against a primary feed (<a href="https://osv.dev/">OSV</a>).</p>
 <h2 id="decision-checklist-for-combining-layers">Decision checklist for combining layers</h2>
 <p>Use this when deciding what to add next:</p>
 <ul>
@@ -416,11 +425,11 @@ select q
     }
 }
 </code></pre>
-<p>This kind of test can surface race conditions where two concurrent resets fail to invalidate the first token. The invariant is the point: "a token is invalid after reset" must hold regardless of order or concurrency.</p>
+<p>This kind of test can surface race conditions where two concurrent resets fail to invalidate the first token. The invariant is the point: "a token is invalid after reset" must hold regardless of order or concurrency. Note that the snippet above is a deterministic test, not a property-based one; to make it property-based, generate the token and the sequence of reset operations from a random seed and assert the invariant across many generated sequences, then replay the failing seed.</p>
 <h3 id="symbolic-execution">Symbolic execution</h3>
 <p>Symbolic execution explores paths through a program by treating inputs as symbolic values and solving constraints. It is most useful for small, critical code—cryptographic parsers, authentication primitives—where exhaustive path coverage matters. The cost is setup complexity and potential state explosion; it is not a general-purpose replacement for the other layers.</p>
 <h3 id="runtime-sbom-and-drift-detection">Runtime SBOM and drift detection</h3>
-<p>Runtime SBOM tooling compares what is actually loaded at runtime against what was recorded at build time. A container that loads a library not present in the build-time SBOM is a signal worth investigating. This is a narrow but useful check, and it belongs alongside the other runtime monitoring.</p>
+<p>Runtime SBOM tooling compares what is actually loaded at runtime against what was recorded at build time. A container that loads a library not present in the build-time SBOM is a signal worth investigating. The SPDX specification defines the document format these comparisons rely on, so build-time and runtime inventories can be diffed mechanically rather than by eye (<a href="https://spdx.github.io/spdx-spec/">SPDX specification</a>). This is a narrow but useful check, and it belongs alongside the other runtime monitoring.</p>
 <h2 id="quick-reference">Quick reference</h2>
 <table>
 <thead>
@@ -465,7 +474,7 @@ select q
 </table>
 <h2 id="faq">FAQ</h2>
 <p><strong>How do I know if my AI scanner is missing real bugs?</strong></p>
-<p>Audit its false negatives. Pick a recent incident or a public CVE from the last six months. Try to reproduce the vulnerability against the scanner. If it is not flagged, you have found a gap. Then decide which layer should close it—usually a deterministic rule or a fuzz harness.</p>
+<p>Audit its false negatives. Pick a recent incident or a public CVE, check out the vulnerable revision, and run the scanner against it. If the vulnerable line is not flagged, you have found a gap. Then decide which layer should close it—usually a deterministic rule or a fuzz harness.</p>
 <p><strong>Is it safe to use AI-generated security rules in production?</strong></p>
 <p>Only after validating them against your own codebase in a non-blocking mode first. Run the rule, inspect the findings, and refine it before enabling it in CI. A rule that flags too broadly will be disabled by frustrated engineers, which is worse than no rule.</p>
 <p><strong>What's the best way to introduce fuzzing without slowing down CI?</strong></p>
@@ -474,16 +483,6 @@ select q
 <p>No. Runtime monitoring is reactive: it catches what is already happening. Static analysis is proactive: it prevents issues from reaching production. Use both. When a runtime alert fires, ask which static rule or fuzz harness would have caught it earlier, and add it.</p>
 <h2 id="your-next-30-minutes">Your next 30 minutes</h2>
 <p>Open your most critical API endpoint and write one deterministic rule that encodes an invariant it must satisfy—for example, that every state-changing request validates a CSRF token, or that every file upload rejects path separators in the filename. Run it against your codebase, inspect the findings, and refine the rule until every hit is either a real issue or a documented exception. That single rule is the first layer of the grammar checker your AI scanner is missing.</p>
-<h2 id="related-reading">Related reading</h2>
-<ul>
-<li>Stop false positives in CI scanning now</li>
-<li>AI Static Analysis vs Rule-Based SAST: A Practical Comparison</li>
-<li>Context-aware security gates that cut CI alert noise</li>
-</ul>
-<h2 id="official-documentation">Official documentation</h2>
-<ul>
-<li><a href="https://sre.google/sre-book/monitoring-distributed-systems/">Google SRE Book: Monitoring Distributed Systems</a></li>
-</ul>
                 
                 
             </div>
@@ -497,8 +496,8 @@ select q
                     <strong>How this article was made:</strong> Drafted with AI assistance
                     under <a href="/about/#editorial">Kubai Kevin's editorial rules</a>
                     and published by an automated pipeline without line-by-line human editing.
-                    It cites 1 primary-source
-                    domain; before publishing it passed
+                    It cites 6 primary-source
+                    domains; before publishing it passed
                     automated checks for topical scope, near-duplicate content, unsupported
                     claims and broken links. Verify figures against the linked sources before
                     relying on them.
@@ -518,16 +517,16 @@ select q
                         <span class="related-meta">16 min read · 29 June 2026</span>
                     </a>
                     
+                    <a class="related-card" href="/test-ai-code-without-testing-the-ai/">
+                        <h3>Test AI code without testing the AI</h3>
+                        <p>AI-generated code needs tests that target behavior, not model output. Property, contract, fuzz, and golden-master methods with worked examples.</p>
+                        <span class="related-meta">17 min read · 1 July 2026</span>
+                    </a>
+                    
                     <a class="related-card" href="/ai-codebases-two-onboarding-paths-that-actually-work/">
                         <h3>AI codebases: two onboarding paths that actually work</h3>
                         <p>Two governance models for AI-generated code: treat it as an opaque dependency or a versioned artifact. How to choose and measure.</p>
                         <span class="related-meta">13 min read · 15 June 2026</span>
-                    </a>
-                    
-                    <a class="related-card" href="/secure-file-uploads-where-pipelines-break/">
-                        <h3>Secure file uploads: where pipelines break</h3>
-                        <p>Secure file upload pipelines fail at the same six points. Spot the Content-Type trust mistake, path traversal, and origin misconfig before a review does.</p>
-                        <span class="related-meta">13 min read · 22 November 2026</span>
                     </a>
                     
                 </div>

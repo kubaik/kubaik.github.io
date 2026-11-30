@@ -4,17 +4,17 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Rogue Agent API Calls: Stop the Bleeding - Kubai Kevin</title>
-        <meta name="description" content="Runaway agents rarely crash — they succeed too often. Diagnose unbounded loops, retry storms, and feedback cycles, then add budgets and breakers.">
+        <meta name="description" content="Diagnose and stop runaway AI agent API calls: bounded pagination, idempotent processing, call budgets, circuit breakers, and metrics.">
         <meta name="keywords" content="Apis">
         <meta name="author" content="Kubai Kevin">
         <meta name="base-path" content="">
         <meta property="article:author" content="Kubai Kevin">
         <meta property="article:published_time" content="2026-09-07T12:11:38.676430">
-        <meta property="article:modified_time" content="2026-10-04T10:15:46.023213+00:00">
+        <meta property="article:modified_time" content="2026-11-30T10:10:08.401372+00:00">
         <meta property="article:section" content="Technology">
         <meta property="og:type" content="article">
         <meta property="og:title" content="Rogue Agent API Calls: Stop the Bleeding">
-        <meta property="og:description" content="Runaway agents rarely crash — they succeed too often. Diagnose unbounded loops, retry storms, and feedback cycles, then add budgets and breakers.">
+        <meta property="og:description" content="Diagnose and stop runaway AI agent API calls: bounded pagination, idempotent processing, call budgets, circuit breakers, and metrics.">
         <meta property="og:url" content="https://kubailabs.com/rogue-agent-api-calls-stop-the-bleeding/">
         <meta property="og:site_name" content="Kubai Kevin">
         <meta property="og:locale" content="en_US">
@@ -24,7 +24,7 @@
         <meta property="og:image:height" content="630">
         <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:title" content="Rogue Agent API Calls: Stop the Bleeding">
-        <meta name="twitter:description" content="Runaway agents rarely crash — they succeed too often. Diagnose unbounded loops, retry storms, and feedback cycles, then add budgets and breakers.">
+        <meta name="twitter:description" content="Diagnose and stop runaway AI agent API calls: bounded pagination, idempotent processing, call budgets, circuit breakers, and metrics.">
         <meta name="twitter:image" content="https://kubailabs.com/static/og/rogue-agent-api-calls-stop-the-bleeding.png">
         <meta name="twitter:site" content="@KubaiKevin">
 
@@ -54,11 +54,11 @@
       "@type": "Article",
       "@id": "https://kubailabs.com/rogue-agent-api-calls-stop-the-bleeding/#article",
       "headline": "Rogue Agent API Calls: Stop the Bleeding",
-      "description": "Runaway agents rarely crash — they succeed too often. Diagnose unbounded loops, retry storms, and feedback cycles, then add budgets and breakers.",
+      "description": "Diagnose and stop runaway AI agent API calls: bounded pagination, idempotent processing, call budgets, circuit breakers, and metrics.",
       "datePublished": "2026-09-07T12:11:38+00:00",
-      "dateModified": "2026-10-04T10:15:46+00:00",
-      "wordCount": 2098,
-      "timeRequired": "PT10M",
+      "dateModified": "2026-11-30T10:10:08+00:00",
+      "wordCount": 2376,
+      "timeRequired": "PT12M",
       "articleSection": "Technology",
       "inLanguage": "en-US",
       "author": {
@@ -205,7 +205,7 @@
             <header class="post-header">
                 <h1 itemprop="headline">Rogue Agent API Calls: Stop the Bleeding</h1>
                 
-                <p class="post-lead">Runaway agents rarely crash — they succeed too often. Diagnose unbounded loops, retry storms, and feedback cycles, then add budgets and breakers.</p>
+                <p class="post-lead">Diagnose and stop runaway AI agent API calls: bounded pagination, idempotent processing, call budgets, circuit breakers, and metrics.</p>
                 
                 
                 <div class="tags">
@@ -245,10 +245,10 @@
                         <a href="/about/">More about the author →</a>
                     </p>
                     <p class="author-meta" style="margin:0.4rem 0 0;font-size:0.82rem;color:#888;">
-                        10 min read
-                        &nbsp;·&nbsp; 2098 words
+                        12 min read
+                        &nbsp;·&nbsp; 2376 words
                         
-                        &nbsp;·&nbsp; Updated 2026-10-04
+                        &nbsp;·&nbsp; Updated 2026-11-30
                         
                         &nbsp;·&nbsp; <span title="Drafted by AI, topic-selected by the author — see the AI content policy">AI-assisted</span>
                     </p>
@@ -256,7 +256,7 @@
             </div>
             <div class="post-content" itemprop="articleBody">
                 <h2 id="what-a-runaway-agent-actually-looks-like">What a runaway agent actually looks like</h2>
-<p>A runaway agent does not usually announce itself with a stack trace. It announces itself on a billing dashboard. The characteristic signature is a sudden, sustained spike in invocation counts or external API usage while the application itself keeps returning success. Logs fill with <code>200 OK</code>. Nothing pages anyone. The system is working — just far too much, for no additional business value.</p>
+<p>A runaway agent rarely announces itself with a stack trace. It announces itself on a billing dashboard. The characteristic signature is a sudden, sustained spike in invocation counts or external API usage while the application keeps returning success. Logs fill with <code>200 OK</code>. Nothing pages anyone. The system is working — just far too much, for no additional business value.</p>
 <p>Two failure shapes dominate:</p>
 <ul>
 <li><strong>A crash</strong> stops execution. You get an exception, a failed health check, an alert.</li>
@@ -264,7 +264,7 @@
 </ul>
 <p>That distinction drives the whole diagnostic approach. You are not hunting a stack trace; you are hunting an endless stream of successful operations. The first observable symptoms are usually indirect:</p>
 <ul>
-<li>Upstream services begin rate-limiting you, so unrelated features get <code>429</code> responses.</li>
+<li>Upstream services begin rate-limiting you, so unrelated features get <code>429</code> responses. HTTP defines <code>429 Too Many Requests</code> for exactly this condition, and a well-behaved client is expected to back off (<a href="https://www.rfc-editor.org/rfc/rfc6585">RFC 6585</a>).</li>
 <li>Latency climbs because thousands of concurrent invocations contend for the same database row or lock.</li>
 <li>External API usage charts go vertical, often flatlining exactly at a rate limit — which is itself a clue that the agent is not self-limiting.</li>
 <li>Response payloads become empty or identical across many calls, indicating no new data is being retrieved.</li>
@@ -273,7 +273,7 @@
 <h2 id="root-causes-ranked-by-how-often-they-appear">Root causes, ranked by how often they appear</h2>
 <p>Most incidents trace back to one of a small number of logic patterns. None of them are exotic.</p>
 <p><strong>Unbounded pagination.</strong> An agent fetches data page by page and never correctly identifies the end of the dataset. It requests the next page even when <code>next_token</code> is null, <code>has_more</code> is false, or the returned item list is empty. A job that should make 100 calls for 1,000 items makes 10,000 calls for the same 1,000 items.</p>
-<p><strong>Retry storms.</strong> A retry policy without a budget, a maximum attempt count, or exponential backoff will hammer an endpoint for a condition that will never resolve — a malformed request, a deleted resource, an expired credential. Worse, retries against a shared rate-limit pool can starve healthy agents and cause <em>them</em> to retry, compounding the problem.</p>
+<p><strong>Retry storms.</strong> A retry policy without a budget, a maximum attempt count, or exponential backoff will hammer an endpoint for a condition that will never resolve — a malformed request, a deleted resource, an expired credential. Worse, retries against a shared rate-limit pool can starve healthy agents and cause <em>them</em> to retry, compounding the problem. The <code>Retry-After</code> header exists so a server can tell a client how long to wait before retrying (<a href="https://www.rfc-editor.org/rfc/rfc9110#name-retry-after">RFC 9110, Section 10.2.3</a>); ignoring it turns a polite signal into a flood.</p>
 <p><strong>Feedback loops.</strong> An agent processes a message, writes to a database, and that write triggers a webhook that re-queues the same message. Or a failed message is returned to the queue unmodified, so it is reprocessed forever. Each iteration is legitimate, fresh work — which is exactly why it is invisible.</p>
 <p><strong>Self-expanding worklists.</strong> The agent iterates a list of IDs and, during processing, generates new IDs appended to the same list. The workload grows without bound.</p>
 <p><strong>Empty-dataset continuation.</strong> A scheduled job queries a table that is empty — because of a migration, a timezone bug, or an upstream outage — and its "no rows? keep pulling from the source" branch fires repeatedly against data that does not exist yet.</p>
@@ -325,10 +325,11 @@ def fetch_all_items_good(api_client):
     return all_items
 </code></pre>
 <p>The <code>seen_tokens</code> set matters more than it looks. Some APIs return a non-null token indefinitely — including, in documented cases, the same token repeatedly. A check for <code>if next_token:</code> alone will not catch that.</p>
+<p>Note also that the <code>MAX_ITEMS</code> check happens after extending the list, so the function can overshoot by at most one page. If the ceiling must be exact, check <code>len(all_items)</code> at the top of the loop instead. Either placement is defensible; the point is that the bound exists and its placement is deliberate.</p>
 <h2 id="fix-2-idempotency-and-circuit-breakers">Fix 2 — idempotency and circuit breakers</h2>
 <p><strong>Symptom:</strong> Calls are not identical. Parameters vary. The spike is intermittent or tied to specific inputs. Memory or CPU grows across a run even if it eventually completes.</p>
 <p><strong>Cause:</strong> Accidental recursion or an event-driven feedback loop. A message that fails is requeued unmodified. A write triggers a callback that triggers the write.</p>
-<p><strong>Solution:</strong> Make processing idempotent and track state externally. Record that an item has been processed <em>before</em> acknowledging it, and check that record before doing work. A fast key-value store is the usual mechanism.</p>
+<p><strong>Solution:</strong> Make processing idempotent and track state externally. Record that an item has been processed <em>before</em> acknowledging it, and check that record before doing work. A fast key-value store is the usual mechanism. The <code>SET</code> command with <code>NX</code> and <code>EX</code> options performs the set-if-absent and expiry in one atomic operation, which is what makes the claim safe under concurrency (<a href="https://redis.io/docs/latest/commands/set/">Redis SET documentation</a>).</p>
 <pre><code class="language-python">import os
 import redis
 
@@ -357,7 +358,7 @@ def process_message(message_body):
         redis_client.delete(key)
         raise
 </code></pre>
-<p>Two details are easy to get wrong. First, use an atomic set-if-absent operation (<code>SET NX</code>), not a <code>GET</code> followed by a <code>SET</code> — the read-then-write version has a race window. Second, the claim must be released on failure, or a transient error permanently marks the message as done.</p>
+<p>Two details are easy to get wrong. First, use an atomic set-if-absent operation (<code>SET NX</code>), not a <code>GET</code> followed by a <code>SET</code> — the read-then-write version has a race window. Second, the claim must be released on failure, or a transient error permanently marks the message as done. Choose the TTL carefully: it must exceed the longest legitimate processing time, or a slow handler will have its claim expire and a second worker will start the same work.</p>
 <p>For feedback loops where a write triggers a callback, the guard belongs at the storage layer: write a correlation identifier alongside the row, and have the callback check whether it is reacting to its own write.</p>
 <h2 id="worked-example-sizing-a-budget-from-first-principles">Worked example: sizing a budget from first principles</h2>
 <p>Guards are only useful if the numbers are chosen deliberately. Suppose a nightly enrichment job is expected to process 5,000 records. Each record needs at most 2 external API calls, and the API client retries up to 3 times per call.</p>
@@ -367,6 +368,7 @@ def process_message(message_body):
 </ul>
 <p>A per-run budget of 30,000 is therefore the <em>legitimate</em> ceiling. Set the hard limit at, say, 40,000 — enough headroom for one unexpected retry wave, small enough that a runaway loop trips it within minutes rather than hours. If the job runs hourly instead of nightly, divide accordingly.</p>
 <p>The same arithmetic applies to cost. If the per-call price is known, multiply the ceiling by that price to get the worst-case bill for one run. That number is the one to compare against your alerting threshold. A budget that cannot be expressed as a worst-case dollar figure is not a budget.</p>
+<p><em>Illustrative example:</em> if a provider charges $0.002 per call, the 40,000-call ceiling corresponds to a worst-case of 40,000 × $0.002 = $80 per run. At 30 nightly runs per month that is 30 × $80 = $2,400 per month at the ceiling — which tells you whether the alert threshold should be set by call count or by spend.</p>
 <h2 id="guardrails-that-hold-when-the-agent-logic-is-wrong">Guardrails that hold when the agent logic is wrong</h2>
 <p>The most reliable posture is to assume the agent code is flawed and put the limits in infrastructure it cannot bypass. Three layers cover most cases:</p>
 <ol>
@@ -417,7 +419,8 @@ def guarded_call(prompt: str) -&gt; str | None:
             r.setex(BREAKER_OPEN_KEY, BREAKER_COOLDOWN_SECONDS, &quot;1&quot;)
         raise
 </code></pre>
-<p>The <code>expire</code> on the budget key is what makes it a <em>rate</em> budget rather than a lifetime one. Without it, the first hour of operation permanently exhausts the allowance.</p>
+<p>The <code>expire</code> on the budget key is what makes it a <em>rate</em> budget rather than a lifetime one. Without it, the first hour of operation permanently exhausts the allowance. The counter increment and the check are not atomic with respect to each other, so under high concurrency the budget can be overshot by roughly the number of in-flight requests. For a guardrail that only needs to stop runaway growth, that slack is acceptable; if it is not, use a Lua script or <code>INCR</code> followed by a comparison in a transaction.</p>
+<p>The timeout in the client call matters for a different reason: a hung request holds a worker slot and inflates the time-to-detection metric. The OpenAI Python client accepts a per-request <code>timeout</code> argument (<a href="https://github.com/openai/openai-python">OpenAI Python library</a>).</p>
 <h2 id="how-to-measure-whether-the-fix-worked">How to measure whether the fix worked</h2>
 <p>Do not rely on the monthly bill to tell you. Instrument the following and compare before and after:</p>
 <ul>
@@ -428,12 +431,13 @@ def guarded_call(prompt: str) -&gt; str | None:
 <li><strong>Time to detection.</strong> How long between the first anomalous call and the first alert. If this is measured in hours, the guardrail is incomplete.</li>
 <li><strong>Worst-case run cost.</strong> Budget ceiling multiplied by per-call price, compared against your alerting threshold.</li>
 </ul>
+<p>To measure time to detection concretely, replay a recorded run with the upstream dependency stubbed to return an empty page, and record the wall-clock delta between the first stub hit and the budget-exceeded log line. That delta is the number to reduce. To measure the useful-call ratio without new infrastructure, log one line per outbound call containing the run ID, the request parameters hash, the response status, and the response payload size; a query grouping by run ID and counting zero-size responses gives the ratio directly.</p>
 <p>A practical check: run the agent against a deliberately empty dataset and confirm it exits promptly instead of continuing to call upstream. Run it against a dataset that triggers a persistent upstream error and confirm the breaker opens rather than retrying indefinitely.</p>
 <h2 id="decision-checklist-before-deploying-an-agent">Decision checklist before deploying an agent</h2>
 <ul>
 <li>Does every loop have a termination condition that does not depend on a single external signal?</li>
 <li>Is there a hard maximum on iterations, items, and outbound calls per run?</li>
-<li>Are retries bounded by count <em>and</em> time, with exponential backoff?</li>
+<li>Are retries bounded by count <em>and</em> time, with exponential backoff and respect for <code>Retry-After</code>?</li>
 <li>Is processing idempotent, enforced by an atomic claim rather than a check-then-act?</li>
 <li>Can any write trigger a callback that re-enters this same code path? If so, is there a correlation guard?</li>
 <li>Does each agent have its own credential and quota, so one cannot starve another?</li>
@@ -452,15 +456,9 @@ In-memory state dies with the process. Serverless functions and restarted worker
 <p><strong>Should the budget key reset on a schedule or per run?</strong>
 Per run is more predictable for batch jobs; a rolling time window suits continuous agents. Either way, the reset must be automatic — a manual reset is a guardrail that will be forgotten.</p>
 <p><strong>What if the provider itself is returning duplicate pages?</strong>
-Store the tokens you have already seen and stop when one repeats. This is a documented behavior in some paginated APIs and is not something a retry policy can fix.</p>
+Store the tokens you have already seen and stop when one repeats. This behavior appears in some paginated APIs and is not something a retry policy can fix.</p>
 <h2 id="do-this-in-the-next-30-minutes">Do this in the next 30 minutes</h2>
 <p>Pick your highest-volume agent, add a per-run outbound call counter incremented atomically before each external request, and set the ceiling to the arithmetic worst case for one run. Make it exit non-zero and log the run ID when the ceiling is hit. That single change converts an unbounded spend into a bounded one, and it takes less time than reading the rest of the incident.</p>
-<h2 id="related-reading">Related reading</h2>
-<ul>
-<li>Stopping a runaway polling agent from flooding your API</li>
-<li><a href="https://kubailabs.com/apm-is-blind-to-your-ai-agents/">APM is blind to your AI agents</a></li>
-<li>Designing Alert Triage That Suppresses Noise Safely</li>
-</ul>
                 
                 
             </div>
@@ -474,7 +472,7 @@ Store the tokens you have already seen and stop when one repeats. This is a docu
                     <strong>How this article was made:</strong> Drafted with AI assistance
                     under <a href="/about/#editorial">Kubai Kevin's editorial rules</a>
                     and published by an automated pipeline without line-by-line human editing.
-                    It cites 0 primary-source
+                    It cites 3 primary-source
                     domains; before publishing it passed
                     automated checks for topical scope, near-duplicate content, unsupported
                     claims and broken links. Verify figures against the linked sources before

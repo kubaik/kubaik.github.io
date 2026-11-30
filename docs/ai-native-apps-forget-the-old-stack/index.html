@@ -4,17 +4,17 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>AI-native apps: forget the old stack - Kubai Kevin</title>
-        <meta name="description" content="LLM-backed services are token-bound, stateful and failure-prone. Learn the failure modes, how to measure them, and patterns that contain them.">
+        <meta name="description" content="Why token-bound LLM services break conventional web assumptions, with measurement methods, token budgeting, semantic caching, and validation patterns.">
         <meta name="keywords" content="AiNativeApplications, LlmArchitecturePatterns, PromptTemplateVersioning, Vllm0.4.2Deployment, AiObservabilityMetrics, Ai, Artificialintelligence, Redis">
         <meta name="author" content="Kubai Kevin">
         <meta name="base-path" content="">
         <meta property="article:author" content="Kubai Kevin">
         <meta property="article:published_time" content="2026-06-12T23:10:41.835738">
-        <meta property="article:modified_time" content="2026-10-03T12:36:17.350144+00:00">
+        <meta property="article:modified_time" content="2026-11-30T10:27:52.375940+00:00">
         <meta property="article:section" content="Technology">
         <meta property="og:type" content="article">
         <meta property="og:title" content="AI-native apps: forget the old stack">
-        <meta property="og:description" content="LLM-backed services are token-bound, stateful and failure-prone. Learn the failure modes, how to measure them, and patterns that contain them.">
+        <meta property="og:description" content="Why token-bound LLM services break conventional web assumptions, with measurement methods, token budgeting, semantic caching, and validation patterns.">
         <meta property="og:url" content="https://kubailabs.com/ai-native-apps-forget-the-old-stack/">
         <meta property="og:site_name" content="Kubai Kevin">
         <meta property="og:locale" content="en_US">
@@ -24,17 +24,21 @@
         <meta property="og:image:height" content="630">
         <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:title" content="AI-native apps: forget the old stack">
-        <meta name="twitter:description" content="LLM-backed services are token-bound, stateful and failure-prone. Learn the failure modes, how to measure them, and patterns that contain them.">
+        <meta name="twitter:description" content="Why token-bound LLM services break conventional web assumptions, with measurement methods, token budgeting, semantic caching, and validation patterns.">
         <meta name="twitter:image" content="https://kubailabs.com/static/og/ai-native-apps-forget-the-old-stack.png">
         <meta name="twitter:site" content="@KubaiKevin">
 
         <link rel="canonical" href="https://kubailabs.com/ai-native-apps-forget-the-old-stack/">
-        <meta name="robots" content="noindex, follow">
+        <meta name="robots" content="index, follow">
+
+        <link rel="preconnect" href="https://pagead2.googlesyndication.com">
         <link rel="preconnect" href="https://googleads.g.doubleclick.net">
         <link rel="preconnect" href="https://www.google-analytics.com">
 
         <script>window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}window.gtag=window.gtag||gtag;(function(){var EU_EEA_UK=['AT','BE','BG','CY','CZ','DE','DK','EE','ES','FI','FR','GB','GR','HR','HU','IE','IS','IT','LI','LT','LU','LV','MT','NL','NO','PL','PT','RO','SE','SI','SK'];var mm=document.cookie.match(/(?:^|;) *cookie_consent_v1=([^;]*)/);var g=mm&&decodeURIComponent(mm[1])==='accepted';var s=g?'granted':'denied';gtag('consent','default',{region:EU_EEA_UK,ad_storage:s,ad_user_data:s,ad_personalization:s,analytics_storage:s,functionality_storage:s,personalization_storage:s,wait_for_update:g?0:500});})();</script>
         <script src="/static/consent.js" defer></script>
+
+            <meta name="google-adsense-account" content="ca-pub-4477679588953789">
     <meta name="google-site-verification" content="GAh_7S5n0fb7zkvYaKlkw_YS1PUDwCpOYs4E7-cZ4VI">
     <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DST4PJYK6V"></script>
@@ -44,8 +48,11 @@
     gtag('js', new Date());
     gtag('config', 'G-DST4PJYK6V', {anonymize_ip: true});
     </script>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4477679588953789" crossorigin="anonymous"></script>
 
-        
+            <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
         <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -54,11 +61,11 @@
       "@type": "Article",
       "@id": "https://kubailabs.com/ai-native-apps-forget-the-old-stack/#article",
       "headline": "AI-native apps: forget the old stack",
-      "description": "LLM-backed services are token-bound, stateful and failure-prone. Learn the failure modes, how to measure them, and patterns that contain them.",
+      "description": "Why token-bound LLM services break conventional web assumptions, with measurement methods, token budgeting, semantic caching, and validation patterns.",
       "datePublished": "2026-06-12T23:10:41+00:00",
-      "dateModified": "2026-10-03T12:36:17+00:00",
-      "wordCount": 2028,
-      "timeRequired": "PT10M",
+      "dateModified": "2026-11-30T10:27:52+00:00",
+      "wordCount": 2503,
+      "timeRequired": "PT13M",
       "articleSection": "Technology",
       "inLanguage": "en-US",
       "author": {
@@ -205,7 +212,7 @@
             <header class="post-header">
                 <h1 itemprop="headline">AI-native apps: forget the old stack</h1>
                 
-                <p class="post-lead">LLM-backed services are token-bound, stateful and failure-prone. Learn the failure modes, how to measure them, and patterns that contain them.</p>
+                <p class="post-lead">Why token-bound LLM services break conventional web assumptions, with measurement methods, token budgeting, semantic caching, and validation patterns.</p>
                 
                 
                 <div class="tags">
@@ -245,10 +252,10 @@
                         <a href="/about/">More about the author →</a>
                     </p>
                     <p class="author-meta" style="margin:0.4rem 0 0;font-size:0.82rem;color:#888;">
-                        10 min read
-                        &nbsp;·&nbsp; 2028 words
+                        13 min read
+                        &nbsp;·&nbsp; 2503 words
                         
-                        &nbsp;·&nbsp; Updated 2026-10-03
+                        &nbsp;·&nbsp; Updated 2026-11-30
                         
                         &nbsp;·&nbsp; <span title="Drafted by AI, topic-selected by the author — see the AI content policy">AI-assisted</span>
                     </p>
@@ -260,6 +267,7 @@
 <p>The conventional advice — add a message queue, cache responses, scale horizontally — solves throughput. It does not address the underlying difference. Traditional web services are bound by CPU, memory, or database round-trips, and their retries are cheap. LLM-backed services are bound by tokens: the number of tokens in the request and response determines both latency and cost, and a retry costs the same as the original call. The old stack treats the LLM as just another API. It is not.</p>
 <p>A reasonable counter-argument: "Add Redis and a queue, cache and retry, and you scale the same way you always have."</p>
 <p>The problem is that caching tokens is not the same as caching HTTP responses. Token consumption depends on conversation state, retrieved context, and prompt templates, so a cache miss can trigger a full-priced call. That call can fail with rate limits or quota errors, and it can also be manipulated by prompt injection. A queue can back up when the provider rate-limits, and an autoscaler reacting to queue depth will spin up pods that enqueue more requests — increasing cost without increasing completed work. The old stack assumes failures are rare and retries are cheap. For LLM calls, retries are expensive and failures cascade.</p>
+<p>Provider documentation makes the cost model explicit: pricing is quoted per input and output token, and rate limits are expressed in tokens per minute as well as requests per minute (<a href="https://platform.openai.com/docs/guides/rate-limits">OpenAI rate limits</a>). Any design that ignores token volume is optimizing the wrong resource.</p>
 <h2 id="a-minimal-example-and-what-breaks">A minimal example and what breaks</h2>
 <p>A typical small service looks like this:</p>
 <pre><code class="language-python">from fastapi import FastAPI
@@ -289,13 +297,15 @@ async def ask(question: str):
 <li><strong>Prompt injection.</strong> If user input is interpolated into a system prompt, a user can attempt to override instructions. If responses are cached, a poisoned response can be served to later users.</li>
 </ol>
 <p>The root cause is usually a template that interpolates user input directly into the system prompt, combined with a cache that stores whatever came back without validation. The LLM is not a stateless API. It is stateful, expensive, and manipulable, and the architecture needs to account for that.</p>
+<p>The synchronous call is also a bug in its own right. <code>chain.invoke</code> blocks the event loop of an async framework, so a handful of slow model calls can stall every other request on the worker. Either run the call in a thread pool or use the framework's async interface.</p>
 <h2 id="failure-modes-worth-designing-against">Failure modes worth designing against</h2>
 <p>These are recurring patterns rather than one-off incidents. Each one is worth a mitigation.</p>
 <p><strong>Token accounting drift.</strong> Token counts depend on the exact tokenizer and on whitespace and formatting. A message with unusual spacing can tokenize differently than expected. The mitigation is to count tokens client-side with the same tokenizer the model uses, before sending the request, and to enforce a budget.</p>
 <p><strong>Cache key collisions and misses.</strong> Exact-string caching fails on paraphrases, typos, and multilingual input. Every variation becomes a fresh call. Semantic caching — keying on an embedding with a similarity threshold — reduces misses but introduces a new risk: a near-match can return a subtly wrong answer. The threshold is a tunable trade-off between cost and correctness, and it should be evaluated on real traffic.</p>
 <p><strong>Cold starts and node recycling.</strong> If model weights are pulled on demand, a new pod may spend a long time loading before it can serve. Pre-pulling images and keeping a warm replica help, but the underlying constraint is that large models are expensive to start. Serving infrastructure that bundles the model and runtime reduces this cost.</p>
-<p><strong>Prompt injection, including non-English.</strong> Input sanitizers that only match English phrases miss injections in other languages. A defense-in-depth approach combines instruction hierarchy, output validation, and a classifier for injection attempts. No single filter is sufficient.</p>
+<p><strong>Prompt injection, including non-English.</strong> Input sanitizers that only match English phrases miss injections in other languages. A defense-in-depth approach combines instruction hierarchy, output validation, and a classifier for injection attempts. No single filter is sufficient; the OWASP Top 10 for LLM Applications lists prompt injection as its first risk category (<a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/">OWASP LLM Top 10</a>).</p>
 <p><strong>Context truncation and hallucination.</strong> If the context window is nearly full, the model may silently drop input and produce a plausible but wrong answer. The mitigation is to compute the token budget explicitly: prompt template + retrieved context + history + reserved output tokens must fit within the model's limit. When it does not, the system should summarize, retrieve less, or refuse — not truncate silently.</p>
+<p><strong>Streaming and backpressure.</strong> Long outputs take time proportional to output tokens, and a client that disconnects mid-stream still pays for generated tokens unless the server cancels the generation. Streaming APIs need explicit cancellation handling, or abandoned requests become pure cost.</p>
 <h2 id="how-to-measure-these-problems">How to measure these problems</h2>
 <p>None of the numbers above should be taken on faith. Each is measurable with standard tooling.</p>
 <ul>
@@ -306,6 +316,8 @@ async def ask(question: str):
 <li><strong>Cost:</strong> compute cost from logged token counts and the provider's published per-token price. Do not estimate from request counts alone.</li>
 </ul>
 <p>A useful exercise is to run a fixed set of representative queries against the service and record these metrics before and after each change. That produces a real before/after comparison rather than an anecdote.</p>
+<p><em>Illustrative example:</em> suppose an endpoint receives 10,000 requests per day, and logging shows an average of 3,000 input tokens and 400 output tokens per request. Daily input volume is 10,000 × 3,000 = 30,000,000 tokens and output volume is 10,000 × 400 = 4,000,000 tokens. Multiply each by the provider's published per-token rate to get daily spend. If a prompt change cut average input to 2,000 tokens, the arithmetic predicts a one-third reduction in input cost — a hypothesis to verify against the next day's logs, not a result to assume.</p>
+<p>The measurement loop itself is simple: emit one structured log line per request with model name, input tokens, output tokens, cache status, and LLM call duration; then aggregate. The hard part is discipline, not tooling.</p>
 <h2 id="patterns-that-contain-the-problem">Patterns that contain the problem</h2>
 <h3 id="token-budgeting-before-the-call">Token budgeting before the call</h3>
 <p>Count tokens with the model's tokenizer before sending. Enforce a budget that includes the prompt template, retrieved context, conversation history, and reserved output tokens.</p>
@@ -319,10 +331,11 @@ def check_token_budget(text: str, limit: int = 4000) -&gt; int:
         raise ValueError(f&quot;Token budget exceeded: {tokens} &gt; {limit}&quot;)
     return tokens
 </code></pre>
-<p>The specific tokenizer must match the model. Using a different tokenizer produces counts that are close but not exact.</p>
+<p>The specific tokenizer must match the model. Using a different tokenizer produces counts that are close but not exact. <code>tiktoken</code> ships encodings for OpenAI models; for other model families, use the tokenizer published with that model.</p>
 <h3 id="semantic-caching-with-a-threshold">Semantic caching with a threshold</h3>
-<p>Cache responses keyed by an embedding of the question, and return a cached answer only when similarity exceeds a threshold. Redis supports vector similarity search, which makes this practical without a separate vector database.</p>
-<pre><code class="language-python">from redis import Redis
+<p>Cache responses keyed by an embedding of the question, and return a cached answer only when similarity exceeds a threshold. Redis supports vector similarity search through its query engine, which makes this practical without a separate vector database (<a href="https://redis.io/docs/latest/develop/interact/search-and-query/query/vector-search/">Redis vector search</a>).</p>
+<pre><code class="language-python">import hashlib
+from redis import Redis
 from redis.commands.search.field import VectorField, TextField
 from redis.commands.search.indexDefinition import IndexDefinition
 
@@ -343,17 +356,15 @@ r.ft(&quot;idx:qa&quot;).create_index(
 
 def cache_answer(question: str, answer: str, embedding: list[float]) -&gt; None:
     check_token_budget(question)
-    r.hset(f&quot;qa:{question[:128]}&quot;, mapping={
+    key = &quot;qa:&quot; + hashlib.sha256(question.encode(&quot;utf-8&quot;)).hexdigest()
+    r.hset(key, mapping={
         &quot;question&quot;: question,
         &quot;answer&quot;: answer,
-        &quot;question_embedding&quot;: str(embedding),
+        &quot;question_embedding&quot;: embedding,
     })
-    r.ft(&quot;idx:qa&quot;).add_document(
-        f&quot;qa:{question[:128]}&quot;,
-        vectors={&quot;question_embedding&quot;: embedding},
-    )
 </code></pre>
-<p>Two caveats. First, the cache key truncation (<code>question[:128]</code>) can collide for long questions; use a hash instead. Second, semantic caching changes the correctness contract: two different questions may receive the same answer. The threshold should be chosen with that in mind, and high-stakes endpoints should not use semantic caching at all.</p>
+<p>Two caveats. First, the key must be a hash of the full question, as above; truncating the question to a fixed prefix collides for long inputs that share an opening. Second, semantic caching changes the correctness contract: two different questions may receive the same answer. The threshold should be chosen with that in mind, and high-stakes endpoints should not use semantic caching at all.</p>
+<p>Note that the hash key makes exact-match lookups cheap but does not by itself give semantic lookup; the vector index handles nearest-neighbour search, and the application must decide what to do when the nearest match falls below threshold. Also confirm the vector is stored in the binary format the index expects — passing a Python list where the schema declares <code>FLOAT32</code> will fail or silently misbehave depending on the client version, so encode with <code>numpy.asarray(embedding, dtype="float32").tobytes()</code>.</p>
 <h3 id="serving-the-model-close-to-the-request">Serving the model close to the request</h3>
 <p>Bundling the model, tokenizer, and runtime into a single deployable artifact reduces cold-start cost and enables batching and GPU sharing. A serving framework such as BentoML is one option; managed inference endpoints are another. The trade-off is control versus operational burden.</p>
 <pre><code class="language-python">import bentoml
@@ -388,9 +399,10 @@ class Llama70B:
             do_sample=True,
             temperature=0.7,
         )
-        return {&quot;response&quot;: tokenizer.decode(outputs[0])}
+        generated = outputs[0][input_ids.shape[-1]:]
+        return {&quot;response&quot;: tokenizer.decode(generated, skip_special_tokens=True)}
 </code></pre>
-<p>The <code>max_concurrent</code> value must be tuned to the GPU's memory and the model's size. Setting it too high causes out-of-memory errors; too low wastes capacity.</p>
+<p>Two corrections matter here. Decoding the full output sequence re-emits the prompt, so slice off the input tokens before decoding. And a 70B model in float16 needs roughly 140 GB of weights, which does not fit on a single commodity GPU; either quantize, shard across devices, or pick a smaller model. The <code>max_concurrent</code> value must be tuned to the GPU's memory and the model's size. Setting it too high causes out-of-memory errors; too low wastes capacity.</p>
 <h3 id="runtime-validation-of-inputs-and-outputs">Runtime validation of inputs and outputs</h3>
 <p>A validation layer between the user and the model can enforce length limits, block known injection patterns, and check that the output conforms to an expected schema. This is the same role a web application firewall plays for HTTP. Managed guardrail services and open-source validation libraries both exist; the important property is that validation happens on every request, including cached ones, and that it covers multiple languages.</p>
 <pre><code class="language-python">from pydantic import BaseModel, Field
@@ -399,6 +411,23 @@ class Answer(BaseModel):
     text: str = Field(max_length=1000)
 </code></pre>
 <p>The specific validator library is less important than the placement: validation must sit on both the input path and the output path, and it must run before a response is written to the cache.</p>
+<h3 id="rate-limit-handling-with-backoff-not-autoscaling">Rate-limit handling with backoff, not autoscaling</h3>
+<p>Provider APIs return HTTP 429 with a <code>Retry-After</code> header when limits are exceeded; the documented client behaviour is to honour that header and retry with exponential backoff and jitter rather than immediately (<a href="https://www.rfc-editor.org/rfc/rfc9110#name-429-too-many-requests">RFC 9110, section 15.5.30</a>). Autoscaling on queue depth fights the rate limiter: more replicas produce more concurrent requests against the same quota and more 429s. Cap concurrency per replica to the quota share, and let the queue absorb bursts.</p>
+<pre><code class="language-python">import asyncio
+import random
+
+async def call_with_backoff(coro_factory, max_attempts: int = 5):
+    for attempt in range(max_attempts):
+        try:
+            return await coro_factory()
+        except RateLimitError as exc:
+            if attempt == max_attempts - 1:
+                raise
+            retry_after = float(exc.headers.get(&quot;Retry-After&quot;, 2 ** attempt))
+            delay = retry_after + random.uniform(0, 1)
+            await asyncio.sleep(delay)
+</code></pre>
+<p>Define <code>RateLimitError</code> in the wrapper around the provider client so the header is preserved; most SDKs expose the response headers on their exception types.</p>
 <h2 id="a-decision-checklist">A decision checklist</h2>
 <p>Before shipping an LLM-backed feature, confirm:</p>
 <ul>
@@ -410,6 +439,7 @@ class Answer(BaseModel):
 <li>The serving path has a defined cold-start strategy (warm pool, bundled artifact, or managed endpoint).</li>
 <li>Input validation covers more than one language.</li>
 <li>Cost is computed from logged token counts, not from request counts.</li>
+<li>Streaming responses cancel generation when the client disconnects.</li>
 <li>There is a runbook for quota exhaustion, model deprecation, and provider outage.</li>
 </ul>
 <h2 id="faq">FAQ</h2>
@@ -420,19 +450,9 @@ No. It trades correctness for cost. Endpoints where a near-match is acceptable �
 <p><strong>How is prompt injection mitigated in practice?</strong>
 Layered defenses: instruction hierarchy in the prompt, input classification, output validation, and least-privilege access to any tools the model can call. No single filter is reliable, and filters should be tested against non-English inputs.</p>
 <p><strong>When is a managed inference endpoint preferable to self-hosting?</strong>
-When the operational burden of GPU capacity planning, cold starts, and model updates outweighs the cost savings of self-hosting. The decision usually turns on steady-state utilization: high, predictable utilization favors self-hosting; spiky or low utilization favors managed endpoints.</p>
+When the operational burden of GPU capacity planning, cold starts, and model updates outweighs the cost savings of self-hosting. The decision usually turns on steady-state utilization: high, predictable utilization favours self-hosting; spiky or low utilization favours managed endpoints.</p>
 <h2 id="what-to-do-in-the-next-30-minutes">What to do in the next 30 minutes</h2>
-<p>Add token logging to your LLM endpoint. For every request, record the model name, the input token count from the model's tokenizer, the output token count, the cache status (hit, miss, or bypass), and the wall-clock latency of the LLM call. Write these to a structured log line. Once a day of traffic has accumulated, aggregate by endpoint and sort by total tokens. The top endpoint is where the next optimization should go.</p>
-<h2 id="related-reading">Related reading</h2>
-<ul>
-<li>AI-native apps break when you copy old rules</li>
-<li>Stabilize multi-model agent routers: six production rules</li>
-<li><a href="https://kubailabs.com/ai-features-rot-faster-than-you-build-them/">AI features rot faster than you build them</a></li>
-</ul>
-<h2 id="official-documentation">Official documentation</h2>
-<ul>
-<li><a href="https://redis.io/docs/">Redis documentation</a></li>
-</ul>
+<p>Add token logging to the LLM endpoint. For every request, record the model name, the input token count from the model's tokenizer, the output token count, the cache status (hit, miss, or bypass), and the wall-clock latency of the LLM call. Write these to a structured log line. Once a day of traffic has accumulated, aggregate by endpoint and sort by total tokens. The top endpoint is where the next optimization should go.</p>
                 
                 
             </div>
@@ -446,8 +466,8 @@ When the operational burden of GPU capacity planning, cold starts, and model upd
                     <strong>How this article was made:</strong> Drafted with AI assistance
                     under <a href="/about/#editorial">Kubai Kevin's editorial rules</a>
                     and published by an automated pipeline without line-by-line human editing.
-                    It cites 1 primary-source
-                    domain; before publishing it passed
+                    It cites 4 primary-source
+                    domains; before publishing it passed
                     automated checks for topical scope, near-duplicate content, unsupported
                     claims and broken links. Verify figures against the linked sources before
                     relying on them.
@@ -467,16 +487,16 @@ When the operational burden of GPU capacity planning, cold starts, and model upd
                         <span class="related-meta">12 min read · 25 September 2026</span>
                     </a>
                     
-                    <a class="related-card" href="/ai-features-rot-faster-than-you-build-them/">
-                        <h3>AI features rot faster than you build them</h3>
-                        <p>Model APIs, prompts and schemas change under you. Here is how to make AI feature contracts explicit, versioned and reversible without a rewrite.</p>
-                        <span class="related-meta">15 min read · 27 August 2026</span>
-                    </a>
-                    
                     <a class="related-card" href="/context-windows-agents-that-run-for-days/">
                         <h3>Context windows: agents that run for days</h3>
                         <p>Long-running agents fail when context is treated as a log. Keep constraints verbatim, checkpoint durable state, and cap the working set per cycle.</p>
                         <span class="related-meta">17 min read · 19 September 2026</span>
+                    </a>
+                    
+                    <a class="related-card" href="/buy-vs-build-ai-3-hard-rules-for-2026/">
+                        <h3>Buy vs build AI: 3 hard rules for 2026</h3>
+                        <p>A framework for deciding which AI components to build and which to buy, with instrumentation, failure modes, and worked cost arithmetic.</p>
+                        <span class="related-meta">15 min read · 11 August 2026</span>
                     </a>
                     
                 </div>

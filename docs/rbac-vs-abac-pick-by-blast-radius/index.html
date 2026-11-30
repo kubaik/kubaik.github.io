@@ -4,17 +4,17 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>RBAC vs ABAC: pick by blast radius - Kubai Kevin</title>
-        <meta name="description" content="RBAC vs ABAC for services: why role explosion and attribute spoofing fail in opposite directions, with runnable policy code and a deny-on-missing test.">
+        <meta name="description" content="RBAC and ABAC fail in opposite directions. Decide which model carries each check by measuring what a wrong allow costs, not by maturity.">
         <meta name="keywords" content="Rbac, Abac, RbacVsAbac">
         <meta name="author" content="Kubai Kevin">
         <meta name="base-path" content="">
         <meta property="article:author" content="Kubai Kevin">
         <meta property="article:published_time" content="2026-11-17T07:08:29.405540">
-        <meta property="article:modified_time" content="2026-11-17T07:08:29.405553">
+        <meta property="article:modified_time" content="2026-11-30T10:08:43.308994+00:00">
         <meta property="article:section" content="Technology">
         <meta property="og:type" content="article">
         <meta property="og:title" content="RBAC vs ABAC: pick by blast radius">
-        <meta property="og:description" content="RBAC vs ABAC for services: why role explosion and attribute spoofing fail in opposite directions, with runnable policy code and a deny-on-missing test.">
+        <meta property="og:description" content="RBAC and ABAC fail in opposite directions. Decide which model carries each check by measuring what a wrong allow costs, not by maturity.">
         <meta property="og:url" content="https://kubailabs.com/rbac-vs-abac-pick-by-blast-radius/">
         <meta property="og:site_name" content="Kubai Kevin">
         <meta property="og:locale" content="en_US">
@@ -24,17 +24,21 @@
         <meta property="og:image:height" content="630">
         <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:title" content="RBAC vs ABAC: pick by blast radius">
-        <meta name="twitter:description" content="RBAC vs ABAC for services: why role explosion and attribute spoofing fail in opposite directions, with runnable policy code and a deny-on-missing test.">
+        <meta name="twitter:description" content="RBAC and ABAC fail in opposite directions. Decide which model carries each check by measuring what a wrong allow costs, not by maturity.">
         <meta name="twitter:image" content="https://kubailabs.com/static/og/rbac-vs-abac-pick-by-blast-radius.png">
         <meta name="twitter:site" content="@KubaiKevin">
 
         <link rel="canonical" href="https://kubailabs.com/rbac-vs-abac-pick-by-blast-radius/">
-        <meta name="robots" content="noindex, follow">
+        <meta name="robots" content="index, follow">
+
+        <link rel="preconnect" href="https://pagead2.googlesyndication.com">
         <link rel="preconnect" href="https://googleads.g.doubleclick.net">
         <link rel="preconnect" href="https://www.google-analytics.com">
 
         <script>window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}window.gtag=window.gtag||gtag;(function(){var EU_EEA_UK=['AT','BE','BG','CY','CZ','DE','DK','EE','ES','FI','FR','GB','GR','HR','HU','IE','IS','IT','LI','LT','LU','LV','MT','NL','NO','PL','PT','RO','SE','SI','SK'];var mm=document.cookie.match(/(?:^|;) *cookie_consent_v1=([^;]*)/);var g=mm&&decodeURIComponent(mm[1])==='accepted';var s=g?'granted':'denied';gtag('consent','default',{region:EU_EEA_UK,ad_storage:s,ad_user_data:s,ad_personalization:s,analytics_storage:s,functionality_storage:s,personalization_storage:s,wait_for_update:g?0:500});})();</script>
         <script src="/static/consent.js" defer></script>
+
+            <meta name="google-adsense-account" content="ca-pub-4477679588953789">
     <meta name="google-site-verification" content="GAh_7S5n0fb7zkvYaKlkw_YS1PUDwCpOYs4E7-cZ4VI">
     <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DST4PJYK6V"></script>
@@ -44,8 +48,11 @@
     gtag('js', new Date());
     gtag('config', 'G-DST4PJYK6V', {anonymize_ip: true});
     </script>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4477679588953789" crossorigin="anonymous"></script>
 
-        
+            <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
         <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -54,11 +61,11 @@
       "@type": "Article",
       "@id": "https://kubailabs.com/rbac-vs-abac-pick-by-blast-radius/#article",
       "headline": "RBAC vs ABAC: pick by blast radius",
-      "description": "RBAC vs ABAC for services: why role explosion and attribute spoofing fail in opposite directions, with runnable policy code and a deny-on-missing test.",
+      "description": "RBAC and ABAC fail in opposite directions. Decide which model carries each check by measuring what a wrong allow costs, not by maturity.",
       "datePublished": "2026-11-17T07:08:29+00:00",
-      "dateModified": "2026-11-17T07:08:29+00:00",
-      "wordCount": 2320,
-      "timeRequired": "PT12M",
+      "dateModified": "2026-11-30T10:08:43+00:00",
+      "wordCount": 2762,
+      "timeRequired": "PT14M",
       "articleSection": "Technology",
       "inLanguage": "en-US",
       "author": {
@@ -205,7 +212,7 @@
             <header class="post-header">
                 <h1 itemprop="headline">RBAC vs ABAC: pick by blast radius</h1>
                 
-                <p class="post-lead">RBAC vs ABAC for services: why role explosion and attribute spoofing fail in opposite directions, with runnable policy code and a deny-on-missing test.</p>
+                <p class="post-lead">RBAC and ABAC fail in opposite directions. Decide which model carries each check by measuring what a wrong allow costs, not by maturity.</p>
                 
                 
                 <div class="tags">
@@ -235,22 +242,21 @@
                         <a href="/about/">More about the author →</a>
                     </p>
                     <p class="author-meta" style="margin:0.4rem 0 0;font-size:0.82rem;color:#888;">
-                        12 min read
-                        &nbsp;·&nbsp; 2320 words
+                        14 min read
+                        &nbsp;·&nbsp; 2762 words
                         
-                        &nbsp;·&nbsp; Updated 2026-11-17
+                        &nbsp;·&nbsp; Updated 2026-11-30
                         
                         &nbsp;·&nbsp; <span title="Drafted by AI, topic-selected by the author — see the AI content policy">AI-assisted</span>
                     </p>
                 </div>
             </div>
             <div class="post-content" itemprop="articleBody">
-                <p>The designing rbac section of a postmortem is easy to skim past, right up until it's the section that matters. This works through the problem properly, from cause to fix. Production gives you neither a clean environment nor a patient timeline.</p>
-<p>Role-based access control and attribute-based access control are usually framed as a maturity ladder: start with RBAC, grow into ABAC. That framing is wrong for most service teams. The two models fail in opposite directions, and the right choice depends less on how many roles you have and more on how badly a wrong <code>allow</code> hurts.</p>
-<p>RBAC encodes permissions as roles. A principal holds roles; a role carries permissions; the policy engine checks membership. The decision is coarse and cheap: a lookup, maybe a cache hit. ABAC encodes permissions as attributes and rules. A principal has attributes (department, clearance, tenant, region, device posture); a resource has attributes (owner, classification, environment); the environment has attributes (time, network path, request origin). The engine evaluates a policy expression over those attributes. The decision is fine-grained and expensive: attribute resolution, policy evaluation, and a much larger test surface.</p>
-<p>The real problem this post solves is the one teams hit six months in: they picked RBAC because it was simple, then bolted on exceptions until the role graph became an attribute system written in the worst possible notation — role names. Or they picked ABAC because it sounded more secure, then discovered that no one could explain why a given request was allowed.</p>
-<h2 id="where-the-two-models-actually-diverge">Where the two models actually diverge</h2>
-<p>The comparison that matters is not "simple vs complex." It is "where does the decision logic live, and what happens when it is wrong."</p>
+                <p>Role-based access control and attribute-based access control are often framed as a maturity ladder: start with RBAC, graduate to ABAC. For most service teams that framing misleads. The two models fail in opposite directions, and the right choice depends less on how many roles exist than on how badly a wrong <code>allow</code> hurts.</p>
+<p>RBAC encodes permissions as roles. A principal holds roles; a role carries permissions; the policy engine checks membership. The decision is coarse and cheap: a lookup, usually a cache hit. ABAC encodes permissions as attributes and rules. A principal has attributes (department, clearance, tenant, region, device posture); a resource has attributes (owner, classification, environment); the request has environmental attributes (time, network path, origin). The engine evaluates a policy expression over those attributes. The decision is fine-grained and more expensive: attribute resolution, policy evaluation, and a much larger test surface.</p>
+<p>The failure this article addresses is the one teams meet months after launch: they chose RBAC for simplicity, then bolted on exceptions until the role graph became an attribute system written in the worst possible notation — role names. Or they chose ABAC for security, then found that no one could explain why a given request was allowed.</p>
+<h2 id="where-the-two-models-diverge">Where the two models diverge</h2>
+<p>The comparison that matters is not "simple versus complex." It is where the decision logic lives and what happens when it is wrong.</p>
 <table>
 <thead>
 <tr>
@@ -266,13 +272,13 @@
 <td>Attributes of principal, resource, environment</td>
 </tr>
 <tr>
-<td>Typical latency</td>
+<td>Typical cost</td>
 <td>One lookup, cache-friendly</td>
 <td>Multiple attribute fetches, policy evaluation</td>
 </tr>
 <tr>
 <td>Failure mode</td>
-<td>Role explosion; accidental privilege via broad role</td>
+<td>Role explosion; accidental privilege via a broad role</td>
 <td>Policy bug silently grants or denies; hard to reproduce</td>
 </tr>
 <tr>
@@ -292,17 +298,17 @@
 </tr>
 </tbody>
 </table>
-<p>RBAC's blast radius is a role. If <code>billing-admin</code> accidentally includes <code>refund:any</code>, every holder of that role can issue refunds until someone notices. ABAC's blast radius is a policy expression. If a rule says <code>resource.tenant == principal.tenant</code> and the attribute resolver returns an empty string for missing tenants, every request with a missing tenant attribute matches. The second failure is quieter and wider.</p>
-<p>That asymmetry is the argument for a specific default: use RBAC for the coarse boundary (which service, which environment, which job function) and reserve ABAC for the narrow cases where context genuinely changes the answer. Do not build one system to do both jobs.</p>
-<h2 id="prerequisites-before-you-write-a-single-policy">Prerequisites before you write a single policy</h2>
-<p>You cannot design either model without three things in place. Skipping them is the most common reason an access-control project stalls.</p>
-<p><strong>1. A stable principal identifier.</strong> Every request must carry a verifiable identity — a signed token (JWT, mTLS client cert, cloud IAM identity) with a subject claim that does not change when a user changes their email. If your services key permissions off usernames or email addresses, you have already lost; renames and aliases will silently break policy.</p>
-<p><strong>2. A resource model with typed attributes.</strong> You need to know, for each resource type, which fields are safe to use in a policy and which are user-controlled. A <code>tenant_id</code> that comes from a request body is not an attribute; it is an attacker-controlled string. Only attributes resolved server-side from a trusted store belong in a policy.</p>
-<p><strong>3. A decision point you can test in isolation.</strong> Whether you use a library (Casbin, OPA/Rego, Cedar, OpenFGA) or hand-rolled checks, the authorization decision must be a pure function you can call from a unit test with fabricated inputs. If the only way to test a policy is to deploy it, you will not test it.</p>
-<p>A quick inventory before choosing: list every distinct <code>(verb, resource)</code> pair your services expose. For each, ask whether the answer depends only on who the caller is (RBAC candidate) or also on properties of the resource or the request context (ABAC candidate). A team that does this honestly usually finds that 70–80% of checks are role-shaped and the remainder are contextual. That ratio, not a vendor whitepaper, should drive the design.</p>
+<p>RBAC's blast radius is a role. If <code>billing-admin</code> accidentally includes <code>refund:any</code>, every holder of that role can issue refunds until someone notices. ABAC's blast radius is a policy expression. If a rule says <code>resource.tenant == principal.tenant</code> and the attribute resolver returns an empty string for a missing tenant, every request with a missing tenant attribute matches. The second failure is quieter and wider.</p>
+<p>That asymmetry supports a specific default: use RBAC for the coarse boundary (which service, which environment, which job function) and reserve ABAC for the narrow cases where context genuinely changes the answer. Do not build one system to do both jobs.</p>
+<h2 id="prerequisites-before-writing-a-single-policy">Prerequisites before writing a single policy</h2>
+<p>Neither model can be designed without three things in place. Skipping them is the most common reason an access-control project stalls.</p>
+<p><strong>1. A stable principal identifier.</strong> Every request must carry a verifiable identity — a signed token, a mutual-TLS client certificate, or a cloud IAM identity — with a subject claim that does not change when a user changes their email. If services key permissions off usernames or email addresses, renames and aliases will silently break policy. The OAuth 2.0 authorization framework defines the access token as the bearer credential carrying such claims (<a href="https://www.rfc-editor.org/rfc/rfc6749">RFC 6749</a>), and the JWT profile defines the claim set (<a href="https://www.rfc-editor.org/rfc/rfc7519">RFC 7519</a>).</p>
+<p><strong>2. A resource model with typed attributes.</strong> For each resource type, know which fields are safe to use in a policy and which are user-controlled. A <code>tenant_id</code> that comes from a request body is not an attribute; it is an attacker-controlled string. Only attributes resolved server-side from a trusted store belong in a policy.</p>
+<p><strong>3. A decision point testable in isolation.</strong> Whether the implementation uses a policy library or hand-rolled checks, the authorization decision must be a pure function callable from a unit test with fabricated inputs. If the only way to test a policy is to deploy it, it will not be tested.</p>
+<p>A useful inventory before choosing: list every distinct <code>(verb, resource)</code> pair the services expose. For each, ask whether the answer depends only on who the caller is (RBAC candidate) or also on properties of the resource or the request context (ABAC candidate). Teams that do this honestly typically find that most checks are role-shaped and the remainder are contextual. That ratio, not a vendor whitepaper, should drive the design.</p>
 <h2 id="step-1-model-the-coarse-boundary-as-roles">Step 1: model the coarse boundary as roles</h2>
 <p>Start with roles that map to job functions, not to individual permissions. A role called <code>support-agent</code> is a job function. A role called <code>can-read-orders-and-refund-under-50</code> is a policy in disguise, and it will multiply.</p>
-<p>The implementation is deliberately boring. Here is a minimal, runnable RBAC check in Python that you can drop into a service and test today:</p>
+<p>The implementation is deliberately boring. Here is a minimal, runnable RBAC check in Python that can be dropped into a service and tested today:</p>
 <pre><code class="language-python">from dataclasses import dataclass, field
 from typing import Dict, Set
 
@@ -330,11 +336,12 @@ assert allowed(Principal(&quot;u1&quot;, {&quot;support-agent&quot;}), &quot;rea
 assert not allowed(Principal(&quot;u1&quot;, {&quot;support-agent&quot;}), &quot;refund&quot;, &quot;any&quot;)
 assert allowed(Principal(&quot;u2&quot;, {&quot;billing-admin&quot;}), &quot;refund&quot;, &quot;any&quot;)
 </code></pre>
-<p>The point is not the code; it is the shape. The decision is a set membership test with no I/O. Cache the role set per request (it usually arrives in the token), and the check costs nanoseconds. That cheapness is RBAC's real advantage and the reason it should carry the majority of your checks.</p>
-<p><strong>Gotcha — role explosion.</strong> This is the most documented RBAC failure in the community. It starts when a customer asks for a role that is "like <code>editor</code> but can't delete." You add <code>editor-no-delete</code>. Then <code>editor-no-delete-eu</code>. Within a year you have hundreds of roles whose names encode policy. The tell is when role names contain conjunctions (<code>and</code>, <code>except</code>, <code>only</code>) or environment suffixes. When you see that, stop adding roles and move the varying dimension into attributes — which is the next step.</p>
+<p>The point is the shape, not the code. The decision is a set membership test with no I/O. Cache the role set per request (it usually arrives in the token) and the check costs almost nothing. That cheapness is RBAC's real advantage and the reason it should carry the majority of checks.</p>
+<p><strong>Gotcha — role explosion.</strong> This is the most commonly reported RBAC failure. It starts when a customer asks for a role that is "like <code>editor</code> but can't delete." You add <code>editor-no-delete</code>. Then <code>editor-no-delete-eu</code>. Within a year there are hundreds of roles whose names encode policy. The tell is role names containing conjunctions (<code>and</code>, <code>except</code>, <code>only</code>) or environment suffixes. When that appears, stop adding roles and move the varying dimension into attributes — the next step.</p>
+<p><strong>Gotcha — the broad base role.</strong> A quieter problem than explosion is a default role such as <code>employee</code> or <code>user</code> that every principal receives and that accumulates permissions over time. The blast radius is then "everyone." Review base roles on a schedule and keep them to resources with no confidentiality or integrity requirement.</p>
 <h2 id="step-2-push-contextual-rules-into-abac-narrowly">Step 2: push contextual rules into ABAC, narrowly</h2>
 <p>ABAC earns its complexity when the decision depends on a property of the resource or the request that is not stable per user. Multi-tenant isolation is the clearest case: the same <code>support-agent</code> role should read orders in tenant A but not tenant B, and tenant membership is a property of the request, not of the role.</p>
-<p>A common pattern is to keep RBAC for the verb and add one ABAC rule for the scope. Here is a self-contained evaluator that combines both, using only the standard library:</p>
+<p>A common pattern keeps RBAC for the verb and adds one ABAC rule for the scope. Here is a self-contained evaluator that combines both, using only the standard library:</p>
 <pre><code class="language-python">from dataclasses import dataclass
 from typing import Any, Dict, Optional
 
@@ -345,10 +352,10 @@ class RequestContext:
     env_attrs: Dict[str, Any]
 
 def evaluate(ctx: RequestContext, action: str, resource_type: str) -&gt; bool:
-    # Coarse gate: role must grant the verb at all.
+    # Coarse gate: some role must grant the verb at all.
     roles = ctx.principal_attrs.get(&quot;roles&quot;, set())
-    if f&quot;{action}:{resource_type}&quot; not in ROLE_PERMISSIONS.get(&quot;any&quot;, set()) \
-       and not any(f&quot;{action}:{resource_type}&quot; in ROLE_PERMISSIONS.get(r, set()) for r in roles):
+    needed = f&quot;{action}:{resource_type}&quot;
+    if not any(needed in ROLE_PERMISSIONS.get(r, set()) for r in roles):
         return False
 
     # Contextual gate: tenant isolation. Missing tenant attrs deny, never allow.
@@ -368,53 +375,69 @@ def evaluate(ctx: RequestContext, action: str, resource_type: str) -&gt; bool:
 </code></pre>
 <p>The critical detail is the <code>is None</code> check. An ABAC engine that treats a missing attribute as "no constraint" is a security hole, because the attacker's easiest move is to make the attribute disappear. Deny on missing, always.</p>
 <p><strong>Gotcha — attribute spoofing.</strong> If <code>tenant_id</code> is read from a request header, a query parameter, or a JSON body, the policy is decorative. Attributes used in policy must be resolved server-side: from the authenticated token's claims, from a lookup against a trusted store keyed by the verified subject, or from the resource record itself. A common failure mode is a service that trusts <code>X-Tenant-Id</code> because "the gateway sets it" — until someone reaches the service directly through a misconfigured load balancer.</p>
+<p><strong>Gotcha — attribute freshness.</strong> ABAC reads live state, which is a feature and a hazard. If a user is removed from a tenant in the identity store, the next decision reflects it; that is the advantage over a cached role. But if the attribute store is unavailable, the engine must have a defined behavior. The safe default is fail-closed for high-impact actions and fail-closed with an alert for everything else; fail-open turns an availability incident into an authorization incident.</p>
 <h2 id="step-3-make-the-decision-explainable">Step 3: make the decision explainable</h2>
 <p>ABAC's reputation problem is that nobody can answer "why was this allowed?" after the fact. Fix this at design time, not during an incident.</p>
-<p>Return a decision object, not a boolean, from your authorization function. At minimum, record: the policy or rule that matched, the attribute values that were used, and the engine version. This is cheap to add and expensive to retrofit.</p>
+<p>Return a decision object, not a boolean, from the authorization function. At minimum, record the rule that matched, the attribute values used, and the engine version. This is cheap to add and expensive to retrofit.</p>
 <pre><code class="language-python">from dataclasses import dataclass, field
-from typing import List
+from typing import Dict, Optional
 
 @dataclass
 class Decision:
     allowed: bool
     reason: str
     matched_rule: Optional[str] = None
-    attributes_used: Dict[str, Any] = field(default_factory=dict)
+    attributes_used: Dict[str, object] = field(default_factory=dict)
 
 def decide(ctx: RequestContext, action: str, resource_type: str) -&gt; Decision:
-    if not evaluate(ctx, action, resource_type):
-        return Decision(False, &quot;denied by policy&quot;, None, {
-            &quot;principal_tenant&quot;: ctx.principal_attrs.get(&quot;tenant_id&quot;),
-            &quot;resource_tenant&quot;: ctx.resource_attrs.get(&quot;tenant_id&quot;),
-        })
-    return Decision(True, &quot;allowed&quot;, &quot;tenant_isolation&quot;, {
+    attrs = {
         &quot;principal_tenant&quot;: ctx.principal_attrs.get(&quot;tenant_id&quot;),
         &quot;resource_tenant&quot;: ctx.resource_attrs.get(&quot;tenant_id&quot;),
-    })
+    }
+    if not evaluate(ctx, action, resource_type):
+        return Decision(False, &quot;denied by policy&quot;, None, attrs)
+    return Decision(True, &quot;allowed&quot;, &quot;tenant_isolation&quot;, attrs)
 </code></pre>
-<p>Log the <code>Decision</code> on every denied request and sample it on allows. When a customer reports a 403, the log line tells you whether the role gate or the tenant gate fired. Without this, debugging ABAC becomes guesswork, and teams respond by loosening policies — the worst possible outcome.</p>
+<p>Log the <code>Decision</code> on every denied request and sample it on allows. When a customer reports a 403, the log line shows whether the role gate or the tenant gate fired. Without this, debugging ABAC becomes guesswork, and teams respond by loosening policies — the worst possible outcome.</p>
 <h2 id="edge-cases-that-break-both-models">Edge cases that break both models</h2>
-<p><strong>The service-to-service caller.</strong> A background job or another service often has no human role. Teams commonly give it a <code>service-admin</code> role with broad permissions, which reintroduces the blast-radius problem at machine scale. Prefer a dedicated principal per service with the minimum permission set, and treat its credentials like any other secret.</p>
-<p><strong>The impersonation / support-access path.</strong> When support staff need to act as a customer, the principal is ambiguous: whose attributes apply? Decide explicitly. A workable rule is that the effective principal is the customer, with an additional <code>actor</code> attribute recording the support agent, and the policy requires <code>actor.is_support == true</code> for the action. Do not model impersonation as "support agent has all customer roles."</p>
-<p><strong>The deleted or disabled principal.</strong> Role membership cached in a token outlives the role revocation. If a token is valid for an hour and a role is removed, the user keeps the role for up to an hour. Either keep token lifetimes short, or check a revocation list at the decision point for high-impact actions. This is a documented trade-off in every stateless-token system, not a bug in RBAC.</p>
-<p><strong>The empty attribute set.</strong> Covered above, but worth repeating because it is the single most common ABAC vulnerability: a missing attribute must deny. Write a test for it. <code>assert not evaluate(ctx_without_tenant, "read", "order")</code>.</p>
-<p><strong>Cross-tenant resource identifiers.</strong> If resource IDs are guessable (sequential integers), an ABAC tenant check is your only defense against enumeration. If they are unguessable UUIDs, the tenant check is still required — do not rely on obscurity. The check is one comparison; keep it.</p>
-<h2 id="verifying-the-design-before-it-ships">Verifying the design before it ships</h2>
-<p>You cannot prove an access-control system correct by reading it. You need three kinds of tests, and they are cheap to write.</p>
-<p><strong>1. Decision table tests.</strong> For each <code>(role, action, resource, context)</code> tuple that matters, assert allow or deny. Derive the table from the inventory you built in the prerequisites. A service with 20 <code>(verb, resource)</code> pairs and 5 roles has a table you can write in an afternoon.</p>
-<p><strong>2. Negative tests for missing attributes.</strong> For every attribute referenced in a policy, write a test where it is absent and assert deny. This catches the empty-string bug that a happy-path test never will.</p>
-<p><strong>3. Property tests for the tenant invariant.</strong> If tenant isolation is a rule, assert that for randomly generated principals and resources, <code>allowed</code> implies <code>principal.tenant == resource.tenant</code> (or an explicit cross-tenant grant exists). A property test over a few thousand generated cases finds the policy branch you forgot.</p>
-<p>A verification checklist you can apply to any decision function:</p>
+<p><strong>The service-to-service caller.</strong> A background job or another service often has no human role. Teams commonly give it a broad <code>service-admin</code> role, which reintroduces the blast-radius problem at machine scale. Prefer a dedicated principal per service with the minimum permission set, and treat its credentials like any other secret.</p>
+<p><strong>The impersonation and support-access path.</strong> When support staff act as a customer, the principal is ambiguous: whose attributes apply? Decide explicitly. A workable rule is that the effective principal is the customer, with an additional <code>actor</code> attribute recording the support agent, and the policy requires the actor to be support staff for the action. Do not model impersonation as "support agent has all customer roles."</p>
+<p><strong>The deleted or disabled principal.</strong> Role membership cached in a token outlives role revocation. If a token is valid for an hour and a role is removed, the user keeps the role for up to an hour. Either keep token lifetimes short or check a revocation list at the decision point for high-impact actions. This is a documented trade-off in every stateless-token system, not a bug in RBAC.</p>
+<p><strong>The empty attribute set.</strong> Covered above, but worth repeating because it is the single most common ABAC vulnerability: a missing attribute must deny. Write a test for it: <code>assert not evaluate(ctx_without_tenant, "read", "order")</code>.</p>
+<p><strong>Cross-tenant resource identifiers.</strong> If resource IDs are guessable (sequential integers), an ABAC tenant check is the only defense against enumeration. If they are unguessable UUIDs, the tenant check is still required — do not rely on obscurity. The check is one comparison; keep it.</p>
+<p><strong>The policy change without a test.</strong> A policy expression edited in production is a code change without review. Treat policy files as source: version them, require review, and run the decision-table tests in continuous integration. Policy-as-code tooling exists precisely to make this possible; the Open Policy Agent project documents testing policies against fixture inputs (<a href="https://www.openpolicyagent.org/docs/latest/">Open Policy Agent documentation</a>).</p>
+<h2 id="deciding-between-the-two-a-checklist">Deciding between the two: a checklist</h2>
+<p>Use this to assign each check to a model. It is deliberately short.</p>
 <ul>
-<li>Every check is a pure function of inputs you can fabricate in a test.</li>
-<li>Missing attribute ⇒ deny, with a test proving it.</li>
-<li>Every deny path emits a reason string that names the rule.</li>
-<li>Role changes take effect within a stated, documented window.</li>
+<li>Does the answer depend only on who the caller is, and is that stable over months? → RBAC.</li>
+<li>Does the answer depend on a property of the resource (owner, tenant, classification)? → ABAC for that dimension, with RBAC still gating the verb.</li>
+<li>Does the answer depend on the request environment (network zone, time, device)? → ABAC, and expect to explain denials to users.</li>
+<li>Will the varying dimension produce more than a handful of role variants? → ABAC.</li>
+<li>Is the attribute resolvable server-side from a trusted store? → If no, fix that first; neither model is safe.</li>
+<li>Can the decision be expressed as a pure function with fabricated inputs? → If no, refactor before choosing.</li>
+</ul>
+<h2 id="verifying-the-design-before-it-ships">Verifying the design before it ships</h2>
+<p>An access-control system cannot be proven correct by reading it. Three kinds of tests cover most of the risk, and they are cheap to write.</p>
+<p><strong>1. Decision table tests.</strong> For each <code>(role, action, resource, context)</code> tuple that matters, assert allow or deny. Derive the table from the inventory built in the prerequisites. A service with 20 <code>(verb, resource)</code> pairs and 5 roles yields a table that can be written in an afternoon.</p>
+<p><strong>2. Negative tests for missing attributes.</strong> For every attribute referenced in a policy, write a test where it is absent and assert deny. This catches the empty-string bug that a happy-path test never will.</p>
+<p><strong>3. Property tests for the tenant invariant.</strong> If tenant isolation is a rule, assert that for randomly generated principals and resources, <code>allowed</code> implies <code>principal.tenant == resource.tenant</code> (or an explicit cross-tenant grant exists). A property test over a few thousand generated cases finds the policy branch that was forgotten.</p>
+<p>To measure the cost side rather than guess at it, instrument the decision function with a histogram of wall-clock time and a counter of attribute-store calls per decision, then compare the RBAC-only path against the combined path under production-like load. The relevant numbers are the p99 decision latency and the attribute-store request rate; both are visible in any metrics system without a bespoke benchmark.</p>
+<p>A verification checklist that applies to any decision function:</p>
+<ul>
+<li>Every check is a pure function of inputs that can be fabricated in a test.</li>
+<li>Missing attribute implies deny, with a test proving it.</li>
+<li>Every deny path emits a reason string naming the rule.</li>
+<li>Role and attribute changes take effect within a stated, documented window.</li>
 <li>Service-to-service principals have their own minimal roles, not a shared admin role.</li>
+<li>Policy files are versioned, reviewed, and tested in CI.</li>
 </ul>
 <p>If any of these is false, fix it before adding features. An access-control system that cannot be tested is a liability regardless of which model it claims to implement.</p>
-<h2 id="the-next-30-minutes-inventory-your-checks">The next 30 minutes: inventory your checks</h2>
-<p>Open the authorization module of one service — the file where <code>allowed</code> or <code>authorize</code> is defined — and list every <code>(verb, resource)</code> pair it checks, marking each as role-shaped (depends only on who the caller is) or context-shaped (depends on the resource, tenant, or request environment). That list is your RBAC/ABAC boundary. If more than a handful of pairs are context-shaped, you have an ABAC problem hiding inside your role names, and the next step is to extract the varying dimension into a server-resolved attribute with a deny-on-missing test.</p>
+<h2 id="worked-example-assigning-a-refund-check">Worked example: assigning a refund check</h2>
+<p><em>Illustrative example.</em> A payments service exposes <code>refund:payment</code>. The naive design gives the <code>billing-admin</code> role <code>refund:any</code>, and every billing administrator can refund any payment in any tenant. The blast radius of a mistaken grant is the entire customer base.</p>
+<p>The redesign splits the check into two gates. The role gate keeps <code>refund:payment</code> on <code>billing-admin</code>, so the verb is still role-shaped and cheap. The context gate adds two attributes: <code>payment.tenant_id</code> from the payment record, and <code>principal.tenant_id</code> from the token. The decision is allowed only when both are present and equal, or when the principal also holds an explicit <code>cross_tenant_refund</code> grant recorded in the trusted store. Refunds above a threshold add a third gate on <code>payment.amount</code>, which is a resource attribute and therefore ABAC.</p>
+<p>The reasoning is visible in the assignment: verb → RBAC, scope → ABAC, magnitude → ABAC. Each dimension fails independently. A bug in the tenant rule cannot grant a refund verb the role does not hold, and a bug in the role table cannot cross a tenant boundary the context gate enforces. That separation, not the choice of one model over the other, is what limits the blast radius.</p>
+<h2 id="the-next-30-minutes-inventory-the-checks">The next 30 minutes: inventory the checks</h2>
+<p>Open the authorization module of one service — the file where <code>allowed</code> or <code>authorize</code> is defined — and list every <code>(verb, resource)</code> pair it checks, marking each as role-shaped (depends only on who the caller is) or context-shaped (depends on the resource, tenant, or request environment). That list is the RBAC/ABAC boundary. If more than a handful of pairs are context-shaped, there is an ABAC problem hiding inside the role names, and the next step is to extract the varying dimension into a server-resolved attribute with a deny-on-missing test.</p>
                 
                 
             </div>
@@ -428,7 +451,7 @@ def decide(ctx: RequestContext, action: str, resource_type: str) -&gt; Decision:
                     <strong>How this article was made:</strong> Drafted with AI assistance
                     under <a href="/about/#editorial">Kubai Kevin's editorial rules</a>
                     and published by an automated pipeline without line-by-line human editing.
-                    It cites 0 primary-source
+                    It cites 2 primary-source
                     domains; before publishing it passed
                     automated checks for topical scope, near-duplicate content, unsupported
                     claims and broken links. Verify figures against the linked sources before
@@ -455,10 +478,10 @@ def decide(ctx: RequestContext, action: str, resource_type: str) -&gt; Decision:
                         <span class="related-meta">18 min read · 25 October 2026</span>
                     </a>
                     
-                    <a class="related-card" href="/prompt-injection-what-breaks-first-in-prod/">
-                        <h3>Prompt injection: what breaks first in prod</h3>
-                        <p>Why prompt injection defeats prompt-level defenses, and how to bound the blast radius with tool allowlists, argument scoping, URL filtering and confirmation gates.</p>
-                        <span class="related-meta">15 min read · 27 September 2026</span>
+                    <a class="related-card" href="/pci-dss-architecture-12-requirements-that-matter/">
+                        <h3>PCI DSS architecture: 12 requirements that matter</h3>
+                        <p>Treat PCI DSS requirements as design constraints: draw the CDE boundary, isolate keys, make logs immutable, and gate deploys through a pipeline.</p>
+                        <span class="related-meta">15 min read · 19 October 2026</span>
                     </a>
                     
                 </div>

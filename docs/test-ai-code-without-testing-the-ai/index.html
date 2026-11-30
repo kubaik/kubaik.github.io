@@ -4,17 +4,17 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Test AI code without testing the AI - Kubai Kevin</title>
-        <meta name="description" content="A practical testing strategy for AI-assisted code: property-based, contract, fuzz, snapshot, and chaos testing, with worked examples and a decision table.">
+        <meta name="description" content="AI-generated code needs tests that target behavior, not model output. Property, contract, fuzz, and golden-master methods with worked examples.">
         <meta name="keywords" content="Ai, Generativeai">
         <meta name="author" content="Kubai Kevin">
         <meta name="base-path" content="">
         <meta property="article:author" content="Kubai Kevin">
         <meta property="article:published_time" content="2026-07-01T18:05:47.823221">
-        <meta property="article:modified_time" content="2026-10-03T12:38:03.340755+00:00">
+        <meta property="article:modified_time" content="2026-11-30T10:14:08.848155+00:00">
         <meta property="article:section" content="Technology">
         <meta property="og:type" content="article">
         <meta property="og:title" content="Test AI code without testing the AI">
-        <meta property="og:description" content="A practical testing strategy for AI-assisted code: property-based, contract, fuzz, snapshot, and chaos testing, with worked examples and a decision table.">
+        <meta property="og:description" content="AI-generated code needs tests that target behavior, not model output. Property, contract, fuzz, and golden-master methods with worked examples.">
         <meta property="og:url" content="https://kubailabs.com/test-ai-code-without-testing-the-ai/">
         <meta property="og:site_name" content="Kubai Kevin">
         <meta property="og:locale" content="en_US">
@@ -24,17 +24,21 @@
         <meta property="og:image:height" content="630">
         <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:title" content="Test AI code without testing the AI">
-        <meta name="twitter:description" content="A practical testing strategy for AI-assisted code: property-based, contract, fuzz, snapshot, and chaos testing, with worked examples and a decision table.">
+        <meta name="twitter:description" content="AI-generated code needs tests that target behavior, not model output. Property, contract, fuzz, and golden-master methods with worked examples.">
         <meta name="twitter:image" content="https://kubailabs.com/static/og/test-ai-code-without-testing-the-ai.png">
         <meta name="twitter:site" content="@KubaiKevin">
 
         <link rel="canonical" href="https://kubailabs.com/test-ai-code-without-testing-the-ai/">
-        <meta name="robots" content="noindex, follow">
+        <meta name="robots" content="index, follow">
+
+        <link rel="preconnect" href="https://pagead2.googlesyndication.com">
         <link rel="preconnect" href="https://googleads.g.doubleclick.net">
         <link rel="preconnect" href="https://www.google-analytics.com">
 
         <script>window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}window.gtag=window.gtag||gtag;(function(){var EU_EEA_UK=['AT','BE','BG','CY','CZ','DE','DK','EE','ES','FI','FR','GB','GR','HR','HU','IE','IS','IT','LI','LT','LU','LV','MT','NL','NO','PL','PT','RO','SE','SI','SK'];var mm=document.cookie.match(/(?:^|;) *cookie_consent_v1=([^;]*)/);var g=mm&&decodeURIComponent(mm[1])==='accepted';var s=g?'granted':'denied';gtag('consent','default',{region:EU_EEA_UK,ad_storage:s,ad_user_data:s,ad_personalization:s,analytics_storage:s,functionality_storage:s,personalization_storage:s,wait_for_update:g?0:500});})();</script>
         <script src="/static/consent.js" defer></script>
+
+            <meta name="google-adsense-account" content="ca-pub-4477679588953789">
     <meta name="google-site-verification" content="GAh_7S5n0fb7zkvYaKlkw_YS1PUDwCpOYs4E7-cZ4VI">
     <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DST4PJYK6V"></script>
@@ -44,8 +48,11 @@
     gtag('js', new Date());
     gtag('config', 'G-DST4PJYK6V', {anonymize_ip: true});
     </script>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4477679588953789" crossorigin="anonymous"></script>
 
-        
+            <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
         <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -54,11 +61,11 @@
       "@type": "Article",
       "@id": "https://kubailabs.com/test-ai-code-without-testing-the-ai/#article",
       "headline": "Test AI code without testing the AI",
-      "description": "A practical testing strategy for AI-assisted code: property-based, contract, fuzz, snapshot, and chaos testing, with worked examples and a decision table.",
+      "description": "AI-generated code needs tests that target behavior, not model output. Property, contract, fuzz, and golden-master methods with worked examples.",
       "datePublished": "2026-07-01T18:05:47+00:00",
-      "dateModified": "2026-10-03T12:38:03+00:00",
-      "wordCount": 3174,
-      "timeRequired": "PT16M",
+      "dateModified": "2026-11-30T10:14:08+00:00",
+      "wordCount": 3406,
+      "timeRequired": "PT17M",
       "articleSection": "Technology",
       "inLanguage": "en-US",
       "author": {
@@ -205,7 +212,7 @@
             <header class="post-header">
                 <h1 itemprop="headline">Test AI code without testing the AI</h1>
                 
-                <p class="post-lead">A practical testing strategy for AI-assisted code: property-based, contract, fuzz, snapshot, and chaos testing, with worked examples and a decision table.</p>
+                <p class="post-lead">AI-generated code needs tests that target behavior, not model output. Property, contract, fuzz, and golden-master methods with worked examples.</p>
                 
                 
                 <div class="tags">
@@ -235,21 +242,21 @@
                         <a href="/about/">More about the author →</a>
                     </p>
                     <p class="author-meta" style="margin:0.4rem 0 0;font-size:0.82rem;color:#888;">
-                        16 min read
-                        &nbsp;·&nbsp; 3174 words
+                        17 min read
+                        &nbsp;·&nbsp; 3406 words
                         
-                        &nbsp;·&nbsp; Updated 2026-10-03
+                        &nbsp;·&nbsp; Updated 2026-11-30
                         
                         &nbsp;·&nbsp; <span title="Drafted by AI, topic-selected by the author — see the AI content policy">AI-assisted</span>
                     </p>
                 </div>
             </div>
             <div class="post-content" itemprop="articleBody">
-                <p>AI assistants generate code quickly, and they generate plausible-looking bugs just as quickly. The failure mode is consistent: the generated code assumes a happy path that does not exist in production. It assumes every HTTP call returns <code>200</code> with a JSON array. It assumes <code>user.id</code> is an integer. It assumes CSV rows always have values in every column. The code compiles, the example in the prompt works, and the bug ships.</p>
-<p>The instinctive response is to test the AI. Write tests that assert the model returns a particular snippet for a particular prompt. This is a trap. Model output varies across versions, sampling parameters, context windows, and cache state. Tests written against that variability are flaky by construction, and they validate the wrong artifact. What matters is not whether the model is consistent; it is whether the code that was merged into the repository behaves correctly.</p>
-<p>The strategy below treats AI output like any other external dependency: verify the inputs you accept, validate the outputs you produce, and measure behavior under conditions the generator never saw. None of these techniques require access to the model, and none of them change based on who or what wrote the code.</p>
+                <p>AI assistants generate code quickly, and they generate plausible-looking bugs just as quickly. A recurring failure mode is that generated code assumes a happy path that does not exist in production. It assumes every HTTP call returns <code>200</code> with a JSON array. It assumes <code>user.id</code> is an integer. It assumes CSV rows always have values in every column. The code compiles, the example in the prompt works, and the bug ships.</p>
+<p>The instinctive response is to test the AI: write tests that assert a model returns a particular snippet for a particular prompt. That approach couples the suite to model behavior. Model output varies across versions, sampling parameters, context windows, and cache state, so tests written against that variability are flaky by construction and validate the wrong artifact. What matters is not whether the model is consistent; it is whether the code merged into the repository behaves correctly.</p>
+<p>The strategy below treats AI output like any other external dependency: verify the inputs accepted, validate the outputs produced, and measure behavior under conditions the generator never saw. None of these techniques require access to the model, and none of them change based on who or what wrote the code.</p>
 <h2 id="the-core-principle-test-the-artifact-not-the-author">The core principle: test the artifact, not the author</h2>
-<p>A useful litmus test for any test you write: if the AI were removed from the process tomorrow and a human wrote the same function, would the test still make sense? If yes, the test targets your code. If no — if the test only passes because a specific prompt produced a specific string — the test targets the model, and it will break for reasons unrelated to your system's correctness.</p>
+<p>A useful litmus test for any test: if the AI were removed from the process and a human wrote the same function, would the test still make sense? If yes, the test targets your code. If no — if the test only passes because a specific prompt produced a specific string — the test targets the model, and it will break for reasons unrelated to your system's correctness.</p>
 <p>This distinction matters because AI-generated code has a characteristic defect profile. It tends to be locally clean and globally fragile:</p>
 <ul>
 <li>It handles the documented case and ignores the undocumented one.</li>
@@ -260,9 +267,9 @@
 </ul>
 <p>Each of these is testable without knowing anything about the model. The techniques below are ordered roughly by how broadly they apply.</p>
 <h2 id="1-property-based-testing">1. Property-based testing</h2>
-<p>Instead of asserting <code>output == 42</code>, define invariants that must hold for all valid inputs: "the sum of line items equals the order total," "a balance never goes negative," "parsing then serializing a record is idempotent." The test framework generates inputs, shrinks failures to a minimal counterexample, and reports it.</p>
-<p>This is the highest-leverage technique for AI-assisted code because it directly attacks the "assumed happy path" defect. The generator does not know which edge cases the model overlooked, so it explores them systematically.</p>
-<p>The cost is real: writing invariants requires more thought than writing examples. A common rule of thumb is that the first property suite for a module takes two to three times longer to author than an equivalent example-based suite. In exchange, it rarely needs updating when implementation details change, because it asserts behavior rather than structure.</p>
+<p>Instead of asserting <code>output == 42</code>, define invariants that must hold for all valid inputs: "the sum of line items equals the order total," "a balance never goes negative," "parsing then serializing a record is idempotent." The test framework generates inputs, shrinks failures to a minimal counterexample, and reports it. Hypothesis documents this model directly: strategies describe the input space and the framework searches it for counterexamples (<a href="https://hypothesis.readthedocs.io/en/latest/">Hypothesis documentation</a>).</p>
+<p>This is the highest-leverage technique for AI-assisted code because it directly attacks the assumed-happy-path defect. The generator does not know which edge cases the model overlooked, so it explores them systematically.</p>
+<p>The cost is real: writing invariants requires more thought than writing examples. A property suite also needs a strategy that actually exercises the interesting input space; a strategy that only generates small positive integers proves very little. In exchange, property tests rarely need updating when implementation details change, because they assert behavior rather than structure.</p>
 <pre><code class="language-python">from hypothesis import given, strategies as st
 from myapp.finance import calculate_balance
 
@@ -283,7 +290,7 @@ def test_balance_never_negative(transactions):
     assert balance &gt;= 0, f&quot;Balance went negative: {balance}&quot;
 </code></pre>
 <p>A representative failure this catches: a generated implementation computes <code>balance = deposit - withdrawal</code> for a single transaction instead of accumulating a running balance. An example-based test that exercises one deposit and one withdrawal passes. The property test fails on the second generated case, because the invariant is stated over the whole sequence rather than one instance.</p>
-<p>Note the shape of the assertion: it says something about the relationship between inputs and output, not about a literal value. That is what makes it portable across implementations.</p>
+<p>Note the shape of the assertion: it says something about the relationship between inputs and output, not about a literal value. That is what makes it portable across implementations. Note also that the property above encodes a business rule (withdrawals never exceed deposits) rather than a general truth; a property suite is only as meaningful as the invariants chosen.</p>
 <h2 id="2-contract-testing">2. Contract testing</h2>
 <p>Contract tests pin down the shape, status codes, and error behavior of an external API, then verify that your adapter code handles each documented case — including the ones the model never saw. The point is not to test the remote service. It is to test your code's response to a 404, a 429, a malformed body, and a timeout.</p>
 <p>Generated code frequently assumes the success path only. A contract test suite that includes rate limiting and error responses will fail immediately against such code, which is the desired outcome.</p>
@@ -318,7 +325,7 @@ describe('User API contract', () =&gt; {
   });
 });
 </code></pre>
-<p>The second test is the important one. It encodes two facts about your system: retries happen, and the retry budget is bounded. If a generated retry loop is unbounded, or retries on 404 as well as 429, the test fails. That is a real defect, not a style preference.</p>
+<p>The second test is the important one. It encodes two facts about your system: retries happen, and the retry budget is bounded. If a generated retry loop is unbounded, or retries on 404 as well as 429, the test fails. That is a real defect, not a style preference. The HTTP semantics being asserted — that <code>429</code> signals rate limiting and may carry a <code>Retry-After</code> header — are specified in <a href="https://www.rfc-editor.org/rfc/rfc6585">RFC 6585</a>.</p>
 <p>Contract tests require mocking or service virtualization, which some teams treat as overhead. The overhead is the point: it forces the network boundary into a small, explicit adapter rather than letting HTTP calls scatter through the codebase.</p>
 <h2 id="3-fuzz-testing">3. Fuzz testing</h2>
 <p>Fuzzing feeds random, malformed, or adversarial input to a function and asserts only that it does not crash, hang, or violate a basic safety property. For generated parsers and validators, this is often the fastest route to a real bug.</p>
@@ -341,7 +348,7 @@ def test_fuzz_csv_parsing():
             raise AssertionError(f&quot;Unexpected failure on {row!r}: {e}&quot;)
 </code></pre>
 <p>Two details make this useful rather than noisy. First, the loop allows a <code>ValueError</code> — a validator is permitted to reject input, but it is not permitted to raise an unexpected exception type. Second, the assertion message includes the offending input, so a failure is reproducible without a shrinking pass.</p>
-<p>The classic defect this surfaces in generated code is an empty field. A parser written against examples where every column has a value will often index into an empty string or call <code>int("")</code> and raise <code>ValueError</code> where the caller expects a domain error. Fuzzing finds this in seconds.</p>
+<p>The classic defect this surfaces in generated code is an empty field. A parser written against examples where every column has a value will often index into an empty string or call <code>int("")</code> and raise <code>ValueError</code> where the caller expects a domain error. The random loop above does not generate empty fields, so extend the generator to include <code>""</code> and other boundary tokens, or move to a coverage-guided fuzzer. For a general introduction to fuzzing terminology and tooling, see the <a href="https://google.github.io/oss-fuzz/">Google OSS-Fuzz documentation</a>.</p>
 <h2 id="4-integration-snapshots">4. Integration snapshots</h2>
 <p>Snapshot testing records a real response once and replays it in subsequent runs. When the upstream API changes, the snapshot diff makes the change visible instead of silently breaking production.</p>
 <p>The value here is that snapshots capture real-world messiness — nullable fields, string-encoded numbers, inconsistent casing — that hand-written mocks tend to smooth over. A mock written by the same person who prompted the model is likely to share the model's assumptions. A recorded response does not.</p>
@@ -373,9 +380,9 @@ spec:
     labelSelectors:
       app: payment-service
 </code></pre>
-<p>This requires real infrastructure and is not appropriate for every project. The decision rule is straightforward: if the code path can page someone at 3 a.m., it deserves a chaos experiment in staging. If it is a CLI tool that runs on a laptop, it does not.</p>
+<p>This requires real infrastructure and is not appropriate for every project. The decision rule is straightforward: if the code path can page someone outside business hours, it deserves a chaos experiment in staging. If it is a CLI tool that runs on a laptop, it does not. The Chaos Mesh project documents the <code>PodChaos</code> resource and its <code>pod-failure</code> action (<a href="https://chaos-mesh.org/docs/">Chaos Mesh documentation</a>).</p>
 <h2 id="6-type-driven-testing">6. Type-driven testing</h2>
-<p>A strict type system moves a class of defects from runtime to compile time. In TypeScript, enabling <code>strict</code> and avoiding <code>any</code> forces the generator to handle nullability and discriminated unions explicitly. In Rust, the type system enforces error handling through <code>Result</code>. In Go, interfaces and explicit error returns serve a similar role.</p>
+<p>A strict type system moves a class of defects from runtime to compile time. In TypeScript, enabling <code>strict</code> and avoiding <code>any</code> forces the generator to handle nullability and discriminated unions explicitly (<a href="https://www.typescriptlang.org/tsconfig#strict">TypeScript strict mode</a>). In Rust, the type system enforces error handling through <code>Result</code>. In Go, interfaces and explicit error returns serve a similar role.</p>
 <p>The limitation is that types verify shape, not values. A <code>number</code> type does not tell you the number is positive, and a <code>string</code> type does not tell you it is a valid email. Types are a complement to property tests, not a replacement.</p>
 <pre><code class="language-typescript">// types/order.ts
 export type OrderItem = {
@@ -430,7 +437,7 @@ def test_report_matches_golden_master():
     diff = DeepDiff(output, golden, ignore_order=True)
     assert not diff, f&quot;Output differs from golden master:\n{diff}&quot;
 </code></pre>
-<p>The classic defect this catches is a sort order that depends on locale or case sensitivity — a report where <code>"Alice"</code> sorts after <code>"bob"</code> because the comparison is byte-wise. That is not visible in a small example and is obvious in a golden diff.</p>
+<p>The classic defect this catches is a sort order that depends on locale or case sensitivity — a report where <code>"Alice"</code> sorts after <code>"bob"</code> because the comparison is byte-wise. That is not visible in a small example and is obvious in a golden diff. The relevant ordering rules are specified by <a href="https://www.unicode.org/reports/tr10/">Unicode Technical Standard #10</a>.</p>
 <p>The weakness is the same as snapshots: a golden master encodes current behavior, including current bugs. Regenerating it without inspecting the diff erases the signal.</p>
 <h2 id="8-performance-regression-testing">8. Performance regression testing</h2>
 <p>Generated code frequently favors readability over efficiency in hot paths — an append inside a loop where a comprehension would do, or a repeated linear scan where a set lookup belongs. Functional tests will not catch this. A benchmark comparison will.</p>
@@ -459,7 +466,7 @@ jobs:
 <li>Set the regression threshold at several times the observed spread.</li>
 <li>Commit the baseline alongside the benchmark.</li>
 </ol>
-<p>The threshold is now derived from your hardware and your workload rather than borrowed from someone else's environment.</p>
+<p>The threshold is now derived from your hardware and your workload rather than borrowed from someone else's environment. The <code>pytest-benchmark</code> plugin documents the save/compare workflow used above (<a href="https://pytest-benchmark.readthedocs.io/en/latest/">pytest-benchmark documentation</a>).</p>
 <h2 id="9-behavioral-end-to-end-testing">9. Behavioral (end-to-end) testing</h2>
 <p>Behavioral tests drive the system the way a user does and assert on the observable outcome. They are slow, they need a running environment, and they catch the class of bug that only appears when real input meets real state.</p>
 <pre><code class="language-javascript">// tests/behavioral/checkout.test.js
@@ -536,7 +543,7 @@ test('checkout rejects a quantity larger than available stock', async ({ page })
 <p><strong>Asserting on prompt-to-output pairs.</strong> A test that asserts a given prompt yields a given snippet is testing the model, not the code. It will break on a model upgrade for reasons unrelated to correctness, and it will pass when the model produces the right string for the wrong reason.</p>
 <p><strong>Generic static analysis as a substitute.</strong> Linters and code-quality scanners catch surface-level smells — long functions, too many parameters. Generated code often passes these cleanly while containing a logic error. Static analysis is a useful gate; it is not a correctness check.</p>
 <p><strong>Style rules aimed at "AI artifacts."</strong> Rules that ban specific imports or comment lengths do not catch defects, because generated code is usually stylistically indistinguishable from human code. The signal is not in the formatting.</p>
-<h2 id="a-worked-decision-example">A worked decision example</h2>
+<h2 id="worked-example-parsing-a-currency-string">Worked example: parsing a currency string</h2>
 <p>Suppose a service has a function that parses a currency string from a payment provider's webhook and returns an integer number of cents. The function was generated by an assistant from a prompt that included two examples: <code>"10.00"</code> and <code>"0.99"</code>.</p>
 <p>The invariant is: for any valid decimal string with at most two fractional digits, the parsed integer equals the value in cents, and parsing is exact — no floating-point rounding.</p>
 <p>That statement suggests three tests, none of which mention the model:</p>
@@ -545,7 +552,13 @@ test('checkout rejects a quantity larger than available stock', async ({ page })
 <li>A fuzz test feeding malformed strings — empty, <code>"1.234"</code>, <code>"abc"</code>, <code>"-1.00"</code>, strings with thousands separators — and asserting a domain error rather than an unexpected exception.</li>
 <li>A golden master over a fixture file of real webhook payloads, asserting the parsed output matches the recorded expectation.</li>
 </ol>
-<p>The likely generated defect is a float round-trip: <code>int(float(s) * 100)</code>, which returns <code>999</code> for <code>"9.99"</code> on some inputs due to binary representation. Test one catches it immediately, because the property is stated in terms of exact equality, not approximate equality. No knowledge of the model is required to write or interpret the failure.</p>
+<p>The likely generated defect is a float round-trip: <code>int(float(s) * 100)</code>, which is not guaranteed to produce the expected integer for every two-decimal input because binary floating point cannot represent every decimal fraction exactly. The Python documentation on floating-point arithmetic describes this representation issue in detail (<a href="https://docs.python.org/3/tutorial/floatingpoint.html">Python floating point notes</a>). Test one catches it immediately, because the property is stated in terms of exact equality, not approximate equality. No knowledge of the model is required to write or interpret the failure.</p>
+<p>A correct implementation parses the integer and fractional parts separately, or uses <code>decimal.Decimal</code>, and the property test passes without modification — which is the point: the test describes the requirement, not the implementation.</p>
+<h2 id="failure-mode-analysis">Failure-mode analysis</h2>
+<p>Three ways these techniques go wrong in practice:</p>
+<p><strong>The property is a tautology.</strong> A property that restates the implementation (<code>assert add(a, b) == a + b</code>) passes for any implementation that matches itself and catches nothing. Good properties are stated in terms of domain rules the implementation could plausibly violate: totals reconcile, order is preserved, round-trips are lossless.</p>
+<p><strong>The generator misses the dangerous region.</strong> A strategy that only produces positive integers will never find the bug in negative handling. When a fuzz or property test passes on the first run, check that the generator actually reaches the boundaries — zero, empty, maximum, negative, non-ASCII.</p>
+<p><strong>The baseline is regenerated reflexively.</strong> Golden masters and snapshots are only as good as the review of their diffs. If the team's habit is to run the update command whenever CI fails, the suite silently ratifies every regression. Require a human to read the diff before regeneration.</p>
 <h2 id="faq">FAQ</h2>
 <p><strong>How can I tell whether a test is testing the model or my code?</strong></p>
 <p>Remove the model from the scenario. If the test still expresses a meaningful requirement about your system's behavior, it targets your code. If it only makes sense in terms of a specific generation event, it targets the model.</p>
@@ -556,18 +569,12 @@ test('checkout rejects a quantity larger than available stock', async ({ page })
 <p><strong>Should the model run inside CI?</strong></p>
 <p>Test the code the model produced, not the model. If the model is used at build time to generate code, the generated code is reviewed and committed like any other change, and CI tests that artifact. Running the model in CI makes the build nondeterministic for no correctness benefit.</p>
 <p><strong>How many property tests are enough?</strong></p>
-<p>Start with the invariants that, if violated, would cause data loss or incorrect money movement. Typically three to five properties cover the core of a module. Add more when a specific bug class escapes.</p>
+<p>Start with the invariants that, if violated, would cause data loss or incorrect money movement. A handful of properties typically covers the core of a module. Add more when a specific bug class escapes.</p>
 <h2 id="start-here">Start here</h2>
 <p>Pick one function in your codebase that handles money, identity, or user-supplied input — the kind of code where a silent wrong answer is expensive. Open it, and write down two invariants it must satisfy for <em>all</em> inputs, not just the examples in your head. Then add <code>hypothesis</code> to that project's test dependencies and write the first property test against the first invariant.</p>
 <pre><code class="language-bash">pip install hypothesis
 </code></pre>
 <p>That single test, written in the next thirty minutes, will tell you more about the real quality of your generated code than a week of asserting on model output.</p>
-<h2 id="related-reading">Related reading</h2>
-<ul>
-<li>AI interviews now ask for this</li>
-<li><a href="https://kubailabs.com/ai-codebases-two-onboarding-paths-that-actually-work/">AI codebases: two onboarding paths that actually work</a></li>
-<li><a href="https://kubailabs.com/7-code-review-traps-when-ai-writes-half-your-code/">7 code review traps when AI writes half your code</a></li>
-</ul>
                 
                 
             </div>
@@ -581,7 +588,7 @@ test('checkout rejects a quantity larger than available stock', async ({ page })
                     <strong>How this article was made:</strong> Drafted with AI assistance
                     under <a href="/about/#editorial">Kubai Kevin's editorial rules</a>
                     and published by an automated pipeline without line-by-line human editing.
-                    It cites 0 primary-source
+                    It cites 8 primary-source
                     domains; before publishing it passed
                     automated checks for topical scope, near-duplicate content, unsupported
                     claims and broken links. Verify figures against the linked sources before
@@ -606,6 +613,12 @@ test('checkout rejects a quantity larger than available stock', async ({ page })
                         <h3>Reviewing AI-generated code: seven recurring failure modes</h3>
                         <p>AI coding assistants fail in predictable ways that standard review misses. Seven traps, detection commands, a worked example, and a PR checklist.</p>
                         <span class="related-meta">13 min read · 11 June 2026</span>
+                    </a>
+                    
+                    <a class="related-card" href="/ai-scanners-overlook-real-vulns/">
+                        <h3>AI scanners overlook real vulns</h3>
+                        <p>AI scanners catch patterns and known CVEs but miss logic flaws and races. Combine them with deterministic rules, fuzzing, and runtime checks.</p>
+                        <span class="related-meta">13 min read · 2 July 2026</span>
                     </a>
                     
                 </div>

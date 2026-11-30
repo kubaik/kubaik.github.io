@@ -49,7 +49,7 @@
 
       <a class="post-card" href="/canary-rollbacks-automate-the-decision-not-the-deploy/">
         <h3>Canary rollbacks: automate the decision, not the deploy</h3>
-        <p class="post-excerpt">Design canary analysis that compares against a live baseline, guards on sample size, and avoids the false positives that erode trust in automation.</p>
+        <p class="post-excerpt">Design canary rollback analysis that resists noise: sample-size floors, relative thresholds, shadow-mode calibration, and failure modes that erode trust.</p>
         <p class="post-reading-time">13 min read · 11 November 2026</p>
       </a>
       <a class="post-card" href="/docs-that-survive-the-bus-factor-fix/">
@@ -59,17 +59,17 @@
       </a>
       <a class="post-card" href="/staging-wont-catch-prod-bugs-make/">
         <h3>Staging won&#x27;t catch prod bugs. Make…</h3>
-        <p class="post-excerpt">Why full parity between staging and production misses state-dependent bugs, and how to build cheap fault injection that catches them before deploy.</p>
-        <p class="post-reading-time">13 min read · 19 October 2026</p>
+        <p class="post-excerpt">Parity staging misses scale, concurrency and state bugs. Build small fault-injection harnesses, measure coverage, and decide what to simulate.</p>
+        <p class="post-reading-time">11 min read · 19 October 2026</p>
       </a>
       <a class="post-card" href="/pci-dss-architecture-12-requirements-that-matter/">
         <h3>PCI DSS architecture: 12 requirements that matter</h3>
-        <p class="post-excerpt">Map PCI DSS requirements to concrete architecture decisions: CDE boundary, envelope encryption and key separation, immutable logging, CI/CD controls, and scope reduction.</p>
-        <p class="post-reading-time">14 min read · 19 October 2026</p>
+        <p class="post-excerpt">Treat PCI DSS requirements as design constraints: draw the CDE boundary, isolate keys, make logs immutable, and gate deploys through a pipeline.</p>
+        <p class="post-reading-time">15 min read · 19 October 2026</p>
       </a>
       <a class="post-card" href="/prompts-are-code-how-to-measure-their-value/">
         <h3>Prompts are code: how to measure their value</h3>
-        <p class="post-excerpt">Prompts and agent graphs need outcome metrics, not token counts. A practical guide to boundary instrumentation, versioning, and avoiding vanity metrics.</p>
+        <p class="post-excerpt">How to log prompt and graph versions at the model-call boundary so a change can be classified as improvement or regression.</p>
         <p class="post-reading-time">19 min read · 16 October 2026</p>
       </a>
       <a class="post-card" href="/flaky-tests-reliability-bug-not-test-noise/">
@@ -114,7 +114,7 @@
       </a>
       <a class="post-card" href="/cicd-pipelines-stall-with-gpu-pods-2026-benchmarks/">
         <h3>CI/CD pipelines stall with GPU pods: 2026 benchmarks</h3>
-        <p class="post-excerpt">GPU pods stuck Pending are usually a scheduling or quota problem, not a broken container. Learn how to diagnose node selectors, device plugins and quotas.</p>
+        <p class="post-excerpt">Why GPU pods stay Pending in Kubernetes CI/CD pipelines: device plugin registration, selectors, taints, quota, and autoscaling, with commands to confirm each.</p>
         <p class="post-reading-time">13 min read · 28 June 2026</p>
       </a>
       <a class="post-card" href="/spot-ais-hidden-cost-spike-in-your-stack/">
@@ -144,8 +144,8 @@
       </a>
       <a class="post-card" href="/cicd-for-ai-code-test-secure-rollback-fast/">
         <h3>CI/CD for AI code: test, secure, rollback fast</h3>
-        <p class="post-excerpt">A CI/CD pattern for AI-assisted code changes: deterministic locks, prompt-injection checks, smoke tests, metrics gates, and blue-green rollback.</p>
-        <p class="post-reading-time">13 min read · 23 June 2026</p>
+        <p class="post-excerpt">A CI/CD pattern for AI-assisted features: deterministic locks, prompt-safety tests, error-rate gates, and blue-green rollback.</p>
+        <p class="post-reading-time">12 min read · 23 June 2026</p>
       </a>
       <a class="post-card" href="/ai-ops-vs-human-ops-the-incidents-that-broke-them/">
         <h3>AI-First vs Human-First Incident Response</h3>
@@ -159,7 +159,7 @@
       </a>
       <a class="post-card" href="/ai-glue-code-3-ways-to-avoid-duct-taping-models/">
         <h3>AI glue code: 3 ways to avoid duct-taping models</h3>
-        <p class="post-excerpt">Low-code AI platforms hide prompt drift, adapter decay and cold starts. Detect each with logged queries, a golden set and pre-warming, wired into CI.</p>
+        <p class="post-excerpt">How to detect prompt drift, adapter decay, and cold-start stalls in managed AI deployments using query logs, frozen golden sets, and scheduled benchmarks.</p>
         <p class="post-reading-time">14 min read · 20 June 2026</p>
       </a>
       <a class="post-card" href="/use-feature-flags-to-deploy-ai-models-safely/">
