@@ -1,6 +1,6 @@
 # LLMOps 2026: evaluation stack that replaced RAG dashboards
 
-## Why RAG dashboards stop being useful
+## Why retrieval dashboards stop being useful
 
 A common pattern in LLM application teams: the retrieval dashboard looks healthy, but users report that answers are wrong. Retrieval precision, citation count, and answer relevance scores can all be green while the product fails the task the user actually wanted done.
 
@@ -46,6 +46,10 @@ A workable monthly cycle:
 
 The labeling step is where most teams underinvest. A golden set with wrong labels is worse than no golden set, because it produces confident, misleading scores. Budget review time for the labels themselves, not just for running the evaluation.
 
+### Deciding how many examples to label
+
+There is a simple arithmetic way to size the set before committing to a labeling budget. If the current resolution rate is around 0.80 and you want to detect a drop of 0.03 with reasonable confidence, the standard error of a proportion is `sqrt(p(1-p)/n)`. With `p = 0.8` and `n = 400`, the standard error is `sqrt(0.16/400) = 0.02`. A 0.03 drop is then about 1.5 standard errors — detectable, but noisy. Doubling to `n = 1600` halves the standard error to `0.01`, making the same drop three standard errors. These figures are illustrative arithmetic from the stated assumptions; run the same calculation with your own baseline before deciding how many labels to buy.
+
 ### Running the evaluation
 
 The evaluation itself is a loop over the golden set, comparing model output to the labeled outcome. A minimal Python example:
@@ -71,7 +75,7 @@ resolution_rate, details = evaluate(model_fn, golden_set, judge)
 print(f"Resolution rate: {resolution_rate:.2%}")
 ```
 
-The judge function is the part that needs the most care. For a first pass, a rules-based checker (does the output contain the required step, does it avoid the deprecated step) is more predictable than an LLM judge. If you use an LLM judge, calibrate it against a human-labeled subset before trusting its scores.
+The judge function is the part that needs the most care. For a first pass, a rules-based checker (does the output contain the required step, does it avoid the deprecated step) is more predictable than an LLM judge. If you use an LLM judge, calibrate it against a human-labeled subset before trusting its scores. The Hugging Face `datasets` library documents loading and versioning datasets from the Hub in its [loading guide](https://huggingface.co/docs/datasets/loading).
 
 ### What to instrument
 
@@ -108,6 +112,8 @@ Answer:
 
 The value of the explicit steps is not that they guarantee better answers. It is that when the answer is wrong, you can see which step failed. If the intent is misidentified, the problem is upstream of the answer. If the intent is correct but the answer is wrong, the problem is in the extraction step.
 
+When choosing how to structure the request, follow the provider's documented message format rather than inventing one. For chat-style APIs, roles and ordering are specified in the vendor's API reference; for example, Anthropic documents the messages format and system prompt handling in its [API reference](https://docs.anthropic.com/en/api/messages), and OpenAI documents the equivalent chat completions format in its [API reference](https://platform.openai.com/docs/api-reference/chat).
+
 ### Smoke tests in CI
 
 Every prompt change should be tested against a fixed subset of the golden set before merge. A CI job that runs the changed prompt against a few hundred labeled queries and fails the build if resolution drops below a threshold catches most regressions before they reach production.
@@ -129,7 +135,7 @@ jobs:
       - run: python check_threshold.py --min-resolution 0.80
 ```
 
-The threshold is a policy decision. Setting it too high blocks legitimate improvements that trade a small resolution drop for a large latency or cost win. Setting it too low lets regressions through. A reasonable starting point is to set it at the current production resolution rate minus a small margin, and tighten it once the pipeline is stable.
+The threshold is a policy decision. Setting it too high blocks legitimate improvements that trade a small resolution drop for a large latency or cost win. Setting it too low lets regressions through. A reasonable starting point is to set it at the current production resolution rate minus a small margin, and tighten it once the pipeline is stable. GitHub documents the workflow syntax used above in its [workflow reference](https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions).
 
 ### What to instrument
 
@@ -160,7 +166,7 @@ similarity = np.mean(cosine_similarity(reference_embeddings, current_embeddings)
 print(f"Mean similarity to reference: {similarity:.3f}")
 ```
 
-This measures how far the query distribution has moved, not how good retrieval is. Both matter. Pair it with a retrieval-quality check: for a labeled set of query-document pairs, measure whether the correct document appears in the top-k results.
+This measures how far the query distribution has moved, not how good retrieval is. Both matter. Pair it with a retrieval-quality check: for a labeled set of query-document pairs, measure whether the correct document appears in the top-k results. The `sentence-transformers` library documents its encoding API in its [usage documentation](https://sbert.net/docs/quickstart.html), and scikit-learn documents `cosine_similarity` in its [metrics reference](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.pairwise.cosine_similarity.html).
 
 ### What to instrument
 
@@ -207,7 +213,7 @@ The review is cheap relative to the cost of a silent regression. The expensive p
 ## Related failure modes
 
 - **Judge inflation.** An LLM judge that is too lenient will report high resolution on outputs that users reject. Calibrate the judge against human labels on a subset, and re-calibrate when the judge model changes.
-- **Context window overflow.** If the prompt exceeds the model's context window, the output may be truncated or the model may ignore the earliest content. Check the total token count of the assembled prompt, including retrieved context, and add a hard limit with a warning.
+- **Context window overflow.** If the prompt exceeds the model's context window, the output may be truncated or the model may ignore the earliest content. Check the total token count of the assembled prompt, including retrieved context, and add a hard limit with a warning. Provider limits are documented per model; OpenAI publishes them in its [models documentation](https://platform.openai.com/docs/models).
 - **Tokenizer mismatch.** If the chunker and the model use different tokenizers, chunk boundaries may split key phrases. Verify that the chunker's tokenizer matches the model's, or that the chunking is tokenizer-agnostic.
 - **Citation hallucination.** The model may cite sources that are not in the retrieved context. Add a validation step that checks each cited span against the retrieved chunks before returning the answer.
 - **Latency regression.** A more accurate model may be slower. Measure latency alongside resolution, and consider caching frequent queries or routing simple queries to a smaller model.

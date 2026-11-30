@@ -6,21 +6,6 @@
   ],
   "last_attempt_at": "2026-11-30T14:11:52+00:00"
  },
- "agent-code-review-7-traps-that-slip-through": {
-  "attempts": 1,
-  "last_errors": [
-   "clickbait title",
-   "meta description length out of range"
-  ],
-  "last_attempt_at": "2026-11-30T10:19:43+00:00"
- },
- "agent-permissions-the-mistake-that-breaks-production": {
-  "attempts": 1,
-  "last_errors": [
-   "only 1 primary-source domain(s); need 2"
-  ],
-  "last_attempt_at": "2026-11-30T08:13:30+00:00"
- },
  "ai-agents-eat-your-budget-3-ways": {
   "attempts": 1,
   "last_errors": [
@@ -43,18 +28,18 @@
   "last_attempt_at": "2026-11-30T12:57:05+00:00"
  },
  "ai-errors-hide-in-plain-latency": {
-  "attempts": 1,
+  "attempts": 2,
   "last_errors": [
    "too many 'illustrative' scenarios (max 2)"
   ],
-  "last_attempt_at": "2026-11-30T08:13:30+00:00"
+  "last_attempt_at": "2026-11-30T17:46:27+00:00"
  },
  "ai-experimentation-guardrails-not-gates": {
-  "attempts": 1,
+  "attempts": 2,
   "last_errors": [
    "only 1 primary-source domain(s); need 2"
   ],
-  "last_attempt_at": "2026-11-30T08:13:30+00:00"
+  "last_attempt_at": "2026-11-30T17:46:27+00:00"
  },
  "ai-fixes-legacy-code-nobody-owns": {
   "attempts": 1,
@@ -71,12 +56,11 @@
   "last_attempt_at": "2026-11-30T10:32:46+00:00"
  },
  "aws-local-zones-vs-localstack-ai-microservices-in": {
-  "attempts": 1,
+  "attempts": 2,
   "last_errors": [
-   "too many 'illustrative' scenarios (max 2)",
-   "dead/unverifiable links: https://docs.aws.amazon.com/local-zones/latest/userguide/features.html, https://docs.aws.amazon.com/local-zones/latest/userguide/landing-page.html"
+   "dead/unverifiable links: https://docs.aws.amazon.com/local-zones/latest/userguide/getting-started.html, https://docs.aws.amazon.com/local-zones/latest/userguide/what-is-local-zones.html"
   ],
-  "last_attempt_at": "2026-11-30T08:37:13+00:00"
+  "last_attempt_at": "2026-11-30T17:46:27+00:00"
  },
  "boring-aws-lambda-layers-that-dont-lock": {
   "attempts": 1,
@@ -93,11 +77,11 @@
   "last_attempt_at": "2026-11-30T12:21:06+00:00"
  },
  "detect-lazy-agents-without-false-alarms": {
-  "attempts": 1,
+  "attempts": 2,
   "last_errors": [
    "too many 'illustrative' scenarios (max 2)"
   ],
-  "last_attempt_at": "2026-11-30T09:28:41+00:00"
+  "last_attempt_at": "2026-11-30T17:46:27+00:00"
  },
  "ebpf-observability-in-2026-what-actually-works": {
   "attempts": 1,
@@ -122,14 +106,6 @@
   ],
   "last_attempt_at": "2026-11-30T12:21:06+00:00"
  },
- "llmops-2026-evaluation-stack-that-replaced-rag-dashboards": {
-  "attempts": 1,
-  "last_errors": [
-   "only 0 primary-source domain(s); need 2",
-   "too many 'illustrative' scenarios (max 2)"
-  ],
-  "last_attempt_at": "2026-11-30T10:06:46+00:00"
- },
  "log-audit-costs-without-breaking-compliance": {
   "attempts": 1,
   "last_errors": [
@@ -145,11 +121,11 @@
   "last_attempt_at": "2026-11-30T16:50:14+00:00"
  },
  "model-router-keep-it-simple-keep-it-local": {
-  "attempts": 1,
+  "attempts": 2,
   "last_errors": [
-   "dead/unverifiable links: https://www.uvicorn.org/settings/"
+   "dead/unverifiable links: https://www.uvicorn.org/deployment/"
   ],
-  "last_attempt_at": "2026-11-30T10:06:46+00:00"
+  "last_attempt_at": "2026-11-30T17:46:27+00:00"
  },
  "most-llm-cost-dashboards-lie": {
   "attempts": 1,
@@ -167,25 +143,18 @@
   "last_attempt_at": "2026-11-30T14:11:52+00:00"
  },
  "pick-one-stripe-lemon-squeezy-paddle-in-2026": {
-  "attempts": 1,
+  "attempts": 2,
   "last_errors": [
    "too many 'illustrative' scenarios (max 2)"
   ],
-  "last_attempt_at": "2026-11-30T10:06:46+00:00"
+  "last_attempt_at": "2026-11-30T17:46:27+00:00"
  },
  "property-based-testing-vs-example-tests-the-bug-gap": {
-  "attempts": 1,
+  "attempts": 2,
   "last_errors": [
-   "dead/unverifiable links: https://hypothesis.readthedocs.io/en/stable/reference.html#settings, https://hypothesis.readthedocs.io/en/stable/reference.html#strategies"
+   "only 1 primary-source domain(s); need 2"
   ],
-  "last_attempt_at": "2026-11-30T10:06:46+00:00"
- },
- "red-teaming-agents-without-killing-velocity": {
-  "attempts": 1,
-  "last_errors": [
-   "too many 'illustrative' scenarios (max 2)"
-  ],
-  "last_attempt_at": "2026-11-30T10:19:43+00:00"
+  "last_attempt_at": "2026-11-30T17:46:27+00:00"
  },
  "redis-vs-valkey-vs-dragonfly-which-in-memory-store": {
   "attempts": 1,
@@ -203,11 +172,12 @@
   "last_attempt_at": "2026-11-30T16:50:14+00:00"
  },
  "soft-deletes-fail-what-breaks-first": {
-  "attempts": 1,
+  "attempts": 2,
   "last_errors": [
-   "only 1 primary-source domain(s); need 2"
+   "only 1 primary-source domain(s); need 2",
+   "dead/unverifiable links: https://www.postgresql.org/docs/current/planner-statistics.html"
   ],
-  "last_attempt_at": "2026-11-30T10:19:43+00:00"
+  "last_attempt_at": "2026-11-30T17:46:27+00:00"
  },
  "ussdsms-fallback-the-session-trap": {
   "attempts": 1,
@@ -217,10 +187,10 @@
   "last_attempt_at": "2026-11-30T12:57:05+00:00"
  },
  "when-velocity-is-hard-to-measure-evaluating-engineering": {
-  "attempts": 1,
+  "attempts": 2,
   "last_errors": [
    "too many 'illustrative' scenarios (max 2)"
   ],
-  "last_attempt_at": "2026-11-30T10:19:43+00:00"
+  "last_attempt_at": "2026-11-30T17:46:27+00:00"
  }
 }

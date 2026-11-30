@@ -16,7 +16,7 @@ The root cause is rarely a lack of knowledge. It is a lack of *observability int
 
 The surface symptom is "I don't know this tool." The underlying problem is "I have no way to verify whether this tool is behaving correctly." That is a process problem, not a knowledge problem, and it compounds when there is no senior engineer to ask and no reviewer who has seen the tool in production.
 
-A typical failure mode is the cargo-cult configuration: a config is copied from a blog post or GitHub issue, it works in staging, and then it fails in production because the post assumed a different version, a different cloud provider, or different defaults. Without knowing the tool's actual defaults, it is impossible to tell the difference.
+A typical failure mode is the cargo-cult configuration: a config is copied from a blog post or GitHub issue, it works in staging, and then it fails in production because the post assumed a different version, a different cloud provider, or different defaults. Without knowing the tool's actual defaults, it is impossible to tell the difference. The remedy is to check defaults against the tool's own reference rather than against a secondhand example — for instance, the documented default for a given setting in the official configuration reference.
 
 ## Fix 1 — establish a baseline before diagnosing anything
 
@@ -49,6 +49,8 @@ print(f"Max: {max(times):.1f} ms")
 
 Run this against staging. A median of 150 ms with a p95 of 180 ms is a tight baseline; a p95 of 800 ms is a problem. Either way, the output is a concrete number to compare against when someone proposes a change, and a way to verify a fix: if the p95 drops to 200 ms after a configuration change, the change did something measurable. Without a baseline, every decision is a guess.
 
+Ten samples is enough to spot gross anomalies but not enough to characterize a tail. If the tool is on a request path, raise the sample count to a few hundred and report p50, p95, and p99 separately; the [Python `statistics` module documentation](https://docs.python.org/3/library/statistics.html) covers the available summary functions. For a service that must meet a latency objective, the [Google SRE workbook chapter on implementing SLOs](https://sre.google/workbook/implementing-slos/) describes how to turn raw latency samples into an objective you can alert on.
+
 ## Fix 2 — write down the tool's contract
 
 **Symptom pattern:** the tool works in development but fails in production. Errors mention environment variables, permissions, or network timeouts. The configuration looks correct on inspection.
@@ -57,7 +59,7 @@ Run this against staging. A median of 150 ms with a p95 of 180 ms is a tight bas
 
 **Fix:** document the contract explicitly — environment variables, file paths, network access, CPU and memory limits — then verify each item in the production environment.
 
-A classic example is glibc. A Rust binary built on Ubuntu and deployed to Alpine Linux fails at runtime with `version 'GLIBC_2.34' not found`, because Alpine uses musl rather than glibc. Building inside a container that matches the runtime image eliminates the whole class of failure:
+A classic example is the C library. A Rust binary built on a glibc-based distribution and deployed to Alpine Linux fails at runtime with an error such as `version 'GLIBC_2.34' not found`, because Alpine uses musl rather than glibc. Building inside a container that matches the runtime image eliminates the whole class of failure:
 
 ```dockerfile
 FROM rust:1.75-slim-bookworm AS builder
@@ -72,6 +74,8 @@ CMD ["my-service"]
 ```
 
 The broader point: treat unfamiliar tools like any other dependency. They have a contract, and that contract needs to be tested in production. A common mistake is assuming that because a tool is written in a familiar language, its runtime behavior will be familiar. Rust, Go, and Python have different deployment characteristics, and those differences must be verified rather than assumed.
+
+Two documentation sources make the contract concrete. The [Rust Platform Support page](https://doc.rust-lang.org/rustc/platform-support.html) lists which targets are tier 1 (guaranteed to build and run) versus tier 2 or 3, which tells you how much runtime verification a given target needs. For container builds, the [Docker multi-stage build documentation](https://docs.docker.com/build/building/multi-stage/) explains how to keep the builder image and the runtime image aligned on the same base distribution.
 
 ## Fix 3 — measure the environment, not just the tool
 
@@ -109,7 +113,7 @@ The table below lists environmental factors worth measuring, with the commands t
 | Clock skew | Drift that grows with uptime | `chronyc tracking` or `ntpq -p` |
 | Disk I/O | Sub-ms to tens of ms per read | `fio` with a workload resembling yours |
 
-Prioritize by blast radius: cross-region latency and disk I/O usually dominate for data-intensive tools.
+Prioritize by blast radius: cross-region latency and disk I/O usually dominate for data-intensive tools. The [fio documentation](https://fio.readthedocs.io/en/latest/) covers how to construct a workload that resembles a specific access pattern, which matters because random reads and sequential writes have very different latency profiles.
 
 ## How to verify a fix actually worked
 
@@ -127,7 +131,7 @@ Prevention means building a system that makes unfamiliar tools less risky.
 
 **Create a tool card for every tool in the stack.** A tool card is a one-page document answering: what does this tool do, what version are we on, what are its dependencies, what are its failure modes, how is it monitored, where is its documentation. This matters most for tools nobody on the team chose. Requiring a tool card as part of the pull request that introduces a tool forces the author to think about maintenance and leaves a reference for the next incident.
 
-**Standardize observability.** If every tool emits logs in a different format, events can't be correlated. Structured logging libraries — `structlog` for Python, `winston` for Node.js — plus a central log store such as Grafana Loki or AWS CloudWatch make it possible to see what else was happening when a tool failed. Scattered logs make request tracing effectively impossible.
+**Standardize observability.** If every tool emits logs in a different format, events can't be correlated. Structured logging libraries — `structlog` for Python, `winston` for Node.js — plus a central log store such as Grafana Loki or AWS CloudWatch make it possible to see what else was happening when a tool failed. Scattered logs make request tracing effectively impossible. The [OpenTelemetry documentation](https://opentelemetry.io/docs/) describes the vendor-neutral approach: emit traces, metrics, and logs through a common SDK so that a single trace ID spans every service, including the ones nobody on the team wrote.
 
 **Schedule regular tool audits.** Once a quarter, review each tool: is it still maintained, are there security updates, is there a newer major version with breaking changes. This prevents the slow accumulation of outdated dependencies that eventually become impossible to upgrade in one step.
 
@@ -147,7 +151,7 @@ The categories are connectivity, permissions, resources, and configuration. Iden
 Sometimes the baseline is verified, the contract is documented, the environment is measured, and the problem persists. At that point, escalate deliberately.
 
 1. **Isolate the tool.** Run it in a minimal environment with no other services. If it works there, the problem is integration. If it fails there, the problem is the tool.
-2. **Search the issue tracker** for the exact error message. If it's a known bug, there may be a workaround or patch. If not, open an issue with a minimal reproduction: version, environment, exact steps.
+2. **Search the issue tracker** for the exact error message. If it's a known bug, there may be a workaround or patch. If not, open an issue with a minimal reproduction: version, environment, exact steps. Most project repositories document their bug-report template, and following it materially increases the chance of a useful response.
 3. **Consider replacing the tool.** This is a last resort, but if a tool is poorly maintained or has fundamental design flaws, replacement is the right call. Use the tool card to evaluate alternatives.
 4. **Ask for help.** Post in a community forum or chat channel, or bring in a consultant for a few hours. A fresh perspective often spots the problem quickly.
 

@@ -1,4 +1,4 @@
-# Agent code review: 7 traps that slip through
+# Seven recurring defects in AI-generated code
 
 Agent-generated code arrives with a confidence human code rarely has. It compiles, it passes the tests the agent wrote for itself, and it reads as though the author has internalized every style guide. The complication is that the same model also reproduces patterns from outdated tutorials, answers that were correct until a library changed its API, and conventions that predate current best practice. At team scale, the review habit built around "does this person understand what they're doing?" quietly stops working, because the agent always sounds like it understands.
 
@@ -41,7 +41,7 @@ def fetch_with_retry(url, max_retries=5):
 
 **Weakness:** There is no jitter, so every client hitting the same failing endpoint retries in lockstep. There is no cap on the backoff: with `max_retries=5` the sleeps are 1, 2, 4, 8 and 16 seconds, and raising the cap to 10 would put the last sleep at 512 seconds. There is also no distinction between retryable and non-retryable errors — a 400 gets retried like a 503. The pattern comes from tutorials that predate the widespread adoption of jittered backoff, and the agent reproduces it faithfully.
 
-**Check:** Every agent-generated retry loop should be reviewed against three questions: is there jitter, is there a cap, and does it distinguish error classes? The documented AWS guidance on exponential backoff and jitter describes the full pattern; the agent usually implements the first third of it. A corrected version:
+**Check:** Every agent-generated retry loop should be reviewed against three questions: is there jitter, is there a cap, and does it distinguish error classes? The [AWS guidance on exponential backoff and jitter](https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/) describes the full pattern; the agent usually implements the first third of it. A corrected version:
 
 ```python
 import random
@@ -92,7 +92,7 @@ def test_process_order_persists_pending_order(db):
     assert row == (1, 100, "pending")
 ```
 
-If the test can't express an observable outcome, the code under test is probably too coupled to its collaborators.
+If the test can't express an observable outcome, the code under test is probably too coupled to its collaborators. The Python standard library documentation for [`unittest.mock`](https://docs.python.org/3/library/unittest.mock.html) describes the patching mechanism but is explicit that mocks are a substitute for real collaborators, not a substitute for assertions about results.
 
 ## 3. The dependency pinned to a version that no longer exists
 
@@ -102,7 +102,7 @@ If the test can't express an observable outcome, the code under test is probably
 
 **Weakness:** The lockfile resolves, the install succeeds, and then a transitive dependency has a CVE that was patched two minor versions later. Or the agent uses an API removed in a major version bump, and the code fails at runtime with a `TypeError` the test suite doesn't catch because the suite was written against the same stale API. This is where the outdated-tutorial origin is most visible: the code targets a version of the library that no longer exists.
 
-**Check:** Require that every new dependency in an agent PR comes with a lockfile diff and a note on which version the agent targeted. Compare that target against the current release, and if it is more than one major version behind, treat the PR as needing a manual upgrade pass before merge. In CI, run the dependency audit tool for your ecosystem against the lockfile and fail on known advisories rather than reviewing versions by eye.
+**Check:** Require that every new dependency in an agent PR comes with a lockfile diff and a note on which version the agent targeted. Compare that target against the current release, and if it is more than one major version behind, treat the PR as needing a manual upgrade pass before merge. In CI, run the dependency audit tool for your ecosystem against the lockfile and fail on known advisories rather than reviewing versions by eye. For Python, the [PyPA advisory database](https://github.com/pypa/advisory-database) is the upstream data source that tools such as `pip-audit` consume; for Node, [npm audit](https://docs.npmjs.com/cli/commands/npm-audit) reads the registry's advisory feed.
 
 ## 4. The async function that is secretly synchronous
 
@@ -121,7 +121,7 @@ async def fetch_all(urls):
 
 **Strength:** The function signature is correct, the call site is correct, and the code runs. In a single-request test it behaves exactly as expected.
 
-**Weakness:** The event loop is blocked for the duration of every request. Under concurrency this is worse than plain synchronous code, because the caller believes it has concurrency and allocates resources accordingly. The failure mode is a p99 latency spike that looks like a downstream problem until someone profiles the event loop. The pattern appears because a large amount of tutorial code uses `requests` inside `async def` without explanation.
+**Weakness:** The event loop is blocked for the duration of every request. Under concurrency this is worse than plain synchronous code, because the caller believes it has concurrency and allocates resources accordingly. The failure mode is a p99 latency spike that looks like a downstream problem until someone profiles the event loop. The pattern appears because a large amount of tutorial code uses `requests` inside `async def` without explanation. The [Python `asyncio` documentation](https://docs.python.org/3/library/asyncio-dev.html) warns specifically about calling blocking code from a coroutine and points at `asyncio.to_thread` and `loop.run_in_executor` as escape hatches when no async-native client exists.
 
 **Check:** Search the diff for `requests.`, `time.sleep`, and synchronous database drivers inside any `async def`, and require an async-native equivalent. A corrected version:
 
@@ -161,6 +161,8 @@ except SomeOperationalError:
     raise
 ```
 
+The standard library's [logging documentation](https://docs.python.org/3/library/logging.html#logging.Logger.exception) describes `Logger.exception` as equivalent to `Logger.error` with `exc_info=True`, which is what attaches the traceback to the record.
+
 ## 6. The workflow that assumes idempotency it doesn't have
 
 **What it does:** The agent generates a multi-step workflow — charge a card, send an email, update a record — and wires it together without considering what happens when step 2 fails after step 1 succeeded. Retries at the workflow level then double-charge or double-send.
@@ -169,14 +171,16 @@ except SomeOperationalError:
 
 **Weakness:** The workflow has no idempotency key, no compensation step, and no dead-letter path. When the retry logic from trap #1 kicks in, the first step runs again. This is the trap most expensive to discover in production, because the failure is a business-logic failure (a duplicate charge) rather than a technical one.
 
-**Check:** For every step that causes an external side effect, ask what happens if the step before it retries. If the answer is "it runs twice," the workflow needs an idempotency key or an outbox pattern before merge. A worked example, reasoning shown:
+**Check:** For every step that causes an external side effect, ask what happens if the step before it retries. If the answer is "it runs twice," the workflow needs an idempotency key or an outbox pattern before merge.
+
+*Illustrative example, reasoning shown:*
 
 - Step 1: `POST /charges` with body `{"amount": 100}`.
 - Step 2: `POST /emails` with the receipt.
 - Step 2 times out and the workflow retries from step 1.
 - The charge endpoint has no idempotency key, so it creates a second charge.
 
-The fix is to generate one idempotency key per logical workflow run and send it with every attempt of step 1. The payment provider then returns the original charge on the second attempt instead of creating a new one. The key must be generated once per run and persisted, not regenerated inside the retry loop — regenerating it reproduces the bug.
+The fix is to generate one idempotency key per logical workflow run and send it with every attempt of step 1. The payment provider then returns the original charge on the second attempt instead of creating a new one. The key must be generated once per run and persisted, not regenerated inside the retry loop — regenerating it reproduces the bug. Stripe's [idempotent request documentation](https://docs.stripe.com/api/idempotent_requests) is a concrete public description of the server-side contract: a repeated request with the same key returns the original response rather than performing the side effect again.
 
 ## 7. The configuration that hardcodes a value the environment should provide
 
@@ -194,6 +198,8 @@ import os
 PAYMENTS_BASE_URL = os.environ.get("PAYMENTS_BASE_URL", "http://localhost:8080")
 REQUEST_TIMEOUT_SECONDS = float(os.environ.get("REQUEST_TIMEOUT_SECONDS", "10"))
 ```
+
+A useful refinement is to fail fast when a required variable is missing rather than defaulting silently, and to validate the parsed value at startup. The [twelve-factor app config section](https://12factor.net/config) remains the clearest statement of why configuration belongs in the environment rather than in code.
 
 ## The strongest default, and why
 
@@ -235,13 +241,13 @@ Do not trust anecdotes about how many bad PRs the checks caught. Instrument the 
 - **Escape rate.** Count defects that reached production and would have been caught by a check that exists. This is the number that justifies the process; it is also the slowest to move.
 - **Review time.** Time from PR open to first substantive human comment. A useful mechanical pass should reduce this, because the reviewer no longer spends the first ten minutes on missing jitter and hardcoded URLs.
 
-A simple way to start: add a label to agent-authored PRs, log every check warning and its resolution in the PR thread, and review the counts monthly. Compare a few weeks before and after adding a check rather than assuming it helped.
+A simple way to start: add a label to agent-authored PRs, log every check warning and its resolution in the PR thread, and review the counts monthly. Compare a few weeks before and after adding a check rather than assuming it helped. If the CI system exposes timing data per job, that gives the review-time metric for free.
 
 ## Honorable mentions worth knowing about
 
 A few more patterns that don't quite make the top seven but show up often enough to recognize:
 
-- **The `datetime.utcnow()` call.** Documented as deprecated in modern Python in favor of timezone-aware `datetime.now(timezone.utc)`, but present in a large amount of tutorial code. The failure is subtle: comparing naive and aware datetimes raises `TypeError`, usually in a test path that wasn't exercised.
+- **The `datetime.utcnow()` call.** The [`datetime` documentation](https://docs.python.org/3/library/datetime.html#datetime.datetime.utcnow) marks it as deprecated in favor of timezone-aware `datetime.now(timezone.utc)`, but it is present in a large amount of tutorial code. The failure is subtle: comparing naive and aware datetimes raises `TypeError`, usually in a test path that wasn't exercised.
 - **The `SELECT *` in an ORM query.** Fine for a demo, expensive when a column is added to a wide table. Agents generate it because it is shorter and reads as simpler.
 - **The `console.log` left in a production path.** Not a correctness bug, but a signal that the agent was iterating without a debugger and the reviewer should check what else was left behind.
 
@@ -251,7 +257,7 @@ Two approaches to agent code review are popular and don't hold up at team scale:
 
 **"Let the agent review the agent."** Running a second model over the first model's output catches some surface issues but shares the same training-data biases. If the first agent learned the un-jittered retry pattern, the second is likely to consider it correct. It is useful as a first pass for style and obvious bugs, not as a substitute for the mechanical checks above.
 
-**"Require 100% test coverage for agent PRs."** Coverage measures which lines executed, not which behaviors were verified. Trap #2 — the mock-heavy test — produces high coverage and verifies almost nothing. A coverage gate on agent PRs tends to produce more tests of the same shape, not better ones.
+**"Require 100% test coverage for agent PRs."** Coverage measures which lines executed, not which behaviors were verified. Trap #2 — the mock-heavy test — produces high coverage and verifies almost nothing. A coverage gate on agent PRs tends to produce more tests of the same shape, not better ones. Mutation testing is a better signal where it is affordable, because it asks whether the suite detects a deliberately introduced defect rather than whether it touched the line.
 
 ## How to choose based on your situation
 

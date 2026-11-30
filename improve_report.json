@@ -1,82 +1,88 @@
 {
   "improved": [
     {
-      "slug": "multi-region-active-active-the-hidden-costs",
-      "attempts": 2,
-      "retitled": true
-    },
-    {
-      "slug": "personal-ai-assistants-avoid-vendor-lock-in-traps",
-      "attempts": 1,
-      "retitled": true
-    },
-    {
-      "slug": "rust-sdk-vs-fastapi-for-llm-ops-trust-in-2026",
-      "attempts": 3,
-      "retitled": false
-    },
-    {
-      "slug": "waf-and-bot-management-what-they-miss",
+      "slug": "observability-2026-ditch-the-three-pillars",
       "attempts": 2,
       "retitled": false
     },
     {
-      "slug": "when-flags-become-experiments",
+      "slug": "tech-debt-when-half-your-stack-is-unfamiliar",
       "attempts": 1,
       "retitled": false
     },
     {
-      "slug": "agent-access-for-non-ai-engineers",
+      "slug": "agent-permissions-the-mistake-that-breaks-production",
       "attempts": 2,
       "retitled": false
     },
     {
-      "slug": "ai-payments-break-in-m-pesa-first",
-      "attempts": 1,
-      "retitled": false
-    },
-    {
-      "slug": "rag-in-prod-what-tutorials-wont-tell-you",
+      "slug": "llmops-2026-evaluation-stack-that-replaced-rag-dashboards",
       "attempts": 2,
       "retitled": false
     },
     {
-      "slug": "spot-ais-hidden-cost-spike-in-your-stack",
-      "attempts": 1,
-      "retitled": true
-    },
-    {
-      "slug": "backpressure-in-streaming-pipelines-the-silent-killer",
-      "attempts": 1,
-      "retitled": true
-    },
-    {
-      "slug": "graceful-shutdown-sigkill-is-not-the-enemy",
-      "attempts": 1,
+      "slug": "red-teaming-agents-without-killing-velocity",
+      "attempts": 2,
       "retitled": false
+    },
+    {
+      "slug": "agent-code-review-7-traps-that-slip-through",
+      "attempts": 2,
+      "retitled": true
     }
   ],
   "failed": [
     {
-      "slug": "mcp-hidden-cost-traps",
-      "errors": [
-        "clickbait title"
-      ]
-    },
-    {
-      "slug": "sandboxed-computer-use-agents-with-gvisor",
-      "errors": [
-        "only 0 primary-source domain(s); need 2"
-      ]
-    },
-    {
-      "slug": "most-llm-cost-dashboards-lie",
+      "slug": "ai-errors-hide-in-plain-latency",
       "errors": [
         "too many 'illustrative' scenarios (max 2)"
       ]
     },
     {
-      "slug": "ai-fixes-legacy-code-nobody-owns",
+      "slug": "ai-experimentation-guardrails-not-gates",
+      "errors": [
+        "only 1 primary-source domain(s); need 2"
+      ]
+    },
+    {
+      "slug": "aws-local-zones-vs-localstack-ai-microservices-in",
+      "errors": [
+        "dead/unverifiable links: https://docs.aws.amazon.com/local-zones/latest/userguide/getting-started.html, https://docs.aws.amazon.com/local-zones/latest/userguide/what-is-local-zones.html"
+      ]
+    },
+    {
+      "slug": "detect-lazy-agents-without-false-alarms",
+      "errors": [
+        "too many 'illustrative' scenarios (max 2)"
+      ]
+    },
+    {
+      "slug": "model-router-keep-it-simple-keep-it-local",
+      "errors": [
+        "dead/unverifiable links: https://www.uvicorn.org/deployment/"
+      ]
+    },
+    {
+      "slug": "pick-one-stripe-lemon-squeezy-paddle-in-2026",
+      "errors": [
+        "too many 'illustrative' scenarios (max 2)"
+      ]
+    },
+    {
+      "slug": "property-based-testing-vs-example-tests-the-bug-gap",
+      "errors": [
+        "only 1 primary-source domain(s); need 2"
+      ]
+    },
+    {
+      "slug": "soft-deletes-fail-what-breaks-first",
+      "errors": [
+        "only 1 primary-source domain(s); need 2",
+        "dead/unverifiable links: https://www.postgresql.org/docs/current/planner-statistics.html"
+      ]
+    },
+    {
+      "slug": "when-velocity-is-hard-to-measure-evaluating-engineering",
       "errors": [
         "too many 'illustrative' scenarios (max 2)"
       ]

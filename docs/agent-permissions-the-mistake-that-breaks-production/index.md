@@ -8,14 +8,14 @@ A recurring production failure mode looks like this. An agent needs to read scan
 
 The constraints that matter, in rough order of how often they kill a deployment:
 
-- **No local administrator rights.** IT policy forbids service accounts with full control over the machine, often because a previous incident involved a script damaging shared storage. Any design that assumes elevation is dead on arrival.
+- **No local administrator rights.** IT policy commonly forbids service accounts with full control over the machine. Any design that assumes elevation is dead on arrival.
 - **Session-bound GUI.** On Windows, a process running as a service under a system account does not share the interactive desktop session. Tools that simulate mouse and keyboard input depend on that session. If the user locks the screen, the session is no longer interactive and coordinate-based automation stops working.
 - **Legacy OS and applications.** Older Windows versions ship older scripting runtimes, older browser engines, and older document viewers. Modern frameworks may not install or may not run within the available memory.
 - **Limited hardware.** Low RAM and slow CPUs rule out heavy runtimes, GPU-dependent models, and large in-memory image preprocessing.
 - **Intermittent or absent connectivity.** Cloud OCR, cloud queues, and remote state stores become unavailable for long stretches. Any design that requires a round trip to a remote service must define what happens when that service is unreachable.
 - **Shared machines.** The user is doing other work on the same desktop. The agent cannot assume it owns the foreground window, the clipboard, or the file system paths it wrote last hour.
 
-The design principle that follows is simple to state and hard to follow: treat every constraint as a first-class requirement. An agent that cannot run without administrator rights, without internet, and without a modern runtime will not run in the field. This applies well beyond any single program — it is the normal situation for NGO field deployments, government offices, small businesses, and any enterprise where endpoint policy is strict.
+The design principle that follows is simple to state and hard to follow: treat every constraint as a first-class requirement. An agent that cannot run without administrator rights, without internet, and without a modern runtime will not run in the field. This applies well beyond any single program — it is the normal situation for NGO field deployments, government offices, small businesses, and any enterprise where endpoint policy is strict. Microsoft documents the user-account split in its guidance on [standard versus administrator accounts](https://learn.microsoft.com/en-us/windows/security/identity-protection/user-account-control/user-account-control-overview), which is the starting point for reasoning about what a non-elevated process can and cannot do.
 
 ## Why GUI simulation fails in these environments
 
@@ -41,7 +41,7 @@ The properties that matter here:
 - **Independent of the interactive session.** Object-model calls do not require the desktop to be visible, unlocked, or focused. An agent can drive an application while the user works in another window, and can continue while the screen is locked.
 - **No coordinates.** Calls address objects, not pixels. A window moved or resized does not change behavior.
 
-The cost is that COM interfaces are unevenly documented, version-dependent, and sometimes disabled by policy. That last point is important: a group policy can block COM activation of a specific application, and the agent must detect that at startup rather than failing on the first real document.
+The cost is that COM interfaces are unevenly documented, version-dependent, and sometimes disabled by policy. That last point is important: a group policy can block COM activation of a specific application, and the agent must detect that at startup rather than failing on the first real document. Microsoft's [Component Object Model documentation](https://learn.microsoft.com/en-us/windows/win32/com/component-object-model--com--portal) describes activation and the registration model that governs which objects a standard user can create.
 
 A practical rule: prefer the object model wherever it exists, fall back to input simulation only for applications that expose nothing, and never mix the two within a single transaction without a clear handoff point.
 
@@ -143,7 +143,7 @@ Main
 
 Three details in that listing are load-bearing and worth calling out:
 
-- **`MoveFile` within a volume is a rename**, which the file system performs atomically. A crash mid-move leaves the file in exactly one of the two folders, never in both and never in neither. This is why the agent moves files between states rather than copying and deleting.
+- **`MoveFile` within a volume is a rename**, which the file system performs atomically. A crash mid-move leaves the file in exactly one of the two folders, never in both and never in neither. This is why the agent moves files between states rather than copying and deleting. Microsoft documents the underlying rename semantics in the [MoveFileEx reference](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-movefileexw).
 - **Empty extraction is treated as failure.** A viewer that opens a document but returns no text is the common case for a corrupt or image-only file. Silently writing an empty result is worse than quarantining, because downstream consumers cannot tell the difference between "no data" and "no text found."
 - **Errors are logged with the file path and the error description**, then the file is quarantined. The agent never retries in place, which prevents a poison file from blocking the queue.
 
@@ -169,6 +169,8 @@ ON CONFLICT(id) DO UPDATE SET
     status    = excluded.status;
 ```
 
+The upsert syntax above is the documented conflict-resolution form for SQLite; see the [INSERT statement reference](https://www.sqlite.org/lang_insert.html). It works on any SQLite version that supports the `ON CONFLICT` clause, which is a version check worth verifying before deployment.
+
 A separate monitor process reads that row and compares `last_seen` against the current time. If the gap exceeds a threshold, the monitor surfaces a message to the user. The threshold should be several multiples of the write interval, not a single multiple — a brief stall during a large document should not trigger an alarm. If the agent writes every five minutes, a fifteen-minute threshold tolerates two missed writes, which is enough to absorb a slow operation without hiding a genuine hang.
 
 Two refinements matter in practice:
@@ -178,7 +180,7 @@ Two refinements matter in practice:
 
 ## Per-user installation
 
-If administrator rights are unavailable, the installer must not require elevation. A per-user installation writes everything under the user's profile directory and registers nothing machine-wide. This is a documented installation mode on Windows and is supported by standard installer tooling.
+If administrator rights are unavailable, the installer must not require elevation. A per-user installation writes everything under the user's profile directory and registers nothing machine-wide. Windows documents the distinction between per-user and per-machine installation contexts in its [application installation guidance](https://learn.microsoft.com/en-us/windows/win32/msi/installation-context), and standard installer tooling supports both.
 
 What a per-user installer should do:
 
@@ -213,7 +215,7 @@ Two conclusions follow from that arithmetic, and they are the reason to do it:
 - The workload is small relative to a day, so the agent does not need to run continuously. A periodic trigger — hourly, or on a file-arrival check — is sufficient and simpler to reason about.
 - The margin is large enough that a retry policy is affordable. If a document fails and is retried three times with backoff, the worst case adds well under an hour of runtime. A design that cannot afford retries is a sign the sizing was never done.
 
-The arithmetic also exposes the real risk: it is not throughput, it is correctness. At 50 documents per day, a 5% silent error rate produces roughly two to three wrong records daily, and those errors are far more expensive than a slow run. This is the argument for quarantining low-confidence extractions rather than writing them.
+The arithmetic also exposes the real risk: it is not throughput, it is correctness. At 50 documents per day, a 5% silent error rate produces roughly two to three wrong records daily, and those errors are far more expensive than a slow run. This is the argument for quarantining low-confidence extractions rather than writing them. (The 5% figure is illustrative; the point is that the error count, not the runtime, drives the design.)
 
 ## Instrumenting instead of guessing
 
