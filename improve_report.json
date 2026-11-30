@@ -1,82 +1,94 @@
 {
-  "improved": [
-    {
-      "slug": "codebase-due-diligence-read-the-tests-first",
-      "attempts": 1,
-      "retitled": false
-    },
-    {
-      "slug": "commit-ownership-in-ai-pair-coding",
-      "attempts": 1,
-      "retitled": false
-    },
-    {
-      "slug": "cross-border-fintech-why-your-kyc-fails-in-dakar",
-      "attempts": 2,
-      "retitled": false
-    },
-    {
-      "slug": "debug-ai-agents-failures-arent-just-bugs",
-      "attempts": 2,
-      "retitled": false
-    },
-    {
-      "slug": "debugging-techniques-that-outlast-any-framework",
-      "attempts": 1,
-      "retitled": false
-    },
-    {
-      "slug": "docs-that-survive-the-bus-factor-fix",
-      "attempts": 1,
-      "retitled": false
-    },
-    {
-      "slug": "evaluate-agents-with-spark-vs-custom-harness",
-      "attempts": 3,
-      "retitled": false
-    },
-    {
-      "slug": "flaky-tests-reliability-bug-not-test-noise",
-      "attempts": 1,
-      "retitled": false
-    },
-    {
-      "slug": "global-state-is-the-wrong-tool-for-ai-features",
-      "attempts": 1,
-      "retitled": false
-    },
-    {
-      "slug": "golden-paths-become-load-bearing-walls",
-      "attempts": 1,
-      "retitled": false
-    },
-    {
-      "slug": "hallucination-detection-metrics-that-mislead",
-      "attempts": 1,
-      "retitled": false
-    },
-    {
-      "slug": "jwt-sessions-revocation-rotation-storage",
-      "attempts": 1,
-      "retitled": false
-    },
-    {
-      "slug": "latency-trade-offs-nairobi-teams-beat-global-ai-providers",
-      "attempts": 3,
-      "retitled": false
-    }
-  ],
+  "improved": [],
   "failed": [
-    {
-      "slug": "detect-lazy-agents-without-false-alarms",
-      "errors": [
-        "too many 'illustrative' scenarios (max 2)"
-      ]
-    },
     {
       "slug": "iso-20022-where-payment-rails-actually-break",
       "errors": [
-        "dead/unverifiable links: https://www.iso20022.org/"
+        "LLM call failed: name 'FOOTER_SPLIT' is not defined"
+      ]
+    },
+    {
+      "slug": "llm-agents-why-monoliths-win",
+      "errors": [
+        "LLM call failed: name 'FOOTER_SPLIT' is not defined"
+      ]
+    },
+    {
+      "slug": "llm-metrics-that-stop-wasting-time",
+      "errors": [
+        "LLM call failed: name 'FOOTER_SPLIT' is not defined"
+      ]
+    },
+    {
+      "slug": "llmops-2026-evaluation-stack-that-replaced-rag-dashboards",
+      "errors": [
+        "LLM call failed: name 'FOOTER_SPLIT' is not defined"
+      ]
+    },
+    {
+      "slug": "mobile-first-ai-fails-you-didnt-plan",
+      "errors": [
+        "LLM call failed: name 'FOOTER_SPLIT' is not defined"
+      ]
+    },
+    {
+      "slug": "model-evals-the-gaps-that-let-drift-slip-through",
+      "errors": [
+        "LLM call failed: name 'FOOTER_SPLIT' is not defined"
+      ]
+    },
+    {
+      "slug": "model-router-keep-it-simple-keep-it-local",
+      "errors": [
+        "LLM call failed: name 'FOOTER_SPLIT' is not defined"
+      ]
+    },
+    {
+      "slug": "pci-dss-architecture-12-requirements-that-matter",
+      "errors": [
+        "LLM call failed: name 'FOOTER_SPLIT' is not defined"
+      ]
+    },
+    {
+      "slug": "pick-one-stripe-lemon-squeezy-paddle-in-2026",
+      "errors": [
+        "LLM call failed: name 'FOOTER_SPLIT' is not defined"
+      ]
+    },
+    {
+      "slug": "platform-engineering-roi-metrics-that-fund-teams",
+      "errors": [
+        "LLM call failed: name 'FOOTER_SPLIT' is not defined"
+      ]
+    },
+    {
+      "slug": "poolers-wont-save-your-serverless-db",
+      "errors": [
+        "LLM call failed: name 'FOOTER_SPLIT' is not defined"
+      ]
+    },
+    {
+      "slug": "prompts-are-code-how-to-measure-their-value",
+      "errors": [
+        "LLM call failed: name 'FOOTER_SPLIT' is not defined"
+      ]
+    },
+    {
+      "slug": "property-based-testing-vs-example-tests-the-bug-gap",
+      "errors": [
+        "LLM call failed: name 'FOOTER_SPLIT' is not defined"
+      ]
+    },
+    {
+      "slug": "queueing-theory-for-backend-capacity",
+      "errors": [
+        "LLM call failed: name 'FOOTER_SPLIT' is not defined"
+      ]
+    },
+    {
+      "slug": "rag-rots-if-you-dont-refresh-indexes",
+      "errors": [
+        "LLM call failed: name 'FOOTER_SPLIT' is not defined"
       ]
     }
   ]

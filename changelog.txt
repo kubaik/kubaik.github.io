@@ -160,3 +160,11 @@ Link check false negatives (2026-11-30)
   DNS/connection failures = dead; HEAD then GET; browser-like User-Agent.
 * Reset the iso-20022 probation attempt caused by that false negative.
 * Local run: 13 improved, 2 failed; probation 53% -> 48%.
+
+Regression fix (2026-11-30)
+---------------------------
+* The link-check edit to improve_posts.py also deleted the module constants
+  after _dead_links (FOOTER_SPLIT, TAIL_RX, MARKER_RX, CODE_RX, SYSTEM, PROMPT):
+  every rewrite failed with NameError. Restored from c614eb97af; the 15 attempts
+  the crash recorded in probation_attempts.json were reverted.
+* tests/test_improve_posts.py (import + prompt smoke test) now runs in CI.
