@@ -1,12 +1,12 @@
 # Mobile money agent fees: why your bot keeps failing
 
-A payment agent that works on a laptop and fails in the cloud after a few minutes of runtime is a well-documented pattern. The cause is usually not the payment logic. It is a mismatch between the agent's connection lifecycle and the provider's session contract.
+A payment agent that works on a laptop and fails in the cloud after a few minutes of runtime is a documented pattern in mobile-money integrations. The cause is usually not the payment logic. It is a mismatch between the agent's connection lifecycle and the provider's session contract.
 
 ## The error and why it's confusing
 
 An agent submits USSD requests to a mobile-money provider on behalf of a user paying from a phone wallet in local currency. It runs correctly against a local test harness. Deployed to a cloud runtime, it starts returning `ERR_PAYMENT_FAILED` after two to three minutes. The provider's payment logs show successful transactions. The agent's own logs show no exceptions. The error string is generic, and the provider documentation often says nothing about session timeouts.
 
-The mismatch is between a stateless HTTP client loop and a stateful USSD session contract. USSD gateways were built for feature phones, where a session is a short-lived, interactive exchange. Many gateways enforce a hard idle timeout — commonly around 90 seconds — and release session state when it expires. A modern HTTP agent that keeps a long-lived connection pool reuses the same TCP socket across requests. If the provider maps a socket to a session, an idle gap longer than the timeout invalidates that session. The next request over the same socket is rejected, and the rejection surfaces as a payment error rather than a session error. This is silent session invalidation disguised as a payment failure.
+The mismatch is between a stateless HTTP client loop and a stateful USSD session contract. USSD gateways were built for feature phones, where a session is a short-lived, interactive exchange. The GSM Association's USSD implementation guidance describes sessions as short-lived and notes that networks enforce their own idle timers, so the timeout value is a property of the operator rather than a universal constant. A modern HTTP agent that keeps a long-lived connection pool reuses the same TCP socket across requests. If the provider maps a socket to a session, an idle gap longer than the timeout invalidates that session. The next request over the same socket is rejected, and the rejection surfaces as a payment error rather than a session error. This is silent session invalidation disguised as a payment failure.
 
 The confusion compounds because health checks and balance queries may keep returning 200 OK on the same client. Only the transaction path fails, and only after an idle period.
 
@@ -14,7 +14,7 @@ The confusion compounds because health checks and balance queries may keep retur
 
 Three mechanisms are responsible, and they can overlap.
 
-**Socket-to-session binding.** Some gateways treat an open TCP connection as a session. Connection pooling — for example an HTTP client configured with `limits=10` — keeps sockets open between requests. After the idle timeout, the gateway discards session state but the socket remains open on the client side. The next write goes to a socket the provider no longer recognises.
+**Socket-to-session binding.** Some gateways treat an open TCP connection as a session. Connection pooling — for example an HTTP client configured with `limits=10` — keeps sockets open between requests. After the idle timeout, the gateway discards session state but the socket remains open on the client side. The next write goes to a socket the provider no longer recognises. HTTP/1.1 keep-alive, defined in [RFC 7230 section 6.3](https://www.rfc-editor.org/rfc/rfc7230#section-6.3), explicitly allows either party to close an idle connection at any time, and a client that reuses a connection it has not validated can hit exactly this case.
 
 **Keep-alive that does not reset the timer.** Some providers expose a keep-alive or ping endpoint. A common trap is assuming a ping resets the session timer. On legacy SS7-backed gateways, keep-alive traffic can be advisory: the gateway still enforces the idle timeout independently. The documentation rarely states this, and teams typically discover it only from traffic captures.
 
@@ -22,12 +22,14 @@ Three mechanisms are responsible, and they can overlap.
 
 A typical failure sequence: an agent drains a queue of local-currency payment requests. It reuses one HTTP client to avoid TLS handshake overhead. A gap between requests exceeds the gateway idle timeout. The provider drops session state. The agent sends the next request on the same socket and receives `ERR_PAYMENT_FAILED`. The agent classifies this as a payment failure and retries, which can double-charge or exhaust the user's balance if the retry lands on a fresh session.
 
+> **Illustrative example.** A queue worker processes one payment every 40 seconds. The provider's session dies after 90 seconds of idle, but the worker only idles that long when the queue is empty. During quiet hours it sends request 1, waits 5 minutes, then sends request 2 on the same pooled socket. Request 2 is rejected as a payment error even though nothing about the payment changed. The trigger is the idle gap, not the amount or the wallet.
+
 ## Diagnosing before fixing
 
 Do not apply fixes blind. Establish which mechanism is active.
 
 1. Capture traffic. Run `tcpdump -i any -w momo.pcap port 443` on the agent host (or a sidecar) for five minutes, then inspect in Wireshark. Look for whether the client reuses one TCP stream across requests, and whether the server sends `FIN` or `RST` after an idle period.
-2. Log connection identity. In Python with `httpx`, log `id(response)` and the underlying transport's connection info per request. In Node.js, log the socket's local port. If the local port is identical across requests separated by more than the gateway timeout, socket reuse is confirmed.
+2. Log connection identity. In Python with `httpx`, log the underlying transport's connection info per request. In Node.js, log the socket's local port. If the local port is identical across requests separated by more than the gateway timeout, socket reuse is confirmed.
 3. Correlate timing. Plot request timestamps against failures. A cluster of failures at a fixed offset after the last successful request is strong evidence of an idle timeout.
 4. Check the provider's response headers. Some gateways return `X-Session-Timeout`, `X-Idle-Timeout`, or a session identifier in headers. If present, record the value; it is the authoritative number, not a guess.
 5. Compare environments. Run the same agent against the same provider from a local machine and from the cloud runtime. If only the cloud path fails, an egress timer is involved.
@@ -90,7 +92,7 @@ async def send_with_session(payload: dict, session_id: str | None = None):
         return data["status"], data.get("sessionId")
 ```
 
-Two cautions. First, confirm in the provider's documentation that the session identifier is intended to be reused across requests within a transaction, and whether it has its own expiry. Second, propagate the identifier across retries and async workers. If a retry starts without the identifier, it creates a new session, which may duplicate a payment.
+Two cautions. First, confirm in the provider's documentation that the session identifier is intended to be reused across requests within a transaction, and whether it has its own expiry. Second, propagate the identifier across retries and async workers. If a retry starts without the identifier, it creates a new session, which may duplicate a payment. The idempotency pattern in the [IETF draft for the Idempotency-Key header](https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/) is a useful reference for making retries safe: a repeated request carrying the same key is expected to be treated as one operation.
 
 To measure the effect, track the same error rate and latency metrics as in Fix 1, plus the rate of `ERR_SESSION_INVALID` responses. A rise in that error alongside a fall in `ERR_PAYMENT_FAILED` indicates the session model is now explicit and observable rather than silent.
 
@@ -102,7 +104,7 @@ Options, in order of preference:
 
 - **Disable connection reuse for the transaction path.** This is Fix 1, and it removes the egress timer from the equation entirely.
 - **Set the socket keepalive and user timeout.** On Linux, `TCP_USER_TIMEOUT` bounds how long unacknowledged data is retried before the socket errors. This is set per socket and typically requires a container image or runtime that exposes socket options. It is not a portable fix.
-- **Reduce the NAT idle timeout.** Some cloud NAT services allow the TCP idle timeout to be configured. Check the platform's documented minimum. Note that the tag-based configuration shown in some examples is not a real AWS feature: NAT gateway idle timeout is a property of the NAT gateway resource, not an arbitrary tag. Verify the current API surface before relying on it.
+- **Reduce the NAT idle timeout.** Some cloud NAT services allow the TCP idle timeout to be configured. Check the platform's documented minimum. Note that the tag-based configuration shown in some examples is not a real AWS feature: NAT gateway idle timeout is a property of the NAT gateway resource, not an arbitrary tag. Verify the current API surface before relying on it. The [Amazon VPC NAT gateway documentation](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html) describes the connection tracking behaviour and the idle timeout.
 - **Send traffic more often than the shortest timer.** A periodic lightweight request on the same connection can keep both the egress socket and the provider session alive, provided the provider's keep-alive semantics actually reset the timer. Confirm this from a traffic capture rather than assuming it.
 
 The decision rule is simple: make the shortest timer in the chain the one you control, and make the client's connection lifetime shorter than it.
@@ -179,6 +181,7 @@ Second, bound the retries and the window.
 
 ```python
 import random
+import time
 
 def retry_delay(attempt: int) -> int | None:
     if attempt >= 3:

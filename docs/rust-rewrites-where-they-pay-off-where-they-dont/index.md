@@ -1,6 +1,6 @@
 # Rust rewrites: where they pay off, where they don't
 
-## The real question behind a Rust rewrite
+## The question behind a Rust rewrite
 
 Rust backend tutorials tend to show the same demo: a minimal HTTP server echoing JSON, a throughput number measured on a large machine, and a promise that memory safety eliminates whole classes of bugs. All of that is broadly true. What those demos leave out is the gap between a toy benchmark and a production service, and that gap is where rewrite projects get into trouble.
 
@@ -10,11 +10,11 @@ The useful question is not "is Rust fast?" It is: for which backend workloads do
 
 ## Where the performance actually comes from
 
-Rust's performance advantage in a backend context comes from three properties: no garbage collector, zero-cost abstractions, and compile-time memory safety that makes aggressive stack allocation practical.
+Rust's performance advantage in a backend context comes from three properties: no garbage collector, zero-cost abstractions, and compile-time memory safety that makes aggressive stack allocation practical. The Rust project documents the ownership and borrowing model that underpins the third property in [The Rust Programming Language](https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html).
 
 The absence of a garbage collector matters most for latency shape, not average throughput. A service using a tracing or generational collector can see stop-the-world or concurrent-collection pauses that show up in tail latency. If a pause lands while a request is in flight, that request's latency includes the pause. Rust has no runtime collecting garbage during a request, so that particular tail-latency source disappears. This advantage only materializes if the workload allocates heavily or is CPU-bound. If the service spends most of its time waiting on a database query, the collector pause is not the dominant term in the latency budget, and rewriting the API layer will not make the database faster.
 
-The second factor is the async model. Rust's async is poll-based rather than callback-based or green-thread-based. A work-stealing scheduler drives futures to completion, which is efficient, but it imposes a discipline: every async function returns a future that must be awaited, and blocking inside an async context stalls the worker thread that other tasks are scheduled on. A single blocking call in an otherwise non-blocking handler can collapse throughput, because the executor has a fixed number of worker threads (by default, one per available CPU core). Blocking one thread on a four-core machine removes a quarter of the executor's capacity; blocking all of them stops the service responding entirely.
+The second factor is the async model. Rust's async is poll-based rather than callback-based or green-thread-based; the language reference describes the `Future` trait and its `poll` method in [the standard library documentation](https://doc.rust-lang.org/std/future/trait.Future.html). A work-stealing scheduler drives futures to completion, which is efficient, but it imposes a discipline: every async function returns a future that must be awaited, and blocking inside an async context stalls the worker thread that other tasks are scheduled on. A single blocking call in an otherwise non-blocking handler can collapse throughput, because the executor has a fixed number of worker threads. The Tokio runtime documents this constraint and its consequences in [its guidance on blocking operations](https://docs.rs/tokio/latest/tokio/task/index.html#blocking-and-yielding). Blocking one worker on a four-core machine removes a quarter of the executor's capacity; blocking all of them stops the service responding entirely.
 
 So Rust works best when the design matches the runtime: non-blocking I/O throughout, CPU-heavy work offloaded to a blocking thread pool, and a clear boundary between async and synchronous code. When that discipline holds, the result is predictable latency and low memory use. When it does not, the result is a service that is harder to debug than the one it replaced.
 
@@ -109,9 +109,13 @@ Concretely: run the current service under a load generator that reproduces your 
 
 It is worth stating the arithmetic explicitly. If a request spends 90% of its time waiting on a database and 10% on CPU, then even making the CPU portion infinitely fast improves end-to-end latency by at most 10%. If the same request spends 80% of its time in CPU-bound transformation, the ceiling on improvement is 80%, and a language change is a plausible way to approach it. Estimate the CPU fraction before writing any Rust; it bounds the entire project.
 
+### Illustrative example: bounding the win with a latency budget
+
+*Illustrative, not measured.* Suppose a request's p99 latency budget breaks down as 40 ms waiting on a database, 5 ms waiting on an outbound HTTP call, and 5 ms of CPU work, for 50 ms total. The CPU fraction is 5/50 = 10%. If Rust made the CPU work free — an impossible best case — p99 would fall to 45 ms, a 10% improvement. Now suppose a different endpoint spends 30 ms on CPU-bound serialization and 20 ms on I/O, for 50 ms total. The CPU fraction is 30/50 = 60%, so the ceiling on improvement is 30 ms, or 60%. The same language change has a sixfold larger ceiling on one endpoint than the other. That is the calculation to run before any prototype is written.
+
 ## Failure modes that show up after launch
 
-**Blocking the async runtime.** Using synchronous file APIs or a blocking HTTP client inside an async handler stalls an executor worker. The symptom is a service that handles a few requests fine and then hangs as load rises. The fix is to use async equivalents throughout, or wrap genuinely blocking calls in `spawn_blocking`. This is the single most common cause of "Rust is slow" reports.
+**Blocking the async runtime.** Using synchronous file APIs or a blocking HTTP client inside an async handler stalls an executor worker. The symptom is a service that handles a few requests fine and then hangs as load rises. The fix is to use async equivalents throughout, or wrap genuinely blocking calls in `spawn_blocking`, as the Tokio documentation advises.
 
 **The `Send` bound.** Async functions must be `Send` to be spawned on a multi-threaded runtime. Holding a non-`Send` type across an await point produces a compile error about the future not being sendable between threads. This commonly arises from shared reference-counted types that are not thread-safe, or from holding a lock guard across an await. The fix is to use thread-safe equivalents and to scope lock guards so they are dropped before the await. The error message often points at a line far from the actual cause.
 
@@ -121,7 +125,7 @@ It is worth stating the arithmetic explicitly. If a request spends 90% of its ti
 
 **Panics in request paths.** `unwrap()` is fine in a prototype and dangerous in production. A panic in a request handler can abort the task; depending on configuration it may affect more than one request. Returning `Result` and handling errors at the boundary keeps a single bad input from becoming an outage.
 
-**Unpinned dependencies.** For an application, the lockfile should be committed. Without it, a build in CI can resolve a newer crate version that changes behavior or fails to compile at the least convenient moment.
+**Unpinned dependencies.** For an application, the lockfile should be committed. Without it, a build in CI can resolve a newer crate version that changes behavior or fails to compile at the least convenient moment. The Cargo book describes the lockfile's role in [its reference on `Cargo.lock`](https://doc.rust-lang.org/cargo/guide/cargo-toml-vs-cargo-lock.html).
 
 ## Decision checklist
 

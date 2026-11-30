@@ -1,6 +1,6 @@
 # Pagination for large datasets: offset vs cursor
 
-Most pagination tutorials show the happy path: a `LIMIT`/`OFFSET` query, a page number in the URL, a total count in the response. That pattern works until the table grows, the client pages deep, and rows start shifting underneath them. This article covers offset, keyset (also called cursor or seek) pagination, where each one breaks, and how to implement keyset pagination on a real schema — including the security and API-contract details that are easy to get wrong when every row is addressable by a client-supplied token.
+Most pagination tutorials show the happy path: a `LIMIT`/`OFFSET` query, a page number in the URL, a total count in the response. That pattern works until the table grows, the client pages deep, and rows start shifting underneath them. This article covers offset and keyset (also called cursor or seek) pagination, where each one breaks, and how to implement keyset pagination on a real schema — including the security and API-contract details that are easy to get wrong when every row is addressable by a client-supplied token.
 
 ## Why offset pagination falls over at scale
 
@@ -14,15 +14,13 @@ It is easy to reason about, and the client can jump to page 7 without any server
 
 The deeper problem is correctness, not just speed. Offset pagination is defined relative to the *current* ordering of the table. If a row is inserted or deleted between page 1 and page 2, the window shifts: a row can be returned twice, or skipped entirely. For an admin console that is annoying. For a payments ledger, a medical record list, or an audit feed, a skipped row is a data-integrity bug that surfaces as "the export is missing transactions" weeks later.
 
-The rest of this article covers offset, cursor, and keyset pagination, where each breaks, and how to ship keyset pagination on a real schema.
-
 ## Prerequisites: what to settle before choosing a scheme
 
 Pagination is a query-design problem disguised as an API-design problem. Three things need to be nailed down first.
 
 1. **A total ordering.** Keyset pagination requires a column (or tuple of columns) that is unique and immutable per row. `created_at` alone is not enough — two rows can share a timestamp. Pair it with the primary key: `(created_at, id)`. A table without a stable unique key needs that fixed first.
 
-2. **An index that matches the sort.** For keyset pagination on `(created_at DESC, id DESC)`, an index on `(created_at, id)` is the natural fit. Postgres, MySQL, and SQL Server can all use a composite index for a tuple comparison, but only if the index column order matches the `ORDER BY` direction. A missing index turns keyset pagination into a full scan with extra steps.
+2. **An index that matches the sort.** For keyset pagination on `(created_at DESC, id DESC)`, an index on `(created_at, id)` is the natural fit. Postgres, MySQL and SQL Server can all use a composite index for a row-value comparison, but only if the index column order matches the `ORDER BY` direction. A missing index turns keyset pagination into a full scan with extra steps.
 
 3. **A contract for what the client sees.** Will the client receive an opaque cursor string, or the raw `(created_at, id)` values? Opaque is better: it lets the sort key change later without breaking clients, and it stops clients from constructing cursors for rows they should not see.
 
@@ -36,7 +34,7 @@ Offset pagination is not wrong. It is the correct choice when:
 - The client needs random access — "jump to page 12" — and that cannot be expressed as a cursor.
 - The data is append-only and the client tolerates a shifting window (for example, a "load more" feed where duplicates are acceptable).
 
-The cost is linear in `OFFSET`. A query with `OFFSET 100000 LIMIT 20` makes the database walk 100,020 index entries and discard 100,000. On Postgres, `EXPLAIN ANALYZE` will show an `Index Scan` with a high `rows removed by filter` count, or a `Limit` node sitting above a large scan. The fix is not a bigger instance; it is a different access pattern.
+The cost is linear in `OFFSET`. A query with `OFFSET 100000 LIMIT 20` makes the database walk 100,020 index entries and discard 100,000. The PostgreSQL documentation describes how `LIMIT` and `OFFSET` are applied and recommends avoiding large offsets when possible ([PostgreSQL: LIMIT and OFFSET](https://www.postgresql.org/docs/current/queries-limit.html)). `EXPLAIN ANALYZE` will show an index scan with a high number of rows removed by filter, or a `Limit` node sitting above a large scan. The fix is not a bigger instance; it is a different access pattern.
 
 There is a second, subtler cost: **offset pagination leaks row counts**. If the endpoint returns `total_count`, an unauthenticated or low-privilege client can infer how many records exist in a table — useful reconnaissance for an attacker probing a multi-tenant system. Even without `total_count`, timing differences between `OFFSET 0` and `OFFSET 1000000` can confirm the existence of a large dataset.
 
@@ -68,7 +66,7 @@ The index makes the scan ordered, but it does not remove the `OFFSET` walk. At `
 
 Keyset pagination (also called seek pagination) replaces `OFFSET` with a `WHERE` clause that starts *after* the last row the client saw. Instead of asking the database to skip N rows, it asks for the first row whose sort key is greater than (or, for descending order, less than) the last one returned.
 
-For a descending sort on `(created_at, id)`, the predicate is a tuple comparison:
+For a descending sort on `(created_at, id)`, the predicate is a row-value comparison:
 
 ```sql
 SELECT id, tenant_id, created_at, status
@@ -81,7 +79,7 @@ LIMIT 20;
 
 `($2, $3)` is the `(created_at, id)` of the last row on the previous page. The database seeks directly to that position in the index and reads 20 rows. Cost is roughly constant per page, regardless of how deep the client is — the index seek replaces the linear walk.
 
-Postgres, MySQL 8+, and SQL Server all support row-value comparison like this. Where the database does not, expand it manually:
+PostgreSQL supports row-value comparisons as documented in [Row and Array Comparisons](https://www.postgresql.org/docs/current/functions-comparisons.html). MySQL 8.0 supports row constructors and row comparisons ([MySQL: Row Subqueries](https://dev.mysql.com/doc/refman/8.0/en/row-subqueries.html)). Where the database does not support the tuple form, expand it manually:
 
 ```sql
 WHERE tenant_id = $1
@@ -95,7 +93,7 @@ That expansion is equivalent, but the tuple form is easier to read and lets the 
 
 ### The cursor is a contract, so treat it like one
 
-The client should not see `created_at=2026-01-14T09:00:00Z&id=88213`. That leaks internal identifiers, lets clients forge cursors, and couples the public API to the schema. Encode the tuple into an opaque token:
+The client should not see `created_at=2026-01-14T09:00:00Z&id=88213`. That leaks internal identifiers, lets clients forge cursors, and couples the public API to the schema. Encode the tuple into an opaque, signed token:
 
 ```python
 import base64, json, hmac, hashlib
@@ -122,7 +120,7 @@ def decode_cursor(token: str) -> tuple[datetime, int]:
     return datetime.fromisoformat(data["t"]), int(data["i"])
 ```
 
-Two things matter here. First, the HMAC stops clients from tampering with the cursor to jump to arbitrary rows — a common way IDOR bugs get introduced into paginated APIs. Second, signing the cursor allows detection of stale tokens after a schema change and a clear `400 invalid_cursor` response instead of a confusing empty page.
+Two things matter here. First, the HMAC stops clients from tampering with the cursor to jump to arbitrary rows — a common way IDOR bugs get introduced into paginated APIs. Second, signing the cursor allows detection of stale tokens after a schema change and a clear `400 invalid_cursor` response instead of a confusing empty page. The `hmac.compare_digest` call is the constant-time comparison recommended by the Python standard library documentation to avoid timing side channels ([Python: hmac — compare_digest](https://docs.python.org/3/library/hmac.html#hmac.compare_digest)).
 
 **Gotcha:** do not put secrets in the cursor itself. A signed cursor is fine; an *encrypted* cursor is usually overkill and adds key-rotation pain. Sign for integrity, not confidentiality, and keep the payload free of anything sensitive.
 
@@ -182,7 +180,7 @@ def decode_cursor(token: str, expected_tenant: int) -> tuple[datetime, int]:
     return datetime.fromisoformat(data["t"]), int(data["i"])
 ```
 
-This is the pagination equivalent of an indirect object reference check. The cursor is an object reference; if the caller's right to use it is not validated, that is an IDOR. The same rule applies to filters: if the cursor was issued for `status=paid`, and the client replays it with `status=refunded`, either reject the cursor or re-derive the position — do not silently mix scopes.
+This is the pagination equivalent of an indirect object reference check. The OWASP Top 10 classifies this failure as Broken Access Control, and the guidance is to validate that the caller is authorized for the referenced object on every request rather than trusting an identifier the client supplies ([OWASP Top 10: Broken Access Control](https://owasp.org/Top10/A01_2021-Broken_Access_Control/)). The same rule applies to filters: if the cursor was issued for `status=paid`, and the client replays it with `status=refunded`, either reject the cursor or re-derive the position — do not silently mix scopes.
 
 A second edge case: **empty result sets**. If the first page returns zero rows, there is no cursor to issue. Clients that assume `next_cursor` is always present will break. Make the contract explicit: `next_cursor` is `null` when there are no more rows, and the client must handle that. Do not return an empty string, which some clients will happily send back as a cursor.
 
@@ -201,7 +199,7 @@ A second edge case: **empty result sets**. If the first page returns zero rows, 
 
 Pagination bugs are hard to see in a demo and easy to see in production. Before shipping a new list endpoint, run through this list:
 
-- **`EXPLAIN` the query at depth.** Run the keyset query with a cursor from page 1,000 and confirm the plan shows an index seek, not a scan. On Postgres, look for `Index Cond` rather than `Filter`. To quantify the difference, record `EXPLAIN (ANALYZE, BUFFERS)` output for both the offset and keyset forms at the same depth and compare `Execution Time` and `Buffers: shared hit/read`.
+- **`EXPLAIN` the query at depth.** Run the keyset query with a cursor from page 1,000 and confirm the plan shows an index seek, not a scan. On Postgres, look for `Index Cond` rather than `Filter`. To quantify the difference, record `EXPLAIN (ANALYZE, BUFFERS)` output for both the offset and keyset forms at the same depth and compare `Execution Time` and `Buffers: shared hit/read`. The PostgreSQL documentation describes these options and the fields they add to the plan ([PostgreSQL: Using EXPLAIN](https://www.postgresql.org/docs/current/using-explain.html)).
 - **Test with a duplicate sort key.** Insert two rows with the same `created_at` and confirm both appear exactly once across pages. If the cursor only encodes `created_at`, this test will fail.
 - **Test with a delete between pages.** Delete the row referenced by the cursor and confirm the next page returns the correct next row, not an error or a skip.
 - **Test cross-tenant replay.** Take a cursor from tenant A and send it to tenant B's endpoint. It must fail with `400`, not return data.
@@ -226,4 +224,4 @@ Sign it. Encryption adds key-management overhead without much benefit, because t
 
 ## Next step: audit one endpoint today
 
-Pick the list endpoint with the highest `OFFSET` values in the logs — the one where clients are paging deep — and run `EXPLAIN ANALYZE` on it with a representative offset. If the plan shows a large scan before the `Limit` node, that endpoint is a candidate for keyset pagination. The 30-minute version: add the composite index on `(tenant_id, created_at, id)`, rewrite the query to use the tuple comparison, and return a signed `next_cursor` instead of a page number. Ship it behind a new API version so existing clients keep working, and watch the p99 latency on that endpoint for a week.
+Pick the list endpoint with the highest `OFFSET` values in the logs — the one where clients are paging deep — and run `EXPLAIN ANALYZE` on it with a representative offset. If the plan shows a large scan before the `Limit` node, that endpoint is a candidate for keyset pagination. The 30-minute version: add the composite index on `(tenant_id, created_at, id)`, rewrite the query to use the row-value comparison, and return a signed `next_cursor` instead of a page number. Ship it behind a new API version so existing clients keep working, and compare the p99 latency of the old and new endpoints over the following week.

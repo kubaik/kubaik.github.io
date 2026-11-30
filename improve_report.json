@@ -1,85 +1,80 @@
 {
   "improved": [
     {
-      "slug": "claude-code-after-a-year-daily-wins",
-      "attempts": 1,
-      "retitled": false
-    },
-    {
-      "slug": "compare-kafka-redpanda-nats-for-event-driven-systems",
-      "attempts": 1,
-      "retitled": false
-    },
-    {
-      "slug": "contract-testing-is-not-optional",
-      "attempts": 1,
-      "retitled": false
-    },
-    {
-      "slug": "csrf-and-samesite-cookies-what-breaks",
-      "attempts": 1,
-      "retitled": false
-    },
-    {
-      "slug": "currency-switch-fails-in-ghana-one-config-file-to-rule",
-      "attempts": 1,
-      "retitled": false
-    },
-    {
-      "slug": "dependency-confusion-npm-vs-pypi-defenses",
-      "attempts": 1,
-      "retitled": false
-    },
-    {
-      "slug": "drift-detection-the-plan-that-lies",
+      "slug": "least-privilege-for-agents-the-config-line-nobody-writes",
       "attempts": 1,
       "retitled": true
     },
     {
-      "slug": "fraud-detection-rules-vs-scoring-where-they-meet",
+      "slug": "llm-drift-the-silent-quality-drop-metrics-miss",
       "attempts": 2,
       "retitled": false
     },
     {
-      "slug": "graphql-vs-rest-vs-trpc-2026s-api-fight",
-      "attempts": 1,
-      "retitled": true
+      "slug": "llm-eval-drift-that-users-notice-first",
+      "attempts": 3,
+      "retitled": false
     },
     {
-      "slug": "http3-changes-less-than-the-demos-imply",
+      "slug": "llm-risks-underestimated-in-owasp-top-10",
       "attempts": 1,
       "retitled": false
     },
     {
-      "slug": "human-in-the-loop-when-agents-need-a-human-veto",
+      "slug": "map-legacy-code-with-ai-before-it-breaks",
       "attempts": 1,
       "retitled": false
     },
     {
-      "slug": "k6-vs-locust-traffic-models-that-lie",
+      "slug": "mobile-money-agent-fees-why-your-bot-keeps-failing",
       "attempts": 2,
-      "retitled": true
+      "retitled": false
+    },
+    {
+      "slug": "oauth-21-migration-what-breaks-in-existing-integrations",
+      "attempts": 1,
+      "retitled": false
+    },
+    {
+      "slug": "object-storage-lifecycle-policies-explained",
+      "attempts": 2,
+      "retitled": false
+    },
+    {
+      "slug": "pagination-for-large-datasets-offset-vs-cursor",
+      "attempts": 1,
+      "retitled": false
+    },
+    {
+      "slug": "purpose-built-beats-general-ai-tools",
+      "attempts": 1,
+      "retitled": false
+    },
+    {
+      "slug": "rate-limiters-burst-vs-abuse-two-designs",
+      "attempts": 1,
+      "retitled": false
+    },
+    {
+      "slug": "run-apis-in-50-spots-what-breaks-first",
+      "attempts": 1,
+      "retitled": false
+    },
+    {
+      "slug": "rust-rewrites-where-they-pay-off-where-they-dont",
+      "attempts": 1,
+      "retitled": false
+    },
+    {
+      "slug": "sbom-attestation-that-gets-used",
+      "attempts": 1,
+      "retitled": false
+    },
+    {
+      "slug": "self-service-ai-tooling-where-it-breaks-first",
+      "attempts": 1,
+      "retitled": false
     }
   ],
-  "failed": [
-    {
-      "slug": "database-restore-drills-that-mean-something",
-      "errors": [
-        "too many 'illustrative' scenarios (max 2)"
-      ]
-    },
-    {
-      "slug": "gateway-api-wont-fix-your-ingress-mess",
-      "errors": [
-        "dead/unverifiable links: https://gateway-api.sigs.k8s.io/concepts/api-overview/, https://gateway-api.sigs.k8s.io/concepts/conformance/, https://gateway-api.sigs.k8s.io/concepts/status/, https://gateway-api.sigs.k8s.io/reference/spec/#gateway.networking.k8s.io/v1.Gateway, https://gateway-api.sigs.k8s.io/reference/spec/#gateway.networking.k8s.io/v1.Listener"
-      ]
-    },
-    {
-      "slug": "kyc-integrations-the-data-you-shouldnt-store",
-      "errors": [
-        "too many 'illustrative' scenarios (max 2)",
-        "dead/unverifiable links: https://finance.ec.europa.eu/financial-crime/anti-money-laundering-and-counter-terrorist-financing-eu_en, https://www.edpb.europa.eu/our-work-tools/our-documents/recommendations/recommendations-01-2020-measures-supplement-transfer_en"
-      ]
-    }
-  ]
+  "failed": []
 }

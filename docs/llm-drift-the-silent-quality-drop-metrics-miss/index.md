@@ -2,11 +2,11 @@
 
 ## The failure mode: flat dashboards, falling quality
 
-A common and frustrating pattern in production LLM systems is this: latency is unchanged, cost per token is unchanged, error rate is zero, and yet users are complaining that answers are worse. Shorter summaries. Less relevant retrieval. Instructions followed less reliably.
+A common and frustrating pattern in production LLM systems is this: latency is unchanged, cost per token is unchanged, error rate is zero, and yet users report that answers are worse. Shorter summaries. Less relevant retrieval. Instructions followed less reliably.
 
 This is silent quality degradation. It is not a model outage. Nothing throws an exception. The system is behaving exactly as configured — the configuration just changed underneath it.
 
-The reason standard observability misses this is structural. Dashboards are built to catch high-frequency, low-cardinality events: request counts, p50/p99 latency, HTTP status codes, token spend. Silent degradation is the opposite: a one-time config mutation (a prompt template edit, an SDK bump that swaps the tokenizer, a context-assembly change) whose effect is diffuse and only visible in the *semantics* of outputs. It does not spike p99 latency. It does not increment an error counter. So no alerting rule fires.
+Standard observability misses this for a structural reason. Dashboards are built to catch high-frequency, low-cardinality events: request counts, p50/p99 latency, HTTP status codes, token spend. Silent degradation is the opposite: a one-time config mutation (a prompt template edit, an SDK bump that swaps the tokenizer, a context-assembly change) whose effect is diffuse and only visible in the *semantics* of outputs. It does not spike p99 latency. It does not increment an error counter. So no alerting rule fires.
 
 The fix is to treat the prompt as a first-class telemetry object and to measure semantic stability directly, rather than inferring quality from operational metrics that were never designed to carry that signal.
 
@@ -50,7 +50,7 @@ This gives a threshold grounded in your data rather than a borrowed number. The 
 
 ## A worked failure analysis
 
-Consider a plausible and common sequence of events, with the reasoning shown.
+Consider a plausible and common sequence of events, with the reasoning shown. This is an illustrative example, not a measured incident.
 
 **Setup.** A summarization service sends prompts through an SDK. The prompt template is stable. The model name in configuration is stable. The golden corpus was built during a period when output quality was verified as good.
 
@@ -72,7 +72,7 @@ The general lesson: the drift check does not tell you *why* quality changed. It 
 
 ## A minimal detector
 
-The following Python 3.11 sketch implements the nightly check. It assumes you have a prompts table, a set of precomputed golden embeddings, and an embedding function.
+The following Python 3.11 sketch implements the nightly check. It assumes you have a prompts table, a set of precomputed golden embeddings, and an embedding function. `cosine_distances` comes from scikit-learn's `sklearn.metrics.pairwise` module ([scikit-learn API reference](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.pairwise.cosine_distances.html)).
 
 ```python
 import numpy as np
@@ -106,7 +106,7 @@ To measure whether the job is fast enough, instrument wall-clock time around `em
 
 ## A minimal tokenizer fingerprint check
 
-The embedding check catches drift after it has affected prompts. A fingerprint check catches tokenizer changes directly and immediately, which is cheaper and more precise for that specific failure mode.
+The embedding check catches drift after it has affected prompts. A fingerprint check catches tokenizer changes directly and immediately, which is cheaper and more precise for that specific failure mode. Hashing arbitrary bytes with SHA-256 is specified in [FIPS 180-4](https://csrc.nist.gov/pubs/fips/180-4/upd1/final), and Python's `hashlib` exposes it as `hashlib.sha256` ([Python `hashlib` documentation](https://docs.python.org/3/library/hashlib.html)).
 
 ```python
 import hashlib
@@ -124,15 +124,19 @@ if fp != EXPECTED_FINGERPRINT:
 
 The value here is that it fires on the *cause* rather than the *symptom*, and it fires the moment the process starts rather than the next morning. Store the expected fingerprint in configuration and update it deliberately, with an eval run, when you intend to change tokenizers.
 
+One caveat on the fingerprint: hashing the vocabulary file only works if the vocabulary is a stable artifact you can read. Some tokenizers are defined by code plus merge rules rather than a single file, and some serving stacks hide the vocabulary behind an API. In those cases, fingerprint a fixed reference string instead: tokenize a constant, versioned sample of text and hash the resulting token ID sequence. That measures the behavior you actually depend on, and it survives refactors that move the vocabulary around without changing it.
+
 ## Common misconceptions
 
 **"Golden answers are enough."** Exact-match golden tests are brittle. A tokenization change can make every golden answer look wrong even when the model's behavior is fine, and a legitimate model improvement can make them look wrong too. Embedding similarity against a prompt corpus is more robust to surface changes, though it measures input stability rather than output quality — the two are related but not identical.
 
-**"Context overflow will throw an error."** Many APIs truncate or reject silently depending on configuration, and the failure mode is a shorter or less complete answer, not an exception. Track occupancy explicitly.
+**"Context overflow will throw an error."** Behavior on overflow depends on the API and its configuration; some stacks truncate, and the failure mode is a shorter or less complete answer rather than an exception. Track occupancy explicitly rather than relying on an error to surface it.
 
 **"Monitoring the model endpoint is sufficient."** The endpoint is the last link in the chain. The failure modes live in prompt templates, tokenizer versions, context assembly, and the dependencies that supply them.
 
 **"A small cosine distance is harmless."** The distance number is meaningless without calibration. A small distance on a short prompt can correspond to a meaningful semantic change; a larger distance on a long prompt can be noise. Calibrate against your task.
+
+**"The provider will tell us when the model changes."** Providers do publish model deprecations and versioned model identifiers, but a pinned alias can still point at a moving target depending on the vendor's policy. Treat the model identifier as another field to log and diff, not as a guarantee.
 
 ## Decision checklist
 

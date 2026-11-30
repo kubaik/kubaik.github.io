@@ -90,9 +90,9 @@ def record_and_check(prompt: str) -> float:
 
 Two details are worth calling out because they are easy to get wrong.
 
-First, the training distribution must be normalized over the same key space as the live distribution. If the training set has three prompt shapes and live traffic has fifty, the divergence will be dominated by the unmatched keys, which is the intended signal but also means the absolute value depends on how you bucket prompts. Deciding on a bucketing scheme — exact hash, embedding cluster, or intent label — is a design choice, not a detail.
+First, the training distribution must be normalized over the same key space as the live distribution. If the training set has three prompt shapes and live traffic has fifty, the divergence will be dominated by the unmatched keys, which is the intended signal but also means the absolute value depends on how you bucket prompts. Deciding on a bucketing scheme — exact hash, embedding cluster, or intent label — is a design choice, not a detail. The `deque(maxlen=...)` above bounds memory, but note that it evicts per bucket, so an idle bucket keeps its old hashes until it is written to again; a production version should also prune buckets by age.
 
-Second, the threshold is not universal. A threshold of 0.15 is a starting point, not a law. The correct way to set it is to replay historical traffic through the detector and find the value that would have fired before the last few user-visible regressions, without firing on ordinary weekday/weekend variation. That is a calibration exercise against your own data.
+Second, the threshold is not universal. A starting value such as 0.15 is a placeholder, not a law. The correct way to set it is to replay historical traffic through the detector and find the value that would have fired before the last few user-visible regressions, without firing on ordinary weekday/weekend variation. That is a calibration exercise against your own data.
 
 **Fix.** When divergence crosses the threshold, the response is not to retrain. It is to add the new prompt shapes to the evaluation set, rebalance the weights, and re-run the suite. If the suite now fails, you have found a real quality gap and can decide whether to fix the prompt template, add retrieval, or fine-tune. If it passes, you have closed the coverage gap and the alert will stop firing on that shape.
 
@@ -100,7 +100,7 @@ Second, the threshold is not universal. A threshold of 0.15 is a starting point,
 
 **Symptom pattern.** Users report the model "stopped working" after pasting a long document or after a UI change that added metadata. Logs show either a hard context-length error or, worse, no error at all with a degraded answer.
 
-**Cause.** Inputs grew past the context window. Two mechanisms are common: users paste long documents, and the application injects metadata (system preamble, retrieved context, tool schemas, user profile) that was not present when the budget was sized. Some APIs return a hard error when the request exceeds the limit; others truncate silently depending on the provider and the request shape. The silent case is the dangerous one, because the model answers confidently about a partial input.
+**Cause.** Inputs grew past the context window. Two mechanisms are common: users paste long documents, and the application injects metadata (system preamble, retrieved context, tool schemas, user profile) that was not present when the budget was sized. Provider behavior differs: some APIs reject an oversized request with an error, others may truncate depending on the endpoint and request shape. The silent case is the dangerous one, because the model answers confidently about a partial input. Consult the provider's documented behavior for the specific model and endpoint rather than assuming either case.
 
 **Measurement.** Count tokens before the request, not after. Use the tokenizer that matches the model family. A minimal Node example:
 
@@ -144,7 +144,7 @@ app.post('/chat', async (req, res) => {
 
 The arithmetic is the point: the budget for the input is the context limit minus the response reserve. If the documented limit is 128,000 tokens and you reserve 8,192 for the completion, the input budget is 119,808 tokens. Whether you alert at that number or at a lower one depends on how much variance you see in metadata size.
 
-**Failure-mode analysis.** The dangerous case is not the request that errors out; it is the request that silently truncates the tail. This produces a specific class of bug: the answer is coherent but wrong about the last third of the input. A useful detection trick is to append a sentinel instruction to the end of long inputs — for example, "End of document. If you can read this line, reply with the word RECEIVED before answering." If the sentinel is missing from the response on long inputs, truncation is happening. This is a cheap, high-signal check that works across providers.
+**Failure-mode analysis.** The dangerous case is not the request that errors out; it is the request that silently truncates the tail. This produces a specific class of bug: the answer is coherent but wrong about the last third of the input. A useful detection trick is to append a sentinel instruction to the end of long inputs — for example, "End of document. If you can read this line, reply with the word RECEIVED before answering." If the sentinel is missing from the response on long inputs, truncation is happening. This is a cheap, high-signal check that works across providers. Treat it as a diagnostic, not a guarantee: it detects tail loss, not every form of context degradation.
 
 **Fix.** Three options, in order of preference:
 
@@ -268,7 +268,7 @@ Start with the divergence metric. If live prompts have shifted materially from t
 
 **What is a realistic token budget threshold?**
 
-The threshold is the documented context limit minus the response reserve you need. If the limit is 128,000 tokens and you want up to 8,192 tokens of response, reserve the difference. The exact number depends on your model and your response length distribution; measure the p99 of response length and reserve above it.
+The threshold is the documented context limit minus the response reserve you need. If the limit is 128,000 tokens and you want up to 8,192 tokens of response, reserve the difference. The exact number depends on your model and your response length distribution; measure the p99 of response length and reserve above it. Providers document context limits per model; see for example the [OpenAI models documentation](https://platform.openai.com/docs/models) and the [Anthropic models overview](https://docs.anthropic.com/en/docs/about-claude/models).
 
 **How often should the evaluation set be updated?**
 
@@ -280,4 +280,4 @@ The key grows by a few dozen bytes and the lookup cost is unchanged. The real co
 
 ## Do this in the next 30 minutes
 
-Pick one endpoint that calls an LLM and add token counting in front of the model call. Log the input token count with a timestamp. Do not add an alert yet — just collect data for a day. Tomorrow, compute the p99 for that endpoint and compare it to the documented context limit minus your response reserve. If the p99 is within 20% of the budget, you have found a latent truncation risk before a user did.
+Pick one endpoint that calls an LLM and add token counting in front of the model call, using the tokenizer for your model family (for example, the [tiktoken repository](https://github.com/openai/tiktoken) or the provider's token-counting endpoint). Log the input token count with a timestamp. Do not add an alert yet — just collect data for a day. Tomorrow, compute the p99 for that endpoint and compare it to the documented context limit minus your response reserve. If the p99 is within 20% of the budget, you have found a latent truncation risk before a user did.

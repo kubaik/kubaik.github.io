@@ -1,10 +1,10 @@
 # Run APIs in 50 spots: what breaks first
 
-Running an API across many edge locations is not a deployment problem. It is a data-model problem. The network layer is the easy part: pushing a worker to fifty points of presence is a config change. What breaks afterward is everything that assumed a single writer, a single clock, and a single connection pool. This article walks through the failure modes in the order they usually appear, and gives you the instrumentation to confirm each one on your own system.
+Running an API across many edge locations is not primarily a deployment problem. It is a data-model problem. The network layer is the easy part: pushing a worker to many points of presence is a config change. What breaks afterward is everything that assumed a single writer, a single clock, and a single connection pool. This article walks through the failure modes in the order they usually appear and gives the instrumentation to confirm each one on your own system.
 
 ## The mental model: an edge tier is a cache that can compute
 
-A CDN caches bytes. An edge compute tier caches *decisions* and sometimes *state*. That distinction matters because state at the edge implies you now own reconciliation between many copies of the truth.
+A CDN caches bytes. An edge compute tier caches *decisions* and sometimes *state*. That distinction matters because state at the edge means you now own reconciliation between many copies of the truth.
 
 A useful framing: treat the origin as the root of a tree and each edge location as a leaf. Leaves serve reads locally. Writes travel toward the root. When a leaf is partitioned, it must have a defined degradation policy — serve stale reads, queue writes, or return a cached error — and that policy must be a deliberate product decision, not an accident of which exception your code throws first.
 
@@ -20,13 +20,15 @@ To confirm this on your own system, instrument three separate timings rather tha
 2. Round-trip time from the edge location to the origin, measured per location.
 3. Time from "write accepted by origin" to "write visible to a subsequent read from the same edge location."
 
-If (3) is the large number, you have a commit-lag problem, not a compute problem. A useful illustrative example of the shape of this: if origin p95 is 35 ms and edge p95 without writes is 65 ms, the extra 30 ms is one round trip plus local overhead. If edge p99 with writes is 420 ms, the additional ~355 ms is queue depth and commit lag, not CPU. Those figures are illustrative only — substitute your own measurements.
+If (3) is the large number, you have a commit-lag problem, not a compute problem.
 
-The lesson is that user-perceived latency and write-durability latency are different metrics and must be tracked separately.
+*Illustrative example (assumed numbers, not measurements):* suppose origin p95 commit is 35 ms and edge p95 without writes is 65 ms. The extra 30 ms is roughly one round trip plus local overhead. If edge p99 with writes is 420 ms, the additional ~355 ms is queue depth and commit lag, not CPU. Substitute your own measurements; the point is the shape, not the values.
+
+The lesson is that user-perceived latency and write-durability latency are different metrics and must be tracked separately. A single end-to-end histogram hides which one is degrading.
 
 ## Failure mode 2: connection pooling multiplies
 
-At the origin, a pool of N connections serves all traffic. At fifty edge locations, each running its own pool, the origin sees up to 50 × N connections. A pool of 10 per location is 500 connections against the origin — often more than a small database will accept.
+At the origin, a pool of N connections serves all traffic. At fifty edge locations, each running its own pool, the origin sees up to 50 × N connections. A pool of 10 per location is 500 connections against the origin — often more than a small database will accept. PostgreSQL, for example, documents a `max_connections` server setting that caps concurrent connections, and each connection consumes server memory ([PostgreSQL: Connections and Authentication](https://www.postgresql.org/docs/current/runtime-config-connection.html)).
 
 Mitigations, in order of preference:
 
@@ -61,6 +63,8 @@ if (parsed && parsed.version >= expectedVersion) {
 
 The version field lets a stale read be rejected rather than overwritten. If the origin write fails, the edge keeps serving the older version — stale, but internally consistent.
 
+Note that the `version >= expectedVersion` check only rejects data older than the caller's expectation; it does not by itself prevent a slow replica from writing back an older row. Pair it with a compare-and-set on write-back (only overwrite if the incoming `version` is greater than the stored one) so the cache cannot move backwards.
+
 ## Failure mode 4: clock drift breaks anything with a lease
 
 NTP-synchronized clocks across many locations can diverge by tens to hundreds of milliseconds depending on network conditions and host load. Any algorithm that assumes two nodes agree on "now" — leases, lock expiry, last-write-wins by timestamp — is unsafe under that drift.
@@ -70,16 +74,16 @@ Two practical responses:
 - Use hybrid logical clocks (HLCs), which combine a physical timestamp with a logical counter so that causality is preserved even when physical clocks disagree.
 - Avoid last-write-wins on wall-clock timestamps entirely. Prefer per-field version counters or CRDTs whose merge function does not depend on synchronized time.
 
-If you must use leases, make the lease duration much larger than the expected drift, and treat a lease as advisory rather than authoritative.
+If you must use leases, make the lease duration much larger than the expected drift, and treat a lease as advisory rather than authoritative. The failure mode to design against is a node that believes its lease is valid while another node has already taken over.
 
 ## Failure mode 5: the observability firehose
 
-Fifty data planes emitting traces, logs, and metrics is not a linear cost increase if you emit one trace per request per location. It is roughly fifty times the span volume of a single region, and most APM vendors price per span.
+Many data planes emitting traces, logs, and metrics is not a linear cost increase if you emit one trace per request per location. It is roughly the location count times the span volume of a single region, and most APM vendors price per span.
 
 Before scaling out, decide what you actually need:
 
 - Aggregate metrics (counts, histograms) at the edge and ship only aggregates.
-- Sample traces at the edge with a consistent sampling key so that a single user's journey is either sampled everywhere or nowhere.
+- Sample traces at the edge with a consistent sampling key so that a single user's journey is either sampled everywhere or nowhere. The OpenTelemetry specification documents parent-based and trace-ID-ratio samplers that make this possible ([OpenTelemetry: Sampling](https://opentelemetry.io/docs/concepts/sampling/)).
 - Emit structured logs with a location tag so that a regional outage is visible as a gap in a series rather than as an absence you have to notice.
 
 A concrete way to check whether your pipeline is viable: take your current span volume per second, multiply by the number of locations, and compare against your vendor's ingestion limit and per-span price. If the product exceeds your budget, reduce span count before you reduce locations.
@@ -123,6 +127,8 @@ The reasoning behind the design, step by step:
 3. A background flush sends pending rows to the origin in a batch, using an idempotency key derived from the local id so that a retry after a timeout does not create a duplicate.
 4. On success, record the origin id and mark the row `synced`.
 5. On repeated failure, apply backoff and eventually surface a `failed` status rather than retrying forever.
+
+The idempotency key must be stable across retries — derive it from the local id, not from a fresh UUID generated per attempt. The origin should enforce uniqueness on that key (a unique index) so a duplicate insert is rejected rather than silently accepted.
 
 The backoff schedule should be bounded and jittered. A common shape is exponential growth from a small base with a maximum, plus random jitter to avoid synchronized retries across locations:
 
@@ -175,7 +181,7 @@ The trade-off is explicit: CRDTs buy availability and latency at the cost of mer
 Answer these before adding locations. If any answer is "unknown," that item is your next measurement, not your next deployment.
 
 - What is the measured round-trip commit latency from each candidate location to the origin?
-- What is your origin's maximum connection count, and what does 50 × pool size equal?
+- What is your origin's maximum connection count, and what does location count × pool size equal?
 - For each write path, is the operation idempotent under retry? What is the idempotency key?
 - What is the defined behavior when a location is partitioned: stale reads, queued writes, or errors?
 - Which fields use wall-clock timestamps for conflict resolution, and can those be replaced with version counters or HLCs?
@@ -193,7 +199,7 @@ Answer these before adding locations. If any answer is "unknown," that item is y
 | Observability cost | Linear | Multiplies with location count |
 | Failure surface | Origin outage | Origin outage plus per-location partition |
 
-Neither column is universally better. The choice depends on whether your traffic is read-heavy and cacheable or write-heavy and consistency-sensitive.
+Neither column is universally better. The choice depends on whether your traffic is read-heavy and cacheable or write-heavy and consistency-sensitive. HTTP's caching model, including freshness and revalidation, is specified in [RFC 9111](https://www.rfc-editor.org/rfc/rfc9111.html), which is worth reading before designing a custom invalidation scheme.
 
 ## FAQ
 

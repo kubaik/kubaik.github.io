@@ -1,6 +1,6 @@
 # Self-service AI tooling: where it breaks first
 
-Self-service AI tooling usually fails in a place nobody documented: the shared credential, the unbounded budget, the unpinned model name. Happy-path tutorials rarely cover it.
+Self-service AI tooling usually fails in a place the onboarding docs don't cover: the shared credential, the unbounded budget, the unpinned model name. Happy-path tutorials rarely address any of them.
 
 ## The error and why it's confusing
 
@@ -18,7 +18,7 @@ Error: 403 Forbidden - API key not authorized for model 'claude-3-5-sonnet-20241
 
 Neither error is about the code. The code ran fine on a laptop. The confusion is that "self-service" and "safe" are two different properties, and the tooling layer that provides one often undermines the other. A product manager can spin up a vector store in 90 seconds, but nothing in that flow tells them the embedding job will cost a specific monthly amount at their document volume, or that their prompt loop will hammer a shared rate limit three other teams depend on.
 
-The failure surfaces as an auth or quota error, so teams spend a day rotating keys and filing support tickets when the actual problem is architectural: the self-service layer has no cost ceiling, no per-team isolation, and no blast-radius boundary. That is what this article covers.
+The failure surfaces as an auth or quota error, so teams spend a day rotating keys and filing support tickets when the actual problem is architectural: the self-service layer has no cost ceiling, no per-team isolation, and no blast-radius boundary.
 
 ## What's actually causing it
 
@@ -59,11 +59,11 @@ def allow(key_id: str, limit: int = 600, window: int = 60) -> bool:
 
 Wire this into the gateway so every request carries a team identifier. When Team A's backfill runs, it gets throttled at its own 600 RPM ceiling, not the org's 10,000. Team B never sees the 429.
 
-Two details matter. First, use a sliding window or token bucket, not a fixed window — fixed windows let a client send 600 requests at second 59 and another 600 at second 61, which is 1,200 in two seconds. Second, log the `key_id` with every throttle event. Without that, diagnosing which team caused the spike is guesswork.
+Two details matter. First, the counter above is a fixed window, which lets a client send 600 requests at second 59 and another 600 at second 61 — 1,200 in two seconds. For anything sensitive to bursts, use a sliding window or a true token bucket keyed on a stored timestamp and token count. Second, log the `key_id` with every throttle event. Without that, diagnosing which team caused the spike is guesswork.
 
 To measure the overhead rather than assume it, instrument the gateway: record the wall-clock duration of the limiter call and the total request duration, then compare p50 and p99 for requests that skip the limiter against those that use it. A Redis round trip inside the same VPC typically lands in the sub-millisecond range, but the only number that matters is the one from your own network and instance class. For sizing, check `redis-cli --latency` and the `instantaneous_ops_per_sec` metric under realistic load before committing to a single small instance.
 
-If the platform runs on a managed gateway (AWS API Gateway, Cloudflare, Kong), use its native usage plans rather than rolling your own. The point is per-consumer accounting, not the specific tool.
+If the platform runs on a managed gateway, use its native usage plans and per-key throttles rather than rolling your own. The point is per-consumer accounting, not the specific tool.
 
 ## Fix 2 — cost ceilings and key lifecycle
 
@@ -115,11 +115,11 @@ Most teams start in the middle rows and end up in the third after the first surp
 
 ## Fix 3 — model version and region drift
 
-**Symptom pattern:** the same prompt returns different results in staging and prod, or a model that worked yesterday returns `404 model_not_found` today. The error often includes a date suffix in one environment and not the other.
+**Symptom pattern:** the same prompt returns different results in staging and prod, or a model that worked yesterday returns `model_not_found` today. The error often includes a date suffix in one environment and not the other.
 
 **Cause:** model version drift, region differences, or provider-side deprecations that hit one environment before another.
 
-**Fix:** pin model versions explicitly, and treat the pin as a deployable artifact. If the sandbox uses `gpt-4o-mini-2024-07-18`, production should too — until the change is deliberate. Unpinned names like `gpt-4o-mini` resolve to whatever the provider currently serves, which changes without notice.
+**Fix:** pin model versions explicitly, and treat the pin as a deployable artifact. If the sandbox uses `gpt-4o-mini-2024-07-18`, production should too — until the change is deliberate. Unpinned names like `gpt-4o-mini` resolve to whatever the provider currently serves, which changes without notice. OpenAI documents this snapshot-versus-alias distinction in its [model deprecations guidance](https://platform.openai.com/docs/deprecations), and Anthropic lists retirement dates per model in its [model deprecations page](https://docs.anthropic.com/en/docs/about-claude/model-deprecations).
 
 ```python
 # config.py — pinned model versions, one source of truth
@@ -136,7 +136,7 @@ def resolve(model_alias: str) -> str:
     return MODELS[model_alias]
 ```
 
-Region matters too. A model available in `us-east-1` may not be in `eu-west-1` at the same time, and provider rollout schedules differ by region. If the sandbox is in one region and prod in another, test both. The 403 `API key not authorized for model` error is often a region mismatch, not a permissions problem, and rotating the key won't fix it.
+Region matters too. A model available in one region may not be in another at the same time, and provider rollout schedules differ by region. If the sandbox is in one region and prod in another, test both. The 403 `API key not authorized for model` error is often a region or entitlement mismatch, not a permissions problem, and rotating the key won't fix it.
 
 Finally, watch for deprecation notices. Providers generally announce a retirement window before removing a model version, but the notice goes to the account owner, not to the product team using the key. Route those notices to a shared channel, and add a calendar reminder ahead of each known retirement date. A short quarterly check prevents the 3 a.m. page when a pinned model disappears.
 
@@ -146,7 +146,7 @@ Verification is the step most teams skip, which is why the same incident recurs.
 
 **Signal 1: per-key spend attribution.** After deploying budget guards, every model call should write a row to a spend table with `key_id`, `model`, `tokens_in`, `tokens_out`, and `cost_usd`. Query it weekly. If any key has no rows, either it is unused (fine) or the instrumentation is broken (not fine). Compare the sum of `cost_usd` against the provider invoice at the end of the cycle; a large gap means calls are bypassing the gateway.
 
-**Signal 2: 429 distribution.** Plot 429s by `key_id`. Before the fix, they cluster on a few shared keys. After, they should be spread or absent. If one key still dominates, its per-key limit is too low or a retry loop is amplifying load. A retry loop without jitter can multiply effective request rate several-fold — check for `Retry-After` handling and exponential backoff with full jitter.
+**Signal 2: 429 distribution.** Plot 429s by `key_id`. Before the fix, they cluster on a few shared keys. After, they should be spread or absent. If one key still dominates, its per-key limit is too low or a retry loop is amplifying load. A retry loop without jitter can multiply effective request rate several-fold — check for `Retry-After` handling and exponential backoff with full jitter. The retry contract is specified in [RFC 9110 §10.2.3](https://www.rfc-editor.org/rfc/rfc9110#section-10.2.3) and the backoff algorithm in [AWS's Architecture Blog post on exponential backoff and jitter](https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/).
 
 **Signal 3: model version consistency.** Log the resolved model name, not the alias, on every call. Diff staging against prod weekly. Any drift is a bug, not a feature.
 
@@ -180,7 +180,7 @@ Measure the friction rather than assuming it. Instrument the key-issuance flow a
 
 - `insufficient_quota` — usually a billing account issue, not a rate limit. Check the payment method before rotating keys.
 - `context_length_exceeded` — a prompt grew past the model's window. Often appears when a self-service template concatenates user input without truncation.
-- `model_not_found` or `404` — a pinned version was retired, or the alias resolves differently in your region.
+- `model_not_found` — a pinned version was retired, or the alias resolves differently in your region.
 - `APIConnectionError` / `Request timed out` — VPC routing or egress rules, common when a sandbox lives in a private subnet without a NAT gateway.
 - `401 Invalid API key` after a rotation — the old key is still cached in a container image or environment variable. Grep your deploy manifests.
 - `RateLimitError` with `retry_after` — respect the header. Ignoring it and retrying immediately is the most common way teams turn a soft limit into a hard block.

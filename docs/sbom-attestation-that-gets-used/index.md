@@ -1,8 +1,8 @@
 # SBOM + attestation that gets used
 
-An SBOM that sits in object storage and an attestation nobody verifies are compliance theater. The artifact exists, the audit checkbox is ticked, and the next Log4Shell-style event still takes weeks to triage because the data is stale, unsigned, or in a format no tool can query. The hard part is not generating an SBOM — most build systems can emit one in a few lines — it is making the SBOM and its attestation a live input to deployment decisions, incident response, and policy enforcement.
+An SBOM that sits in object storage and an attestation nobody verifies are compliance artifacts, not security controls. The file exists, the checkbox is ticked, and the next widely exploited dependency still takes weeks to triage because the data is stale, unsigned, or in a format no tool can query. Generation is the easy part: most build systems can emit an SBOM in a few lines. The hard part is making the SBOM and its attestation a live input to deployment decisions, incident response, and policy enforcement.
 
-This article covers the tools and patterns that push SBOMs and attestations into the path of actual work: admission control, CI gates, vulnerability triage, and provenance verification. Each option is treated as a mini-review: what it does, one concrete strength, one concrete weakness, and who it fits. The framing throughout is that an SBOM is only useful when something consumes it automatically, and an attestation is only useful when something rejects the build without it.
+This article covers the patterns that push SBOMs and attestations into the path of actual work: admission control, CI gates, vulnerability triage, and provenance verification. Each tool is treated as a short review — what it does, one concrete strength, one concrete weakness, and who it fits. The framing throughout is that an SBOM is only useful when something consumes it automatically, and an attestation is only useful when something rejects the build without it.
 
 ## What "used" actually means
 
@@ -18,7 +18,7 @@ Most failed SBOM programs break condition 3. Generation is easy, storage is easy
 
 Six criteria separate tools that get used from tools that get filed.
 
-1. **Format coverage.** Does it emit or consume SPDX and CycloneDX, the two formats with the widest tooling support? A tool that only speaks a proprietary schema forces every downstream consumer to write a converter.
+1. **Format coverage.** Does it emit or consume SPDX and CycloneDX, the two formats with the widest tooling support? A tool that only speaks a proprietary schema forces every downstream consumer to write a converter. The SPDX specification is maintained by the SPDX project ([SPDX specification](https://spdx.github.io/spdx-spec/)), and CycloneDX by the OWASP Foundation ([CycloneDX specification](https://cyclonedx.org/specification/overview/)).
 2. **Signing and verification.** Can the attestation be signed with a keyless or key-based identity and verified by a policy engine? An unsigned attestation is a text file with extra steps.
 3. **Integration surface.** Does it hook into CI systems and admission controllers (Kubernetes, OPA/Gatekeeper, Kyverno)? If the only way to use it is a CLI a human runs, it will not run.
 4. **Queryability.** Can you ask "which running images contain package X version Y?" without writing a custom parser? This is the difference between a short incident response and a long one.
@@ -49,7 +49,7 @@ Six criteria separate tools that get used from tools that get filed.
 
 ### 3. cosign (Sigstore)
 
-**What it does.** cosign signs and verifies container images, blobs, and attestations. It supports keyless signing via OIDC identity (Fulcio) and stores signatures in a transparency log (Rekor).
+**What it does.** cosign signs and verifies container images, blobs, and attestations. It supports keyless signing via OIDC identity (Fulcio) and stores signatures in a transparency log (Rekor). The Sigstore documentation describes both the keyless flow and the transparency log ([Sigstore docs](https://docs.sigstore.dev/)).
 
 **Strength.** Keyless signing removes the hardest operational problem in attestation: key management. A CI job can sign an attestation with its workload identity, and a verifier can check that signature against the expected identity without anyone handling a long-lived private key.
 
@@ -59,7 +59,7 @@ Six criteria separate tools that get used from tools that get filed.
 
 ### 4. in-toto attestations
 
-**What it does.** in-toto defines a framework for supply chain attestations. The attestation format wraps a statement (what happened) with a predicate (details) and can be signed. The SLSA provenance format is an in-toto attestation with a specific predicate type.
+**What it does.** in-toto defines a framework for supply chain attestations. The attestation format wraps a statement (what happened) with a predicate (details) and can be signed. The SLSA provenance format is an in-toto attestation with a specific predicate type. The envelope and predicate structure are defined in the in-toto attestation specification ([in-toto attestation spec](https://github.com/in-toto/attestation/blob/main/spec/README.md)).
 
 **Strength.** It is the format the rest of the ecosystem is converging on. SLSA provenance, Sigstore attestations, and hosted-CI build provenance all use in-toto-style envelopes. Adopting it means attestations are consumable by policy engines and verification tools not yet adopted.
 
@@ -69,7 +69,7 @@ Six criteria separate tools that get used from tools that get filed.
 
 ### 5. SLSA provenance (levels 1–3)
 
-**What it does.** SLSA defines a ladder of build integrity. Level 1 means provenance exists. Level 2 means it is signed by the build platform. Level 3 means the build runs in a hardened, isolated environment with non-forgeable provenance.
+**What it does.** SLSA defines a ladder of build integrity. Level 1 means provenance exists. Level 2 means it is signed by the build platform. Level 3 means the build runs in a hardened, isolated environment with non-forgeable provenance. The level definitions are maintained by the Open Source Security Foundation ([SLSA specification](https://slsa.dev/spec/v1.0/levels)).
 
 **Strength.** It gives a shared vocabulary for "how much do we trust this build" that auditors and downstream consumers understand. Reaching level 2 with a hosted CI platform is largely a configuration exercise, not a research project.
 
@@ -79,7 +79,7 @@ Six criteria separate tools that get used from tools that get filed.
 
 ### 6. OPA / Gatekeeper and Kyverno
 
-**What they do.** These are Kubernetes admission controllers. They evaluate policies against resources at admission time and can reject workloads that fail. Both can verify image signatures and check attestations.
+**What they do.** These are Kubernetes admission controllers. They evaluate policies against resources at admission time and can reject workloads that fail. Both can verify image signatures and check attestations. The admission control mechanism they extend is documented in the Kubernetes API server reference ([Kubernetes admission controllers](https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/)).
 
 **Strength.** This is where an attestation stops being a file and becomes a gate. A policy that rejects any pod whose image lacks a valid provenance attestation from the expected builder converts a supply chain practice into an enforced control.
 
@@ -99,7 +99,7 @@ Six criteria separate tools that get used from tools that get filed.
 
 ### 8. GitHub Artifact Attestations
 
-**What it does.** GitHub Actions can generate signed attestations for build artifacts using the workflow's OIDC identity, stored in GitHub's attestation API and verifiable with the `gh` CLI.
+**What it does.** GitHub Actions can generate signed attestations for build artifacts using the workflow's OIDC identity, stored in GitHub's attestation API and verifiable with the `gh` CLI. The generation and verification flow is documented in GitHub's documentation ([GitHub artifact attestations](https://docs.github.com/en/actions/security-for-github-actions/using-artifact-attestations)).
 
 **Strength.** If builds run on GitHub Actions, this is the lowest-friction path to signed provenance. There is no key to manage and no signing infrastructure to run. Verification can be done in a later workflow step or by a downstream consumer.
 

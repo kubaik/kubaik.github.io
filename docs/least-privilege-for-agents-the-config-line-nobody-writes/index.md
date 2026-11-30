@@ -1,18 +1,18 @@
-# Least privilege for agents: the config line nobody writes
+# Least privilege for AI agents: runtime policy, not manifests
 
-Most guidance on least privilege for AI agents stops at "grant only what the agent needs." That advice is correct and almost useless on its own, because in most agent frameworks the default is the opposite: every agent in the process gets access to every tool in the registry. The missing piece is not a principle but a config line — the one that makes authorization a runtime decision instead of a manifest-wide default.
+Most guidance on least privilege for AI agents stops at "grant only what the agent needs." That advice is correct and almost useless on its own, because many agent frameworks default to the opposite: every agent in the process can reach every tool in a shared registry. The missing piece is not a principle but a runtime decision — authorization evaluated per call instead of declared once in a manifest.
 
-This article covers why permissive defaults fail at scale, what a context-aware policy layer looks like, a working implementation skeleton, and the failure modes that show up only after you ship it.
+This article covers why permissive defaults fail as tool sets grow, what a context-aware policy layer looks like, a working implementation skeleton, how to measure it on your own traffic, and the failure modes that surface after launch.
 
 ## Why permissive tool defaults fail past a dozen tools
 
-Typical agent frameworks — LangChain, LlamaIndex, crewAI, AutoGen and similar — register tools into a shared pool and let the planner choose. Convenience wins in demos: list functions in a manifest, hand the manifest to the agent, done. Three things break as the tool set grows.
+Agent frameworks commonly register tools into a shared pool and let the planner choose among them. Convenience wins in demos: list functions in a manifest, hand the manifest to the agent, done. Three things break as the tool set grows.
 
-**Search space blows up the planning loop.** When an agent enumerates tool signatures at the start of each turn, the enumeration itself is a cost. If `list_tools()` is a network round-trip to a registry service, that latency is paid per turn and again per retry. A typical failure mode is an agent that exhausts its turn timeout budget scanning tool metadata rather than doing work. The fix is not a smarter planner; it is shrinking the candidate set the planner ever sees, which is exactly what a policy check does.
+**Search space inflates the planning loop.** When an agent enumerates tool signatures at the start of each turn, the enumeration itself is a cost. If tool listing is a network round-trip to a registry service, that latency is paid per turn and again per retry. A common failure mode is an agent that exhausts its turn timeout budget scanning tool metadata rather than doing work. The fix is not a smarter planner; it is shrinking the candidate set the planner ever sees, which is what a policy check does.
 
-**Widening blast radius passes review silently.** A junior engineer adds a tool with a broad scope. The change is one line in a manifest. Nothing in the diff shows that the agent's effective capabilities just grew from "read analytics" to "read analytics and delete customer records." Policy engines that evaluate at call time surface this because the deny shows up in test traffic; manifests do not.
+**Widening blast radius passes review silently.** Adding a tool with broad scope is one line in a manifest. Nothing in the diff shows that the agent's effective capabilities just grew from "read analytics" to "read analytics and delete customer records." Call-time policy evaluation surfaces this because the deny appears in test traffic; manifests do not.
 
-**Auditors ask a question manifests cannot answer.** SOC 2, ISO 27001 and PCI-DSS reviews expect explicit, documented authorization for sensitive actions. A YAML file granting `*_all` to every role is not that. What satisfies the question is a record of every denied call, tied to a policy version, queryable after the fact.
+**Auditors ask a question manifests cannot answer.** Control frameworks such as SOC 2 and ISO/IEC 27001 expect explicit, documented authorization for sensitive actions. A YAML file granting `*_all` to every role is not that. What satisfies the question is a record of every denied call, tied to a policy version, queryable after the fact.
 
 The deeper mismatch is that static manifests describe coarse-grained permissions, while agent behavior is dynamic. An agent may start a conversation in read-only mode and pivot to write operations after a user confirms an action. A static allow-list cannot express "read always, write only after confirmation," but a runtime policy can.
 
@@ -20,7 +20,7 @@ The deeper mismatch is that static manifests describe coarse-grained permissions
 
 A policy layer sits between the agent's decision to call a tool and the tool's execution. It answers one question per call: given this agent's role, this tool's metadata, and the current conversation context, is this call allowed?
 
-The design that holds up in practice borrows from two established systems: AWS IAM's action/resource model and Open Policy Agent (OPA) as the evaluation engine. Each tool carries metadata:
+The design borrows from two established systems: the action/resource model familiar from AWS IAM ([AWS IAM policy elements](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements.html)) and Open Policy Agent (OPA) as the evaluation engine ([OPA documentation](https://www.openpolicyagent.org/docs/latest/)). Each tool carries metadata:
 
 - `resource_type` — the category of thing being touched (e.g. `analytics_report`, `customer_record`)
 - `actions` — what the tool can do (`read`, `export_csv`, `delete`)
@@ -32,7 +32,7 @@ The policy defines roles (`read_only`, `write`, `admin`) and conditions. At call
 Two properties matter more than the specific engine:
 
 1. **Deny by default.** `default allow = false` is the only safe starting point.
-2. **The context is scoped to the conversation.** Role and budget flags must not leak across sessions. This is the single most common correctness bug in these systems, and it is covered in the failure modes below.
+2. **The context is scoped to the conversation.** Role and budget flags must not leak across sessions. This is the most common correctness bug in these systems, and it is covered in the failure modes below.
 
 ## A worked example: gating an expensive export
 
@@ -50,11 +50,11 @@ Result: 403 with a machine-readable reason. The agent receives the denial, sees 
 
 Now change one input: `daily_budget_remaining: 750`. The same call passes. This is the behavior a static manifest cannot produce, because the decision depends on state that does not exist at manifest-write time.
 
-The arithmetic here is worth stating plainly: if a single export costs an illustrative $0.40 in compute and API calls, a budget of 500 units at one unit per dollar permits roughly 1,250 exports before the gate closes. The exact numbers depend on your pricing; the point is that the gate is a number you choose and can audit, not a hope.
+*Illustrative example:* if a single export costs $0.40 in compute and API calls, a budget of 500 units at one unit per dollar permits 500 ÷ 0.40 = 1,250 exports before the gate closes. The exact numbers depend on your pricing; the point is that the gate is a number you choose and can audit, not a hope.
 
 ## Implementation skeleton
 
-The following is a minimal working shape. It uses Python 3.11, FastAPI for the service layer, and OPA as the policy engine. Treat it as a scaffold to adapt, not a drop-in library.
+The following is a minimal working shape. It uses Python 3.11, FastAPI for the service layer, and OPA as the policy engine. Treat it as a scaffold to adapt, not a drop-in library. The FastAPI dependency mechanism is documented in [FastAPI dependencies](https://fastapi.tiangolo.com/tutorial/dependencies/).
 
 ### 1. Tool metadata
 
@@ -106,7 +106,7 @@ registry = ToolRegistry()
 
 ### 3. Policy in Rego
 
-The policy file defines roles and the conditions under which an action is allowed. Note the default deny.
+The policy file defines roles and the conditions under which an action is allowed. Note the default deny. Rego syntax and the `default` keyword are documented in the [OPA policy language reference](https://www.openpolicyagent.org/docs/latest/policy-language/).
 
 ```rego
 package agent.perms
@@ -180,7 +180,7 @@ async def check_tool_permission(
     return tool["handler"]
 ```
 
-The original version of this pattern hard-coded `"action": "_call"` for every tool, which makes the action-level rules in the policy unreachable. Passing the actual requested action is what makes per-action rules meaningful.
+A frequent bug in this pattern is hard-coding the action (for example `"action": "_call"`) for every tool, which makes action-level rules in the policy unreachable. Passing the actual requested action is what makes per-action rules meaningful.
 
 ### 5. Wiring it into a route
 
@@ -204,7 +204,7 @@ async def call_tool(
     return await handler()
 ```
 
-Note that `context` is now a required argument rather than a mutable default. Mutable defaults in Python are shared across calls, which in a policy context means one conversation's flags can bleed into the next — a security bug, not a style issue.
+Note that `context` is a required argument rather than a mutable default. Mutable defaults in Python are shared across calls, which in a policy context means one conversation's flags can bleed into the next — a security bug, not a style issue. The Python documentation explains this behavior in [Python FAQ: default arguments](https://docs.python.org/3/faq/programming.html#why-are-default-values-shared-between-objects).
 
 ### 6. Running OPA
 
@@ -220,14 +220,14 @@ services:
     depends_on:
       - opa
   opa:
-    image: openpolicyagent/opa:0.60.0
+    image: openpolicyagent/opa:latest
     command: run --server --log-level error /policies
     ports:
       - "8181:8181"
     mem_limit: 256m
 ```
 
-Set an explicit timeout on the OPA client so a slow evaluation fails closed rather than blocking the agent indefinitely. A timeout that returns "deny" is a safe default; a timeout that returns "allow" is not.
+Pin the OPA image to a specific digest or version tag in real deployments rather than `latest`. Set an explicit timeout on the OPA client so a slow evaluation fails closed rather than blocking the agent indefinitely. A timeout that returns "deny" is a safe default; a timeout that returns "allow" is not.
 
 ## How to measure whether this is working
 
@@ -239,7 +239,7 @@ Rather than quoting a benchmark, instrument the following and compare before/aft
 - **Timeout incidents per thousand turns.** This is the metric that matters most. If the policy layer is doing its job, agents stop burning turns on calls that were never going to succeed.
 - **Context leakage.** Add an assertion that the context object's conversation ID matches the request's conversation ID. Log any mismatch. This catches the failure mode below before it becomes an incident.
 
-Run each of these for at least a week of representative traffic before drawing conclusions. Small samples on agent systems are dominated by which tasks happened to arrive that day.
+Run each of these for at least a week of representative traffic before drawing conclusions. Small samples on agent systems are dominated by which tasks happened to arrive that day. OPA's own documentation covers bundle building and the `opa build` command used for precompilation ([OPA bundles](https://www.openpolicyagent.org/docs/latest/management-bundles/)).
 
 ## Failure modes that appear after launch
 
@@ -249,7 +249,7 @@ If the policy context is stored in a module-level variable, a request-scoped cac
 
 ### Policy evaluation timeouts under growth
 
-OPA has a default evaluation timeout, and large policies with nested set operations can approach it. The symptom is intermittent denies that disappear on retry. The fix is to precompile the policy into a bundle in CI (`opa build`) and load the bundle at startup, rather than evaluating raw Rego on every request. Splitting a monolithic policy into modules also helps, because evaluation cost scales with the rules that must be considered.
+OPA supports an evaluation timeout, and large policies with nested set operations can approach it. The symptom is intermittent denies that disappear on retry. The fix is to precompile the policy into a bundle in CI (`opa build`) and load the bundle at startup, rather than evaluating raw Rego on every request. Splitting a monolithic policy into modules also helps, because evaluation cost scales with the rules that must be considered.
 
 ### Tools that cannot describe themselves
 
@@ -263,16 +263,15 @@ Policy bundle size drives the sidecar's memory footprint. A bundle that grows to
 
 Creating a role per use case feels precise and becomes unmaintainable. Teams that start with a dozen product-specific roles often end up with dozens within a quarter, and the policy file becomes something nobody reviews carefully. Consolidate to a small number of capability tiers (read, write, admin) and model edge cases with context flags. Fewer roles, more conditions, easier review.
 
-## When not to add a policy layer
+## Decision checklist: when not to add a policy layer
 
-This is real complexity. It is not worth it everywhere.
+This is real complexity. It is not worth it everywhere. Walk through these questions:
 
-- **Fewer than about ten tools, all read-only.** The overhead of a policy engine outweighs the benefit. A simple allow-list in code is sufficient.
-- **No appetite for policy-as-code.** Rego is a declarative language with a different debugging model than Python. If nobody on the team will own it, the policy will rot and become a false sense of security.
-- **Very tight latency budgets.** The sidecar adds a small constant per call. If the system's median tool call is already near its budget, measure before adding anything.
-- **Memory-constrained runtimes.** A sidecar needs its own memory allocation. If the platform caps sidecar memory below what the policy engine needs, use the in-process WASM target or skip the layer.
-
-The threshold where the tradeoff flips is roughly when agents start performing write operations or touching sensitive data. At that point, an unenforced capability is a liability regardless of latency.
+- **How many tools, and how many write?** Fewer than about ten tools, all read-only, is usually not worth a policy engine. A simple allow-list in code is sufficient.
+- **Is there appetite for policy-as-code?** Rego is a declarative language with a different debugging model than Python. If nobody on the team will own it, the policy will rot and become a false sense of security.
+- **What is the latency budget?** The sidecar adds a small constant per call. If the system's median tool call is already near its budget, measure before adding anything.
+- **Is the runtime memory-constrained?** A sidecar needs its own memory allocation. If the platform caps sidecar memory below what the policy engine needs, use the in-process WASM target or skip the layer.
+- **Do agents touch sensitive data or perform writes?** The threshold where the tradeoff flips is roughly when agents start performing write operations or touching sensitive data. At that point, an unenforced capability is a liability regardless of latency.
 
 ## FAQ
 
