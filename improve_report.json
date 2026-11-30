@@ -1,32 +1,82 @@
 {
   "improved": [
     {
-      "slug": "audit-logs-that-scale-skip-the-3am-fire-drills",
+      "slug": "codebase-due-diligence-read-the-tests-first",
       "attempts": 1,
       "retitled": false
     },
     {
-      "slug": "big-model-api-vs-fine-tune-the-2026-math",
+      "slug": "commit-ownership-in-ai-pair-coding",
+      "attempts": 1,
+      "retitled": false
+    },
+    {
+      "slug": "cross-border-fintech-why-your-kyc-fails-in-dakar",
+      "attempts": 2,
+      "retitled": false
+    },
+    {
+      "slug": "debug-ai-agents-failures-arent-just-bugs",
+      "attempts": 2,
+      "retitled": false
+    },
+    {
+      "slug": "debugging-techniques-that-outlast-any-framework",
+      "attempts": 1,
+      "retitled": false
+    },
+    {
+      "slug": "docs-that-survive-the-bus-factor-fix",
+      "attempts": 1,
+      "retitled": false
+    },
+    {
+      "slug": "evaluate-agents-with-spark-vs-custom-harness",
       "attempts": 3,
       "retitled": false
     },
     {
-      "slug": "buy-vs-build-ai-3-hard-rules-for-2026",
+      "slug": "flaky-tests-reliability-bug-not-test-noise",
       "attempts": 1,
       "retitled": false
     },
     {
-      "slug": "code-ai-wont-rewrite",
+      "slug": "global-state-is-the-wrong-tool-for-ai-features",
       "attempts": 1,
+      "retitled": false
+    },
+    {
+      "slug": "golden-paths-become-load-bearing-walls",
+      "attempts": 1,
+      "retitled": false
+    },
+    {
+      "slug": "hallucination-detection-metrics-that-mislead",
+      "attempts": 1,
+      "retitled": false
+    },
+    {
+      "slug": "jwt-sessions-revocation-rotation-storage",
+      "attempts": 1,
+      "retitled": false
+    },
+    {
+      "slug": "latency-trade-offs-nairobi-teams-beat-global-ai-providers",
+      "attempts": 3,
       "retitled": false
     }
   ],
   "failed": [
     {
-      "slug": "aws-local-zones-vs-localstack-ai-microservices-in",
+      "slug": "detect-lazy-agents-without-false-alarms",
       "errors": [
-        "too many 'illustrative' scenarios (max 2)",
-        "dead/unverifiable links: https://docs.aws.amazon.com/local-zones/latest/userguide/features.html, https://docs.aws.amazon.com/local-zones/latest/userguide/landing-page.html"
+        "too many 'illustrative' scenarios (max 2)"
+      ]
+    },
+    {
+      "slug": "iso-20022-where-payment-rails-actually-break",
+      "errors": [
+        "dead/unverifiable links: https://www.iso20022.org/"
       ]
     }
   ]

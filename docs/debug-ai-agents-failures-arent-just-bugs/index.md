@@ -2,7 +2,7 @@
 
 ## Why agent postmortems need different questions
 
-AI agents are stateful, stochastic, and often opaque. Those three traits break the standard incident response playbook. A CPU spike or memory leak in an ordinary service is usually traceable to a single commit or config change. An agent failure can present with the same symptoms — elevated latency, a burst of errors — while the root cause sits somewhere else entirely: prompt drift, tool-use misalignment, retrieval threshold changes, or a hallucination cascade that only appears in a narrow slice of conversation contexts.
+AI agents are stateful, stochastic, and often opaque. Those three traits strain the standard incident response playbook. A CPU spike or memory leak in an ordinary service is usually traceable to a single commit or config change. An agent failure can present with the same symptoms — elevated latency, a burst of errors — while the root cause sits somewhere else entirely: prompt drift, tool-use misalignment, retrieval threshold changes, or a hallucination cascade that only appears in a narrow slice of conversation contexts.
 
 A representative failure mode: an agent's vector store is upgraded to a new embedding model overnight. Latency moves by a couple of hundred milliseconds per turn, which nobody pages on. Meanwhile the semantic distance between user intent and the retrieval threshold has shifted, so the agent starts surfacing documents it previously would have filtered out. Users get answers that are confidently wrong, and the dashboards stay green.
 
@@ -133,6 +133,8 @@ Both approaches share a blind spot: tool-use side effects outside the instrument
 
 The practical fix for that blind spot is not a postmortem technique at all. It is middleware: validate tool outputs against declared schemas before the agent consumes them, enforce idempotency keys on every side-effecting call, and alert on schema violations. That converts an invisible failure into a visible one, which is a precondition for either method working.
 
+The idempotency requirement is not a matter of taste. The HTTP specification defines idempotent methods as those whose repeated application has the same effect as a single application ([RFC 9110, Section 9.2.2](https://www.rfc-editor.org/rfc/rfc9110#name-idempotent-methods)), which is why retry logic is only safe when the server honors that contract. For side-effecting agent tools, the client-side equivalent is an idempotency key that the downstream service deduplicates on.
+
 ## How to measure which one fits
 
 The comparison above is a shape, not a benchmark. To get real numbers for a specific team, instrument the following and compare over a fixed window of incidents — twenty is a reasonable starting sample.
@@ -149,7 +151,9 @@ The comparison above is a shape, not a benchmark. To get real numbers for a spec
 
 **Instrumentation coverage.** Count the fraction of tool calls that emit a trace with input and output. This number predicts how well either method will work far more reliably than any tooling choice.
 
-One arithmetic note, shown so the assumption is explicit: if a team handles two incidents per month and each incident consumes six engineer-hours under one method and three under another, the difference is six engineer-hours per month, or seventy-two per year. Whether that is worth the instrumentation cost depends entirely on the loaded hourly rate and on how much of the instrumentation is reusable for other purposes — which, for tracing, is usually most of it.
+Concretely, the tracing data has to come from somewhere. In OpenTelemetry, a span is the unit of work and spans are linked into traces by a trace ID propagated through context ([OpenTelemetry traces specification](https://opentelemetry.io/docs/concepts/signals/traces/)). The practical check is whether the trace ID from the user's conversation turn appears on the span for every tool call the agent makes; if it does not, the graph approach has nothing to correlate against.
+
+**Illustrative example.** Suppose a team handles two incidents per month and each incident consumes six engineer-hours under one method and three under another. The difference is three hours per incident, six hours per month, or seventy-two per year. Whether that is worth the instrumentation cost depends entirely on the loaded hourly rate and on how much of the instrumentation is reusable for other purposes — which, for tracing, is usually most of it. The numbers here are assumptions, not measurements; substitute your own.
 
 ## A decision checklist
 
@@ -171,11 +175,13 @@ Work through these in order. The first question usually settles it.
 
 **Narrative theater.** A narrative that is written to look complete but omits unverified claims is worse than no narrative, because it creates false confidence. Every root cause should carry its evidence inline.
 
-**Silent success on side effects.** A 200 response is not proof that the action happened. Instrument the endpoint, or validate the response body against an expected schema.
+**Silent success on side effects.** A 200 response is not proof that the action happened. Instrument the endpoint, or validate the response body against an expected schema. The response status code classes are defined in [RFC 9110, Section 15](https://www.rfc-editor.org/rfc/rfc9110#name-status-codes); a 2xx means the request was received and understood, not that the business operation completed.
 
 **Unpinned models and prompts.** If the embedding model, the generation model, or the analysis prompt can change without a recorded version, neither method reproduces. Pin all three.
 
 **Postmortems that never become tests.** A root cause that does not turn into a regression test will recur. The output of any postmortem should include at least one automated check.
+
+**Retries that duplicate side effects.** When an agent retries a failed tool call, a non-idempotent endpoint can execute the operation twice — two refunds, two inventory decrements. This is a design defect surfaced by an incident, not a postmortem finding, and it needs an idempotency key or a deduplication layer on the server.
 
 ## What to do in the next 30 minutes
 

@@ -2,11 +2,13 @@
 
 ## Why the same onboarding flow breaks in a new country
 
-A clean onboarding flow built for one market — ID upload, selfie, phone verification — often works fine until the feature flag is flipped for a second market. Then the same code path starts rejecting valid documents, phone verification times out for a subset of users, and date-of-birth fields reject inputs that look correct in test fixtures.
+An onboarding flow built for one market — ID upload, selfie, phone verification — often works until the feature flag is flipped for a second market. Then the same code path starts rejecting valid documents, phone verification times out for a subset of users, and date-of-birth fields reject inputs that look correct in test fixtures.
 
 The error messages make this worse because they arrive from three layers at once. Application logs report something like `ValidationError: document_type not supported`. The provider dashboard reports `400 Bad Request`. The user sees "We couldn't verify your identity, please try again." None of these indicate which country rule fired, which document class was rejected, or whether the failure originated in application code or provider policy.
 
 A common trap is treating cross-border fintech as a translation problem. It is not. It is a **data shape problem** wearing a translation costume. The moment a codebase is forked per country, every future feature ships N times, every bug is fixed N times, and every compliance change becomes an N-way merge. The goal is one code path that adapts to country rules as data, not as branches.
+
+Two standards underpin this: [ISO 3166-1 country codes](https://www.iso.org/iso-3166-country-codes.html) for identifying jurisdictions, and [E.164](https://www.itu.int/rec/T-REC-E.164/en) for telephone number representation. Neither tells you what a valid ID looks like in a given country — that is policy, and policy belongs in data.
 
 ## The three root causes behind country-specific KYC failures
 
@@ -14,7 +16,7 @@ The surface symptom is "validation fails in country X." The underlying cause is 
 
 **1. Country rules encoded into the schema instead of a policy layer.** An `id_number` field declared as `VARCHAR(10)` because one country's national ID is that length will not hold another country's national identification number, a third country's card format, or a fourth country's identifier entirely. Field length is a policy, not a fact about identity.
 
-**2. Phone numbers treated as E.164 strings validatable by regex.** They are E.164 strings, but carrier and reachability semantics differ by market. A number that passes E.164 validation in one city may be a dormant line. A number that passes in another may belong to a carrier the SMS provider does not route to.
+**2. Phone numbers treated as E.164 strings validatable by regex.** They are E.164 strings, but carrier and reachability semantics differ by market. A number that passes E.164 validation in one city may be a dormant line. A number that passes in another may belong to a carrier the SMS provider does not route to. The [E.164 recommendation](https://www.itu.int/rec/T-REC-E.164/en) defines the format, not the reachability.
 
 **3. Document types treated as a closed enum.** They are not. Each country has its own set, and the set changes. A passport is close to universal. A voter's card, a driver's license, and a residence permit are not.
 
@@ -71,6 +73,8 @@ The behavior is identical. The difference is that adding a country becomes a dat
 
 **Symptom pattern that points here:** the failure is deterministic and country-specific. The same input succeeds in one country and fails in another. Logs show a validation error, not a provider error.
 
+**Failure mode to watch for:** the policy dict becomes a new fork. If each country's `validate` closure grows its own branching, the abstraction has moved rather than dissolved. Keep each policy function small and single-purpose; if a country needs two checks (format plus checksum), compose them as separate policy fields rather than one long lambda.
+
 ## Fix 2 — stop validating phone numbers with regex alone
 
 The less obvious cause is phone verification. Teams write a regex like `^\+?[1-9]\d{1,14}$` (the E.164 shape), call it validation, and ship. It passes for almost every input. Then SMS delivery fails for a subset of users and the failure is silent — the code thinks the number is valid, the provider thinks it is unreachable, and the user is stuck.
@@ -94,17 +98,21 @@ The important part is not the specific provider call. It is that **reachability 
 
 **Symptom pattern that points here:** format validation passes, but delivery fails or times out. The failure rate is not uniform across countries. Users report "I never got the code" rather than "the app rejected my number."
 
+**Failure mode to watch for:** the lookup API is synchronous and slow. Cache the lookup result keyed by number for the duration of the onboarding session, and set a timeout so a slow provider does not stall the flow. Record the lookup latency as a metric (see the instrumentation section) so provider degradation is visible before users complain.
+
 ## Fix 3 — make date, name, and address fields country-aware
 
 The environment-specific cause hides longest: **locale-dependent parsing and formatting**. A date that parses as `DD/MM/YYYY` in one context parses as `MM/DD/YYYY` in another. A name field that assumes `first last` breaks for names with a single token, multiple family names, or non-Latin scripts. An address field that assumes a postal code breaks where postal codes are not used for the address being collected.
 
 This is a **representation problem**, not a translation problem. Store the canonical form and render the local form:
 
-- **Dates:** store ISO 8601 (`YYYY-MM-DD`) in the database and API. Parse user input according to the country's convention, but never store the local string. If a user enters `31/12/1990`, convert to `1990-12-31` before persistence.
+- **Dates:** store [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) (`YYYY-MM-DD`) in the database and API. Parse user input according to the country's convention, but never store the local string. If a user enters `31/12/1990`, convert to `1990-12-31` before persistence.
 - **Names:** store a single `full_name` string plus optional `given_name` and `family_name` fields. Do not require both. Do not enforce a character set. Do not enforce a length beyond a generous maximum.
 - **Addresses:** store structured fields only if a specific integration requires them. Otherwise store a free-form `address_line` plus `country` and let the downstream system parse. Postal code is optional in many jurisdictions; do not make it globally required.
 
 **Symptom pattern that points here:** the failure is input-dependent, not country-dependent. Some users in every country succeed; some fail. The failing inputs look correct to a human. Logs show a parse error, a length violation, or a null constraint.
+
+**Failure mode to watch for:** silent coercion. A parser that "helpfully" interprets `05/06/1990` as May 6 in one locale and June 5 in another without logging the interpretation produces wrong data that passes validation. Always log the raw input alongside the parsed value.
 
 ## How to verify the fix actually works
 
@@ -138,9 +146,13 @@ Verification without measurement is guesswork. To know whether the policy layer 
 
 Compare these counts week over week, and alert on any country whose failure rate deviates from its own trailing baseline. A country-specific spike is the earliest signal that a provider rule changed.
 
+**Illustrative example (numbers are hypothetical, not measured):** suppose a country processes 1,000 onboarding attempts per day, and 40 of them fail at the phone step. If the failure breakdown shows 35 reachability failures and 5 format failures, the format regex is not the problem — routing is. The metric that matters is the ratio, not the absolute count, because the absolute count scales with traffic.
+
+To measure it concretely: emit a counter incremented at each validation exit point, tagged with `country`, `policy_name`, and `outcome`. Query the counter over a rolling seven-day window and compare each country against its own prior week. A sudden shift in the reachability share points at the carrier or provider; a shift in the format share points at a policy change or a client bug.
+
 ## A worked example: adding a fifth country
 
-Suppose the supported list is `["KE", "NG", "GH", "SN"]` and the task is to add Côte d'Ivoire (`CI`). Walk through the policy layer:
+Suppose the supported list is `["KE", "NG", "GH", "SN"]` and the task is to add Côte d'Ivoire (`CI`, per [ISO 3166-1](https://www.iso.org/iso-3166-country-codes.html)). Walk through the policy layer:
 
 1. **ID policy.** Determine the identifier format used for the onboarding flow. Add an entry to `ID_POLICIES` with the validation function. If the format is not yet known, add the entry with a `validate` that raises `NotImplementedError` and a flag marking it as pending compliance review — this prevents silent acceptance.
 2. **Routing policy.** Determine which carriers the SMS provider routes to in Côte d'Ivoire. Add a `ROUTING_POLICIES["CI"]` entry with the supported carrier list.
@@ -149,6 +161,8 @@ Suppose the supported list is `["KE", "NG", "GH", "SN"]` and the task is to add 
 5. **Fixtures.** Add a golden-path fixture and at least three failure-mode fixtures. Run the coverage test to confirm no policy is missing.
 
 The critical property: steps 1–3 are data edits reviewed by compliance, not engineering work. If any of them requires touching business logic, the abstraction is incomplete and the fork has already started.
+
+**Reasoning shown for step 1:** the decision "what makes a valid ID in CI" is a compliance question, not an engineering one. The engineering contribution is the shape of the policy object — a name and a predicate — and the test that proves every supported country has one. If the compliance team cannot answer step 1 today, ship the `NotImplementedError` stub so the country is visibly unsupported rather than silently mis-validated. Silently accepting malformed IDs is worse than refusing to onboard.
 
 ## How to prevent this from happening again
 
@@ -159,6 +173,8 @@ The prevention is architectural, not procedural. Three rules:
 - **One schema, wide enough for all countries.** Do not add a column per country. Add a nullable column that any country can use, or store country-specific data in a JSON field with a documented shape. Migrations are expensive; nullable columns are cheap.
 
 A useful mental model: the application should not know what a country *is*. It should know how to look up a policy by country code and apply it. The moment code contains an `if country == ...` branch, a fork has started.
+
+**Decision checklist for a new market:** (a) Does a policy object exist for ID, phone routing, and address? (b) Is each policy's source of truth documented and owned by a named team? (c) Does the coverage test fail when the country is added to the supported list without policies? (d) Is there at least one golden-path fixture and three failure fixtures? (e) Does the provider's sandbox, if any, agree with the fixtures? If any answer is no, the market is not ready to enable.
 
 ## Related errors and what they usually mean
 

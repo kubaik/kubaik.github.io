@@ -4,13 +4,15 @@ JWTs are stateless; sessions are not. The moment a user logs out or an administr
 
 ## The stateless claim: why JWT revocation feels like a hack
 
-The JWT specification (RFC 7519) defines a token format, not a session protocol. It says nothing about revocation, rotation, or storage. That is by design: JWTs are meant to be self-contained and verifiable without a database lookup. The moment a token must be invalidated before its expiry, state re-enters the system. Blocklists, short expiries, and refresh token rotation are all attempts to reconcile that tension.
+The JWT specification ([RFC 7519](https://www.rfc-editor.org/rfc/rfc7519)) defines a token format, not a session protocol. It says nothing about revocation, rotation, or storage. That is by design: JWTs are meant to be self-contained and verifiable without a database lookup. The moment a token must be invalidated before its expiry, state re-enters the system. Blocklists, short expiries, and refresh token rotation are all attempts to reconcile that tension.
 
 The underlying problem is that JWTs are often treated as a drop-in replacement for server-side sessions without an evaluation of the trade-offs. A server-side session is a pointer to state stored on the server. A JWT is the state itself, signed. Revoking a server-side session is a delete. Revoking a JWT is a distributed systems problem: every verifier must learn that the token is no longer valid, or the token's validity window must be short enough that the residual risk is acceptable.
 
+Two claims in the format are relevant later. `exp` is defined as the expiration time on or after which the JWT must not be accepted, and `nbf` as the time before which the JWT must not be accepted; both are NumericDate values, which means they are compared against a clock that is not shared with the issuer ([RFC 7519, section 4.1](https://www.rfc-editor.org/rfc/rfc7519#section-4.1)). The `jti` claim exists specifically to give a token a unique identifier that a verifier can use for replay detection — which is the only sanctioned hook a blocklist has.
+
 ## Why a blocklist is not a revocation strategy
 
-A blocklist (or denylist) is the most intuitive revocation mechanism: store the `jti` (JWT ID) of revoked tokens in a fast data store and check it on every request. Its pitfalls are numerous:
+A blocklist (or denylist) is the most intuitive revocation mechanism: store the `jti` of revoked tokens in a fast data store and check it on every request. Its pitfalls are numerous:
 
 - **Unbounded growth**: unless entries expire at the token's `exp`, the blocklist grows forever. Entries need a TTL equal to the token's remaining lifetime.
 - **Latency**: every request now requires a lookup, eroding the stateless advantage. If the store is unavailable, the system either fails open (a security hole) or fails closed (an availability hole).
@@ -21,7 +23,7 @@ A blocklist is acceptable for low-volume, high-security operations, such as revo
 
 ## Refresh token rotation: the mechanism that scales
 
-The practical answer for most applications is to keep access tokens short-lived (minutes) and use refresh tokens with rotation and reuse detection. This is the pattern described in OAuth 2.0 and OpenID Connect, and it is well-documented in the OAuth 2.0 Security Best Current Practice (RFC 9700, which superseded the earlier draft).
+The practical answer for most applications is to keep access tokens short-lived (minutes) and use refresh tokens with rotation and reuse detection. This is the pattern described in OAuth 2.0 and OpenID Connect, and it is the one OAuth 2.0 Security Best Current Practice recommends — see [RFC 9700](https://www.rfc-editor.org/rfc/rfc9700), which superseded the earlier draft.
 
 The mechanism:
 
@@ -90,11 +92,15 @@ async function rotateRefreshToken(db, oldToken) {
 
 This is a simplified example. Production code needs transaction isolation around the select-then-update sequence, rate limiting on the token endpoint, and a job that deletes expired rows. But it demonstrates the core idea: rotation plus reuse detection yields a revocation mechanism that does not require checking every access token against a blocklist.
 
+The select-then-update sequence above has a real concurrency bug worth naming: two simultaneous requests with the same old token can both read `revoked = FALSE` before either writes, and both will be issued new tokens. The fix is to make the revocation write conditional and atomic — `UPDATE refresh_tokens SET revoked = TRUE WHERE id = $1 AND revoked = FALSE` — and to treat a zero-row update as reuse. That single change turns the read-check-write into a compare-and-swap. Wrapping the whole rotation in a transaction with the default `READ COMMITTED` isolation is enough once the update is conditional; the second transaction blocks on the row lock and then sees `revoked = TRUE`.
+
 ### Worked example: computing the revocation window
 
 Suppose access tokens live 15 minutes and refresh tokens live 7 days. A user logs out at 10:00:00, and the server revokes the refresh token family at 10:00:01. Any access token issued at 09:59:00 remains valid until 10:14:00 — a residual window of just under 14 minutes. If the same deployment adds a blocklist checked on every request, the window collapses to the blocklist write latency, but every request now pays a lookup.
 
 The arithmetic is simple and worth doing explicitly for a given product: residual exposure equals (token issue time + access token lifetime) minus (revocation time). Shortening the access token lifetime from 15 minutes to 5 minutes cuts the worst-case residual window by two-thirds, at the cost of three times as many refresh calls per active session. That trade-off, not a rule of thumb, is the decision to make.
+
+*Illustrative example: a deployment with 10,000 daily active sessions, each active for 8 hours, using 15-minute access tokens, issues roughly 10,000 × (8 × 60 / 15) = 320,000 refresh calls per day. At 5-minute tokens the same traffic becomes 10,000 × (8 × 60 / 5) = 960,000 refresh calls per day — exactly the 3× the arithmetic above predicts. Whether that load matters depends on the token endpoint's capacity, which is why it should be measured rather than assumed.*
 
 ## Storage: where the token lives determines the threat model
 
@@ -118,7 +124,7 @@ A common pattern for SPAs is to store the access token in memory and the refresh
 
 - `HttpOnly`: prevents JavaScript access.
 - `Secure`: only sent over HTTPS.
-- `SameSite=Strict` or `Lax`: mitigates CSRF. `Strict` is safer but breaks some cross-site navigation flows; `Lax` is a reasonable default.
+- `SameSite=Strict` or `Lax`: mitigates CSRF. `Strict` is safer but breaks some cross-site navigation flows; `Lax` is a reasonable default. Current browser behaviour is specified in the [WHATWG Fetch standard](https://fetch.spec.whatwg.org/#http-cookies) and MDN's cookie reference; check both when relying on defaults.
 - `Path=/refresh`: limits the cookie to the refresh endpoint, reducing exposure.
 - `Max-Age` or `Expires`: align with refresh token lifetime.
 
@@ -131,12 +137,14 @@ Two metrics are worth tracking:
 
 To measure the first, log token issuance and revocation timestamps and compare them to actual request authentication times. To measure the second, emit a structured log line at revocation time and another when a verifier first rejects the affected token, then compute the delta in your log aggregation tool. A histogram of "time since revocation" for rejected requests shows whether the strategy has a long tail. This is instrumentation, not a benchmark: the numbers depend entirely on the deployment, so they must be collected per system rather than borrowed.
 
+A concrete way to run it: add a `token_issued_at` and `token_jti` field to your request logs, a `revoked_at` field to your revocation log, and a query that joins them on `jti`. Then run `histogram_quantile(0.99, ...)` (or the equivalent in your log tool) over the delta. The p99 tells you the worst realistic exposure; the p50 tells you how often users are actually affected. If p99 is much larger than the access token lifetime, the cause is almost always clock skew or a verifier with a stale key/blocklist cache.
+
 ## Failure modes: what breaks in production
 
 Even with rotation and careful storage, several failure modes recur:
 
-- **Clock skew**: `exp` and `nbf` claims are validated against the server's clock. If servers are not time-synchronized (for example, via NTP), tokens may be rejected prematurely or accepted after expiry. Allow a small leeway — commonly 30 seconds — in the JWT library configuration.
-- **Key rotation without overlap**: when signing keys are rotated, tokens signed with the previous key become invalid immediately unless verifiers hold both keys. Use a key ID (`kid`) header and publish a JWKS endpoint that includes both keys during the overlap period.
+- **Clock skew**: `exp` and `nbf` are validated against the server's clock. If servers are not time-synchronized (for example, via NTP), tokens may be rejected prematurely or accepted after expiry. Allow a small leeway — commonly 30 seconds — in the JWT library configuration.
+- **Key rotation without overlap**: when signing keys are rotated, tokens signed with the previous key become invalid immediately unless verifiers hold both keys. Use a key ID (`kid`) header and publish a JWKS endpoint that includes both keys during the overlap period. The [OAuth 2.0 Authorization Server Metadata](https://www.rfc-editor.org/rfc/rfc8414) and [OpenID Connect Discovery](https://openid.net/specs/openid-connect-discovery-1_0.html) specs define the `jwks_uri` this relies on.
 - **Refresh token race conditions**: if a client makes two concurrent requests with the same refresh token, one succeeds and the other triggers reuse detection, revoking the family. This happens with multiple tabs or aggressive retries. Mitigate by serializing refresh requests on the client, or by allowing a short grace period for the old token after rotation, at the cost of weaker reuse detection.
 - **Storage leakage via logging**: tokens in URLs, logs, or error messages. Never log full tokens; log a hash or the `jti`.
 - **Improper CORS**: with cookies, `Access-Control-Allow-Origin` must not be `*` when `Access-Control-Allow-Credentials` is true. This is a common misconfiguration.
@@ -144,6 +152,8 @@ Even with rotation and careful storage, several failure modes recur:
 ### Failure-mode analysis: the multi-tab logout
 
 Consider a user with three tabs open. Tab A logs out, revoking the refresh token family. Tabs B and C still hold a valid access token and will continue to work until it expires. When they attempt a refresh, they receive an error and the client should redirect to login. If the client treats refresh failure as a transient error and retries, it will hammer the token endpoint with a revoked token. The correct client behaviour is to distinguish "refresh token invalid or revoked" (terminal, log out) from "network error" (retryable), and to broadcast logout across tabs using a `BroadcastChannel` or `storage` event. This is a client-side design decision that the server cannot enforce.
+
+A second, subtler failure mode is the reverse: a client that treats *every* refresh failure as terminal will log users out on a transient 502 from the token endpoint. The server can help by returning a distinct status and error code for "refresh token invalid" (for example, `400` with `error: "invalid_grant"` per [RFC 6749 section 5.2](https://www.rfc-editor.org/rfc/rfc6749#section-5.2)) versus a `5xx` for infrastructure failure, so the client can make the distinction mechanically rather than by string matching.
 
 ## When JWTs are the wrong choice
 
@@ -191,4 +201,4 @@ There is no universal answer. A common practice is periodic rotation (for exampl
 
 ## The next 30 minutes: audit your token lifetimes
 
-Open the authentication configuration (for example, `auth.js`, `config/passport.js`, or the identity provider's settings) and find the access token expiry. If it exceeds the maximum revocation window identified in the checklist above, shorten it and note the resulting increase in refresh traffic. Then check the refresh logic: does it invalidate the old token on use and detect reuse? If not, that is the next change. Finally, verify that the refresh token is stored in an `HttpOnly`, `Secure`, `SameSite` cookie and that the CORS policy does not combine `*` with credentials. These three checks close the most common JWT session gaps.
+Open the authentication configuration (for example, `auth.js`, `config/passport.js`, or the identity provider's settings) and find the access token expiry. If it exceeds the maximum revocation window identified in the checklist above, shorten it and note the resulting increase in refresh traffic. Then check the refresh logic: does it invalidate the old token on use, detect reuse, and do so with a conditional update rather than a read-then-write? If not, that is the next change. Finally, verify that the refresh token is stored in an `HttpOnly`, `Secure`, `SameSite` cookie and that the CORS policy does not combine `*` with credentials. These three checks close the most common JWT session gaps.

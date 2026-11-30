@@ -59,76 +59,33 @@ SOURCES_RULE_PROBATION = (
 )
 
 
-def _dead_links(body: str, timeout: float = 8.0):
-    """External links in body that do not resolve (HEAD, then GET fallback)."""
+def _dead_links(body: str, timeout: float = 10.0):
+    """External links in body that do not exist.
+
+    Dead  = DNS/connection failure, 404, 410 or 5xx (after a GET fallback).
+    Alive = 2xx/3xx, and 401/403/405/429: the server answered but refuses
+    scripted clients (bot protection on e.g. iso20022.org rejected a real,
+    official URL). An invented path on a real docs site still returns 404."""
     import requests
 
+    ua = {"User-Agent": "Mozilla/5.0 (compatible; kubailabs-linkcheck/1.1; +https://kubailabs.com)"}
+    blocked_but_alive = {401, 403, 405, 429}
     dead = []
     for url in sorted(set(re.findall(r"\]\((https?://[^)\s]+)\)", body))):
-        try:
-            r = requests.head(url, allow_redirects=True, timeout=timeout,
-                              headers={"User-Agent": "kubailabs-linkcheck/1.0"})
-            if r.status_code >= 400:
-                r = requests.get(url, allow_redirects=True, timeout=timeout, stream=True,
-                                 headers={"User-Agent": "kubailabs-linkcheck/1.0"})
-            if r.status_code >= 400:
-                dead.append(url)
-        except requests.RequestException:
+        status = None
+        for method in ("head", "get"):
+            try:
+                r = getattr(requests, method)(url, allow_redirects=True, timeout=timeout,
+                                              headers=ua, stream=(method == "get"))
+                status = r.status_code
+                r.close()
+            except requests.RequestException:
+                status = None
+            if status is not None and (status < 400 or status in blocked_but_alive):
+                break
+        if status is None or not (status < 400 or status in blocked_but_alive):
             dead.append(url)
     return dead
-
-FOOTER_SPLIT = "\n---\n\n### About this article"
-TAIL_RX = re.compile(
-    r"\n## (?:Related reading|Official documentation)\n.*?(?=\n## |\Z)", re.S
-)
-MARKER_RX = re.compile(r"<!--\s*enhanced:v\d+\s*-->")
-CODE_RX = re.compile(r"```.*?```", re.S)
-
-SYSTEM = (
-    "You are a meticulous senior technical editor. You rewrite AI-drafted engineering articles so that every "
-    "sentence is accurate, honest and useful to a developer. You never invent evidence. Output exactly in the "
-    "requested delimiter format and nothing else."
-)
-
-PROMPT = """Rewrite the article below.
-
-KEEP: the topic, the genuinely useful technical substance, the overall teaching order, and all CORRECT code
-(fix any bugs; keep language tags). Keep it a strong, standalone article of at least {min_words} words.
-
-REMOVE OR REPLACE:
-1. Every first-hand claim: "I", "we", "our team", "my company", "a client", "we measured/shipped/cut/migrated".
-   Rewrite impersonally ("teams commonly...", "a typical failure mode is...", "the documented behavior is...").
-2. Invented evidence: benchmark tables, survey/customer/user counts, "X% of teams", dollar savings, named
-   studies, invented timelines ("in March 2026 we..."). Replace a fake benchmark with HOW TO MEASURE it
-   (what to instrument, what command, what to compare).
-3. Any product/library/version you are not 100% sure exists. Names the checker flagged as unverifiable:
-   {unverified}. Remove them or describe the category instead ("a managed LLM gateway").
-4. Numbers: keep ONLY (a) documented defaults/limits, (b) arithmetic shown step by step from stated
-   assumptions, (c) figures explicitly labelled "illustrative".
-5. Filler, hype, repeated points, generic intros, and identical boilerplate sections. Do not pad: where the
-   article is thin, ADD depth with a worked example (reasoning shown), a failure-mode analysis, or a decision
-   checklist.
-
-STRUCTURE: ## headings only (no # H1, no title heading). Fit the sections to the topic. Add a table only for a
-real comparison; add an FAQ only if there are real follow-up questions. End with ONE specific action the reader
-can take in the next 30 minutes. {sources_rule}
-
-{feedback}Sentences the checker flagged as invented first-hand evidence (rewrite or delete them):
-{flagged}
-
-OUTPUT FORMAT (exactly):
-===TITLE===
-<title, max 60 chars, a topic or claim; no first-person, no incident, no invented result>
-===META===
-<meta description, 110-155 chars, specific, no "Learn about">
-===BODY===
-<full markdown article>
-
-CURRENT TITLE: {title}
-
-CURRENT ARTICLE:
-{body}
-"""
 
 
 def split_content(content: str):

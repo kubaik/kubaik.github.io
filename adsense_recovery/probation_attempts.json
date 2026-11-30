@@ -27,5 +27,12 @@
    "dead/unverifiable links: https://docs.aws.amazon.com/local-zones/latest/userguide/features.html, https://docs.aws.amazon.com/local-zones/latest/userguide/landing-page.html"
   ],
   "last_attempt_at": "2026-11-30T08:37:13+00:00"
+ },
+ "detect-lazy-agents-without-false-alarms": {
+  "attempts": 1,
+  "last_errors": [
+   "too many 'illustrative' scenarios (max 2)"
+  ],
+  "last_attempt_at": "2026-11-30T09:28:41+00:00"
  }
 }

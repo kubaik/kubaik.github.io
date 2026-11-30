@@ -151,13 +151,13 @@ def test_job_writes_result(db):
 
 Notice what changed. The test is now deterministic. More importantly, the production code now has a way to report completion, which means callers can wait for a job instead of polling or sleeping. The flaky test was pointing at a missing capability in the production API. Fixing the test properly fixed the production code.
 
-This is the pattern to internalize: a flaky test is often an interface that has not been designed yet. The test is trying to synchronize with something the production code does not expose.
+This is the pattern to internalize: a flaky test is often an interface that has not been designed yet. The test is trying to synchronize with something the production code does not expose. The Python standard library's [`threading.Event`](https://docs.python.org/3/library/threading.html) and [`queue.Queue`](https://docs.python.org/3/library/queue.html) provide the primitives used above; neither guarantees ordering beyond what the synchronization code enforces, which is why the explicit event is required.
 
 ### Measuring whether the fix worked
 
 A fix is only credible if it is measured. The instrumentation is straightforward and does not require a special framework:
 
-1. Record, per test, the outcome of every run, keyed by test ID and commit SHA. Most CI systems already store this; if not, a small script that parses the JUnit XML or equivalent report and appends rows to a table is enough.
+1. Record, per test, the outcome of every run, keyed by test ID and commit SHA. Most CI systems already store this; if not, a small script that parses the JUnit XML report and appends rows to a table is enough. The JUnit XML schema is widely implemented; pytest, for example, documents its `--junitxml` output format in its [usage documentation](https://docs.pytest.org/en/stable/how-to/usage.html).
 2. Compute flake rate per test as `(failed runs) / (total runs)` over a rolling window, for example 30 days or the last 500 runs, whichever comes first.
 3. Compare the window before and after the fix. A concurrency fix should drive the rate to zero across a window large enough to have contained at least a few prior failures. If the test failed roughly once per 200 runs before, a 500-run window with zero failures is weak evidence; a 2000-run window with zero failures is stronger.
 4. Track the aggregate: number of distinct flaky tests per week, and total retries per week. Both should trend down if triage is working.
@@ -182,7 +182,9 @@ The connection to CI cost is worth naming too. Teams often justify quarantining 
 
 **"We'll fix it later."** Later is when the test is deleted by someone under deadline pressure who has no context. If a flake is not triaged within a sprint, the default outcome is deletion, not repair.
 
-**"It only fails rarely, so it's low priority."** The flake rate of the test and the failure rate of the production path are not the same number. As an illustrative example: a test that fails once per 1000 runs, covering a code path executed 10 million times per day, corresponds to roughly 10,000 production executions per day hitting the same non-determinism — assuming the test's execution conditions resemble production's. They usually do not resemble them exactly, which means the production number can be higher or lower; the point is that it is not bounded by the test's flake rate.
+**"It only fails rarely, so it's low priority."** The flake rate of the test and the failure rate of the production path are not the same number.
+
+*Illustrative example.* A test fails once per 1,000 runs and covers a code path executed 10,000,000 times per day. If the test's execution conditions matched production exactly, the same non-determinism would be hit about 10,000,000 / 1,000 = 10,000 times per day. They rarely match exactly — tests tend to have fewer concurrent requests and cleaner state — so the real figure can be higher or lower. The point is that it is not bounded by the test's flake rate, and a low flake rate is not evidence of low production exposure.
 
 ## Triage framework
 
@@ -194,7 +196,7 @@ Once flaky tests are accepted as reliability signals, the question becomes how t
 
 **Family** tells you the fix. Clock flakes get a clock injection. Shared-state flakes get isolation. Concurrency flakes get the race fixed. External-dependency flakes get fakes and production timeouts.
 
-A practical triage policy that teams have found workable:
+A practical triage policy that teams commonly find workable:
 
 - Every flaky test gets an owner and an issue within one working day. No anonymous flakes.
 - Quarantine is allowed only with a linked issue, an owner, and an expiry date. Quarantine without an expiry is deletion with extra steps.
@@ -224,6 +226,9 @@ Only after triage has shown the test is genuinely test-side and the cost of fixi
 
 **What is the single best first step for a team with many flaky tests?**
 Stop allowing silent retries. Make every retry log the test name and failure reason, and make the retry rate visible. That one change converts an invisible problem into a measurable one, and measurement is the precondition for every other fix.
+
+**Does a passing retry mean the flake is harmless?**
+No. A passing retry means the non-determinism did not manifest on that attempt. The code path is still non-deterministic, and the conditions that triggered the first failure are still present. Treat the first failure as the real result and the retry as additional data, not as an acquittal.
 
 ## Quick reference
 

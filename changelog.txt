@@ -152,3 +152,11 @@ Deploy retry (2026-11-30)
   see it yet. Content was already committed (286e54a134); only the deploy failed.
 * Workflow: first deploy continue-on-error, 45 s pause, second deploy attempt
   without continue-on-error (a persistent failure still fails the run).
+
+Link check false negatives (2026-11-30)
+---------------------------------------
+* improve_posts._dead_links rejected https://www.iso20022.org/ (official site,
+  bot-protected). Now: 401/403/405/429 = server exists (alive); 404/410/5xx and
+  DNS/connection failures = dead; HEAD then GET; browser-like User-Agent.
+* Reset the iso-20022 probation attempt caused by that false negative.
+* Local run: 13 improved, 2 failed; probation 53% -> 48%.

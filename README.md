@@ -8,9 +8,9 @@ This guide will help you set up a fully automated AI-powered blog that generates
 
 1. **Fork or create this repository**
 2. **Enable GitHub Pages**:
-   - Go to repository Settings → Pages
-   - Set Source to "GitHub Actions"
-   - Save the settings
+    - Go to repository Settings → Pages
+    - Set Source to "GitHub Actions"
+    - Save the settings
 
 ### Step 2: Get OpenAI API Key
 
@@ -23,22 +23,22 @@ This guide will help you set up a fully automated AI-powered blog that generates
 1. Go to your repository Settings → Secrets and variables → Actions
 2. Click "New repository secret"
 3. Add these secrets:
-   - **Name**: `OPENAI_API_KEY`
-   - **Value**: Your OpenAI API key from Step 2
+    - **Name**: `OPENAI_API_KEY`
+    - **Value**: Your OpenAI API key from Step 2
 
 ### Step 4: Configure Your Blog
 
 1. **Update config.yaml**:
 
-   ```yaml
-   base_url: "https://YOUR-USERNAME.github.io/YOUR-REPO-NAME"
-   site_name: "Your Blog Name"
-   site_description: "Your blog description"
-   ```
+    ```yaml
+    base_url: "https://YOUR-USERNAME.github.io/YOUR-REPO-NAME"
+    site_name: "Your Blog Name"
+    site_description: "Your blog description"
+    ```
 
 2. **Customize topics** (optional):
-   - Edit the `content_topics` list in `config.yaml`
-   - Add your preferred topics for AI content generation
+    - Edit the `content_topics` list in `config.yaml`
+    - Add your preferred topics for AI content generation
 
 ### Step 5: Trigger First Generation
 
@@ -112,9 +112,9 @@ site_description: "Brief description of your blog"
 base_url: "https://username.github.io/repo-name"
 
 content_topics:
-  - "Your Topic 1"
-  - "Your Topic 2"
-  - "Add as many as you want"
+    - "Your Topic 1"
+    - "Your Topic 2"
+    - "Add as many as you want"
 ```
 
 ### Environment Variables
@@ -127,14 +127,14 @@ content_topics:
 1. **Daily Automation**: Runs every day at 9 AM UTC via GitHub Actions
 2. **Topic Selection**: Randomly picks an unused topic from your config
 3. **AI Generation**: Uses OpenAI's API to generate:
-   - SEO-optimized title
-   - Comprehensive blog post content (800-1200 words)
-   - Meta description
-   - Relevant keywords and tags
+    - SEO-optimized title
+    - Comprehensive blog post content (800-1200 words)
+    - Meta description
+    - Relevant keywords and tags
 4. **Static Site Generation**: Converts content to HTML with:
-   - Responsive design
-   - SEO optimization (sitemap, robots.txt)
-   - Clean, modern styling
+    - Responsive design
+    - SEO optimization (sitemap, robots.txt)
+    - Clean, modern styling
 5. **Deployment**: Automatically deploys to GitHub Pages
 
 ## 🎨 Customization
@@ -166,24 +166,24 @@ Modify the OpenAI prompts in these methods:
 ### Common Issues
 
 1. **"No index.html generated"**:
-   - Check if OpenAI API key is valid
-   - Ensure config.yaml exists and is properly formatted
-   - Check GitHub Actions logs for detailed error messages
+    - Check if OpenAI API key is valid
+    - Ensure config.yaml exists and is properly formatted
+    - Check GitHub Actions logs for detailed error messages
 
 2. **"OpenAI API error"**:
-   - Verify your API key is correct
-   - Check your OpenAI account has available credits
-   - API key might need billing setup
+    - Verify your API key is correct
+    - Check your OpenAI account has available credits
+    - API key might need billing setup
 
 3. **GitHub Pages not updating**:
-   - Ensure GitHub Pages is set to "GitHub Actions" source
-   - Check the Actions tab for deployment status
-   - DNS changes can take a few minutes to propagate
+    - Ensure GitHub Pages is set to "GitHub Actions" source
+    - Check the Actions tab for deployment status
+    - DNS changes can take a few minutes to propagate
 
 4. **Empty or broken site**:
-   - Run `python blog_system.py build` locally to test
-   - Check that docs/index.html exists after generation
-   - Verify config.yaml has correct base_url
+    - Run `python blog_system.py build` locally to test
+    - Check that docs/index.html exists after generation
+    - Verify config.yaml has correct base_url
 
 ### Debug Commands
 
@@ -234,9 +234,9 @@ If you encounter issues:
 2. Verify your configuration against this guide
 3. Test locally with the debug commands above
 4. Create an issue in this repository with:
-   - Error messages from Actions logs
-   - Your config.yaml (remove sensitive data)
-   - Steps you've already tried
+    - Error messages from Actions logs
+    - Your config.yaml (remove sensitive data)
+    - Steps you've already tried
 
 ## 🎯 Next Steps
 
@@ -264,3 +264,7 @@ improve_posts.py
 triage.py
 post_enhancer.py
 .github/workflows/blog-automation.yml
+
+## Check progress any time with python blog_system.py velocity status after git pull. Look at the "Probation ratio" line.
+
+python blog_system.py velocity status

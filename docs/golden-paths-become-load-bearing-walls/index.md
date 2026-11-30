@@ -2,7 +2,7 @@
 
 ## The pattern: convenience now, coordination tax later
 
-A recurring failure mode in production AI systems is the internal SDK that works beautifully in the simple case and becomes an obstacle during a model or embedding migration. The code is not buggy. The design is. It optimises for the moment of creation and ignores the moment, months later, when a provider deprecates a model and nobody can determine which stored vectors were produced by it.
+A recurring failure mode in production AI systems is the internal SDK that works well in the simple case and becomes an obstacle during a model or embedding migration. The code is not buggy. The design is. It optimises for the moment of creation and ignores the moment, months later, when a provider deprecates a model and nobody can determine which stored vectors were produced by it.
 
 The conventional advice is well known: abstract the model provider, pin prompts in a registry, wrap everything in an internal SDK, expose a single `generate()` function. That advice optimises for consistency at authoring time. It does not optimise for the incident, the deprecation notice, or the embedding dimension change that forces a backfill across every team.
 
@@ -10,7 +10,7 @@ The argument here is that a golden path for AI features is not a library. It is 
 
 ## What happens when the standard advice is followed literally
 
-Consider a common scenario. A platform team ships an internal Python package that wraps a chat model and an embedding model, adds retries, and exposes `embed(text)` and `chat(messages)`. Several product teams adopt it. For a while, everything works.
+A common scenario: a platform team ships an internal Python package that wraps a chat model and an embedding model, adds retries, and exposes `embed(text)` and `chat(messages)`. Several product teams adopt it. For a while, everything works.
 
 Then three things happen, usually in sequence.
 
@@ -81,7 +81,9 @@ def answer(question: str) -> str:
     )
 ```
 
-Ten lines instead of six. The extra four lines are the difference between a migration that can run incrementally and one that requires a freeze. The filter `{"embed_model": EMBED_MODEL}` lets old and new indexes coexist, so reads can be switched once the backfill completes.
+Ten lines instead of six. The extra four lines are the difference between a migration that can run incrementally and one that requires a freeze. The filter `{"embed_model": EMBED_MODEL}` lets old and new indexes coexist, so reads can be switched once the backfill completes. The dimension constant is a second guard: it lets the write path assert that the vector length matches what the index expects before the request reaches the database.
+
+The documented behavior behind this pattern is worth stating precisely. OpenAI's embeddings guide notes that different embedding models produce vectors that are not comparable and that stored embeddings must be re-generated when the model changes ([OpenAI embeddings guide](https://platform.openai.com/docs/guides/embeddings)). The vector database side has the same constraint: pgvector fixes the dimension at column definition time, so a column declared `vector(1536)` rejects vectors of any other length ([pgvector README](https://github.com/pgvector/pgvector)). Both facts push in the same direction — the model identity has to be a first-class field, not an implementation detail.
 
 ### Reasoning about the cost, with stated assumptions
 
@@ -99,7 +101,7 @@ The API cost is not the problem. The problem is the engineering time spent deter
 Do not take the numbers above as a benchmark. Measure the properties that matter:
 
 - **Attribution latency.** Time how long it takes to answer "which embedding model produced this vector?" for a random sample of vectors. If the answer requires reading application code rather than querying metadata, that is the finding.
-- **Backfill throughput.** Instrument documents embedded per second during a small test backfill. Divide total document count by that rate to get wall-clock time.
+- **Backfill throughput.** Instrument documents embedded per second during a small test backfill. Divide total document count by that rate to get wall-clock time. A minimal harness is a script that embeds a fixed batch, records wall-clock elapsed time, and prints `batch_size / elapsed_seconds`; run it against the real provider under real rate limits, since throttling usually dominates.
 - **Cost per feature.** Log model ID and token counts per call, then group by feature. This is the only reliable way to attribute spend.
 - **Incident triage time.** Record the wall-clock time from "bad answers reported" to "model and prompt version identified." Track it over time.
 
@@ -108,6 +110,8 @@ Do not take the numbers above as a benchmark. Measure the properties that matter
 A golden path that stores prompts in a central registry but does not version them will eventually serve a prompt written for a different model. A common symptom is a sudden drop in answer quality after a model upgrade, with no code change.
 
 The fix is to pin prompt versions to model versions. Upgrading the model requires explicitly opting into a new prompt version. This is a small change in the runtime and it prevents a class of incident that is otherwise very hard to debug, because the code diff is empty.
+
+The same discipline applies to the model side of the pair. Providers publish dated model snapshots and lifecycle notices precisely so that a pinned identifier can be reasoned about; OpenAI's deprecations page, for example, lists shutdown dates per model ([OpenAI deprecations](https://platform.openai.com/docs/deprecations)). A runtime that records the exact snapshot ID it called turns a deprecation notice into a query: find every log line and every vector carrying that ID.
 
 ## When the thick abstraction is the right call
 
@@ -164,6 +168,17 @@ The second change is cost control. A thin runtime that logs model ID and token c
 The third change is migration speed. A model deprecation that used to require a cross-team project becomes a config change plus a backfill. The backfill is the expensive part, but it is bounded and can run incrementally.
 
 The trade-off is a slightly larger API surface for product engineers. In practice, that is a short onboarding doc and a linter.
+
+## Failure modes to watch for after the change
+
+Moving to a thin runtime does not eliminate every migration hazard. Four failure modes recur:
+
+- **Metadata written by the application, not the runtime.** If product code supplies the `embed_model` field, a buggy or rushed call site can write the wrong value. The runtime should derive the field from the model it actually called and overwrite any client-supplied value.
+- **Mixed indexes behind one alias.** If reads are switched to a new index before the backfill finishes, queries silently miss documents. Gate the alias switch on a coverage check — count documents per `embed_model` value and compare against the source-of-truth count.
+- **Prompt version pinned but model version floating.** A call that passes `prompt_version` but lets the model default to "latest" reintroduces the drift problem. Require both or neither.
+- **Logs that record the requested model, not the served one.** Providers can route a request to a different snapshot. Log the model identifier returned in the response, not only the one sent in the request.
+
+Each of these is cheap to check with a unit test against a fake provider and a periodic query against the vector store.
 
 ## FAQ
 

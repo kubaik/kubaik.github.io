@@ -1,12 +1,12 @@
 # Commit ownership in AI pair coding
 
-AI coding assistants are usually adopted for speed, and the documentation that ships with them focuses on speed: suggestions, completions, refactors. What the documentation rarely covers is what happens after the generated diff lands in a repository. The unresolved question is ownership. When an AI-assisted commit fails a linter in CI, misses an edge case in a unit test, or pages the on-call engineer, the commit's `author` field still points at a human. But the logic originated from a prompt that may have been reviewed lightly or not at all.
+AI coding assistants are usually adopted for speed, and the documentation that ships with them focuses on speed: suggestions, completions, refactors. What that documentation rarely covers is what happens after a generated diff lands in a repository. The unresolved question is ownership. When an AI-assisted commit fails a linter in CI, misses an edge case in a unit test, or pages the on-call engineer, the commit's `author` field still points at a human. But the logic originated from a prompt that may have been reviewed lightly or not at all.
 
 That gap is not a tooling bug. It is a missing contract between the agent, the developer, and the CI pipeline. This article describes what that contract looks like in practice, how to implement it with a small amount of code, where it breaks, and when it is the wrong choice.
 
 ## The gap between what the docs say and what production needs
 
-Most vendor documentation for AI coding assistants describes the generation step: how to prompt, how to accept a suggestion, how to run an agent over a repository. It says much less about the verification step. The result is that teams inherit a workflow where the artifact (a diff) and the accountability (a person) are only loosely coupled.
+Most vendor documentation for AI coding assistants describes the generation step: how to prompt, how to accept a suggestion, how to run an agent over a repository. It says much less about the verification step. The result is a workflow where the artifact (a diff) and the accountability (a person) are only loosely coupled.
 
 A typical failure mode looks like this. An AI suggests a regular expression. It passes the developer's local pre-commit hook. It fails in CI because the CI runner uses a different language runtime version, and the regex depends on Unicode behavior that changed between those versions. The commit author is the developer. The logic came from the model. The reviewer skimmed the diff because it was small and looked plausible. Nobody in that chain can say with confidence which requirement the regex was meant to satisfy.
 
@@ -26,7 +26,7 @@ The agent never writes directly to the main branch. It writes a diff to a stagin
 
 Three lightweight mechanisms implement this:
 
-**Prompt guardrails.** The prompt template is hashed, and the hash is stored alongside the commit (a Git note works; so does a row in an audit table). If the template changes, the hash changes, and prior reviews are marked stale. This addresses prompt drift, the situation where the same ticket produces different output because the template evolved underneath it.
+**Prompt guardrails.** The prompt template is hashed, and the hash is stored alongside the commit. A Git note works; so does a row in an audit table. If the template changes, the hash changes, and prior reviews are marked stale. This addresses prompt drift, the situation where the same ticket produces different output because the template evolved underneath it. Git notes are documented in the Git manual as attached to objects without changing them, which is exactly the property needed here ([git-notes documentation](https://git-scm.com/docs/git-notes)).
 
 **A test regression gate.** Before a diff is accepted, it runs through the project's test suite inside a container pinned to the same runtime as CI. If the suite fails, the diff does not reach the developer's editor. This catches the common case where generated code is correct for the developer's machine but not for the deployment target.
 
@@ -102,7 +102,7 @@ if __name__ == "__main__":
     sys.exit(main())
 ```
 
-Two details are easy to get wrong. First, `-w /app` sets the working directory inside the container; without it, `npm ci` runs in the wrong place. Second, the image tag should be pinned to a specific patch release rather than the floating `node:20-slim` tag, because slim images occasionally change their base layer and break a dependency that relied on a specific glibc version.
+Two details are easy to get wrong. First, `-w /app` sets the working directory inside the container; without it, `npm ci` runs in the wrong place. Second, the image reference should be pinned to a specific digest rather than a floating tag, because tags are mutable. Docker's own documentation describes pulling an image by digest as the way to reference an immutable version ([docker pull](https://docs.docker.com/reference/cli/docker/image/pull/)).
 
 ### Step 3: Prompt hashing
 
@@ -173,7 +173,9 @@ Track these over a baseline period before introducing the guardrails, then again
 - **Reverts and hotfixes per week.** Count commits that revert a prior commit or are labeled as hotfixes.
 - **Failures attributable to environment mismatch.** Grep CI logs for errors that do not reproduce locally.
 
-The comparison that matters is the same repository before and after, not one repository against another. A worked assumption: if first-push CI pass rate moves from 80% to 90% on a team that opens 40 PRs per week, that is four fewer failed CI cycles per week. Whether that is worth the maintenance cost of a pinned container is a judgment call the team has to make with its own numbers.
+The comparison that matters is the same repository before and after, not one repository against another.
+
+*Illustrative example.* Suppose a team opens 40 PRs per week and its first-push CI pass rate moves from 80% to 90% after the gate is introduced. At 80%, 8 of 40 first pushes fail; at 90%, 4 of 40 fail. That is four fewer failed CI cycles per week. Whether that is worth the maintenance cost of a pinned container is a judgment call the team has to make with its own numbers. The arithmetic is shown so the assumption can be replaced with real measurements.
 
 ## Failure modes worth knowing about
 
@@ -198,7 +200,7 @@ Even with guardrails in place, several failure modes recur.
 | CI | Hosted runner | Same runtime as the local gate |
 | AI agent | Editor or CLI agent with prompt templates | Writes diffs, not direct commits |
 
-The most underrated item in that table is the hook manager. Most teams treat pre-commit hooks as a linting convenience. Used as a boundary enforcer, they shift the contract from "trust the model" to "the model's output passes the same gates as human code."
+The most underrated item in that table is the hook manager. Most teams treat pre-commit hooks as a linting convenience. Used as a boundary enforcer, they shift the contract from "trust the model" to "the model's output passes the same gates as human code." The `pre-commit` framework documents how to run arbitrary checks before a commit and how to configure them per repository ([pre-commit.com](https://pre-commit.com/)).
 
 Avoid any agent feature that auto-commits generated changes. Configure the agent to write diffs to a staging location and let the developer decide what to commit.
 
@@ -208,7 +210,7 @@ The guardrail pattern assumes a few preconditions. Where they are missing, it ad
 
 **No test suite.** If the project has no meaningful tests, the gate has nothing to validate. The prompt hash still runs, but it is only a linter. Teams in this position should invest in test coverage first. Adopting the guardrails before that produces a false sense of safety.
 
-**High dependency churn.** Research prototypes that update dependencies weekly will fight the pinned container. Every update invalidates the image and the prompt hash. In that setting, skip the container gate and rely on strict lockfile-based installs in CI instead.
+**High dependency churn.** Research prototypes that update dependencies weekly will fight the pinned container. Every update invalidates the image and the prompt hash. In that setting, skip the container gate and rely on strict lockfile-based installs in CI instead. The `npm ci` command is documented as installing exactly from the lockfile, which is the relevant guarantee ([npm ci](https://docs.npmjs.com/cli/v10/commands/npm-ci)).
 
 **Regulated environments.** Git notes are mutable and not designed as an audit trail. Financial and healthcare systems may need the prompt, the diff, and a cryptographic hash stored in an append-only log with retention guarantees. A database table with appropriate access controls is a better fit than Git notes in that context.
 
@@ -250,4 +252,3 @@ Usually a mismatch between the lockfile in the repository and the one the contai
 
 **What is the minimum team size for this to be worth it?**
 It depends on the CI failure rate and the cost of a production incident. Teams of three or four can share a single gate and template. Smaller teams should measure first: if CI failures are rare and incidents are cheap, the maintenance overhead may not be justified.
-</parameter>
