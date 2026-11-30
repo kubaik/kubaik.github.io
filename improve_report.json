@@ -1,94 +1,84 @@
 {
-  "improved": [],
+  "improved": [
+    {
+      "slug": "agentic-systems-architecture-principles-that-hold",
+      "attempts": 1,
+      "retitled": false
+    },
+    {
+      "slug": "agentic-workflows-surviving-network-partitions",
+      "attempts": 1,
+      "retitled": false
+    },
+    {
+      "slug": "ai-code-in-prod-postmortems-still-work",
+      "attempts": 1,
+      "retitled": false
+    },
+    {
+      "slug": "ai-glue-code-3-ways-to-avoid-duct-taping-models",
+      "attempts": 1,
+      "retitled": false
+    },
+    {
+      "slug": "ai-native-apps-forget-the-old-stack",
+      "attempts": 1,
+      "retitled": false
+    },
+    {
+      "slug": "ai-ops-pagerduty-vs-opsgenie-which-burns-your-team",
+      "attempts": 3,
+      "retitled": false
+    },
+    {
+      "slug": "ai-scanners-overlook-real-vulns",
+      "attempts": 1,
+      "retitled": false
+    },
+    {
+      "slug": "ai-ui-tools-promise-vs-production",
+      "attempts": 1,
+      "retitled": false
+    },
+    {
+      "slug": "canary-rollbacks-automate-the-decision-not-the-deploy",
+      "attempts": 1,
+      "retitled": false
+    },
+    {
+      "slug": "cicd-for-ai-code-test-secure-rollback-fast",
+      "attempts": 1,
+      "retitled": false
+    },
+    {
+      "slug": "cicd-pipelines-stall-with-gpu-pods-2026-benchmarks",
+      "attempts": 1,
+      "retitled": false
+    }
+  ],
   "failed": [
     {
-      "slug": "iso-20022-where-payment-rails-actually-break",
+      "slug": "ai-agents-eat-your-budget-3-ways",
       "errors": [
-        "LLM call failed: name 'FOOTER_SPLIT' is not defined"
+        "only 0 primary-source domain(s); need 2"
       ]
     },
     {
-      "slug": "llm-agents-why-monoliths-win",
+      "slug": "ai-answers-first-judgment-later",
       "errors": [
-        "LLM call failed: name 'FOOTER_SPLIT' is not defined"
+        "only 0 primary-source domain(s); need 2"
       ]
     },
     {
-      "slug": "llm-metrics-that-stop-wasting-time",
+      "slug": "audit-logs-ship-them-fast-keep-them-forever",
       "errors": [
-        "LLM call failed: name 'FOOTER_SPLIT' is not defined"
+        "too many 'illustrative' scenarios (max 2)"
       ]
     },
     {
-      "slug": "llmops-2026-evaluation-stack-that-replaced-rag-dashboards",
+      "slug": "boring-aws-lambda-layers-that-dont-lock",
       "errors": [
-        "LLM call failed: name 'FOOTER_SPLIT' is not defined"
-      ]
-    },
-    {
-      "slug": "mobile-first-ai-fails-you-didnt-plan",
-      "errors": [
-        "LLM call failed: name 'FOOTER_SPLIT' is not defined"
-      ]
-    },
-    {
-      "slug": "model-evals-the-gaps-that-let-drift-slip-through",
-      "errors": [
-        "LLM call failed: name 'FOOTER_SPLIT' is not defined"
-      ]
-    },
-    {
-      "slug": "model-router-keep-it-simple-keep-it-local",
-      "errors": [
-        "LLM call failed: name 'FOOTER_SPLIT' is not defined"
-      ]
-    },
-    {
-      "slug": "pci-dss-architecture-12-requirements-that-matter",
-      "errors": [
-        "LLM call failed: name 'FOOTER_SPLIT' is not defined"
-      ]
-    },
-    {
-      "slug": "pick-one-stripe-lemon-squeezy-paddle-in-2026",
-      "errors": [
-        "LLM call failed: name 'FOOTER_SPLIT' is not defined"
-      ]
-    },
-    {
-      "slug": "platform-engineering-roi-metrics-that-fund-teams",
-      "errors": [
-        "LLM call failed: name 'FOOTER_SPLIT' is not defined"
-      ]
-    },
-    {
-      "slug": "poolers-wont-save-your-serverless-db",
-      "errors": [
-        "LLM call failed: name 'FOOTER_SPLIT' is not defined"
-      ]
-    },
-    {
-      "slug": "prompts-are-code-how-to-measure-their-value",
-      "errors": [
-        "LLM call failed: name 'FOOTER_SPLIT' is not defined"
-      ]
-    },
-    {
-      "slug": "property-based-testing-vs-example-tests-the-bug-gap",
-      "errors": [
-        "LLM call failed: name 'FOOTER_SPLIT' is not defined"
-      ]
-    },
-    {
-      "slug": "queueing-theory-for-backend-capacity",
-      "errors": [
-        "LLM call failed: name 'FOOTER_SPLIT' is not defined"
-      ]
-    },
-    {
-      "slug": "rag-rots-if-you-dont-refresh-indexes",
-      "errors": [
-        "LLM call failed: name 'FOOTER_SPLIT' is not defined"
+        "only 1 primary-source domain(s); need 2"
       ]
     }
   ]

@@ -1,14 +1,16 @@
 # PCI DSS architecture: 12 requirements that matter
 
-PCI DSS is often treated as a compliance checkbox: scan the network, fill out the self-assessment questionnaire, get the certificate. But the standard's 12 requirements encode a set of architectural constraints. Ignore them during design and the rework arrives later, usually after a penetration test or a QSA review, when changes are most expensive.
+PCI DSS is often treated as a compliance checkbox: scan the network, fill out the self-assessment questionnaire, get an attestation. But the standard's requirements encode a set of architectural constraints. Ignore them during design and the rework arrives later, usually after a penetration test or a QSA review, when changes are most expensive.
 
-This article treats the requirements as design drivers rather than audit items. It walks through the ones that most often force structural decisions — network segmentation, key management, logging, secure development, scope reduction, and testing — and shows how a typical cardholder data environment (CDE) gets organized around them. The examples use AWS service names because they are widely documented, but the patterns apply to any cloud.
+This article treats the requirements as design drivers rather than audit items. It walks through the ones that most often force structural decisions — network segmentation, key management, logging, secure development, scope reduction, and testing — and shows how a typical cardholder data environment (CDE) gets organized around them. The examples use AWS service names because they are widely documented, but the patterns apply to any cloud. The standard itself is published by the PCI Security Standards Council; the current version and its supporting documents are listed on the council's [document library](https://www.pcisecuritystandards.org/standards/).
 
 ## Why scope is the real design problem
 
-A payment system that touches card data — even if it only stores a token or passes a PAN through — inherits PCI DSS scope. Scope drives everything downstream: the more systems in scope, the more controls you must apply, the more evidence you must produce, and the more places an auditor can find a gap.
+A payment system that touches card data — even if it only stores a token or passes a primary account number (PAN) through — inherits PCI DSS scope. Scope drives everything downstream: the more systems in scope, the more controls you must apply, the more evidence you must produce, and the more places an assessor can find a gap.
 
-The standard is public and detailed, but its architectural implications are buried in requirement language that reads like policy. The translation that matters is concrete: where to put the CDE boundary, how to handle keys, what to log and how to protect it, and how to keep developers away from production card data. Each of the six steps below maps to one or more requirements and ends with a decision you can evaluate on its own.
+The standard is public and detailed, but its architectural implications are buried in requirement language that reads like policy. The translation that matters is concrete: where to put the CDE boundary, how to handle keys, what to log and how to protect it, and how to keep developers away from production card data. Each of the six steps below maps to one or more requirements and ends with a decision that can be evaluated on its own.
+
+Two definitions do most of the work. The CDE is the set of systems that store, process, or transmit cardholder data, plus sensitive authentication data. "Scope" is the CDE plus every system connected to it or that could impact its security. Scope reduction is therefore an architecture activity, not a paperwork activity: every system you can remove from the connected-to set removes a whole column of controls and evidence.
 
 ## Prerequisites and the target skeleton
 
@@ -16,9 +18,9 @@ Readers should be comfortable with VPC networking, IAM, and basic cryptography c
 
 ## Step 1 — Draw the CDE boundary before anything else
 
-Requirement 1 covers network security controls. The architectural consequence: you need a clearly defined boundary around systems that store, process, or transmit cardholder data. In AWS, that typically means a separate VPC, or a set of subnets with strict security groups and NACLs, plus rules that deny all traffic except explicitly required flows.
+Requirement 1 covers network security controls. The architectural consequence: you need a clearly defined boundary around systems that store, process, or transmit cardholder data. In AWS, that typically means a separate VPC, or a set of subnets with strict security groups and network ACLs, plus rules that deny all traffic except explicitly required flows. The AWS documentation on [VPC security groups](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html) describes the default-deny behavior that makes this workable: security groups are allow-lists, and a group with no ingress rules admits nothing.
 
-A common mistake is to place the payment service in the same VPC as the rest of the application and rely on application-level authentication. That pulls every instance in the VPC into scope. A stronger pattern is a dedicated VPC for the CDE, connected to the application VPC only through a narrow set of endpoints — a private link endpoint or a transit gateway with route table isolation. The design goal is that compromise of the general application tier does not grant network access to the CDE.
+A common mistake is to place the payment service in the same VPC as the rest of the application and rely on application-level authentication. That pulls every instance in the VPC into scope, because each one is now connected to the CDE. A stronger pattern is a dedicated VPC for the CDE, connected to the application VPC only through a narrow set of endpoints — a VPC endpoint or a transit gateway with route table isolation. The design goal is that compromise of the general application tier does not grant network access to the CDE.
 
 Once the boundary exists, stricter controls inside it become cheap to apply: no internet egress, no SSH from the corporate network, narrowly scoped IAM roles. Logging also becomes tractable, because you know exactly which flow logs and VPC flow logs belong to the CDE.
 
@@ -46,21 +48,21 @@ resource "aws_security_group" "cde_api" {
 }
 ```
 
-The empty egress block is deliberate: no outbound traffic from the CDE except to specific internal endpoints such as KMS and logging. A frequent trap is to allow broad egress for package updates and then forget to lock it down. That weakens the isolation Requirement 1 is meant to demonstrate and makes data exfiltration easier.
+The empty egress block is deliberate: no outbound traffic from the CDE except to specific internal endpoints such as KMS and logging. A frequent trap is to allow broad egress for package updates and then forget to lock it down. That weakens the isolation Requirement 1 is meant to demonstrate and makes data exfiltration easier. Build the CDE from pre-baked images or an internal package mirror instead, so the running host never needs to reach the public internet.
 
-**Decision to make:** is the CDE a separate VPC or a set of subnets? The separate VPC is easier to demonstrate and to audit; subnets in a shared VPC require you to prove that security groups and NACLs prevent lateral movement, which is harder to evidence.
+**Decision to make:** is the CDE a separate VPC or a set of subnets? The separate VPC is easier to demonstrate and to audit; subnets in a shared VPC require you to prove that security groups and network ACLs prevent lateral movement, which is harder to evidence.
 
 ## Step 2 — Encrypt data at rest and in transit, but design around keys
 
-Requirement 3 covers protection of stored cardholder data; Requirement 4 covers encryption in transit. The architectural driver is not the algorithm — it is key management. Storing encrypted PANs requires a documented process for key generation, distribution, rotation, retirement, and split knowledge. In AWS, that usually means KMS customer managed keys with automatic rotation enabled where possible, and never storing keys alongside the data they protect.
+Requirement 3 covers protection of stored account data; Requirement 4 covers encryption in transit. The architectural driver is not the algorithm — it is key management. Storing encrypted PANs requires a documented process for key generation, distribution, rotation, retirement, and split knowledge. In AWS, that usually means KMS customer managed keys with automatic rotation enabled where possible, and never storing keys alongside the data they protect.
 
-The standard pattern is envelope encryption: the payment service calls KMS to encrypt a data key, then uses that data key with AES-256-GCM to encrypt the PAN. The encrypted data key is stored with the ciphertext. The service's IAM role needs `kms:Decrypt` on the specific key, and that role should not be assumable by developers directly.
+The standard pattern is envelope encryption: the payment service calls KMS to encrypt a data key, then uses that data key with AES-256-GCM to encrypt the PAN. The encrypted data key is stored with the ciphertext. The service's IAM role needs `kms:Decrypt` on the specific key, and that role should not be assumable by developers directly. The [AWS KMS developer guide on envelope encryption](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html) documents the data-key mechanics, and the [KMS key rotation documentation](https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html) documents what automatic rotation does and does not cover — notably that it rotates the backing key while the key ID stays stable.
 
 This forces a service boundary. You cannot let the general application tier decrypt PANs. Only the CDE service should hold decrypt permission, and only for the specific key it needs. Everything else works with tokens.
 
 A common failure mode is a single KMS key shared across all environments and data types. Rotation then becomes catastrophic because you cannot rotate without re-encrypting everything, and least privilege is impossible to express. Separate keys per environment and per data classification, with key policies that deny decryption to anyone except the specific service role, avoid both problems.
 
-In transit, TLS 1.2 or later is table stakes. The architectural point is to terminate TLS at the CDE edge and re-encrypt internally if traffic crosses subnets, or to use mTLS between services. A service mesh provides mTLS but adds operational complexity; a simpler approach is to keep the CDE small enough that internal traffic stays within a single security group and never leaves the VPC.
+In transit, TLS 1.2 or later is the baseline; the requirements around strong cryptography are spelled out in the council's [library of supporting documents](https://www.pcisecuritystandards.org/standards/). The architectural point is to terminate TLS at the CDE edge and re-encrypt internally if traffic crosses subnets, or to use mTLS between services. A service mesh provides mTLS but adds operational complexity; a simpler approach is to keep the CDE small enough that internal traffic stays within a single security group and never leaves the VPC.
 
 **Worked example of key separation.** Suppose you have three environments (dev, staging, production) and two data classes (PANs, tokens). A single-key design gives you one key to rotate and one blast radius. A separated design gives six keys: dev-PAN, dev-token, staging-PAN, staging-token, prod-PAN, prod-token. Rotating the production PAN key then touches only the production payment service, and a staging compromise cannot decrypt production ciphertext even if the ciphertext leaks. The cost is six key policies to maintain, which is trivial compared to a rotation project that requires coordinated re-encryption across every environment.
 
@@ -68,7 +70,7 @@ In transit, TLS 1.2 or later is table stakes. The architectural point is to term
 
 Requirement 10 is the one that most often forces a logging pipeline redesign. You must log all access to cardholder data, all administrative actions, and all authentication events, and you must protect those logs from modification. The architectural consequence: logs cannot live on the same host as the application, and they cannot be writable by the application user.
 
-A standard pattern is to ship logs to a centralized logging account or a dedicated archive bucket with S3 Object Lock in compliance mode and a retention policy. Use CloudTrail for API activity, VPC Flow Logs for network flows, and application logs for access events. The application writes to stdout; a sidecar or agent forwards the records. The application never has write access to the final store.
+A standard pattern is to ship logs to a centralized logging account or a dedicated archive bucket with S3 Object Lock in compliance mode and a retention policy. Use CloudTrail for API activity, VPC Flow Logs for network flows, and application logs for access events. The application writes to stdout; a sidecar or agent forwards the records. The application never has write access to the final store. The [S3 Object Lock documentation](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html) explains the difference between governance and compliance modes; compliance mode is the one that survives even an account root user until the retention period expires.
 
 If an attacker compromises the CDE host, they should not be able to delete or alter logs. The log forwarder therefore uses a separate IAM role with write-only permission to the log store, and the application role must not have `s3:PutObject` on the log bucket. A common trap is granting the application role broad S3 permissions for unrelated reasons, which accidentally hands it log deletion rights.
 
@@ -97,7 +99,7 @@ A minimal log archive bucket policy (illustrative) denies deletion and requires 
 }
 ```
 
-You also need to log access to the logs themselves. CloudTrail data events on the log bucket provide that record. Note that a bucket policy is only one layer: an account administrator can still change the policy. Sending logs to a separate logging account with a restrictive policy that denies deletion even to the CDE account's root is the stronger pattern, and the one auditors most often expect.
+You also need to log access to the logs themselves. CloudTrail data events on the log bucket provide that record. Note that a bucket policy is only one layer: an account administrator can still change the policy unless Object Lock is enabled. Sending logs to a separate logging account with a restrictive policy that denies deletion even to the CDE account's root is the stronger pattern, and the one assessors most often expect.
 
 **Decision to make:** same-account log archive or separate logging account? Same-account is simpler to operate but leaves logs reachable by anyone who gains admin in the CDE account. Separate-account costs one more account and a cross-account delivery role, and removes that path.
 
@@ -109,7 +111,7 @@ A common pattern is GitOps: changes merge to main, a pipeline builds and tests, 
 
 If developers can deploy directly, separation of duties cannot be enforced and there is no guarantee that only reviewed code reaches the CDE. This often forces a multi-account structure: a shared services account for CI/CD, a CDE account for production, and a development account for non-production. AWS Organizations service control policies can restrict what the CDE account is used for.
 
-A full SCP that allows only the pipeline role is complex to write and maintain. A simpler first step is an IAM permissions boundary on developer roles that denies `sts:AssumeRole` into the CDE account. A common trap: a developer with admin in the dev account can still assume a role in the CDE account if the trust policy is too broad. Check the trust policy, not just the permissions policy — the trust policy is what decides who can enter.
+A full SCP that allows only the pipeline role is complex to write and maintain. A simpler first step is an IAM permissions boundary on developer roles that denies `sts:AssumeRole` into the CDE account. A common trap: a developer with admin in the dev account can still assume a role in the CDE account if the trust policy is too broad. Check the trust policy, not just the permissions policy — the trust policy is what decides who can enter. The [IAM documentation on role trust policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_terms-and-concepts.html) describes the two-policy model: the trust policy on the role and the identity policy on the caller must both allow the call.
 
 ## Step 5 — Tokenize early to reduce scope
 
@@ -117,7 +119,7 @@ Requirement 3 also recognizes tokenization as a way to reduce scope. The archite
 
 If you build your own tokenization, the token vault becomes the most sensitive part of the system and must sit inside the CDE. Keep the vault small, give it a narrow API, and use format-preserving encryption only if downstream systems genuinely require it. Many teams are better served by a payment processor's tokenization than by building and auditing a vault themselves.
 
-Scope reduction changes both the audit effort and the blast radius. If the application is compromised, the attacker gets tokens, not PANs. The trade-off is dependency: you now rely on the provider's availability and on the correctness of the integration, so the boundary between your systems and theirs needs the same scrutiny as any other trust boundary.
+Scope reduction changes both the audit effort and the blast radius. If the application is compromised, the attacker gets tokens, not PANs. The trade-off is dependency: you now rely on the provider's availability and on the correctness of the integration, so the boundary between your systems and theirs needs the same scrutiny as any other trust boundary. Write down which fields cross that boundary and in which direction; the integration surface is where scope quietly reappears.
 
 ## Step 6 — Monitor and test the boundary
 
@@ -135,7 +137,7 @@ Each control above has a test that takes minutes and catches the most common mis
 - **Pipeline separation:** attempt to assume the CDE deployment role from a developer role. It should be denied by the trust policy or permissions boundary.
 - **Detection coverage:** make a benign change that should trigger an alert — for example, add an overly broad ingress rule to a non-production security group in the CDE account — and confirm the finding reaches the security account within your expected window.
 
-If any of these succeed when they should fail, you have found a real gap before an auditor does.
+If any of these succeed when they should fail, you have found a real gap before an assessor does. Record the result of each check with a timestamp; that record is also the evidence you will need at assessment time.
 
 ## Frequently Asked Questions
 
@@ -145,11 +147,11 @@ The minimum scope is any system that stores, processes, or transmits cardholder 
 
 **Is a separate VPC required for PCI compliance?**
 
-Not strictly. It is the simplest way to demonstrate segmentation, because a separate VPC with strict security groups and no internet egress is easy to show as isolated. Subnets within a shared VPC are acceptable if you can prove that security groups and NACLs prevent lateral movement, but that proof is harder to produce and to audit.
+Not strictly. It is the simplest way to demonstrate segmentation, because a separate VPC with strict security groups and no internet egress is easy to show as isolated. Subnets within a shared VPC are acceptable if you can prove that security groups and network ACLs prevent lateral movement, but that proof is harder to produce and to audit.
 
 **How often should keys be rotated?**
 
-PCI DSS requires key rotation but does not prescribe a frequency. A common practice is annual rotation for keys protecting data at rest, plus immediate rotation on suspected compromise. KMS automatic rotation rotates the backing key annually and satisfies the requirement in many cases, but the rotation policy should be documented and tested rather than assumed.
+PCI DSS requires key rotation but does not prescribe a single frequency for every key type. A common practice is annual rotation for keys protecting data at rest, plus immediate rotation on suspected compromise. KMS automatic rotation rotates the backing key annually and satisfies the requirement in many cases, but the rotation policy should be documented and tested rather than assumed.
 
 **Can logs live in the same account as the CDE?**
 

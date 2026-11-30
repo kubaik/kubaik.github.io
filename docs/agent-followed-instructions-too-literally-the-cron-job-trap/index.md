@@ -1,8 +1,8 @@
-# Agent followed instructions too literally: the cron job trap
+# Bounding agent jobs: timeouts, retries, and silent hangs
 
 ## The symptom: a job that never finishes and never fails
 
-A recurring production pattern in agent-style workloads looks like this: an alert fires for a job stuck in a `Running` state, the application log contains no stack trace, and CPU usage sits near idle. The container may exit cleanly after a long interval with exit code 0 and no error message, or it may simply keep running. Teams typically start by reading pod logs looking for a panic or timeout, then check `kubectl top pod`, and find nothing obviously wrong.
+A recurring production pattern in agent-style workloads looks like this: an alert fires for a job stuck in a `Running` state, the application log contains no stack trace, and CPU usage sits near idle. The container may exit cleanly after a long interval with exit code 0 and no error message, or it may simply keep running. Teams commonly start by reading pod logs looking for a panic or timeout, then check `kubectl top pod`, and find nothing obviously wrong.
 
 The confusion comes from a specific mismatch. The agent was built to a ticket that said something like: "run every 5 minutes; if the task errors, retry up to 3 times with 1-minute backoff." The spec described retries but never described a timeout. An implementation that follows that spec literally has no upper bound on how long a single attempt may take, so a blocked I/O call never produces an error, never triggers a retry, and never hard-fails.
 
@@ -12,11 +12,11 @@ That mismatch between *process alive* and *work done* is the core trap. Kubernet
 
 The root cause is the conflation of two distinct failure modes in distributed systems: process exit and work completion. The retry spec treats retries as a process-level concern — restart or re-enter the loop on error — but the actual failure is a network-level hang that never raises an exception.
 
-In Python, `requests` documents `timeout=None` as the default, meaning the underlying socket blocks until the server responds or the connection is reset. A hung TCP connection leaves the process blocked in a syscall, and from the process's point of view nothing has gone wrong. There is no exception to catch, so the retry branch is never entered.
+In Python, `requests` documents `timeout=None` as the default, meaning the underlying socket blocks until the server responds or the connection is reset ([requests documentation](https://requests.readthedocs.io/en/latest/user/advanced/#timeouts)). A hung TCP connection leaves the process blocked in a syscall, and from the process's point of view nothing has gone wrong. There is no exception to catch, so the retry branch is never entered.
 
 A common failure mode is that teams rely on load balancer or ingress timeouts to bound request duration. That works when traffic traverses those layers. Kubernetes-native agents frequently call internal services directly over a service mesh or pod IPs, bypassing the layer that would have cut the connection. The bound that existed before no longer applies.
 
-A second contributing factor is DNS. Resolution happens before the HTTP client's connect timeout starts, so a slow resolver adds latency that no HTTP-level timeout covers. In Kubernetes, CoreDNS can become slow under load, and a multi-second lookup followed by a slow TCP handshake looks like a single long hang attributed to the server.
+A second contributing factor is DNS. Resolution happens before the HTTP client's connect timeout starts, so a slow resolver adds latency that no HTTP-level timeout covers. Kubernetes documents that CoreDNS can become slow under load and that a slow lookup followed by a slow TCP handshake looks like a single long hang attributed to the server ([Kubernetes DNS documentation](https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/)).
 
 ## Fix 1 — set explicit socket-level timeouts
 
@@ -34,7 +34,7 @@ response = requests.get(
 
 The connect timeout bounds how long the client waits for the TCP handshake. The read timeout bounds how long it waits for bytes after the connection is established. Both matter: a server that accepts the connection and then stalls will pass the connect check and hang on the read.
 
-A common objection is "we already have a 30-second liveness probe." That probe only detects process crashes or a dead health endpoint. It does not detect a blocked worker thread, because the health endpoint is usually served by a separate thread or path.
+A common objection is "we already have a 30-second liveness probe." That probe only detects process crashes or a dead health endpoint. It does not detect a blocked worker thread, because the health endpoint is usually served by a separate thread or path. The Kubernetes documentation on liveness, readiness, and startup probes describes them as checks on the container's own state, not on downstream dependencies ([Kubernetes probe documentation](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/)).
 
 ### Worked example: why the retry loop never fires
 
@@ -67,7 +67,7 @@ During an active hang, inspect the socket state:
 kubectl exec <pod> -- ss -tunap | grep <port>
 ```
 
-Connections stuck in `SYN_SENT` indicate the handshake never completed (connect timeout territory). Connections in `ESTABLISHED` for longer than the read timeout indicate the read is not being interrupted.
+Connections stuck in `SYN_SENT` indicate the handshake never completed (connect timeout territory). Connections in `ESTABLISHED` for longer than the read timeout indicate the read is not being interrupted. The `ss` tool's documentation describes these socket states in detail ([iproute2 `ss` manual](https://man7.org/linux/man-pages/man8/ss.8.html)).
 
 ## Fix 2 — retry the work, not the process
 
@@ -95,7 +95,7 @@ async def retry_task(url: str, max_retries: int = 3):
             await asyncio.sleep(2 ** attempt)  # exponential backoff
 ```
 
-Two details matter here. First, `ClientTimeout(total=10)` bounds the entire request, including connection setup and body read, so a stalled server cannot hold the coroutine open. Second, `asyncio.sleep` yields the event loop, so the backoff does not block other work.
+Two details matter here. First, `ClientTimeout(total=10)` bounds the entire request, including connection setup and body read, so a stalled server cannot hold the coroutine open. The aiohttp documentation describes `total` as the combined bound and notes that the per-phase values (`connect`, `sock_read`) can be set independently ([aiohttp client quickstart](https://docs.aiohttp.org/en/stable/client_quickstart.html)). Second, `asyncio.sleep` yields the event loop, so the backoff does not block other work.
 
 If migrating to async is not feasible, the same shape can be achieved with a thread pool and a timeout:
 
@@ -108,7 +108,7 @@ def call_with_timeout(fn, timeout_s):
         return future.result(timeout=timeout_s)
 ```
 
-Be aware of the caveat: the thread is not cancelled when the timeout fires. It continues running in the background until the underlying call returns. This bounds the caller's wait but leaks the blocked thread, so it is a mitigation, not a full fix.
+Be aware of the caveat: the thread is not cancelled when the timeout fires. It continues running in the background until the underlying call returns. The Python documentation states that `Future.cancel()` cannot cancel a callable that is already executing ([concurrent.futures documentation](https://docs.python.org/3/library/concurrent.futures.html)). This bounds the caller's wait but leaks the blocked thread, so it is a mitigation, not a full fix.
 
 ### Failure-mode analysis: async does not fix a blocking library
 
@@ -132,7 +132,9 @@ try {
 }
 ```
 
-In Python, DNS timeout is not exposed by `requests` directly. Options include setting a resolver-level timeout via the container's `resolv.conf` (`options timeout:2 attempts:2`), or using a client library that exposes resolver configuration. Checking from inside the pod is quick:
+The Node.js `dns` documentation lists `timeout` as a lookup option and documents `setDefaultResultOrder` as a way to control address ordering ([Node.js dns documentation](https://nodejs.org/api/dns.html)).
+
+In Python, DNS timeout is not exposed by `requests` directly. Options include setting a resolver-level timeout via the container's `resolv.conf` (`options timeout:2 attempts:2`), or using a client library that exposes resolver configuration. The `resolv.conf` options are documented in the Linux manual page ([resolv.conf(5)](https://man7.org/linux/man-pages/man5/resolv.conf.5.html)). Checking from inside the pod is quick:
 
 ```bash
 kubectl exec <pod> -- dig +time=2 +tries=1 internal-service.svc.cluster.local
@@ -153,13 +155,13 @@ The table below lists documented defaults for widely used HTTP clients. Verify a
 | Go `http.Client` | `Timeout` | `0` (no timeout) | Covers dial, TLS handshake, headers, body |
 | Java `HttpClient` | `connectTimeout` | Implementation-defined | Set both connect and request timeouts explicitly |
 
-The pattern across languages is consistent: the default is unbounded, and the burden is on the caller to set a bound.
+The pattern across languages is consistent: the default is unbounded, and the burden is on the caller to set a bound. The Go documentation, for example, states that a zero `Timeout` means no timeout ([Go `net/http` documentation](https://pkg.go.dev/net/http#Client)).
 
 ## How to verify a fix actually took effect
 
 A timeout change that is not exercised proves nothing. Verification requires forcing the failure.
 
-1. **Synthetic delay.** Introduce a proxy that delays responses on the target endpoint by more than the configured timeout. A tool such as `toxiproxy` can inject a fixed latency. After the fix, the client should abort at the timeout and log a `ReadTimeout` (or the equivalent exception for your runtime).
+1. **Synthetic delay.** Introduce a proxy that delays responses on the target endpoint by more than the configured timeout. A fixed-latency fault injection tool can add the delay. After the fix, the client should abort at the timeout and log a `ReadTimeout` (or the equivalent exception for your runtime).
 2. **Metric check.** Confirm the histogram's upper buckets are empty and that the error counter increments by exception type. If the error counter does not move, the timeout path was never taken.
 3. **Socket check during the hang.** Run `ss -tunap` inside the pod while the synthetic delay is active and confirm no connection stays in `ESTABLISHED` beyond the read timeout.
 4. **Log check.** Confirm the exception is logged with the endpoint and the elapsed time. A timeout that fires but is swallowed by a broad `except Exception` is invisible and will not be caught in review.

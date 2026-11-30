@@ -16,9 +16,9 @@ Almost every "the prototype became production" incident traces back to one of th
 
 ### 1. Implicit state
 
-Notebook cells and REPL sessions accumulate state that is not visible in the source file. A cell defines a variable; a later cell reads it. The notebook runs top-to-bottom in an interactive session and fails when run headlessly in CI, because the execution order or the pre-existing globals are gone.
+Notebook cells and REPL sessions accumulate state that is not visible in the source file. A cell defines a variable; a later cell reads it. The notebook runs top-to-bottom in an interactive session and fails when executed headlessly in CI, because the execution order or the pre-existing globals are gone. The [nbconvert documentation](https://nbconvert.readthedocs.io/en/latest/) describes executing notebooks non-interactively, which is precisely the mode in which hidden order dependencies surface.
 
-The same pattern appears in application code as module-level mutable state: a cache dictionary that is populated at import time, a singleton client that is created on first call, a global config object mutated by whichever module loads first. It works until two code paths disagree about initialization order.
+The same pattern appears in application code as module-level mutable state: a cache dictionary populated at import time, a singleton client created on first call, a global config object mutated by whichever module loads first. It works until two code paths disagree about initialization order.
 
 ### 2. Untyped boundaries
 
@@ -26,11 +26,11 @@ When data crosses a boundary — HTTP request to handler, queue message to worke
 
 ### 3. No regression signal
 
-Without tests that assert behavior, the only way to know a change is safe is to exercise the affected path manually. As the surface area grows, the fraction of paths a developer can manually check in a session shrinks toward zero. Changes become risky by default, and the team compensates with slow, careful releases rather than fast ones — which is the opposite of what vibe coding was supposed to buy.
+Without tests that assert behavior, the only way to know a change is safe is to exercise the affected path manually. As the surface area grows, the fraction of paths a developer can manually check in a session shrinks toward zero. Changes become risky by default, and teams compensate with slow, careful releases rather than fast ones — the opposite of what vibe coding was supposed to buy.
 
 ### 4. Configuration drift
 
-Infrastructure defined by ad-hoc commands (`terraform apply` against a state file nobody inspects, Kubernetes manifests with literal IPs, environment variables edited in a dashboard) diverges from what is in version control. The failure mode is a deploy that works from one machine and not another, or an environment that cannot be recreated after an incident.
+Infrastructure defined by ad-hoc commands (applying a state file nobody inspects, Kubernetes manifests with literal IPs, environment variables edited in a dashboard) diverges from what is in version control. The failure mode is a deploy that works from one machine and not another, or an environment that cannot be recreated after an incident. The [Terraform state documentation](https://developer.hashicorp.com/terraform/language/state) is explicit that state is the mapping between configuration and real resources, and that out-of-band changes are invisible to it — which is the drift described here.
 
 None of these are language problems. They are all consequences of skipping a boundary, a check, or a record.
 
@@ -44,9 +44,9 @@ Rather than quoting error rates or onboarding times from someone else's project,
 grep -rn --include='*.ts' --include='*.tsx' -E '\bany\b|@ts-(ignore|expect-error)' src | wc -l
 ```
 
-Compare that number to the total line count of `src`. A ratio that grows over time means the type system is being routed around rather than used.
+Compare that number to the total line count of `src`. A ratio that grows over time means the type system is being routed around rather than used. The TypeScript handbook documents both [the `any` type](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#any) and the [`@ts-ignore` / `@ts-expect-error` directives](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-9.html#ts-ignore-or-ts-expect-error), so the escapes are visible and countable.
 
-**Test signal quality.** Run the suite twice under identical conditions and compare results. A suite with order-dependent or timing-dependent tests will produce different outcomes. Then check coverage of the modules that handle money, auth, and persistence specifically — aggregate coverage numbers hide the fact that the risky modules are untested.
+**Test signal quality.** Run the suite twice under identical conditions and compare results. A suite with order-dependent or timing-dependent tests will produce different outcomes. Then check coverage of the modules that handle money, auth, and persistence specifically — aggregate coverage numbers hide the fact that the risky modules are untested. Jest's [coverage configuration](https://jestjs.io/docs/configuration#collectcoveragefrom-array) supports path-scoped collection, which makes the module-level number easy to produce.
 
 **Boundary validation.** For each external input (HTTP handler, queue consumer, cron entry point), check whether there is a schema or type assertion at the entry. The count of validated entry points divided by the total number of entry points is your boundary coverage. This is a small, countable number, not a survey.
 
@@ -54,19 +54,19 @@ Compare that number to the total line count of `src`. A ratio that grows over ti
 
 **Onboarding.** Have someone unfamiliar with the repository attempt a small, well-specified change — add a field to an existing response, for example — and record where they get stuck. The blockers they hit are the actual documentation and structure gaps.
 
-**Error rate under load.** If you want a load figure, generate it yourself. Put the service behind a load generator at your expected peak request rate, run it for a duration longer than your longest cache TTL and longer than your connection pool's idle timeout, and record the error rate and the p99 latency. The interesting failures — connection leaks, eviction storms, retry amplification — appear at the timescale of those timeouts, not in the first minute.
+**Error rate under load.** If a load figure is needed, generate it. Put the service behind a load generator at the expected peak request rate, run it for a duration longer than the longest cache TTL and longer than the connection pool's idle timeout, and record the error rate and the p99 latency. The interesting failures — connection leaks, eviction storms, retry amplification — appear at the timescale of those timeouts, not in the first minute.
 
-A note on one specific trap: a cache configured with an eviction policy that only evicts keys carrying a TTL will fail to evict keys that have none. When memory fills with non-expiring keys, writes start failing. The symptom is periodic, correlated with memory pressure rather than traffic. This is a configuration property you can check directly — list the eviction policy and count keys without TTL — rather than something to discover during an incident.
+A note on one specific trap: Redis's `allkeys-lru` and `volatile-lru` policies behave differently. Under `volatile-lru`, only keys with an expiry set are eligible for eviction, so a cache filled with non-expiring keys will refuse to evict and start returning errors on write once `maxmemory` is reached. The [Redis eviction documentation](https://redis.io/docs/latest/develop/reference/eviction/) states this explicitly. The symptom is periodic and correlated with memory pressure rather than traffic. It is a configuration property you can check directly — read `maxmemory-policy` and count keys without TTL — rather than something to discover during an incident.
 
 ## The tooling that pays for itself
 
-The categories below are not a ranked list of technologies. They are the four mechanisms that address the four failure modes above.
+The categories below are not a ranked list of technologies. They are four mechanisms that map onto the four failure modes above.
 
 ### Static types at the boundaries
 
 A type system that runs before the code does converts a class of runtime failures into compile failures. The important part is not annotating every internal function; it is annotating the boundaries — request payloads, response shapes, config, and the return types of anything that touches the network or disk.
 
-Runtime validation complements static types at the edges where data is genuinely untrusted. A schema library that parses an incoming payload and throws on mismatch turns a downstream `undefined` into a clear error at the entry point.
+Runtime validation complements static types at the edges where data is genuinely untrusted. A schema library that parses an incoming payload and throws on mismatch turns a downstream `undefined` into a clear error at the entry point. [Zod's documentation](https://zod.dev/) describes the parse-and-throw model used in the example below.
 
 ### Tests that assert behavior
 
@@ -76,7 +76,7 @@ Write tests at the level where the behavior is specified. For a retry helper, th
 
 ### Linting and formatting
 
-Linting is cheap consistency enforcement. The rules that matter most are the ones that prevent whole categories of bug — floating promises, unchecked `any`, unused variables that mask a typo — rather than stylistic preferences. Formatting is best delegated entirely to a tool so it never appears in a code review.
+Linting is cheap consistency enforcement. The rules that matter most are the ones that prevent whole categories of bug — floating promises, unchecked `any`, unused variables that mask a typo — rather than stylistic preferences. The typescript-eslint project documents the [`no-floating-promises`](https://typescript-eslint.io/rules/no-floating-promises/) and [`no-explicit-any`](https://typescript-eslint.io/rules/no-explicit-any/) rules used below. Formatting is best delegated entirely to a tool so it never appears in a code review.
 
 ### Reproducible configuration
 
@@ -103,9 +103,9 @@ export function withTimeout(fn: () => Promise<any>, ms: number, retries: number)
 
 Three defects are visible on inspection:
 
-1. The timer is never cleared. On success, the promise resolves but the timer still fires later and calls `reject` on an already-settled promise — harmless in this case, but it keeps the event loop alive and, in a server process, holds a handle per call.
+1. The timer is never cleared. On success, the promise resolves but the timer still fires later and calls `reject` on an already-settled promise — harmless to the caller, but it keeps the event loop alive and, in a server process, holds a handle per call. The [Node.js timers documentation](https://nodejs.org/api/timers.html) covers `clearTimeout` and the fact that pending timers keep the event loop active.
 2. The timeout does not cancel the in-flight operation. `fn` keeps running after the caller has given up.
-3. The retry recursion has no delay, so a failing dependency is hit as fast as the event loop allows — the classic retry-amplification pattern that turns a partial outage into a full one.
+3. The retry recursion has no delay, so a failing dependency is hit as fast as the event loop allows — the retry-amplification pattern that turns a partial outage into a full one.
 
 The corrected version separates configuration validation from the retry loop, clears the timer on every path, and adds a delay between attempts:
 
@@ -119,13 +119,17 @@ const TimeoutConfig = z.object({
   delayMs: z.number().min(0).max(5000).default(100),
 });
 
-type TimeoutConfig = z.infer<typeof TimeoutConfig>;
+export type TimeoutConfig = z.infer<typeof TimeoutConfig>;
 
 export function withTimeout<T>(
   fn: () => Promise<T>,
   config: TimeoutConfig
 ): Promise<T> {
-  const { timeoutMs, retries, delayMs } = TimeoutConfig.parse(config);
+  const parsed = TimeoutConfig.safeParse(config);
+  if (!parsed.success) {
+    return Promise.reject(parsed.error);
+  }
+  const { timeoutMs, retries, delayMs } = parsed.data;
 
   return new Promise((resolve, reject) => {
     const timer = setTimeout(() => {
@@ -152,6 +156,10 @@ export function withTimeout<T>(
   });
 }
 ```
+
+Two changes from the earlier draft are deliberate. First, `safeParse` is used instead of `parse` because `parse` throws synchronously, and a function whose contract is to return a rejected promise should not throw before returning one. Second, `TimeoutConfig` is exported as a type rather than redeclared, because redeclaring a `const` and a `type` with the same name is legal in TypeScript but confusing to read.
+
+One limitation remains and should be documented in the source: the timeout rejects the wrapper promise but does not abort `fn`. True cancellation requires passing an `AbortSignal` into `fn` and honouring it there. The [AbortController documentation on MDN](https://developer.mozilla.org/en-US/docs/Web/API/AbortController) and the Node.js [`AbortSignal.timeout`](https://nodejs.org/api/globals.html#static-method-abortsignaltimeoutdelay) describe the standard mechanism. A retry helper that claims to time out an operation it cannot cancel is a boundary that lies to its caller.
 
 The tests target the behavior that matters — the timeout, the retry count, the delay, and the configuration bounds:
 
@@ -250,7 +258,7 @@ The last test is the one that matters most in practice: it asserts that a miscon
 }
 ```
 
-Pin exact versions in your own project and update deliberately. Version ranges in a lockfile-less setup are a common source of "it worked yesterday" failures.
+Pin exact versions in your own project and update deliberately. Version ranges in a setup without a committed lockfile are a common source of "it worked yesterday" failures; npm documents the [difference between ranges and lockfiles](https://docs.npmjs.com/cli/v10/configuring-npm/package-json#dependencies) and the [purpose of `package-lock.json`](https://docs.npmjs.com/cli/v10/configuring-npm/package-lock-json).
 
 ## Other tooling categories worth knowing
 
@@ -301,7 +309,7 @@ Each step is independently shippable. None requires pausing feature work.
 
 ## FAQ
 
-**How do I tell whether a codebase is still in "vibe" state?**
+**How can a codebase be recognized as still being in "vibe" state?**
 
 Look for commented-out code nobody dares delete, tests that only cover the happy path, environment variables committed to the repository, a `utils` module whose contents are unfamiliar to the current maintainers, and a README that does not describe how to run the project. Any one of these indicates the codebase is being maintained by memory rather than by structure.
 
@@ -319,11 +327,11 @@ No. They change the cost of producing code, not the cost of verifying it. Genera
 
 ## The next 30 minutes
 
-Run the type checker and the linter over your current project and count the errors:
+Run the type checker and the linter over the current project and count the errors:
 
 ```
 npx tsc --noEmit
 npx eslint . --ext .ts,.tsx
 ```
 
-If the project is not TypeScript, run the equivalent static check for your language. Record the two numbers. Then pick the single module that handles the most valuable data — payments, authentication, or persistence — and write one test that asserts a behavior you would be upset to lose. That test, not the error count, is the first piece of the safety net.
+If the project is not TypeScript, run the equivalent static check for the language. Record the two numbers. Then pick the single module that handles the most valuable data — payments, authentication, or persistence — and write one test that asserts a behavior whose loss would be unacceptable. That test, not the error count, is the first piece of the safety net.

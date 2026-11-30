@@ -1,16 +1,16 @@
 # AI ops: PagerDuty vs Opsgenie — which burns your team
 
-## The real failure mode: tooling that adds cognitive load
+## The failure mode that matters more than an outage
 
 The most common way an AI-assisted incident tool makes on-call worse is not an outage. It is a slow erosion of trust. A team adds an AI layer that groups alerts, summarizes threads, or suggests next steps. Within weeks, responders start ignoring the suggestions because they are wrong often enough to be noise, and the tool becomes another surface to triage. The paging volume does not drop; it just moves.
 
 That failure mode is worth understanding before comparing platforms, because the two major approaches to AI-assisted incident response fail in different ways. One leans on dense machine data and clustering. The other leans on natural-language conversation and templates. Neither is universally better; they fit different signal densities, team cultures, and incident profiles.
 
-This article compares PagerDuty with its AIOps module and Atlassian Opsgenie with its Incident AI add-on, explains how each mechanism works, and gives a decision framework plus a measurement plan. It avoids vendor-reported benchmarks, because those numbers rarely transfer between organizations. Instead, where a figure would normally appear, you will find what to instrument and how to compare.
+This article compares a clustering-based AIOps approach (as implemented in PagerDuty's AIOps capabilities) with a conversation-and-template approach (as implemented in Atlassian's Opsgenie Incident AI add-on), explains how each mechanism works, and gives a decision framework plus a measurement plan. It avoids vendor-reported benchmarks, because those numbers rarely transfer between organizations. Instead, where a figure would normally appear, you will find what to instrument and how to compare.
 
 ## Option A: event grouping and root-cause suggestions
 
-PagerDuty AIOps is built around three capabilities: event grouping, noise filtering, and root-cause suggestions. The platform ingests metrics, logs, and events through a unified event API, then applies clustering to group related alerts into a single incident.
+A clustering-based AIOps layer is built around three capabilities: event grouping, noise filtering, and root-cause suggestions. The platform ingests metrics, logs, and events through a unified event API, then applies clustering to group related alerts into a single incident. PagerDuty documents its Events API v2 and the alert-grouping behavior in its [developer documentation](https://developer.pagerduty.com/docs/events-api-v2-overview).
 
 The clustering logic is the core differentiator. Events that arrive close together in time and share similar metric signatures are merged rather than paged separately. This matters most in microservice environments with high fan-out, where a single upstream failure can trigger dozens of downstream alerts. Without grouping, each alert becomes its own page.
 
@@ -25,7 +25,7 @@ Where it underperforms: teams without labeled incidents, and environments where 
 A typical failure mode: an AIOps layer groups a burst of HTTP 5xx errors into one incident correctly, but the root-cause suggestion points at the wrong service. Grouping still saved the team from opening several incidents, but the suggestion sent the first responder down the wrong path. The lesson is that grouping and root-cause inference should be evaluated separately; one can be valuable even when the other is not.
 
 ```python
-# Ingesting an event into a PagerDuty-style unified event API (Python 3.11)
+# Sending an event to a PagerDuty-style unified event API (Python 3.11)
 import requests
 import json
 
@@ -56,7 +56,7 @@ print(response.status_code, response.json())
 
 ## Option B: conversation-driven suggestions
 
-Opsgenie Incident AI takes a different approach. Rather than clustering metrics, it treats each incident as a conversation thread. When an alert fires, the platform opens an incident in Jira Service Management and attaches a chat channel. The AI layer reads the channel, extracts entities such as service names and error codes, and suggests follow-up actions in real time.
+A conversation-driven approach takes a different route. Rather than clustering metrics, it treats each incident as a conversation thread. When an alert fires, the platform opens an incident in Jira Service Management and attaches a chat channel. The AI layer reads the channel, extracts entities such as service names and error codes, and suggests follow-up actions in real time. Atlassian documents the Opsgenie-to-Jira Service Management integration and its incident workflow in its [support documentation](https://support.atlassian.com/opsgenie/).
 
 The model behind this is typically fine-tuned on incident comments and chat messages rather than raw logs, which keeps sensitive telemetry out of the model's input. Suggestions appear as templates, such as "escalate to the database team" or "check the cache cluster," triggered by keywords like "timeout" or a specific database name. Templates are configurable, usually through a YAML file.
 
@@ -97,7 +97,7 @@ Set up a pilot with a defined incident set. If you cannot wait for real incident
 | Top-3 root-cause accuracy | Whether the correct service appears in the first three suggestions |
 | Cost per incident | License cost plus overage, divided by incidents in the period |
 
-Two cautions. First, MTTA and MTTR are only meaningful when grouped by failure type; a tool can look good on average while doing badly on your most common incident. Second, false positive rate matters more than raw accuracy. A tool that is right 90% of the time but wrong on the incidents that matter will lose responder trust quickly, and lost trust is hard to recover.
+Two cautions. First, MTTA and MTTR are only meaningful when grouped by failure type; a tool can look good on average while doing badly on your most common incident. Second, false positive rate matters more than raw accuracy. A tool that is right most of the time but wrong on the incidents that matter will lose responder trust quickly, and lost trust is hard to recover.
 
 The comparison that matters is not which tool wins on a single metric. It is which tool reduces MTTA without increasing cognitive load. Those two goals can conflict, and the conflict is where most AI-assisted incident rollouts fail.
 
@@ -105,18 +105,18 @@ The comparison that matters is not which tool wins on a single metric. It is whi
 
 The two platforms diverge most sharply in how much they expect you to automate.
 
-PagerDuty AIOps exposes a REST interface that lets teams suppress alerts during deployments, query how events were grouped, and script responses without touching the UI. That automation surface is a force multiplier for teams that already treat incident response as code. The cost is a steeper learning curve: clustering parameters such as time window and similarity threshold need tuning, and documentation is spread across REST, UI, and CLI references.
+A clustering-based platform exposes a REST interface that lets teams suppress alerts during deployments, query how events were grouped, and script responses without touching the UI. That automation surface is a force multiplier for teams that already treat incident response as code. The cost is a steeper learning curve: clustering parameters such as time window and similarity threshold need tuning, and documentation is spread across REST, UI, and CLI references.
 
-Opsgenie Incident AI is lighter to set up. Chat integration is strong, the visual timeline in Jira Service Management is useful for post-incident review, and non-engineers can customize templates without writing code. The trade-off is less programmatic control. There is generally no per-alert suppression API, so muting during a deployment tends to be coarser, such as muting an entire service. Teams that need finer control often end up writing their own integration against the REST API, which is fragile because it is not an officially supported workflow.
+A conversation-based platform is lighter to set up. Chat integration is strong, the visual timeline in Jira Service Management is useful for post-incident review, and non-engineers can customize templates without writing code. The trade-off is less programmatic control. There is generally no per-alert suppression API, so muting during a deployment tends to be coarser, such as muting an entire service. Teams that need finer control often end up writing their own integration against the REST API, which is fragile because it is not an officially supported workflow.
 
 One practical debugging technique for either platform: inspect how alerts were grouped or which templates fired most often. If a single template fires dozens of times in a week, the keyword list needs tuning. If events that should have merged did not, the clustering window or similarity threshold is likely mismatched to your metric scrape interval.
 
 ```python
-# Suppressing alerts during a deployment via a unified event API (Python 3.11, aiohttp 3.9)
+# Acknowledging alerts during a deployment via a unified event API (Python 3.11, aiohttp 3.9)
 import aiohttp
 import asyncio
 
-async def suppress_alerts(dedup_keys, routing_key):
+async def acknowledge_alerts(dedup_keys, routing_key):
     url = "https://events.pagerduty.com/v2/enqueue"
     headers = {
         "Authorization": f"Token token={routing_key}",
@@ -139,7 +139,7 @@ async def suppress_alerts(dedup_keys, routing_key):
 if __name__ == "__main__":
     dedup_keys = ["service-B-5xx-20260515-1500", "service-B-5xx-20260515-1502"]
     routing_key = "prod-routing-key-here"
-    asyncio.run(suppress_alerts(dedup_keys, routing_key))
+    asyncio.run(acknowledge_alerts(dedup_keys, routing_key))
 ```
 
 ## Cost: sticker price versus hidden overhead
@@ -192,4 +192,4 @@ At the end, keep the tool that reduced MTTA without increasing cognitive load. I
 
 ## Your next 30 minutes
 
-Open your metrics configuration and check the scrape interval. If it is longer than the clustering window you intend to use, a clustering-based platform cannot group events reliably. For a Prometheus setup, that means inspecting `prometheus.yml`, confirming `scrape_interval` is short enough for your grouping window, and verifying that scrape duration stays well below the interval so scrapes are not routinely missing their deadline. If the interval is too long or scrapes are timing out, fix the metrics pipeline before evaluating either tool, because no AI layer can cluster signals it never receives.
+Open your metrics configuration and check the scrape interval. If it is longer than the clustering window you intend to use, a clustering-based platform cannot group events reliably. For a Prometheus setup, confirm `scrape_interval` in `prometheus.yml` is short enough for your grouping window, and verify that scrape duration stays well below the interval so scrapes are not routinely missing their deadline, as described in the [Prometheus configuration documentation](https://prometheus.io/docs/prometheus/latest/configuration/configuration/). If the interval is too long or scrapes are timing out, fix the metrics pipeline before evaluating either tool, because no AI layer can cluster signals it never receives.

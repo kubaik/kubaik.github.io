@@ -1,14 +1,14 @@
 # Test AI code without testing the AI
 
-AI assistants generate code quickly, and they generate plausible-looking bugs just as quickly. The failure mode is consistent: the generated code assumes a happy path that does not exist in production. It assumes every HTTP call returns `200` with a JSON array. It assumes `user.id` is an integer. It assumes CSV rows always have values in every column. The code compiles, the example in the prompt works, and the bug ships.
+AI assistants generate code quickly, and they generate plausible-looking bugs just as quickly. A recurring failure mode is that generated code assumes a happy path that does not exist in production. It assumes every HTTP call returns `200` with a JSON array. It assumes `user.id` is an integer. It assumes CSV rows always have values in every column. The code compiles, the example in the prompt works, and the bug ships.
 
-The instinctive response is to test the AI. Write tests that assert the model returns a particular snippet for a particular prompt. This is a trap. Model output varies across versions, sampling parameters, context windows, and cache state. Tests written against that variability are flaky by construction, and they validate the wrong artifact. What matters is not whether the model is consistent; it is whether the code that was merged into the repository behaves correctly.
+The instinctive response is to test the AI: write tests that assert a model returns a particular snippet for a particular prompt. That approach couples the suite to model behavior. Model output varies across versions, sampling parameters, context windows, and cache state, so tests written against that variability are flaky by construction and validate the wrong artifact. What matters is not whether the model is consistent; it is whether the code merged into the repository behaves correctly.
 
-The strategy below treats AI output like any other external dependency: verify the inputs you accept, validate the outputs you produce, and measure behavior under conditions the generator never saw. None of these techniques require access to the model, and none of them change based on who or what wrote the code.
+The strategy below treats AI output like any other external dependency: verify the inputs accepted, validate the outputs produced, and measure behavior under conditions the generator never saw. None of these techniques require access to the model, and none of them change based on who or what wrote the code.
 
 ## The core principle: test the artifact, not the author
 
-A useful litmus test for any test you write: if the AI were removed from the process tomorrow and a human wrote the same function, would the test still make sense? If yes, the test targets your code. If no — if the test only passes because a specific prompt produced a specific string — the test targets the model, and it will break for reasons unrelated to your system's correctness.
+A useful litmus test for any test: if the AI were removed from the process and a human wrote the same function, would the test still make sense? If yes, the test targets your code. If no — if the test only passes because a specific prompt produced a specific string — the test targets the model, and it will break for reasons unrelated to your system's correctness.
 
 This distinction matters because AI-generated code has a characteristic defect profile. It tends to be locally clean and globally fragile:
 
@@ -22,11 +22,11 @@ Each of these is testable without knowing anything about the model. The techniqu
 
 ## 1. Property-based testing
 
-Instead of asserting `output == 42`, define invariants that must hold for all valid inputs: "the sum of line items equals the order total," "a balance never goes negative," "parsing then serializing a record is idempotent." The test framework generates inputs, shrinks failures to a minimal counterexample, and reports it.
+Instead of asserting `output == 42`, define invariants that must hold for all valid inputs: "the sum of line items equals the order total," "a balance never goes negative," "parsing then serializing a record is idempotent." The test framework generates inputs, shrinks failures to a minimal counterexample, and reports it. Hypothesis documents this model directly: strategies describe the input space and the framework searches it for counterexamples ([Hypothesis documentation](https://hypothesis.readthedocs.io/en/latest/)).
 
-This is the highest-leverage technique for AI-assisted code because it directly attacks the "assumed happy path" defect. The generator does not know which edge cases the model overlooked, so it explores them systematically.
+This is the highest-leverage technique for AI-assisted code because it directly attacks the assumed-happy-path defect. The generator does not know which edge cases the model overlooked, so it explores them systematically.
 
-The cost is real: writing invariants requires more thought than writing examples. A common rule of thumb is that the first property suite for a module takes two to three times longer to author than an equivalent example-based suite. In exchange, it rarely needs updating when implementation details change, because it asserts behavior rather than structure.
+The cost is real: writing invariants requires more thought than writing examples. A property suite also needs a strategy that actually exercises the interesting input space; a strategy that only generates small positive integers proves very little. In exchange, property tests rarely need updating when implementation details change, because they assert behavior rather than structure.
 
 ```python
 from hypothesis import given, strategies as st
@@ -51,7 +51,7 @@ def test_balance_never_negative(transactions):
 
 A representative failure this catches: a generated implementation computes `balance = deposit - withdrawal` for a single transaction instead of accumulating a running balance. An example-based test that exercises one deposit and one withdrawal passes. The property test fails on the second generated case, because the invariant is stated over the whole sequence rather than one instance.
 
-Note the shape of the assertion: it says something about the relationship between inputs and output, not about a literal value. That is what makes it portable across implementations.
+Note the shape of the assertion: it says something about the relationship between inputs and output, not about a literal value. That is what makes it portable across implementations. Note also that the property above encodes a business rule (withdrawals never exceed deposits) rather than a general truth; a property suite is only as meaningful as the invariants chosen.
 
 ## 2. Contract testing
 
@@ -92,7 +92,7 @@ describe('User API contract', () => {
 });
 ```
 
-The second test is the important one. It encodes two facts about your system: retries happen, and the retry budget is bounded. If a generated retry loop is unbounded, or retries on 404 as well as 429, the test fails. That is a real defect, not a style preference.
+The second test is the important one. It encodes two facts about your system: retries happen, and the retry budget is bounded. If a generated retry loop is unbounded, or retries on 404 as well as 429, the test fails. That is a real defect, not a style preference. The HTTP semantics being asserted — that `429` signals rate limiting and may carry a `Retry-After` header — are specified in [RFC 6585](https://www.rfc-editor.org/rfc/rfc6585).
 
 Contract tests require mocking or service virtualization, which some teams treat as overhead. The overhead is the point: it forces the network boundary into a small, explicit adapter rather than letting HTTP calls scatter through the codebase.
 
@@ -123,7 +123,7 @@ def test_fuzz_csv_parsing():
 
 Two details make this useful rather than noisy. First, the loop allows a `ValueError` — a validator is permitted to reject input, but it is not permitted to raise an unexpected exception type. Second, the assertion message includes the offending input, so a failure is reproducible without a shrinking pass.
 
-The classic defect this surfaces in generated code is an empty field. A parser written against examples where every column has a value will often index into an empty string or call `int("")` and raise `ValueError` where the caller expects a domain error. Fuzzing finds this in seconds.
+The classic defect this surfaces in generated code is an empty field. A parser written against examples where every column has a value will often index into an empty string or call `int("")` and raise `ValueError` where the caller expects a domain error. The random loop above does not generate empty fields, so extend the generator to include `""` and other boundary tokens, or move to a coverage-guided fuzzer. For a general introduction to fuzzing terminology and tooling, see the [Google OSS-Fuzz documentation](https://google.github.io/oss-fuzz/).
 
 ## 4. Integration snapshots
 
@@ -168,11 +168,11 @@ spec:
       app: payment-service
 ```
 
-This requires real infrastructure and is not appropriate for every project. The decision rule is straightforward: if the code path can page someone at 3 a.m., it deserves a chaos experiment in staging. If it is a CLI tool that runs on a laptop, it does not.
+This requires real infrastructure and is not appropriate for every project. The decision rule is straightforward: if the code path can page someone outside business hours, it deserves a chaos experiment in staging. If it is a CLI tool that runs on a laptop, it does not. The Chaos Mesh project documents the `PodChaos` resource and its `pod-failure` action ([Chaos Mesh documentation](https://chaos-mesh.org/docs/)).
 
 ## 6. Type-driven testing
 
-A strict type system moves a class of defects from runtime to compile time. In TypeScript, enabling `strict` and avoiding `any` forces the generator to handle nullability and discriminated unions explicitly. In Rust, the type system enforces error handling through `Result`. In Go, interfaces and explicit error returns serve a similar role.
+A strict type system moves a class of defects from runtime to compile time. In TypeScript, enabling `strict` and avoiding `any` forces the generator to handle nullability and discriminated unions explicitly ([TypeScript strict mode](https://www.typescriptlang.org/tsconfig#strict)). In Rust, the type system enforces error handling through `Result`. In Go, interfaces and explicit error returns serve a similar role.
 
 The limitation is that types verify shape, not values. A `number` type does not tell you the number is positive, and a `string` type does not tell you it is a valid email. Types are a complement to property tests, not a replacement.
 
@@ -238,7 +238,7 @@ def test_report_matches_golden_master():
     assert not diff, f"Output differs from golden master:\n{diff}"
 ```
 
-The classic defect this catches is a sort order that depends on locale or case sensitivity — a report where `"Alice"` sorts after `"bob"` because the comparison is byte-wise. That is not visible in a small example and is obvious in a golden diff.
+The classic defect this catches is a sort order that depends on locale or case sensitivity — a report where `"Alice"` sorts after `"bob"` because the comparison is byte-wise. That is not visible in a small example and is obvious in a golden diff. The relevant ordering rules are specified by [Unicode Technical Standard #10](https://www.unicode.org/reports/tr10/).
 
 The weakness is the same as snapshots: a golden master encodes current behavior, including current bugs. Regenerating it without inspecting the diff erases the signal.
 
@@ -275,7 +275,7 @@ Rather than trusting any published number, measure your own. A minimal procedure
 4. Set the regression threshold at several times the observed spread.
 5. Commit the baseline alongside the benchmark.
 
-The threshold is now derived from your hardware and your workload rather than borrowed from someone else's environment.
+The threshold is now derived from your hardware and your workload rather than borrowed from someone else's environment. The `pytest-benchmark` plugin documents the save/compare workflow used above ([pytest-benchmark documentation](https://pytest-benchmark.readthedocs.io/en/latest/)).
 
 ## 9. Behavioral (end-to-end) testing
 
@@ -321,7 +321,7 @@ Start with the row that matches the code you are most afraid of. Do not adopt ev
 
 **Style rules aimed at "AI artifacts."** Rules that ban specific imports or comment lengths do not catch defects, because generated code is usually stylistically indistinguishable from human code. The signal is not in the formatting.
 
-## A worked decision example
+## Worked example: parsing a currency string
 
 Suppose a service has a function that parses a currency string from a payment provider's webhook and returns an integer number of cents. The function was generated by an assistant from a prompt that included two examples: `"10.00"` and `"0.99"`.
 
@@ -333,7 +333,19 @@ That statement suggests three tests, none of which mention the model:
 2. A fuzz test feeding malformed strings — empty, `"1.234"`, `"abc"`, `"-1.00"`, strings with thousands separators — and asserting a domain error rather than an unexpected exception.
 3. A golden master over a fixture file of real webhook payloads, asserting the parsed output matches the recorded expectation.
 
-The likely generated defect is a float round-trip: `int(float(s) * 100)`, which returns `999` for `"9.99"` on some inputs due to binary representation. Test one catches it immediately, because the property is stated in terms of exact equality, not approximate equality. No knowledge of the model is required to write or interpret the failure.
+The likely generated defect is a float round-trip: `int(float(s) * 100)`, which is not guaranteed to produce the expected integer for every two-decimal input because binary floating point cannot represent every decimal fraction exactly. The Python documentation on floating-point arithmetic describes this representation issue in detail ([Python floating point notes](https://docs.python.org/3/tutorial/floatingpoint.html)). Test one catches it immediately, because the property is stated in terms of exact equality, not approximate equality. No knowledge of the model is required to write or interpret the failure.
+
+A correct implementation parses the integer and fractional parts separately, or uses `decimal.Decimal`, and the property test passes without modification — which is the point: the test describes the requirement, not the implementation.
+
+## Failure-mode analysis
+
+Three ways these techniques go wrong in practice:
+
+**The property is a tautology.** A property that restates the implementation (`assert add(a, b) == a + b`) passes for any implementation that matches itself and catches nothing. Good properties are stated in terms of domain rules the implementation could plausibly violate: totals reconcile, order is preserved, round-trips are lossless.
+
+**The generator misses the dangerous region.** A strategy that only produces positive integers will never find the bug in negative handling. When a fuzz or property test passes on the first run, check that the generator actually reaches the boundaries — zero, empty, maximum, negative, non-ASCII.
+
+**The baseline is regenerated reflexively.** Golden masters and snapshots are only as good as the review of their diffs. If the team's habit is to run the update command whenever CI fails, the suite silently ratifies every regression. Require a human to read the diff before regeneration.
 
 ## FAQ
 
@@ -355,7 +367,7 @@ Test the code the model produced, not the model. If the model is used at build t
 
 **How many property tests are enough?**
 
-Start with the invariants that, if violated, would cause data loss or incorrect money movement. Typically three to five properties cover the core of a module. Add more when a specific bug class escapes.
+Start with the invariants that, if violated, would cause data loss or incorrect money movement. A handful of properties typically covers the core of a module. Add more when a specific bug class escapes.
 
 ## Start here
 

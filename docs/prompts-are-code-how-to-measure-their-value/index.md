@@ -34,7 +34,7 @@ Finally, make the prompt and graph versions part of the log record. Not in a com
 
 ## Implementation details
 
-A minimal pattern in Python follows. It assumes some function that calls a model and returns a result, and some way to record whether the result was good. The point is not the specific library — it is the shape of the record.
+A minimal pattern in Python follows. It assumes some object that calls a model and returns a result, and some way to record whether the result was good. The point is not the specific library — it is the shape of the record. The `usage` and `name` attributes below are illustrative of a typical SDK response object; check the actual field names in the documentation for the client you use, for example the Messages API response object documented by Anthropic ([docs.anthropic.com](https://docs.anthropic.com/en/api/messages)).
 
 ```python
 import json
@@ -108,13 +108,13 @@ The relevant log records carry `prompt_id` and `graph_id`. A first query groups 
 
 A second query groups by `graph_id` and shows that the graph hash is unchanged. Now the prompt is the only variable that moved. The next step is to read the v1 and v2 texts side by side and look for a wording difference that could plausibly affect classification. A common culprit is a change from an explicit list of categories to a fuzzier instruction like "use your judgement." The model, given latitude, hedges toward the handoff category when it is uncertain, and handoff rate rises.
 
-To confirm, the team can revert the symlink to v1, wait for the outcome distribution to move back, and then reapply v2 with the explicit list restored. This is a two-week experiment in a low-volume system, and it is only possible because the `prompt_id` field was present in the logs before the change was made. Without it, the same investigation would have been a memory exercise across several people.
+To confirm, the team can revert the symlink to v1, wait for the outcome distribution to move back, and then reapply v2 with the explicit list restored. This is a multi-week experiment in a low-volume system, and it is only possible because the `prompt_id` field was present in the logs before the change was made. Without it, the same investigation would have been a memory exercise across several people.
 
 The arithmetic here is worth stating explicitly. If the agent handles 400 tickets per week and the handoff rate moves from 8% to 16%, that is an increase of 32 handoffs per week, or roughly 4.6 additional human handoffs per day. At 10 minutes per handoff, that is 46 minutes of human time per day, or about 3.8 hours per week. These figures are illustrative — substitute the actual ticket volume and handling time for the system in question. The point is that a small percentage shift in an outcome metric translates into a concrete operational cost, which is what makes it worth tracking.
 
 ## What outcomes to expect, and their limits
 
-With this instrumentation in place, a typical deployment of a small support agent will start to show patterns within a few hundred traces. The most common pattern is that a small number of prompt versions account for most of the variance in outcomes. This is useful because it tells you where to spend your time. The second most common pattern is that latency and outcome are correlated in one direction: faster responses tend to have higher completion rates, up to a point. This is a real effect, but it is easy to over-read. A fast wrong answer is still wrong.
+With this instrumentation in place, a typical deployment of a small support agent will start to show patterns within a few hundred traces. The most common pattern is that a small number of prompt versions account for most of the variance in outcomes. This is useful because it tells you where to spend your time. The second most common pattern is that latency and outcome are correlated in one direction: faster responses tend to have higher completion rates, up to a point. This is a plausible effect, but it is easy to over-read. A fast wrong answer is still wrong.
 
 The limits are worth stating plainly. First, outcome labels are noisy. If the `outcome_fn` is a human reviewer, there is a labelling bottleneck. If it is a classifier, there is a classifier that can drift. Either way, the signal is weaker than a unit test. Treat outcome rates as trends, not as pass/fail gates.
 
@@ -134,7 +134,7 @@ To measure latency regression, compute the p50 and p95 of `latency_ms` per `grap
 
 To measure outcome-label drift, periodically sample traces and have a human label them independently. Compare the human labels against the `outcome_fn` output. A rising disagreement rate means the outcome signal is decaying and needs to be re-grounded.
 
-None of these require a platform. A log sink, a query tool, and a weekly review are sufficient.
+None of these require a platform. A log sink, a query tool, and a weekly review are sufficient. If the log sink already supports structured queries, the grouping and percentile functions of standard SQL or of a log-query language are enough; no custom aggregation service is needed.
 
 ## What to watch out for
 
@@ -164,9 +164,11 @@ If the answer to the last question is no, fix that first. Instrumentation withou
 
 The broader lesson is that prompts and agent graphs are code, and like any code they need a way to tell good changes from bad. The unit of measurement is not the prompt or the graph — it is the outcome at the boundary where the system meets the user. Everything else is implementation.
 
-This is a reversal of the usual instinct. The usual instinct is to measure what is easy: tokens, steps, latency, cost. Those are real and worth watching, but they are inputs, not outcomes. A system that uses more tokens and produces a better result is a better system. A system that uses fewer tokens and produces a worse result is a worse system. The only way to know which one is in front of you is to measure the result.
+This is a reversal of the usual instinct. The usual instinct is to measure what is easy: tokens, steps, latency, cost. Those are real and worth watching, but they are inputs, not outcomes. A system that uses more tokens and produces a better result is a better system. A system that uses fewer tokens and produces a worse result is a worse system. The only way to know which one is in front of you is to measure the result. The token accounting itself is documented per response by the API provider, so the input side of this trade-off is at least measurable ([docs.anthropic.com](https://docs.anthropic.com/en/api/messages)).
 
 The second part of the lesson is that the measurement does not have to be sophisticated to be useful. A structured log line with a prompt version and an outcome label, written to a file, queried with a script, is enough to answer most of the questions a small team actually has. A platform is not required. A consistent record and a willingness to look at it are.
+
+For teams that want the logging to be interoperable with existing observability tooling rather than hand-rolled, the OpenTelemetry project documents a vendor-neutral data model and SDKs for emitting spans and attributes; a model call can be represented as a span with `prompt_id` and `graph_id` as attributes ([opentelemetry.io](https://opentelemetry.io/docs/)). That is optional, but it is the standard route if logs eventually need to feed a tracing backend.
 
 ## How to apply this to your situation
 

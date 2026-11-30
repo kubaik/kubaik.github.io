@@ -1,6 +1,6 @@
 # Saga pattern: orchestration vs choreography in payments
 
-Payment flows are distributed transactions by nature. A card is charged, inventory is reserved, an order record is written, and a warehouse is notified — each step in a different service, each with its own database. The Saga pattern is the standard answer: break the transaction into a sequence of local transactions, each paired with a compensating action that undoes it if a later step fails. The confusion starts when teams pick *how* to coordinate those steps. Orchestration (a central coordinator tells each service what to do) and choreography (services react to each other's events) are both valid, but they fail in different ways under the specific constraints of money movement — idempotency, reversal timing, and the fact that a refund is not the inverse of a charge.
+Payment flows are distributed transactions by nature. A card is authorized, inventory is reserved, an order record is written, and a warehouse is notified — each step in a different service, each with its own database. The Saga pattern is the standard answer: break the transaction into a sequence of local transactions, each paired with a compensating action that semantically undoes it if a later step fails. The confusion starts when teams pick *how* to coordinate those steps. Orchestration (a central coordinator tells each service what to do) and choreography (services react to each other's events) are both valid, but they fail in different ways under the specific constraints of money movement — idempotency, reversal timing, and the fact that a refund is not the inverse of a charge.
 
 This article walks through what each style does at the message level, where each breaks in a payment context, and how to choose based on the number of participants, the reversibility of each step, and the team's tolerance for implicit flow logic. It ends with a concrete audit that can be completed in about thirty minutes.
 
@@ -18,7 +18,7 @@ That difference is the whole decision. Everything else — coupling, latency, op
 
 Both styles implement the same theoretical model. A saga is a sequence of local transactions T1, T2, ... Tn. Each Ti has a compensating transaction Ci that semantically undoes it. If Tk fails, the saga executes Ck-1, Ck-2, ... C1 in reverse order. The model assumes compensations are always possible and always succeed. In payments, both assumptions are shaky.
 
-A card authorization can be voided only before capture, and only within the authorization window the processor allows. A captured charge cannot be voided; it must be refunded, which is a new transaction with its own settlement timeline. A refund can fail if the card is closed. A refund can succeed at the processor but fail to record in the ledger if the service crashes between the API call and the database write. These are not edge cases; they are the normal failure surface of money movement.
+Card network rules constrain reversal timing. Visa's rules, for example, define separate concepts for a reversal of an authorization versus a credit (refund) after clearing, with different timing and reporting requirements ([Visa Core Rules and Visa Product and Service Rules](https://usa.visa.com/dam/VCOM/download/about-visa/visa-rules-public.pdf)). In practice: a card authorization can be reversed only before capture, and only within the authorization window the processor allows. A captured charge cannot be reversed; it must be refunded, which is a new transaction with its own settlement timeline. A refund can fail if the card is closed. A refund can succeed at the processor but fail to record in the ledger if the service crashes between the API call and the database write. These are not edge cases; they are the normal failure surface of money movement.
 
 So the model forces a design decision before choosing orchestration or choreography: which steps are *reversible* (void an auth), which are *compensable* (refund a capture), and which are *irreversible* (send a payout to a third-party bank account). Irreversible steps must be placed at the end of the saga, after all reversible steps have succeeded, or they must be guarded by a separate confirmation mechanism. This ordering constraint is independent of coordination style, but choreography makes it harder to enforce because no single component sees the whole sequence.
 
@@ -49,7 +49,7 @@ async function runSaga(state: SagaState): Promise<SagaState> {
     }
     if (state.step === 'confirm') {
       await orders.confirm(state.paymentId);
-      return { ...state, step: 'confirm', completed: [...state.completed, 'confirm'] };
+      return { ...state, step: 'done' as Step, completed: [...state.completed, 'confirm'] };
     }
     return state;
   } catch (err) {
@@ -129,6 +129,8 @@ Choreography is a good fit for the *post-saga* parts of a payment system: emitti
 
 Consider a four-step saga — authorize, reserve, capture, confirm — where the capture call succeeds at the processor but the orchestrator crashes before persisting the new state. On restart, the orchestrator reads `step: 'capture'` and calls capture again. Without an idempotency key, the customer is charged twice. With one, the processor returns the original result and the saga proceeds. The same crash in a choreographed design means the `PaymentCaptured` event was never published; inventory holds a reservation that nothing will ever release, and the payment service has no record that capture was attempted. The orchestrator's persisted state is what makes the retry safe; the idempotency key is what makes it correct. Neither is optional, and both are easier to reason about when one component owns the sequence.
 
+The mechanics of the key matter. A stable idempotency key is derived from the saga instance and the step (for example, a hash of payment ID and step name), stored before the outbound call, and sent with every retry of that call. If the key is generated fresh on each attempt, it provides no protection. If it is stored only after a successful response, a crash between call and write still allows a duplicate. The correct sequence is: write intent, call with key, record outcome — and make all three steps part of the recovery path.
+
 ## How to measure whether the choice is working
 
 Rather than relying on intuition, instrument the flow and compare over a defined window, for example two weeks before and two weeks after a change:
@@ -139,7 +141,7 @@ Rather than relying on intuition, instrument the flow and compare over a defined
 - **Reconciliation exceptions**: rows a daily reconciliation job cannot match between the ledger and the processor. Compare counts and dollar totals per day.
 - **Time to answer "where is payment X?"**: sample ten real support tickets and time how long an engineer needs to produce a definitive answer. This is the most direct measure of the observability difference between the two styles.
 
-Run the same queries against both designs if a migration is under consideration; the comparison, not the architecture diagram, is the evidence.
+Run the same queries against both designs if a migration is under consideration; the comparison, not the architecture diagram, is the evidence. For the event-driven side, the transactional outbox pattern is the standard way to make "publish event" atomic with "write local state"; the relational-database implementation of an outbox and relay is documented in the [Debezium connector documentation](https://debezium.io/documentation/reference/stable/transformations/outbox-event-router.html), and a queue-based alternative is described in the [AWS transactional outbox pattern page](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html).
 
 ## Frequently Asked Questions
 

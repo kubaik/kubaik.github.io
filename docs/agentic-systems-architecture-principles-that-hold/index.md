@@ -4,7 +4,7 @@ Evaluation and reliability work has a reputation for being boring, which is exac
 
 Agentic and multi-model systems break the tidy assumptions that microservices and serverless architectures were built on. A single user request can fan out into dozens of model calls, each with its own latency tail, token budget, and failure mode. The principles that survive are the ones that treat nondeterminism as a first-class constraint rather than an exception.
 
-This walkthrough covers the architecture patterns that hold up when a single model call becomes a graph of agents, tools, and fallback models. You will build a small orchestrator in Python that enforces timeouts, budgets, and idempotency — the three levers that keep agentic systems from becoming unobservable money sinks. The result is a runnable pattern that can be dropped into an existing service.
+This walkthrough covers the architecture patterns that hold up when a single model call becomes a graph of agents, tools, and fallback models. It builds a small orchestrator in Python that enforces timeouts, budgets, and idempotency — the three levers that keep agentic systems from becoming unobservable money sinks. The result is a runnable pattern that can be dropped into an existing service.
 
 ## The problem this solves
 
@@ -70,7 +70,7 @@ class RunContext:
             raise BudgetExceeded(self.tokens_used, self.token_budget)
 ```
 
-Why this matters: without a deadline, a single slow model call can hold a worker for minutes. Without a budget, a retry loop can multiply cost silently. Without a stable idempotency key, a step that has already caused a side effect cannot be retried safely.
+Why this matters: without a deadline, a single slow model call can hold a worker for minutes. Without a budget, a retry loop can multiply cost silently. Without a stable idempotency key, a step that has already caused a side effect cannot be retried safely. `time.monotonic()` is the correct clock for deadlines because it is unaffected by system clock adjustments; the Python documentation describes it as "the reference point of the returned value is undefined, so that only the difference between the results of two calls is valid" ([Python `time` docs](https://docs.python.org/3/library/time.html#time.monotonic)).
 
 **Gotcha:** deriving the idempotency key from the attempt number is a common trap. If the key changes on retry, downstream services treat the retry as a new request and duplicate the side effect. Derive it from the input payload and the step name, and pass it unchanged through every retry.
 
@@ -129,7 +129,7 @@ async def guarded_step(
 
 The `asyncio.wait_for` call is the enforcement point for the deadline. Passing `remaining` rather than a fixed timeout means the step cannot outlive the run. The budget check happens after the call returns because token usage is only known then; if the call would exceed the budget, the charge raises and the run aborts before the next step.
 
-**Gotcha:** wrapping a synchronous SDK in `asyncio.wait_for` does not cancel it. The coroutine returns, but the underlying thread or socket may keep running. Use an async-native client, or run the sync call in a thread pool with `asyncio.to_thread` and accept that cancellation is cooperative.
+**Gotcha:** wrapping a synchronous SDK in `asyncio.wait_for` does not cancel it. The coroutine returns, but the underlying thread or socket may keep running. Use an async-native client, or run the sync call in a thread pool with `asyncio.to_thread` and accept that cancellation is cooperative. The `asyncio` documentation notes that `wait_for` waits until the future is actually cancelled, so a coroutine that suppresses cancellation can block past the timeout ([`asyncio` task docs](https://docs.python.org/3/library/asyncio-task.html#asyncio.wait_for)).
 
 **A note on retry safety:** the retry loop above retries any exception, including ones raised by non-idempotent tools. If a tool cannot deduplicate, mark it as non-retryable and let the run fail so the caller can decide. Retrying a charge that may have succeeded is worse than failing loudly.
 
@@ -155,6 +155,8 @@ Two rules make this reliable:
 
 - The key must be stable across retries of the same logical step. Concatenating the run key with the step name and the target resource gives you that.
 - The tool must return the original result on a duplicate key, not an error. Most payment APIs and many internal services support this; if yours does not, add a dedupe table keyed on the idempotency string.
+
+The `Idempotency-Key` header is a de facto convention rather than a universal standard. Stripe documents that "Stripe's API supports idempotency for safely retrying requests without accidentally performing the same operation twice" and that keys are retained for a limited window ([Stripe idempotent requests](https://docs.stripe.com/api/idempotent_requests)). Treat the retention window as a documented limit: a retry outside it is a new request.
 
 For observability, log every step with the run key, step name, attempt, outcome, and token count. A structured log line per step is enough to reconstruct a run. Avoid logging full prompts by default; log a hash and the token count instead.
 
@@ -212,7 +214,7 @@ async def parallel_steps(ctx: RunContext, steps):
 
 `return_exceptions=True` is deliberate: one failed sub-step should not cancel its siblings. Collect the exceptions and decide at the graph level whether the run can continue. A common pattern is to require at least one successful step per group and to degrade gracefully otherwise.
 
-**Gotcha:** `asyncio.gather` with `return_exceptions=True` swallows `CancelledError` in some Python versions, which can leave tasks running after the parent is cancelled. Check the Python version's behavior and prefer `asyncio.TaskGroup` (3.11+) when you want structured cancellation. If you use `TaskGroup`, a failure in one task cancels the others — the opposite of the fan-out semantics above. Pick one deliberately.
+**Gotcha:** `asyncio.gather` with `return_exceptions=True` changes cancellation semantics. The `asyncio` documentation states that if `return_exceptions` is `True`, exceptions are treated the same as successful results and aggregated in the result list, and it describes the cancellation behavior of `gather` in detail ([`asyncio.gather` docs](https://docs.python.org/3/library/asyncio-task.html#asyncio.gather)). On Python 3.11+, `asyncio.TaskGroup` provides structured cancellation, but a failure in one task cancels the others — the opposite of the fan-out semantics above. Pick one deliberately and test the cancellation path.
 
 ## Step 6 — Add a verification harness before you add agents
 
@@ -268,6 +270,8 @@ async def test_key_stable_across_retries():
 Run the harness with a deliberately slow fake and a budget smaller than one call. The run should fail fast with `StepFailed` or `BudgetExceeded`, not hang. Then run it with a fake that fails once and succeeds on retry; the log should show two attempts with the same `key` field. If the key differs between attempts, the key derivation is wrong — fix it before wiring in a real provider.
 
 To measure the system in staging rather than in tests, instrument three things: the wall-clock duration of each run (compare against the deadline), the token count per run (compare against the budget), and the number of attempts per step (a rising retry rate is an early signal of provider degradation). Emit these as structured log fields or metrics, then plot the distribution rather than the mean. The tail — p95 and p99 run duration — is where the deadline is actually doing work.
+
+If you use an HTTP client that exposes timing, capture connect, read, and total durations separately; a provider that is slow to connect and a provider that is slow to generate tokens need different mitigations. A timeout that fires during connect is a network or capacity problem; a timeout that fires during read is a generation-length problem, which a smaller `max_tokens` can fix.
 
 ## Where the principles hold and where they do not
 

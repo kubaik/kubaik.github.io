@@ -2,7 +2,7 @@
 
 ## What a runaway agent actually looks like
 
-A runaway agent does not usually announce itself with a stack trace. It announces itself on a billing dashboard. The characteristic signature is a sudden, sustained spike in invocation counts or external API usage while the application itself keeps returning success. Logs fill with `200 OK`. Nothing pages anyone. The system is working — just far too much, for no additional business value.
+A runaway agent rarely announces itself with a stack trace. It announces itself on a billing dashboard. The characteristic signature is a sudden, sustained spike in invocation counts or external API usage while the application keeps returning success. Logs fill with `200 OK`. Nothing pages anyone. The system is working — just far too much, for no additional business value.
 
 Two failure shapes dominate:
 
@@ -11,7 +11,7 @@ Two failure shapes dominate:
 
 That distinction drives the whole diagnostic approach. You are not hunting a stack trace; you are hunting an endless stream of successful operations. The first observable symptoms are usually indirect:
 
-- Upstream services begin rate-limiting you, so unrelated features get `429` responses.
+- Upstream services begin rate-limiting you, so unrelated features get `429` responses. HTTP defines `429 Too Many Requests` for exactly this condition, and a well-behaved client is expected to back off ([RFC 6585](https://www.rfc-editor.org/rfc/rfc6585)).
 - Latency climbs because thousands of concurrent invocations contend for the same database row or lock.
 - External API usage charts go vertical, often flatlining exactly at a rate limit — which is itself a clue that the agent is not self-limiting.
 - Response payloads become empty or identical across many calls, indicating no new data is being retrieved.
@@ -24,7 +24,7 @@ Most incidents trace back to one of a small number of logic patterns. None of th
 
 **Unbounded pagination.** An agent fetches data page by page and never correctly identifies the end of the dataset. It requests the next page even when `next_token` is null, `has_more` is false, or the returned item list is empty. A job that should make 100 calls for 1,000 items makes 10,000 calls for the same 1,000 items.
 
-**Retry storms.** A retry policy without a budget, a maximum attempt count, or exponential backoff will hammer an endpoint for a condition that will never resolve — a malformed request, a deleted resource, an expired credential. Worse, retries against a shared rate-limit pool can starve healthy agents and cause *them* to retry, compounding the problem.
+**Retry storms.** A retry policy without a budget, a maximum attempt count, or exponential backoff will hammer an endpoint for a condition that will never resolve — a malformed request, a deleted resource, an expired credential. Worse, retries against a shared rate-limit pool can starve healthy agents and cause *them* to retry, compounding the problem. The `Retry-After` header exists so a server can tell a client how long to wait before retrying ([RFC 9110, Section 10.2.3](https://www.rfc-editor.org/rfc/rfc9110#name-retry-after)); ignoring it turns a polite signal into a flood.
 
 **Feedback loops.** An agent processes a message, writes to a database, and that write triggers a webhook that re-queues the same message. Or a failed message is returned to the queue unmodified, so it is reprocessed forever. Each iteration is legitimate, fresh work — which is exactly why it is invisible.
 
@@ -87,13 +87,15 @@ def fetch_all_items_good(api_client):
 
 The `seen_tokens` set matters more than it looks. Some APIs return a non-null token indefinitely — including, in documented cases, the same token repeatedly. A check for `if next_token:` alone will not catch that.
 
+Note also that the `MAX_ITEMS` check happens after extending the list, so the function can overshoot by at most one page. If the ceiling must be exact, check `len(all_items)` at the top of the loop instead. Either placement is defensible; the point is that the bound exists and its placement is deliberate.
+
 ## Fix 2 — idempotency and circuit breakers
 
 **Symptom:** Calls are not identical. Parameters vary. The spike is intermittent or tied to specific inputs. Memory or CPU grows across a run even if it eventually completes.
 
 **Cause:** Accidental recursion or an event-driven feedback loop. A message that fails is requeued unmodified. A write triggers a callback that triggers the write.
 
-**Solution:** Make processing idempotent and track state externally. Record that an item has been processed *before* acknowledging it, and check that record before doing work. A fast key-value store is the usual mechanism.
+**Solution:** Make processing idempotent and track state externally. Record that an item has been processed *before* acknowledging it, and check that record before doing work. A fast key-value store is the usual mechanism. The `SET` command with `NX` and `EX` options performs the set-if-absent and expiry in one atomic operation, which is what makes the claim safe under concurrency ([Redis SET documentation](https://redis.io/docs/latest/commands/set/)).
 
 ```python
 import os
@@ -125,7 +127,7 @@ def process_message(message_body):
         raise
 ```
 
-Two details are easy to get wrong. First, use an atomic set-if-absent operation (`SET NX`), not a `GET` followed by a `SET` — the read-then-write version has a race window. Second, the claim must be released on failure, or a transient error permanently marks the message as done.
+Two details are easy to get wrong. First, use an atomic set-if-absent operation (`SET NX`), not a `GET` followed by a `SET` — the read-then-write version has a race window. Second, the claim must be released on failure, or a transient error permanently marks the message as done. Choose the TTL carefully: it must exceed the longest legitimate processing time, or a slow handler will have its claim expire and a second worker will start the same work.
 
 For feedback loops where a write triggers a callback, the guard belongs at the storage layer: write a correlation identifier alongside the row, and have the callback check whether it is reacting to its own write.
 
@@ -139,6 +141,8 @@ Guards are only useful if the numbers are chosen deliberately. Suppose a nightly
 A per-run budget of 30,000 is therefore the *legitimate* ceiling. Set the hard limit at, say, 40,000 — enough headroom for one unexpected retry wave, small enough that a runaway loop trips it within minutes rather than hours. If the job runs hourly instead of nightly, divide accordingly.
 
 The same arithmetic applies to cost. If the per-call price is known, multiply the ceiling by that price to get the worst-case bill for one run. That number is the one to compare against your alerting threshold. A budget that cannot be expressed as a worst-case dollar figure is not a budget.
+
+*Illustrative example:* if a provider charges $0.002 per call, the 40,000-call ceiling corresponds to a worst-case of 40,000 × $0.002 = $80 per run. At 30 nightly runs per month that is 30 × $80 = $2,400 per month at the ceiling — which tells you whether the alert threshold should be set by call count or by spend.
 
 ## Guardrails that hold when the agent logic is wrong
 
@@ -193,7 +197,9 @@ def guarded_call(prompt: str) -> str | None:
         raise
 ```
 
-The `expire` on the budget key is what makes it a *rate* budget rather than a lifetime one. Without it, the first hour of operation permanently exhausts the allowance.
+The `expire` on the budget key is what makes it a *rate* budget rather than a lifetime one. Without it, the first hour of operation permanently exhausts the allowance. The counter increment and the check are not atomic with respect to each other, so under high concurrency the budget can be overshot by roughly the number of in-flight requests. For a guardrail that only needs to stop runaway growth, that slack is acceptable; if it is not, use a Lua script or `INCR` followed by a comparison in a transaction.
+
+The timeout in the client call matters for a different reason: a hung request holds a worker slot and inflates the time-to-detection metric. The OpenAI Python client accepts a per-request `timeout` argument ([OpenAI Python library](https://github.com/openai/openai-python)).
 
 ## How to measure whether the fix worked
 
@@ -206,13 +212,15 @@ Do not rely on the monthly bill to tell you. Instrument the following and compar
 - **Time to detection.** How long between the first anomalous call and the first alert. If this is measured in hours, the guardrail is incomplete.
 - **Worst-case run cost.** Budget ceiling multiplied by per-call price, compared against your alerting threshold.
 
+To measure time to detection concretely, replay a recorded run with the upstream dependency stubbed to return an empty page, and record the wall-clock delta between the first stub hit and the budget-exceeded log line. That delta is the number to reduce. To measure the useful-call ratio without new infrastructure, log one line per outbound call containing the run ID, the request parameters hash, the response status, and the response payload size; a query grouping by run ID and counting zero-size responses gives the ratio directly.
+
 A practical check: run the agent against a deliberately empty dataset and confirm it exits promptly instead of continuing to call upstream. Run it against a dataset that triggers a persistent upstream error and confirm the breaker opens rather than retrying indefinitely.
 
 ## Decision checklist before deploying an agent
 
 - Does every loop have a termination condition that does not depend on a single external signal?
 - Is there a hard maximum on iterations, items, and outbound calls per run?
-- Are retries bounded by count *and* time, with exponential backoff?
+- Are retries bounded by count *and* time, with exponential backoff and respect for `Retry-After`?
 - Is processing idempotent, enforced by an atomic claim rather than a check-then-act?
 - Can any write trigger a callback that re-enters this same code path? If so, is there a correlation guard?
 - Does each agent have its own credential and quota, so one cannot starve another?
@@ -236,7 +244,7 @@ In-memory state dies with the process. Serverless functions and restarted worker
 Per run is more predictable for batch jobs; a rolling time window suits continuous agents. Either way, the reset must be automatic — a manual reset is a guardrail that will be forgotten.
 
 **What if the provider itself is returning duplicate pages?**
-Store the tokens you have already seen and stop when one repeats. This is a documented behavior in some paginated APIs and is not something a retry policy can fix.
+Store the tokens you have already seen and stop when one repeats. This behavior appears in some paginated APIs and is not something a retry policy can fix.
 
 ## Do this in the next 30 minutes
 

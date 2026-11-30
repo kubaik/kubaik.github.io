@@ -1,6 +1,6 @@
 # Why do production agents still need humans?
 
-Production agents — LLM-driven chat bots, automated fraud detectors, inventory-balancing microservices — are increasingly the front line for businesses operating in regions with volatile networks and fast-moving regulation. The promise is familiar: 24/7 availability, elastic scaling, sub-second responses measured in a lab. In the field, the same agents meet flaky mobile links, payment-rail quirks, and rules that change without warning. The hidden assumption that trips teams up is that a model can operate safely without a human safety net. This article is about where that assumption fails and how to build the boundary properly.
+Production agents — LLM-driven chat bots, automated fraud detectors, inventory-balancing microservices — increasingly sit on the front line for businesses operating in regions with volatile networks and fast-moving regulation. The promise is familiar: 24/7 availability, elastic scaling, sub-second responses measured in a lab. In the field, the same agents meet flaky mobile links, payment-rail quirks, and rules that change without warning. The assumption that trips teams up is that a model can operate safely without a human safety net. This article is about where that assumption fails and how to build the boundary properly.
 
 ## The error and why it is confusing
 
@@ -12,7 +12,7 @@ Error: Unexpected token in JSON payload (code 500)
 
 The natural reading is "parsing bug" or "malformed request" or "transient outage." The symptom is clean; the root cause is not. It can be a corrupted SMS gateway payload on a low-bandwidth link, a business rule that only a human can resolve, or a stale compliance threshold. The same message appears in a fully automated pipeline and in a hybrid pipeline that already has a manual review step. Nothing in the string tells you whether the failure is technical, business-logical, or regulatory.
 
-The practical consequence: teams treat the symptom as a code defect and loop on retries. Retries consume Lambda time, push latency past the timeout, and never resolve the underlying condition, because the underlying condition is not a transient fault.
+The practical consequence: teams treat the symptom as a code defect and loop on retries. Retries consume compute time, push latency past the timeout, and never resolve the underlying condition, because the underlying condition is not a transient fault. The HTTP semantics here are worth knowing precisely: RFC 9110 defines 5xx as server-side failure and 4xx as client-side, and neither category says anything about whether a *business* decision is required ([RFC 9110 §15](https://www.rfc-editor.org/rfc/rfc9110)). That gap is exactly where a human boundary belongs.
 
 ## What is actually causing it
 
@@ -40,7 +40,7 @@ async function chargeCustomer(payload) {
 }
 ```
 
-When the gateway returns a business-specific code, the retry loop treats it as transient, inflating latency and exhausting the function timeout. The fix is to make the retry policy aware of the error code and hand off to a human when the code is business-specific.
+When the gateway returns a business-specific code, the retry loop treats it as transient, inflating latency and exhausting the function timeout. The fix is to make the retry policy aware of the error code and hand off to a human when the code is business-specific. Note that retrying non-idempotent requests is itself risky: a charge that succeeded but whose response was lost will be charged again unless you send an idempotency key, a pattern documented by most payment APIs (for example, [Stripe's idempotent requests](https://docs.stripe.com/api/idempotent_requests)).
 
 **Steps:**
 1. Extend the error handler to inspect `error.response.data.code`.
@@ -65,7 +65,7 @@ def handle_error(response):
         raise RuntimeError('Unexpected error')
 ```
 
-Routing the error to a human removes the wasteful retry loop and converts an unresolvable failure into a queued decision.
+Routing the error to a human removes the wasteful retry loop and converts an unresolvable failure into a queued decision. Amazon SQS is a reasonable destination because it supports a visibility timeout and a dead-letter queue, so a message nobody consumes can be detected rather than lost; the semantics are described in the [Amazon SQS developer guide](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html).
 
 ## Fix 2 — the less obvious cause: stale configuration cache
 
@@ -79,15 +79,7 @@ redis-cli -h redis-prod.example.com GET aml_threshold
 
 If the refresh job fails — a missed cron run, a power outage, a network partition — the agent keeps using the old threshold. The mismatch triggers false positives that surface downstream as parsing errors, because a service expecting a numeric field receives a string.
 
-**Fix:** a cache-with-fallback pattern. Read from the cache, but if the value is older than a chosen staleness window, fall back to a durable store. Instrument the cache with a TTL that forces refresh.
-
-A comparison of the two operating modes, with figures labelled illustrative:
-
-| Aspect | Fully automated | Human-in-the-loop |
-|--------|----------------|-------------------|
-| Latency (illustrative) | ~150 ms | ~200 ms including queue and review |
-| Failure rate (illustrative) | ~2.4% | ~0.6% |
-| Compliance risk | Higher | Lower |
+**Fix:** a cache-with-fallback pattern. Read from the cache, but if the value is older than a chosen staleness window, fall back to a durable store. Instrument the cache with a TTL that forces refresh. Redis key expiry is the documented mechanism for this; `TTL` returns the remaining lifetime in seconds and `-1` for a key with no expiry, `-2` for a missing key ([Redis TTL command](https://redis.io/docs/latest/commands/ttl/)).
 
 **Implementation (Node.js):**
 
@@ -109,13 +101,13 @@ async function getAmlThreshold() {
 }
 ```
 
-The TTL guard prevents the agent from acting on stale data, and the fallback guarantees correctness even when the refresh job is missed.
+The TTL guard prevents the agent from acting on stale data, and the fallback guarantees correctness even when the refresh job is missed. One caveat: `ttl > 300` treats a key with no expiry as invalid, because Redis returns `-1` in that case — which is the intended behavior here, but it is worth a comment in the code so the next reader does not "fix" it.
 
 ## Fix 3 — the environment-specific cause: intermediaries rewriting the stream
 
 **Symptom pattern:** agents in a specific region start throwing parse errors after a mobile carrier or CDN changes its compression or header behavior. The error appears only on a particular network path.
 
-**Root cause:** a proxy injects a non-standard header or re-encodes the body, and some HTTP clients misread the result — reading the full stream, stripping headers after the fact, or leaving stray bytes in front of the JSON.
+**Root cause:** a proxy injects a non-standard header or re-encodes the body, and some HTTP clients misread the result — reading the full stream, stripping headers after the fact, or leaving stray bytes in front of the JSON. Content coding is negotiated via `Accept-Encoding` and described by `Content-Encoding`; a client that assumes identity encoding while an intermediary applies gzip will fail at the parse step ([RFC 9110 §8.4](https://www.rfc-editor.org/rfc/rfc9110)).
 
 **Fix:** switch to a client configuration that disables automatic decompression and tolerates leading bytes.
 
@@ -144,7 +136,7 @@ Do not trust a single dashboard. Instrument the boundary itself and compare befo
 3. **Split traffic.** Deploy the updated retry logic to a fraction of traffic using a function alias or feature flag. Compare error rates between control and variant over the same window.
 4. **Load test.** Simulate concurrent users on a throttled network profile and record latency. The number that matters is the p95, not the mean.
 
-**How to measure the specific claims in this article.** Any figure you see quoted for HITL benefits should be reproducible:
+**How to measure the specific claims in this article.** Any figure quoted for HITL benefits should be reproducible:
 
 - **Retry waste.** Count invocations whose only outcome was a retry of a business-code error. Multiply by the measured average duration and your per-GB-second price. This gives the cost of the loop you removed.
 - **Hand-off latency.** Instrument the time between the queue message being written and the reviewer action being recorded. That interval, not the reviewer's click, is what your SLA must absorb.
@@ -169,7 +161,7 @@ Combine this with CI checks that reject new agent code which hard-codes a retry-
 - The review queue depth is below a threshold you can act on.
 - The set of proxy headers observed in production matches the allowed set.
 
-Finally, enforce a runbook that requires sign-off before any change to the HITL schema, so compliance stays in the loop rather than being notified afterward.
+Finally, enforce a runbook that requires sign-off before any change to the HITL schema, so compliance stays in the loop rather than being notified afterward. Where the agent operates under a regulated AML regime, the auditability requirement is not optional: the Financial Action Task Force's recommendations on customer due diligence and record-keeping set the expectation that decisions and their basis are documented ([FATF Recommendations](https://www.fatf-gafi.org/en/publications/Fatfrecommendations/Fatf-recommendations.html)). A review queue with a correlation ID is the cheapest way to satisfy that.
 
 ## A worked example: deciding where the boundary goes
 
@@ -179,7 +171,7 @@ Suppose a payment agent handles 100,000 requests per day. Of those, 3% fail with
 
 **Design B — route business codes to review.** The same 3,000 requests per day go to a queue. A reviewer handles each in roughly 20 seconds of active work. That is 3,000 × 20 = 60,000 seconds, or about 16.7 hours of reviewer time per day. If that exceeds your staffing, the boundary is drawn too wide: narrow the code list to only the codes that genuinely require judgment, and let the rest fail fast with a clear user-facing message.
 
-The arithmetic is the point. HITL is not free, and the review load scales linearly with traffic. A boundary that works at 10,000 requests per day can collapse at 100,000. Compute the reviewer hours before you ship, not after.
+The arithmetic is the point. HITL is not free, and the review load scales linearly with traffic. A boundary that works at 10,000 requests per day can collapse at 100,000. Compute the reviewer hours before you ship, not after. As a sanity check, halving the review list to the codes that truly need judgment cuts the daily load from 16.7 hours to roughly 8.4 — the difference between one full-time reviewer and two.
 
 ## Failure modes of the boundary itself
 
@@ -203,10 +195,10 @@ The escalation path exists so that no silent failure stays in production longer 
 ## Frequently asked questions
 
 **How do I decide which error codes need human review?**
-Identify codes that map to business-critical decisions: regulatory blocks, high-value payments, ambiguous fraud signals. Store them in version-controlled schema and review the list on a schedule with compliance.
+Identify codes that map to business-critical decisions: regulatory blocks, high-value payments, ambiguous fraud signals. Store them in a version-controlled schema and review the list on a schedule with compliance.
 
 **Why can't I rely solely on automated retries?**
-Retries consume compute and cannot resolve errors that require contextual judgment, such as missing customer documents or outdated AML thresholds.
+Retries consume compute and cannot resolve errors that require contextual judgment, such as missing customer documents or outdated AML thresholds. They also risk duplicate side effects on non-idempotent calls unless idempotency keys are used.
 
 **What is the minimal latency impact of adding a human step?**
 It depends entirely on your queue and staffing. Measure the interval between message write and reviewer action; that is the number to put in the SLA, not an assumed constant.

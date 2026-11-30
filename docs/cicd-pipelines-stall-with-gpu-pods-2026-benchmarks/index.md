@@ -2,15 +2,15 @@
 
 ## Why GPU pods stall while CPU pods finish
 
-A GPU job that runs in minutes on a CPU node can sit `Pending` for half an hour on a GPU node pool, then get killed by a job deadline. The pipeline UI often points at the image or the application logs, so engineers debug the container instead of the scheduler. The container is usually fine. The pod never reached a node.
+A GPU job that runs in minutes on a CPU node can sit `Pending` for a long time on a GPU node pool, then get killed by a job deadline. The pipeline UI often points at the image or the application logs, so engineers debug the container instead of the scheduler. The container is usually fine. The pod never reached a node.
 
 Scheduling failures are quiet by design. The scheduler records a `FailedScheduling` event and retries, and retries produce more of the same event. If nobody reads events, the only visible symptom is elapsed time.
 
-This article covers the four scheduling-layer causes that account for most GPU pipeline stalls, how to confirm each one with a command, and how to keep them from recurring.
+This article covers the four scheduling-layer causes that account for most GPU pipeline stalls, how to confirm each one with a command, and how to keep them from recurring. It assumes a Kubernetes cluster where GPUs are exposed through the device plugin mechanism documented in the [Kubernetes device plugin documentation](https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/device-plugins/).
 
 ## How Kubernetes actually schedules a GPU pod
 
-A GPU is not a normal extended resource. The kubelet does not know how many GPUs a node has. A device plugin DaemonSet runs on each node, discovers the hardware, and registers the resource name and count with the kubelet through the Device Plugin API. Only then does the node advertise capacity, and only then can the scheduler place a pod that requests that resource.
+A GPU is not a normal extended resource. The kubelet does not know how many GPUs a node has. A device plugin DaemonSet runs on each node, discovers the hardware, and registers the resource name and count with the kubelet through the Device Plugin API. Only then does the node advertise capacity, and only then can the scheduler place a pod that requests that resource. The registration flow is described in the [device plugin concept page](https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/device-plugins/) and the gRPC interface in the [device plugin API reference](https://github.com/kubernetes/kubernetes/blob/master/staging/src/k8s.io/kubelet/pkg/apis/deviceplugin/v1beta1/api.proto).
 
 This produces three distinct failure surfaces:
 
@@ -53,7 +53,7 @@ Common sources of mismatch:
 
 - The device plugin was upgraded or replaced and now advertises a different name than the one in your manifests.
 - A cloud provider's managed GPU add-on advertises a vendor-specific name while your Helm chart still requests the upstream default.
-- A node pool was rebuilt with a different AMI that ships a different plugin version.
+- A node pool was rebuilt with a different machine image that ships a different plugin version.
 
 Confirm what a node actually advertises:
 
@@ -105,7 +105,7 @@ If the pod reaches `Running` and `nvidia-smi` prints a device table, the plugin,
 
 ## Cause 2: selectors, affinity, and tolerations that exclude GPU nodes
 
-A pod can request a GPU and still be ineligible for every GPU node. The scheduler evaluates eligibility before capacity, so a pod excluded by a selector will never be placed, no matter how many idle GPUs exist.
+A pod can request a GPU and still be ineligible for every GPU node. The scheduler evaluates eligibility before capacity, so a pod excluded by a selector will never be placed, no matter how many idle GPUs exist. The matching rules are defined in the [Kubernetes node affinity documentation](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/) and the [taints and tolerations documentation](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/).
 
 The usual culprits:
 
@@ -154,7 +154,7 @@ Two changes resolve it. First, relax the rule to the preferred form so the pod c
 
 ## Cause 3: namespace quota and LimitRange objects
 
-A `ResourceQuota` rejects pods at admission. The pod is never created, or it is created and immediately fails, depending on the quota type. Either way, no scheduling occurs.
+A `ResourceQuota` rejects pods at admission. The pod is never created, or it is created and immediately fails, depending on the quota type. Either way, no scheduling occurs. The admission behavior is specified in the [Kubernetes resource quota documentation](https://kubernetes.io/docs/concepts/policy/resource-quotas/).
 
 Check the quota and its live usage:
 

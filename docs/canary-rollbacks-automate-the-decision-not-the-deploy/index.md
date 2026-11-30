@@ -31,7 +31,7 @@ The mechanics vary by tool, but the pattern is consistent:
 3. **Decision.** If the difference exceeds a threshold, or a test rejects the null at a chosen significance level, the analysis is marked failed and the rollout aborts or rolls back.
 4. **Iteration.** The analysis may run repeatedly as traffic increments, with each step requiring a pass before proceeding.
 
-Controllers such as Argo Rollouts implement this with `AnalysisTemplate` resources; Flagger uses a comparable `MetricTemplate` concept. These are not black boxes. You define the queries, thresholds, and frequency, and the quality of the automation depends entirely on those choices.
+Controllers such as Argo Rollouts implement this with `AnalysisTemplate` resources; Flagger uses a comparable `MetricTemplate` concept. These are not black boxes. The queries, thresholds, and frequency are user-defined, and the quality of the automation depends entirely on those choices. The Argo Rollouts analysis documentation describes the `successCondition`, `failureLimit`, `interval`, and `count` fields in detail ([Argo Rollouts: Analysis and Progressive Delivery](https://argo-rollouts.readthedocs.io/en/stable/features/analysis/)).
 
 A minimal Argo Rollouts template for error rate looks like this:
 
@@ -72,7 +72,7 @@ A fixed absolute threshold fails because it ignores baseline variation and sampl
 
 **4. Smooth across windows.** A single one-minute window is fragile. Use a rolling window of 5–10 minutes and require that the canary fails consistently across windows before aborting.
 
-**5. Include latency.** Error rate alone misses performance regressions. Compare canary p99 to stable p99, with both a relative bound (for example, no more than 20% higher) and a minimum absolute difference (for example, 10ms) to avoid noise at low latencies.
+**5. Include latency.** Error rate alone misses performance regressions. Compare canary p99 to stable p99, with both a relative bound (for example, no more than 20% higher) and a minimum absolute difference (for example, 10ms) to avoid noise at low latencies. Prometheus's `histogram_quantile` function computes quantiles from histogram buckets, but be aware that it interpolates within a bucket, so quantile estimates are approximate and get coarser as the number of buckets decreases ([Prometheus: histogram_quantile](https://prometheus.io/docs/prometheus/latest/querying/functions/#histogram_quantile)).
 
 A more robust template that separates canary and baseline into distinct metrics:
 
@@ -148,7 +148,7 @@ Each metric is evaluated independently against its own success condition, so thi
             )
 ```
 
-Guard the ratio query against a zero denominator with `or vector(0)` on the baseline term, or the whole expression returns no data and the controller's behavior on missing metrics decides the outcome for you.
+Guard the ratio query against a zero denominator with `or vector(0)` on the baseline term, or the whole expression returns no data and the controller's behavior on missing metrics decides the outcome for you. Prometheus's `rate` function extrapolates to the boundaries of the range, so keep the range at least four times the scrape interval to avoid aliasing artifacts ([Prometheus: rate](https://prometheus.io/docs/prometheus/latest/querying/functions/#rate)).
 
 ## Measuring the analyzer, not just the service
 
@@ -163,6 +163,8 @@ To measure the analyzer you need ground truth, and there are two practical ways 
 **Outcome logging.** Log the result of every analysis and correlate it with incidents. A canary that passed but was followed by degradation within an hour is a false negative. A canary that failed on a service that was fine is a false positive. Attribution is imperfect, but the log gives a feedback loop that no dashboard provides.
 
 A useful summary metric is **rollback rate per deploy**. If it is very high, the analysis is too sensitive. If it is zero across many deploys, it may be too lax, or the deploys may be trivial. There is no universal target; the point is to track it over time and investigate changes in either direction.
+
+To instrument this without new tooling, emit a counter per analysis outcome (`canary_analysis_total{result="pass"|"fail",service="..."}`) and graph `rate(canary_analysis_total{result="fail"}[7d]) / rate(canary_analysis_total[7d])`. Compare that ratio against the incident count for the same period. A rising failure ratio with flat incidents suggests false positives; a flat failure ratio with rising incidents suggests false negatives.
 
 ## Failure modes that make teams switch it off
 

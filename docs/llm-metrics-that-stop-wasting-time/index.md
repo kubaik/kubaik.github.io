@@ -2,7 +2,7 @@
 
 ## Why static benchmarks stop being useful after launch
 
-Model cards and public benchmarks answer a narrow question: which model performed better on a frozen test set at a point in time. MMLU, HumanEval and similar suites are useful for that. They are not designed to answer the question that matters six months into production: is the system answering correctly *right now*, for *these* users, with *this* prompt and *this* retrieval corpus.
+Model cards and public benchmarks answer a narrow question: which model performed better on a frozen test set at a point in time. Suites such as MMLU and HumanEval are useful for that. They are not designed to answer the question that matters six months into production: is the system answering correctly *right now*, for *these* users, with *this* prompt and *this* retrieval corpus.
 
 The gap is not about model capability. It is about operational context. A model can score well on a public benchmark and still fail in a specific deployment because:
 
@@ -10,6 +10,8 @@ The gap is not about model capability. It is about operational context. A model 
 - The retrieval corpus changes weekly, so the notion of "supported by context" changes with it.
 - Users write in languages and registers the benchmark does not cover.
 - Cost and latency constraints mean the model you *can* serve is not the model you would pick on accuracy alone.
+
+Evaluation frameworks such as OpenTelemetry's generative-AI semantic conventions exist precisely because production systems need per-request, versioned telemetry rather than a single offline score ([OpenTelemetry semantic conventions for generative AI](https://opentelemetry.io/docs/specs/semconv/gen-ai/)).
 
 A useful framing is that there are three distinct evaluation problems, and most tooling only addresses the first:
 
@@ -35,24 +37,21 @@ The weights are a policy decision, not a research result. They should come from 
 - **The weights are written down and versioned.** If you cannot say which weights produced a given alert, you cannot debug it.
 - **The objective is per-request, not per-batch.** A daily average hides the tail where the failures live.
 
-A worked example, with arithmetic shown. Suppose you decide the following weights and targets:
+> **Illustrative example (not measured data).** Suppose a team sets weights w1 = 0.4, w2 = 0.3, w3 = 0.2, w4 = 0.1, a latency SLA of p95 under 500 ms, a cost target of $0.01 per 1,000 output tokens, and treats any safety violation as a full miss for that request.
+>
+> For one request with hallucination_rate = 0.25, latency 620 ms, cost $0.008 per 1k tokens, no safety violation:
+>
+> ```
+> 0.4 * (1 - 0.25)        = 0.300
+> 0.3 * 0                 = 0.000   # latency SLA missed
+> 0.2 * (1 - 0.008/0.01)  = 0.040
+> 0.1 * (1 - 0)           = 0.100
+> total                   = 0.440
+> ```
+>
+> The same request with latency 420 ms scores 0.740. That difference is what makes the objective useful: it lets you compare a fast, slightly hallucinating answer against a slow, accurate one on a single axis.
 
-- w1 = 0.4, w2 = 0.3, w3 = 0.2, w4 = 0.1
-- Latency SLA: p95 under 500 ms
-- Cost target: $0.01 per 1,000 output tokens
-- Safety violations: any violation counts as a full miss for that request
-
-For one request with hallucination_rate = 0.25, latency 620 ms, cost $0.008 per 1k tokens, no safety violation:
-
-```
-0.4 * (1 - 0.25)      = 0.300
-0.3 * 0                 = 0.000   # latency SLA missed
-0.2 * (1 - 0.008/0.01)  = 0.040
-0.1 * (1 - 0)           = 0.100
-total                   = 0.440
-```
-
-The same request with latency 420 ms scores 0.740. That difference is what makes the objective useful: it lets you compare a fast, slightly hallucinating answer against a slow, accurate one on a single axis. The weights are arbitrary in the sense that no external authority blesses them, but they are not arbitrary in the sense that they are explicit, reviewable and tunable against labelled data.
+The weights are arbitrary in the sense that no external authority blesses them, but they are not arbitrary in the sense that they are explicit, reviewable and tunable against labelled data. Record the weight version alongside every score so an alert can be traced to the policy that produced it.
 
 ## Metric 1: grounding (a.k.a. hallucination rate)
 
@@ -65,7 +64,7 @@ The cheapest useful implementation is a two-step heuristic:
 1. **Claim extraction** — split the answer into atomic factual claims.
 2. **Grounding check** — for each claim, test whether it is supported by the retrieved context.
 
-Both steps can be done with small local models. The code below uses `transformers` and `sentence-transformers`; pin the versions you test with, because embedding behavior changes between releases.
+Both steps can be done with small local models. The code below uses `transformers` and `sentence-transformers`; pin the versions you test with, because embedding behavior changes between releases ([transformers pipeline docs](https://huggingface.co/docs/transformers/main_classes/pipelines), [sentence-transformers docs](https://www.sbert.net/)).
 
 ```python
 from transformers import pipeline
@@ -116,6 +115,15 @@ Embedding similarity measures *lexical and semantic closeness*, not entailment. 
 - Add a second, stricter check (an entailment model or a small LLM judge) for claims near the threshold.
 - Track the metric's *agreement with human labels* over time. If agreement drops, the metric has drifted, not the model.
 
+### How to calibrate the threshold
+
+Calibration is arithmetic, not intuition. Build a labelled sample of N claims, each marked grounded or not by a human. For each candidate threshold t, count:
+
+- **True positives** — labelled grounded and scored ≥ t.
+- **False positives** — labelled not grounded and scored ≥ t.
+
+Then precision = TP / (TP + FP) and recall = TP / (TP + FN). Choose t so precision meets your tolerance. If a false "grounded" verdict is expensive (a wrong price quoted to a user), favour high precision and accept lower recall; the metric will then flag some correct answers as ungrounded, which is the safer error direction for an alert.
+
 ## Metric 2: drift detection
 
 Drift is the failure mode where your metric improves while user complaints rise. It happens because the inputs to the metric changed, not the model quality. Three drift channels matter:
@@ -141,6 +149,10 @@ For prompt drift, track two derived quantities:
 - **Output/input token ratio** per prompt version. A small preamble can change output length materially; measure it rather than assuming.
 - **Claim count per answer.** If the model starts emitting more claims, grounding scores get noisier and safety classifiers see more surface area.
 
+### Estimating the noise floor
+
+A golden-set score will wobble even when nothing changed, because sampling and model nondeterminism vary. Estimate the noise floor empirically: run the golden set K times against the *same* frozen versions with temperature fixed, record each score, and compute the standard deviation. Treat a shift smaller than roughly two standard deviations as noise. This is the only defensible way to set the "investigate before shipping" threshold; a guessed number will either fire constantly or never fire.
+
 ## Metric 3: cost and latency, measured per request
 
 Cost and latency are not second-class citizens. In many deployments they are the metrics that determine whether the system survives. The mistake is to measure them as monthly aggregates rather than per request with version tags.
@@ -151,6 +163,8 @@ Cost and latency are not second-class citizens. In many deployments they are the
 - **Time to first token** and **total latency** per request.
 - **Retrieval latency** as a separate span from generation latency. Retries and timeouts in retrieval dominate tail latency more often than generation does.
 - **Cache hit rate** for prompt prefixes and retrieval results.
+
+Most hosted inference APIs return token counts in the response body, so the per-request figures are available without tokenizing locally ([OpenAI usage object](https://platform.openai.com/docs/api-reference/chat/object)). Where they are not, tokenize with the model's own tokenizer rather than estimating from characters.
 
 ### How to convert tokens to money
 
@@ -165,7 +179,7 @@ Do this per model version. If you serve two models behind a router, an aggregate
 
 ### A note on retry storms
 
-A failure mode worth instrumenting explicitly: when retrieval latency spikes, the model server may time out and retry, which multiplies both cost and hallucination rate (retries often use degraded context). Track retries per request and alert on the retry rate, not just on latency. A circuit breaker that sheds load when a dependency's p95 exceeds a threshold is a standard mitigation and is cheaper than tuning the model.
+A failure mode worth instrumenting explicitly: when retrieval latency spikes, the model server may time out and retry, which multiplies both cost and hallucination rate (retries often use degraded context). Track retries per request and alert on the retry rate, not just on latency. A circuit breaker that sheds load when a dependency's p95 exceeds a threshold is a standard mitigation and is cheaper than tuning the model. HTTP retry semantics and the hazards of retrying non-idempotent work are specified in [RFC 9110, section 9.2.2](https://www.rfc-editor.org/rfc/rfc9110#name-idempotent-methods).
 
 ## Metric 4: safety, including the false-positive side
 
@@ -194,7 +208,7 @@ The components below are the ones that consistently earn their keep. Substitute 
 - **Dashboard** — per-version views, not global aggregates.
 - **Human review** — a small labelled sample per week, used to calibrate the automated metrics, not to replace them.
 
-The single most important design choice is that **metrics are computed per request and stored with version tags**. Everything else is downstream of that.
+The single most important design choice is that **metrics are computed per request and stored with version tags**. Everything else is downstream of that. The OpenTelemetry conventions for GenAI spans give a vendor-neutral way to carry these attributes across services ([OpenTelemetry GenAI attributes](https://opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-spans/)).
 
 ## Human-in-the-loop: what it is for
 
@@ -219,7 +233,7 @@ Active learning is worth trying once you have a working pipeline: send only bord
 
 ## When this approach is the wrong choice
 
-- **Low volume.** Below roughly a thousand sessions a day, the operational cost of a time-series store, a streaming pipeline and annotation may exceed the benefit. A structured log and a weekly manual review are often enough.
+- **Low volume.** Below roughly a thousand sessions a day, the operational cost of a time-series store, a streaming pipeline and annotation may exceed the benefit. A structured log and a weekly manual review are often enough. (The threshold is a rule of thumb, not a measured figure.)
 - **Static prompts and static corpus.** If neither changes, a one-off evaluation is sufficient and continuous metrics add little.
 - **No annotation budget.** Without any human labels, automated metrics cannot be calibrated and will drift silently. If this is the constraint, at minimum keep a small golden set that is manually verified once and re-run on every change.
 - **Regulated environments.** Auditability requirements may exceed what general-purpose tracing provides. Plan for that explicitly rather than retrofitting.

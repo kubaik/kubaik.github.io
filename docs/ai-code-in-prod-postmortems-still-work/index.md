@@ -2,7 +2,7 @@
 
 ## Why standard postmortems miss AI-generated code
 
-A postmortem template written for hand-written code assumes the reviewer can reconstruct intent from the diff. That assumption breaks when the diff was produced by a language model. The code often looks idiomatic, passes review, and behaves in ways nobody on the team explicitly chose.
+A postmortem template written for hand-written code assumes the reviewer can reconstruct intent from the diff. That assumption weakens when the diff was produced by a language model. The code often looks idiomatic, passes review, and behaves in ways nobody on the team explicitly chose.
 
 The failure mode is not "the AI wrote bad code." It is that the generated code encodes assumptions that were never written down: which runtime version is available, whether a cache is warm, how many retries are acceptable, what a "reasonable" batch size is. When one of those assumptions is wrong, the stack trace points at the last hand-written frame, not at the decision that caused the problem.
 
@@ -22,13 +22,17 @@ Five artifacts cover most AI-related incidents:
 
 The reason to store these at merge time rather than at incident time is simple: prompts and environment variables change. By the time an incident is under investigation, the prompt that produced the offending code may already have been edited.
 
+This is not a novel idea in general reliability engineering — postmortems are already expected to be blameless and evidence-driven, and the artifacts above are simply the evidence specific to generated code. The [Google SRE Book chapter on postmortem culture](https://sre.google/sre-book/postmortem-culture/) describes the general practice; the additions here address what changes when a model is part of the authoring chain.
+
 ## A minimal collection script
 
 The script below collects the artifacts above into a single JSON record. It uses only the standard library plus `redis` for storage and `pydantic` for validation, so it runs anywhere Python runs.
 
 ```bash
-pip install redis==5.0.1 pydantic==2.6.4
+pip install redis pydantic
 ```
+
+Pin the versions in your own requirements file; the exact versions matter less than that they are pinned, because an unpinned dependency is the same class of problem this article is about.
 
 ```python
 import json
@@ -121,7 +125,13 @@ if __name__ == "__main__":
     print(f"stored {key}")
 ```
 
-Two details are worth calling out. First, `git show --numstat` gives insertion and deletion counts per file, which is a cheap way to find the large generated insertions that a normal review skims past. Second, the `model_pinned` flag is deliberately crude: it checks for a digit in the identifier, which matches dated snapshot naming conventions but not every provider's scheme. Adjust it to your provider's convention, or drop it and record the raw string.
+Three details are worth calling out.
+
+First, `git show --numstat` gives insertion and deletion counts per file, which is a cheap way to find the large generated insertions that a normal review skims past. The `--format=` argument suppresses the commit header so the output is only the numstat lines; see the [`git show` documentation](https://git-scm.com/docs/git-show) for the full set of options.
+
+Second, the `model_pinned` flag is deliberately crude: it checks for a digit in the identifier, which matches dated snapshot naming conventions but not every provider's scheme. Adjust it to your provider's convention, or drop it and record the raw string.
+
+Third, the script writes to Redis with a seven-day TTL. That value is a choice, not a limit — Redis `SET` accepts any positive integer for `EX` — so align it with how long your incident reviews typically take to close. The [`SET` command reference](https://redis.io/docs/latest/commands/set/) documents the `EX` option.
 
 ## Wiring it into CI
 
@@ -133,11 +143,13 @@ python postmortem.py "$GITHUB_SHA"
 
 A few practical notes on the storage layer:
 
-- Redis with a TTL is convenient because it requires no schema and expires old artifacts automatically. Seven days is a reasonable default; extend it if your incident reviews routinely lag.
+- Redis with a TTL is convenient because it requires no schema and expires old artifacts automatically. Seven days is a reasonable starting default; extend it if your incident reviews routinely lag.
 - If Redis is not already in the stack, a directory of JSON files committed to a separate repository works just as well and has no operational cost.
 - Do not store the artifacts in the same repository as the code. A postmortem record that includes a prompt and a diff will grow the clone size over time.
 
 The cost of this pipeline is dominated by the diff size, not the metadata. For a typical commit touching a few files, the stored record is small. If a single commit touches thousands of generated lines, consider storing the diff compressed and keeping only the file list and insertion counts in Redis.
+
+One CI-specific hazard: the collector reads `AI_MODEL_ID`, `DB_POOL_SIZE`, and similar values from the environment of the machine running it. In most CI systems that is the build runner, not the production host, so those values may not reflect what is actually deployed. Either read them from your deployment configuration source (a manifest, a Helm values file, a secrets manager) rather than the runner environment, or accept that the record captures build-time assumptions only and say so in the artifact.
 
 ## How to measure whether this helps
 
@@ -151,17 +163,21 @@ Instrument these three things:
 
 To compare, take the last N incidents before adoption and the first N after, and compute the median of measure 1 for each group. Medians are more robust than means here because incident durations are heavy-tailed. If the medians are within noise of each other, the artifacts are not being used during incidents, which is a process problem, not a tooling problem.
 
+A worked illustration of the arithmetic, with illustrative numbers only: suppose the pre-adoption group has 12 incidents with alert-to-hypothesis times of 20, 25, 30, 35, 40, 45, 50, 60, 75, 90, 120, and 300 minutes. Sorted, the median is the average of the 6th and 7th values, (45 + 50) / 2 = 47.5 minutes. If the post-adoption group's median is 30 minutes, the difference is 17.5 minutes per incident. Multiply by the number of incidents per quarter to get a total, and compare that total against the engineering hours spent building and maintaining the collector. If the collector took two engineer-days to build and saves 17.5 minutes on each of a dozen incidents per quarter, the payback is roughly one and a half quarters. That is the calculation to run; the specific numbers above are placeholders.
+
 ## Failure modes to design against
 
 **Prompt drift between environments.** A prompt file that is mounted differently in staging and production means the reviewed behavior is not the deployed behavior. The fix is to copy the prompt into the image at build time and record its hash in the artifacts. If the hash in the artifact record does not match the hash in the running container, the review is invalid.
 
-**Unpinned model identifiers.** If the provider accepts only a floating alias, the same prompt can produce different code after a provider-side update. Record the alias, mark it unpinned, and treat any behavioral change in generated code as a candidate cause when no other change explains it. Where the provider supports dated snapshots, pin them.
+**Unpinned model identifiers.** If the provider accepts only a floating alias, the same prompt can produce different code after a provider-side update. Record the alias, mark it unpinned, and treat any behavioral change in generated code as a candidate cause when no other change explains it. Where the provider supports dated snapshots, pin them. Most major providers document a snapshot-versus-alias distinction; check your provider's model documentation for the exact naming scheme and deprecation policy.
 
 **Generated code that changes control flow invisibly.** A model asked to "add retries" may restructure a synchronous call path into an asynchronous one. The diff shows the change, but the review does not, because the added lines are numerous and idiomatic. This is the strongest argument for storing full diffs rather than summaries.
 
 **Retry and timeout values that are syntactically valid but operationally absurd.** A generated retry loop with a backoff base very close to 1 will effectively retry forever. A circuit breaker with a threshold of a few milliseconds will trip on every call. Neither is a syntax error. A cheap guard is a post-generation lint rule that flags numeric literals in retry, backoff, and timeout positions outside a configured sane range.
 
 **Artifact bloat.** Storing full embeddings alongside the record is usually unnecessary. Store identifiers and metadata; the vector store itself is a cache that can be rebuilt, while the metadata is the evidence.
+
+**Prompt text containing secrets.** A rendered prompt may include customer data, internal URLs, or credentials interpolated from the environment. If you store the raw prompt, you have created a new place where secrets accumulate. Redact at collection time, or store a hash plus a pointer to a separately access-controlled store.
 
 ## When not to build this
 
@@ -177,11 +193,11 @@ A useful rule of thumb: if you cannot name a decision the generated code made th
 
 ## A worked example of the reasoning
 
-Suppose an incident report says: "Checkout latency spiked; the stack trace points to `process_order`, which is hand-written."
+Suppose an incident report says: "Checkout latency spiked; the stack trace points to `process_order`, which is hand-written." The numbers in this example are illustrative.
 
 The generated code sits below `process_order`. The diff for the relevant commit shows a new helper that wraps each line item in an `await` inside a loop. The prompt, recovered from the artifact store, reads: "Ensure each line item is validated independently before persistence." Nothing in that prompt says "sequentially." The model chose sequential awaits because the instruction emphasized independence.
 
-The runtime assumptions recorded at merge time show a database pool size of ten and a per-query timeout of two seconds. With a hundred line items, the worst case is one hundred sequential round trips, bounded by the pool size. That arithmetic alone explains a latency spike without any code being "wrong."
+The runtime assumptions recorded at merge time show a database pool size of ten and a per-query timeout of two seconds. With a hundred line items, the worst case is one hundred sequential round trips. At two seconds each, the absolute worst case is 100 × 2 = 200 seconds, though in practice queries return faster and the pool of ten allows some overlap. The point is that the arithmetic alone explains a latency spike without any code being "wrong."
 
 The corrective action is not to patch the generated helper. It is to change the prompt to state a concurrency requirement, and to add a lint rule that flags `await` inside a loop over a collection whose size is not bounded by a constant. The postmortem artifact made that reasoning possible in minutes rather than hours, because the prompt and the pool size were both on hand.
 

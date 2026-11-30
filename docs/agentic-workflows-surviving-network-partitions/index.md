@@ -4,21 +4,19 @@ The incidents that hurt most in agentic systems are rarely caused by a clever bu
 
 ## The one-paragraph version
 
-Network partitions are not a rare edge case in many parts of the world — they are the default operating condition for a large share of mobile and fixed-line traffic. An agentic workflow that assumes a stable, low-latency link to an LLM API will stall, duplicate side effects, or corrupt state the moment the link drops for 30 seconds. The patterns that survive treat every tool call as a message that may need to be replayed, every LLM response as a candidate that may need to be re-validated, and every side effect as something that must be idempotent. The part that trips people up is not the retry logic itself — it is the interaction between retries, LLM non-determinism, and non-idempotent tools.
+Network partitions are not a rare edge case in many parts of the world. An agentic workflow that assumes a stable, low-latency link to an LLM API will stall, duplicate side effects, or corrupt state the moment the link drops for 30 seconds. The patterns that survive treat every tool call as a message that may need to be replayed, every LLM response as a candidate that may need to be re-validated, and every side effect as something that must be idempotent. The part that trips people up is not the retry logic itself. It is the interaction between retries, LLM non-determinism, and non-idempotent tools.
 
 ## Why this concept confuses people
 
 Most agentic frameworks are built and tested in environments where a 200ms round trip to a hosted LLM endpoint is considered normal. In that world, a failed tool call is an exception. You catch it, you retry, you move on. The framework's default retry decorator handles it. The mental model is "network is reliable, errors are rare."
 
-In much of Africa, the network is not reliable in that sense. A developer in Lagos on a typical mobile connection may see round-trip times to a US-East LLM endpoint that swing between 180ms and 4,000ms, with packet loss that causes TCP retransmits and occasional connection resets. A developer in Nairobi on a fiber link may have excellent latency to Europe but a saturated uplink during peak hours that causes sustained packet loss for minutes at a time. A field team in a rural area may be on a 3G link that drops entirely for 30–90 seconds when a tower hands off.
-
-None of this is exotic. It is the normal shape of the network for a large fraction of the world's developers. But it breaks assumptions that agentic frameworks bake in silently:
+On a congested mobile connection, round-trip times to a distant LLM endpoint can swing between a few hundred milliseconds and several seconds, with packet loss that causes TCP retransmits and occasional connection resets. A saturated uplink during peak hours can cause sustained packet loss for minutes. A device on a 3G link can lose connectivity entirely for 30–90 seconds during a tower handoff. None of this is exotic. It is the normal shape of the network for a large fraction of the world's developers, and it breaks assumptions that agentic frameworks bake in silently:
 
 - **Assumption 1: A tool call either succeeds or fails cleanly.** In reality, a tool call can time out on the client while succeeding on the server. The agent sees a failure; the side effect happened.
 - **Assumption 2: The LLM response is deterministic enough to re-request.** It is not. Re-asking the same prompt can produce a different tool call, a different argument, or a different plan.
 - **Assumption 3: The agent's local state is the source of truth.** If the agent runs on a device that loses connectivity, the local state and the server state diverge, and there is no automatic reconciliation.
 
-A common failure mode here is an agent that calls a payment API, times out, retries, and charges the customer twice. The agent's logs show two failures and one success. The customer's bank shows two charges. The developer sees the logs and concludes the retry logic is broken. The retry logic is fine. The tool is not idempotent, and the agent had no way to know whether the first call actually landed.
+A common failure mode is an agent that calls a payment API, times out, retries, and charges the customer twice. The agent's logs show two failures and one success. The customer's bank shows two charges. The developer sees the logs and concludes the retry logic is broken. The retry logic is fine. The tool is not idempotent, and the agent had no way to know whether the first call actually landed.
 
 This is the confusion: people treat "network partition" as a synonym for "slow network" and reach for timeout tuning. Timeout tuning helps with latency. It does nothing for the duplicate-side-effect problem, which is the one that actually costs money and trust.
 
@@ -30,7 +28,7 @@ That is the core shift. An agentic workflow over a flaky link is a distributed s
 
 The practical consequences:
 
-1. **Every tool call needs an idempotency key.** Not a random UUID generated at call time — a key derived from the semantic intent, so that a retry of the same intent produces the same key. `sha256(agent_id + step_id + tool_name + canonical_args)` is the usual shape.
+1. **Every tool call needs an idempotency key.** Not a random UUID generated at call time, but a key derived from the semantic intent, so that a retry of the same intent produces the same key. `sha256(agent_id + step_id + tool_name + canonical_args)` is the usual shape.
 2. **Every LLM response needs to be treated as a proposal, not a fact.** The agent should validate the proposed tool call against the current state before executing it. If the state has moved (because a previous attempt actually succeeded), the proposal may be stale.
 3. **Every workflow needs a reconciliation pass.** When connectivity returns, the agent should ask the server "what actually happened?" and reconcile its local view, rather than assuming its local view is correct.
 
@@ -44,7 +42,7 @@ A naive implementation calls the vision model and the submission API directly fr
 
 The fix has three parts.
 
-**Part 1: Local-first state with an outbox.** The agent writes every intended action to a local SQLite database before attempting it. The outbox row has a stable `action_id` derived from the record's content hash. The agent processes the outbox in order, marking rows as `pending`, `in_flight`, or `done`.
+**Part 1: Local-first state with an outbox.** The agent writes every intended action to a local SQLite database before attempting it. The outbox row has a stable `action_id` derived from the record's content hash. The agent processes the outbox in order, marking rows as `pending`, `in_flight`, or `done`. SQLite's built-in support for `INSERT OR IGNORE` and unique primary keys is documented in the [SQLite language reference](https://sqlite.org/lang_conflict.html).
 
 ```python
 import sqlite3, hashlib, json
@@ -64,7 +62,7 @@ def enqueue_action(conn, record: dict, tool: str, args: dict) -> str:
 
 The `INSERT OR IGNORE` is doing real work: if the same action is enqueued twice, the second insert is a no-op. That is the first layer of deduplication, and it happens before any network call.
 
-**Part 2: Idempotent submission with a server-side key.** The submission API accepts an `Idempotency-Key` header. The server stores the key alongside the result for a retention window (24 hours is a common choice; the right value depends on how long a client can plausibly be partitioned). A retry with the same key returns the original result instead of creating a new record.
+**Part 2: Idempotent submission with a server-side key.** The submission API accepts an `Idempotency-Key` header. The server stores the key alongside the result for a retention window (24 hours is a common choice; the right value depends on how long a client can plausibly be partitioned). A retry with the same key returns the original result instead of creating a new record. The header convention is widely used by payment APIs; the IETF has an expired draft that describes the general pattern at [draft-ietf-httpapi-idempotency-key-header](https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/), and it is worth reading for the edge cases even though it never became a standard.
 
 ```javascript
 async function submitRecord(record, actionId, baseUrl, token) {
@@ -88,7 +86,7 @@ async function submitRecord(record, actionId, baseUrl, token) {
 }
 ```
 
-The `409` branch matters. Some APIs return the original result with `200`; others return `409 Conflict` to signal "I have seen this key before." Either is workable, but the client has to handle it explicitly. A common bug is treating `409` as a fatal error and abandoning the action, which leaves the outbox row stuck in `in_flight` forever.
+The `409` branch matters. Some APIs return the original result with `200`; others return `409 Conflict` to signal "I have seen this key before." Either is workable, but the client has to handle it explicitly. A common bug is treating `409` as a fatal error and abandoning the action, which leaves the outbox row stuck in `in_flight` forever. `AbortSignal.timeout` is a standard browser and Node API; the semantics are documented on [MDN](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal/timeout_static).
 
 **Part 3: Reconciliation on reconnect.** When connectivity returns, the agent does not just flush the outbox. It first calls a `GET /records?since=<last_sync>` endpoint to pull the server's view, then reconciles. If a record exists on the server with the same `action_id`, the local outbox row is marked `done` without re-submitting. This handles the case where the original submission succeeded but the response was lost.
 
@@ -98,13 +96,13 @@ The reconciliation pass is the part people skip. It is also the part that saves 
 
 Do not guess at the duplicate rate. Instrument it. On the client, count three things per tool: attempts, distinct `action_id`s, and outbox rows that transitioned from `in_flight` to `done` via reconciliation rather than via a direct success response. On the server, count requests received, distinct `Idempotency-Key` values seen, and requests that hit the duplicate branch. A working implementation shows server *requests* exceeding server *records created*, with the difference accounted for by the duplicate branch.
 
-To reproduce the failure mode deliberately, run the agent behind a proxy that drops responses rather than requests — for example a local proxy configured to forward the request upstream and then close the client connection without returning the response. The client sees a timeout; the server has already committed. If the design is correct, the retry produces no second record. If it is not, the duplicate appears immediately and you have a fast, deterministic test instead of a field report.
+To reproduce the failure mode deliberately, run the agent behind a proxy that drops responses rather than requests, for example a local proxy configured to forward the request upstream and then close the client connection without returning the response. The client sees a timeout; the server has already committed. If the design is correct, the retry produces no second record. If it is not, the duplicate appears immediately and you have a fast, deterministic test instead of a field report.
 
 ## How this connects to things you already know
 
-If you have worked with message queues, you already know most of this. Common queue products offer at-least-once delivery and push the deduplication problem to the consumer. The outbox pattern is standard in event-driven systems. The idempotency-key pattern is what payment APIs have used for years, and what most of them now require.
+If you have worked with message queues, you already know most of this. Common queue products offer at-least-once delivery and push the deduplication problem to the consumer. The outbox pattern is standard in event-driven systems. The idempotency-key pattern is what payment APIs have used for years, and what most of them now require. The HTTP specification itself distinguishes idempotent from safe methods in [RFC 9110, Section 9.2](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2), which is the precise vocabulary to use when deciding which of your tools may be retried blindly.
 
-What is different in agentic workflows is the non-determinism of the "message producer." In a normal event-driven system, the producer emits a well-defined event. In an agentic system, the producer is an LLM that may emit a semantically equivalent but byte-different tool call on retry. That means you cannot rely on byte-identical deduplication keys. You need to canonicalize the tool call's arguments before hashing — sort keys, normalize whitespace, drop fields that do not affect the outcome (like a `timestamp` the model hallucinated).
+What is different in agentic workflows is the non-determinism of the "message producer." In a normal event-driven system, the producer emits a well-defined event. In an agentic system, the producer is an LLM that may emit a semantically equivalent but byte-different tool call on retry. That means you cannot rely on byte-identical deduplication keys. You need to canonicalize the tool call's arguments before hashing: sort keys, normalize whitespace, drop fields that do not affect the outcome (like a `timestamp` the model hallucinated).
 
 The other difference is that the agent may not know the full set of side effects a tool call will have. A tool like `send_email` has one obvious effect. A tool like `run_sql` may have many. The safe default is to treat every tool as potentially non-idempotent and require an explicit idempotency key, rather than assuming the tool is safe to retry.
 
@@ -122,7 +120,7 @@ If you have worked with mobile sync or local-first frameworks, the reconciliatio
 
 **Misconception 5: "Exactly-once delivery is achievable with enough retries."** No. Exactly-once delivery is not achievable in a system that can lose messages. What you can achieve is exactly-once *effect*, by making the receiver idempotent. That is the only version of the guarantee that is actually available.
 
-## The advanced version (once the basics are solid)
+## The advanced version, once the basics are solid
 
 Once the outbox, idempotency keys, and reconciliation are in place, the next problems are subtler.
 
@@ -176,4 +174,4 @@ A good key is stable across retries of the same intent, distinct across genuinel
 
 ## Do this in the next 30 minutes
 
-Open your agent's tool-call code and find every tool that writes to an external system. For each one, check whether it accepts an idempotency key. If it does not, add one — start with the payment or submission tool, since that is where duplicates cost the most. If you cannot change the tool, wrap it in a local deduplication layer keyed on `sha256(tool_name + canonical_args)` and log every call with that key. That single change will not solve partitions, but it will make the next duplicate visible instead of silent.
+Open your agent's tool-call code and find every tool that writes to an external system. For each one, check whether it accepts an idempotency key. If it does not, add one, starting with the payment or submission tool, since that is where duplicates cost the most. If you cannot change the tool, wrap it in a local deduplication layer keyed on `sha256(tool_name + canonical_args)` and log every call with that key. That single change will not solve partitions, but it will make the next duplicate visible instead of silent.

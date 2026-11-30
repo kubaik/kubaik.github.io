@@ -2,7 +2,7 @@
 
 ## Why mobile-first AI fails
 
-The default configuration of most AI tutorials is fine right up until it isn't. Tutorials typically assume fast, cheap internet and a GPU on every device. In markets where mobile data is metered and 4G coverage is uneven, those assumptions collapse. An API that returns a 500 kB JSON blob to a React frontend breaks when round-trip latency exceeds 300 ms and effective throughput drops below 200 KB/s. On-device models don't rescue the situation when OEMs ship 2 GB models to handsets with 4 GB of RAM.
+The default configuration of most AI tutorials is fine right up until it isn't. Tutorials typically assume fast, cheap internet and a GPU on every device. In markets where mobile data is metered and 4G coverage is uneven, those assumptions collapse. An API that returns a 500 kB JSON blob to a React frontend becomes painful when round-trip latency exceeds 300 ms and effective throughput drops below 200 KB/s. On-device models don't rescue the situation when OEMs ship large models to handsets with limited RAM.
 
 The part that trips teams up is rarely the model architecture. It's the network boundary and the device boundary. This article explains why common patterns fail and what to swap in before launch.
 
@@ -32,7 +32,7 @@ curl -w "\nTotal: %{time_total}s\nDNS: %{time_namelookup}s\nTCP: %{time_connect}
   -d '{"text": "sample prompt"}'
 ```
 
-Run this from a tethered phone on the target carrier, not from a CI runner. Repeat it ten times and look at the spread, not the average. The `time_appconnect` minus `time_connect` figure is your TLS cost; if it is large and stable, connection reuse is your cheapest win.
+Run this from a tethered phone on the target carrier, not from a CI runner. Repeat it ten times and look at the spread, not the average. The `time_appconnect` minus `time_connect` figure is your TLS cost; if it is large and stable, connection reuse is your cheapest win. The fields and their meanings are documented in the curl manual page ([curl.se](https://curl.se/docs/manpage.html)).
 
 **2. Payload size matters more than model size.** A large JSON response from an embedding API is billed to the user twice: once in time and once in money. To put a number on it, take the response size in kilobytes, divide by 1,024 to get gigabytes, and multiply by the local price per gigabyte. A 500 kB response is roughly 0.000488 GB. At a metered rate of $1.80/GB that is about $0.00088 per request — small per call, but it becomes material when a single user session makes dozens of calls. Instrument response size in your server logs and aggregate it per session.
 
@@ -53,7 +53,7 @@ self.addEventListener('beforeunload', () => {
 });
 ```
 
-If `peak` approaches the device's per-tab limit before the model finishes loading, the model will not run reliably regardless of how accurate it is.
+If `peak` approaches the device's per-tab limit before the model finishes loading, the model will not run reliably regardless of how accurate it is. Note that `performance.memory` is a non-standard, Chromium-only extension; on other engines the guard above simply records nothing, so pair it with a server-side timeout and a visible fallback.
 
 ## A worked example: shrinking the network hop
 
@@ -72,7 +72,7 @@ curl -s -H "Accept-Encoding: br,gzip" -o /dev/null \
   -w "encoded size: %{size_download}\n" https://api.example.com/embed
 ```
 
-Compare that against the same request without the header. If the ratio is poor, the payload is probably already compressed or is dominated by high-entropy data such as base64-encoded binary.
+Compare that against the same request without the header. If the ratio is poor, the payload is probably already compressed or is dominated by high-entropy data such as base64-encoded binary. The `Accept-Encoding` header and its negotiation rules are defined in [RFC 9110, Section 12.5.3](https://www.rfc-editor.org/rfc/rfc9110#section-12.5.3).
 
 **Step 4 — Cut cold start.** Move the handler to a runtime with snapshot-based startup and an ARM64 architecture, and keep the model warm with provisioned concurrency for your busiest regions. A minimal configuration looks like this:
 
@@ -105,7 +105,7 @@ If you have ever tuned a REST API for high traffic, you already know connection 
 - **Compression.** JSON responses compress heavily because of repeated keys and float formatting. Enable it at the proxy, not in application code, and verify the ratio with curl.
 - **Connection reuse.** HTTP/2 and keep-alive let one TLS handshake serve many requests. On high-latency links the handshake is often the single largest fixed cost per new connection.
 - **Snapshot startup.** Snapshot-based cold starts cut the initialization phase of a function. The benefit is largest for runtimes that load heavy libraries at import time.
-- **Caching.** In desktop-first apps you cache responses in a shared store to cut backend load. In mobile-first apps you cache on the device so the user does not pay for the same bytes twice. A server-side cache still serves the first request; the second request should never leave the phone.
+- **Caching.** In desktop-first apps you cache responses in a shared store to cut backend load. In mobile-first apps you cache on the device so the user does not pay for the same bytes twice. A server-side cache still serves the first request; the second request should never leave the phone. Service worker caching behavior is specified in the [Service Workers specification](https://www.w3.org/TR/service-workers/).
 
 The difference is one of degree. In a desktop-first world, compression is a nice-to-have. In a mobile-first world, it is the difference between a user completing the flow and churning.
 
@@ -118,6 +118,8 @@ The difference is one of degree. In a desktop-first world, compression is a nice
 **Failure mode 3: assuming edge caching solves cold start.** Edge caching helps repeat users in the same city. It does not help first-time users or users roaming between networks. For those users the cold start is still the bottleneck.
 
 **Failure mode 4: assuming users will wait for better AI.** Users abandon flows based on perceived responsiveness, not on model quality. A slow but accurate model loses to a fast, adequate one. Treat time-to-first-useful-output as a product requirement, not an optimization.
+
+**Failure mode 5: trusting a single latency number.** Averages hide the tail. A median of 400 ms with a p95 of 3 s means one in twenty users waits three seconds. Log percentiles per carrier and per device class, and set your budget against p95, not the mean.
 
 ## A decision checklist
 
@@ -158,6 +160,8 @@ async function loadModel(stage = 0) {
 }
 ```
 
+The accuracy figures above are illustrative placeholders; replace them with results from your own evaluation set. The `InferenceSession.create` API is documented in the ONNX Runtime JavaScript reference ([onnxruntime.ai](https://onnxruntime.ai/docs/api/js/interfaces/InferenceSession.html)).
+
 **Capping concurrency in constrained regions.** Where capacity is scarce, cap concurrency rather than letting the queue grow unbounded, and route failures to a queue you can inspect.
 
 ```yaml
@@ -179,6 +183,8 @@ functions:
     reservedConcurrency: 500
     provisionedConcurrency: 100
 ```
+
+Both `reservedConcurrency` and `provisionedConcurrency` are documented function settings in the AWS Lambda configuration reference ([docs.aws.amazon.com](https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html)); `destinations` for async invocations are documented separately.
 
 **Pre-fetching model chunks with a service worker.** A service worker can cache model files during idle time so the user does not wait for the download at inference time.
 
@@ -206,7 +212,7 @@ self.addEventListener('fetch', (event) => {
 });
 ```
 
-Decide which chunks to cache from your own telemetry. If most requests are in one language, cache that tokenizer first.
+Decide which chunks to cache from your own telemetry. If most requests are in one language, cache that tokenizer first. Be aware that the `install` handler fails as a whole if any `addAll` request fails, so a flaky network at install time will leave the cache empty; consider `cache.add` per file with individual error handling if partial caching is acceptable.
 
 ## Comparison: where to spend your effort
 
@@ -227,7 +233,7 @@ The remaining latency is often on the device: JavaScript parse time and garbage 
 Ship it with the app when your install-size budget allows, because it removes a round trip before the first inference. Fetch it on demand only when storage is genuinely tight. Either way, prune the vocabulary to the languages you serve; a full multilingual vocabulary is mostly dead weight for a single-language product.
 
 **How do I detect a high-latency network at runtime?**
-Use `navigator.connection.effectiveConnectionType` together with `navigator.onLine`. When the effective type is `2g` or `slow-2g`, switch to the smallest model and disable non-critical features. Treat this as a hint, not a guarantee: the API is not implemented uniformly across browsers, so always keep a server-side timeout as the real safety net.
+Use `navigator.connection.effectiveConnectionType` together with `navigator.onLine`. When the effective type is `2g` or `slow-2g`, switch to the smallest model and disable non-critical features. Treat this as a hint, not a guarantee: the Network Information API is not implemented uniformly across browsers, so always keep a server-side timeout as the real safety net.
 
 **How small can a model be before quality suffers?**
 There is no universal answer. Build a small evaluation set from real user prompts, then measure quality and latency at each candidate size. Pick the smallest model that clears your quality bar on that set. Comparing sizes on a public benchmark that does not match your language or domain will mislead you.

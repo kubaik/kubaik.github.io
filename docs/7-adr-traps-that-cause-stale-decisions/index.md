@@ -1,12 +1,14 @@
-# 7 ADR traps that cause stale decisions
+# Architecture decision records: seven failure modes and fixes
 
-Architecture decision records (ADRs) are meant to be the memory of a codebase: a short, dated record of a significant choice, the forces behind it, and what it costs. In practice, many ADR logs become a graveyard of records that are forgotten, contradicted, or silently reversed. The difficulty is not writing an ADR; it is writing one that stays trustworthy two years later.
+Architecture decision records (ADRs) are intended to be the memory of a codebase: a short, dated record of a significant choice, the forces behind it, and what it costs. In practice, many ADR logs accumulate records that are forgotten, contradicted, or silently reversed. Writing an ADR is not the hard part; writing one that stays trustworthy two years later is.
 
-This article covers seven specific traps that turn ADRs from a useful tool into documentation debt. Each trap gets the same treatment: what it is, why it feels attractive, how it fails, and a concrete fix. It closes with a prioritisation order, a minimal template, and a 30-minute audit.
+The format itself is deliberately small. Michael Nygard's original ADR proposal describes a record with a title, a status, a context, a decision, and consequences, stored as a text file alongside the code ([Nygard, "Documenting Architecture Decisions"](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions)). The traps below are not about the format; they are about the practices that grow around it.
+
+Each trap is treated the same way: what it is, why it looks attractive, how it fails, and a concrete fix. The article closes with a prioritisation order, a minimal template, a worked example, and a 30-minute audit.
 
 ## 1. The template trap: a format so heavy nobody fills it in
 
-**What it is.** A structured template for capturing decisions, usually with sections like Context, Decision, Status, and Consequences. Michael Nygard's original ADR format is deliberately minimal. Some teams replace it with templates of a dozen or more fields, hoping to capture every nuance.
+**What it is.** A structured template for capturing decisions, usually with sections like Context, Decision, Status, and Consequences. The original ADR format is deliberately minimal. Some teams replace it with templates of a dozen or more fields, hoping to capture every nuance.
 
 **Why it looks attractive.** A well-designed template enforces consistency and makes decisions comparable across time. It forces the author to articulate the problem and the trade-offs, which is half the work.
 
@@ -16,17 +18,15 @@ This article covers seven specific traps that turn ADRs from a useful tool into 
 
 **When it fails.** When the template demands information nobody has at decision time (for example, a precise cost projection for an option that was rejected on qualitative grounds), or when it duplicates a design document. The ADR should be a lightweight index into the reasoning, not the whole story.
 
-**Fix.** Start with the minimal format and add a section only after the same gap has bitten you more than once. If a field is routinely filled with "N/A" or "see design doc", delete the field.
+**Fix.** Start with the minimal format and add a section only after the same gap has bitten the team more than once. If a field is routinely filled with "N/A" or "see design doc", delete the field.
 
 ## 2. The status trap: decisions stuck in "Proposed"
 
-**What it is.** A lifecycle field — proposed, accepted, rejected, deprecated, superseded — that tells a reader whether a decision is binding or historical. This is core to the ADR concept.
+**What it is.** A lifecycle field — proposed, accepted, rejected, deprecated, superseded — that tells a reader whether a decision is binding or historical. This is core to the ADR concept, and the status is the single most important piece of metadata in the file.
 
 **Why it looks attractive.** Status makes it immediately clear which decisions are in force. It also gives a clean way to handle reversals: the old record is not deleted, it is marked superseded by a new one.
 
 **How it fails.** Statuses are forgotten. A record stays "proposed" long after the decision shipped, or stays "accepted" after the team quietly reversed it. Without discipline the field becomes actively misleading, which is worse than having no field: a reader who trusts a wrong status makes a wrong assumption about the system.
-
-**When it applies.** Every ADR needs a status. It is the single most important piece of metadata in the file.
 
 **When it fails.** When no one owns the log and no process touches statuses. Drift is the default state, not an exception.
 
@@ -44,7 +44,7 @@ This article covers seven specific traps that turn ADRs from a useful tool into 
 
 **When it fails.** When the location is undiscoverable, or when there are two locations and neither is authoritative.
 
-**Fix.** Start with `/docs/adr` and add a prominent link in the README. A command-line helper that scaffolds the directory structure and numbering (the `adr-tools` family of scripts is one example) reduces the friction of creating a record correctly.
+**Fix.** Start with `/docs/adr` and add a prominent link in the README. A command-line helper that scaffolds the directory structure and numbering reduces the friction of creating a record correctly. The `adr-tools` project is one example: it creates the directory, assigns the next number, and can generate a superseding record ([adr-tools repository](https://github.com/npryce/adr-tools)).
 
 ## 4. The numbering trap: inconsistent IDs that break references
 
@@ -66,7 +66,7 @@ This article covers seven specific traps that turn ADRs from a useful tool into 
 
 **Why it looks attractive.** A good context section stops future readers from re-litigating a decision without understanding why it was made, and it helps new team members get up to speed.
 
-**How it fails.** Authors skip context because it feels obvious at the time. The record says "we will use PostgreSQL" without saying what problem that solved or which alternatives lost. Months later nobody remembers, and the record cannot answer the only question a reader has: *should this still be true?*
+**How it fails.** Authors skip context because it feels obvious at the time. The record says "the service will use PostgreSQL" without saying what problem that solved or which alternatives lost. Months later nobody remembers, and the record cannot answer the only question a reader has: *should this still be true?*
 
 **When it applies.** Every ADR. Even a seemingly trivial decision benefits from a sentence or two of context.
 
@@ -104,7 +104,7 @@ This article covers seven specific traps that turn ADRs from a useful tool into 
 
 ## A worked example: what a stale record costs
 
-Consider a common sequence in a service that started small.
+*Illustrative example.* Consider a common sequence in a service that started small.
 
 1. A team chooses a single relational database for a new service and writes ADR-0003: "Use PostgreSQL as the primary datastore", status accepted. The context notes that the expected write volume is low and that operational simplicity matters more than horizontal scale.
 2. Two years later, write volume grows and the team shards the service across three databases. No new ADR is written; the change is visible only in code and infrastructure configuration.
@@ -132,7 +132,7 @@ This order reflects day-to-day usability. A discoverable, current log with thin 
 
 ## A minimal template to adopt
 
-If you are starting from scratch, a short template like the following is enough. It is based on Nygard's format.
+If you are starting from scratch, a short template like the following is enough. It follows Nygard's section structure.
 
 ```markdown
 # ADR-0001: Use PostgreSQL for the primary datastore

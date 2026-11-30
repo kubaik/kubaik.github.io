@@ -22,9 +22,9 @@ When ρ = 0.4, W = S / 0.6 ≈ 1.67 S. When ρ = 0.8, W = S / 0.2 = 5 S. So doub
 
 The p99 latency in an M/M/1 queue scales even more sharply. For an exponential service time distribution, the 99th percentile of time in system is approximately S · ln(100) / (1 - ρ). At ρ = 0.4, that is about 4.6 S / 0.6 ≈ 7.7 S. At ρ = 0.8, it is 4.6 S / 0.2 = 23 S. So p99 grows by a factor of 3 when utilisation doubles—the same factor as the mean in this model, but the absolute numbers are much larger relative to service time.
 
-Real services are not M/M/1. Service times are not exponential; they usually have lower variance. Arrivals are not Poisson; they burst. But the qualitative shape—latency rising hyperbolically as utilisation approaches 1—holds for any queue with variability. The M/M/1 formula is a conservative approximation that gives the right intuition and a safety margin.
+Real services are not M/M/1. Service times are not exponential; they usually have lower variance. Arrivals are not Poisson; they burst. But the qualitative shape—latency rising hyperbolically as utilisation approaches 1—holds for any queue with variability. The M/M/1 formula is a conservative approximation that gives the right intuition and a safety margin. The standard reference for these formulas and their derivations is any queueing theory textbook; the practical point is that the shape, not the exact constant, is what planning depends on.
 
-The practical implication: capacity cannot be planned by linear extrapolation. At 40% utilisation with traffic doubling, the service does not need 80% of current capacity; it needs enough headroom to keep utilisation below a threshold where latency is acceptable. For most interactive services, that threshold is somewhere between 60% and 70% for CPU, and lower for resources with higher variance such as database connections or thread pools.
+The practical implication: capacity cannot be planned by linear extrapolation. At 40% utilisation with traffic doubling, the service does not need 80% of current capacity; it needs enough headroom to keep utilisation below a threshold where latency is acceptable. For most interactive services, that threshold is somewhere between 60% and 70% for CPU, and lower for resources with higher variance such as database connections or thread pools. The threshold itself is a policy choice, not a law of nature: it is the utilisation at which the measured p99 curve starts to bend upward.
 
 ## Where the capacity spreadsheet goes wrong
 
@@ -69,6 +69,8 @@ The key point: a connection pool of size 10 is a queue with 10 servers. If a ser
 
 A common failure mode is a connection pool sized for average load but not peak load. The pool saturates during a traffic spike, requests queue for connections, and latency spikes even though CPU is idle. The fix is to measure pool utilisation (active connections / max connections) at peak and apply the same queueing calculation: keep utilisation below 0.7 at peak to avoid queueing delay.
 
+Connection pool sizing is also constrained by the database server, not just the client. Most relational databases have a documented maximum connection count, and many managed offerings impose their own limits; exceeding them produces connection errors rather than queueing. Check the documented limit for the specific database engine and the specific managed service tier before raising pool sizes, because the effective capacity of the pool is the minimum of the client-side maximum and the server-side limit.
+
 ## Monitoring: the metrics that tell you you're near the cliff
 
 You can't manage what you don't measure, and the metrics that matter for queueing are not the ones most dashboards show. CPU utilisation is necessary but not sufficient. Utilisation of every constrained resource must be measured, and latency must be measured at the tail, not just the average.
@@ -82,7 +84,7 @@ The metrics to track:
 
 The pattern to watch for: as utilisation crosses 0.7, p99 starts to grow faster than p50. That is the queueing effect. If p99 grows while p50 is stable, the service is approaching the cliff. The fix is to add capacity or reduce service time before utilisation hits 0.8.
 
-A useful dashboard is a scatter plot of utilisation versus p99 latency for each resource, with a fitted curve. The curve should follow the 1/(1-ρ) shape. If it deviates upward, there is a bottleneck that has not been modeled—perhaps lock contention or a garbage collection pause.
+A useful dashboard is a scatter plot of utilisation versus p99 latency for each resource, with a fitted curve. The curve should follow the 1/(1-ρ) shape. If it deviates upward, there is a bottleneck that has not been modeled—perhaps lock contention or a garbage collection pause. Histograms are the right instrument for percentile latency: a Prometheus histogram (or any equivalent histogram type) records observations in buckets and lets the server compute quantiles across instances, whereas averaging per-instance averages produces meaningless numbers. The Prometheus documentation on histograms and summaries describes the trade-offs, including why summary quantiles cannot be aggregated across instances.
 
 ## A minimal queueing calculator in Python
 
@@ -127,7 +129,7 @@ print(mmc_latency(10, 8, 400))  # ~20ms
 print(mmc_latency(10, 6, 400))  # ~30ms
 ```
 
-Run this with your own service time and instance count to see how latency scales with traffic. The numbers will be approximate because real service times are not exponential and arrivals are not Poisson, but the shape is right.
+Run this with your own service time and instance count to see how latency scales with traffic. The numbers will be approximate because real service times are not exponential and arrivals are not Poisson, but the shape is right. Note that the Erlang C implementation above uses the direct summation form; for large c it is numerically better to compute the terms iteratively to avoid overflow in the factorial, but for the instance counts typical of a backend service (tens, not thousands) the direct form is adequate.
 
 ## How to validate the model against your own service
 
@@ -139,7 +141,7 @@ The model is only useful if it is checked against reality. A simple validation p
 4. Plot measured p99 against measured utilisation for each minute in the window. If the points cluster along the 1/(1-ρ) curve, the model is a reasonable fit. If they sit above it, look for a hidden queue: retries, lock waits, GC pauses, or a saturated downstream dependency.
 5. Repeat the same plot for every constrained resource. The resource whose curve is steepest at current utilisation is the next bottleneck.
 
-This procedure takes an afternoon and produces a defensible answer to "how much headroom do we have?"
+This procedure takes an afternoon and produces a defensible answer to "how much headroom do we have?" The instrumentation is straightforward: record the counters and histograms listed above at a fixed scrape interval, then join them by timestamp in a query. The specific query language depends on the monitoring system, but the join is always "requests per second" against "p99 latency" for the same minute and the same service.
 
 ## The broader lesson: capacity is a distribution, not a number
 
@@ -149,6 +151,19 @@ This also changes how autoscaling is designed. A reactive autoscaler that adds i
 
 The same reasoning applies to databases, message queues, and any shared resource. Each is a queue. Each has a utilisation curve. The one with the highest utilisation relative to its latency target is the constraint. Find it, measure it, and plan around it.
 
+## Decision checklist
+
+Before signing off on a capacity plan, confirm each of these:
+
+- Every constrained resource has been identified: CPU, memory, connection pools, thread pools, load balancer limits, and downstream rate limits.
+- Utilisation at peak (not average) is measured for each, from the same time window as the latency data.
+- The p99 SLO is written down, and the projected p99 at forecasted traffic is computed for each resource.
+- The scaling priority is the resource whose projected p99 is worst, not the resource whose utilisation is highest in absolute terms.
+- The autoscaler triggers on a leading indicator, and the warm-up time of a new instance is shorter than the time it takes for a traffic spike to cross the cliff.
+- The plan states the utilisation threshold at which the SLO is breached, so the next person can re-derive it.
+
 ## Start here: compute your current utilisation and p99
 
 The next step is concrete: pick one service you own, and for its busiest hour, pull the requests per second and the average service time (or CPU time per request) from your metrics. Compute utilisation per instance and compare it to the observed p99 latency. If p99 is more than 3x the average service time, utilisation is likely above 0.6 and capacity should be added or service time reduced before the next traffic increase. Do this for every constrained resource—CPU, connection pools, thread pools—and you will have a capacity model you can defend.
+
+For the mechanics of the measurement, the Prometheus documentation on histograms and summaries explains how to record latency percentiles correctly ([Prometheus: histograms and summaries](https://prometheus.io/docs/practices/histograms/)). For the utilisation side, the Google SRE book chapter on monitoring distributed systems describes the four golden signals and why latency must be measured at the tail ([Google SRE Book: Monitoring Distributed Systems](https://sre.google/sre-book/monitoring-distributed-systems/)). For connection limits, consult the documented maximum for the specific database engine ([PostgreSQL: connections and authentication](https://www.postgresql.org/docs/current/runtime-config-connection.html)) and for the specific managed service tier before raising pool sizes.
