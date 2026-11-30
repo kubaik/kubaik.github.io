@@ -135,3 +135,20 @@ OG image cleanup (2026-11-30)
   Wired into blog_system.generate_og_images() and the workflow OG step.
 * Tested on a copy of docs/: 2,947 -> 532 files (266 PNG + 266 SVG),
   28 MB -> 4.4 MB, 0 broken og:image references.
+
+Probation throughput safety (2026-11-30)
+----------------------------------------
+* improve_posts.py --time-budget N: stops starting new rewrites after N minutes,
+  so the run ends normally (attempts recorded, changes committed) instead of
+  being killed by the job timeout with every rewrite lost.
+* Workflow: job timeout 25 -> 45 min; probation step uses --time-budget 20;
+  improve_limit description corrected (probation rewrites run on every
+  non-push run, not only destructive ones).
+
+Deploy retry (2026-11-30)
+-------------------------
+* Run 46386893750 failed at "Deploy to GitHub Pages": the github-pages artifact
+  was uploaded (7.7 MB) but deploy-pages' listing, made the same second, did not
+  see it yet. Content was already committed (286e54a134); only the deploy failed.
+* Workflow: first deploy continue-on-error, 45 s pause, second deploy attempt
+  without continue-on-error (a persistent failure still fails the run).

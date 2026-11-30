@@ -23,7 +23,7 @@ on:
                 default: false
                 type: boolean
             improve_limit:
-                description: "Posts LLM-rewritten this run (destructive only; 0 = all remaining)"
+                description: "Posts LLM-rewritten this run (probation rewrites run on every non-push run; flagged-post rewrites only when destructive; 0 = all remaining)"
                 required: false
                 default: "5"
             triage_max_deletions:
@@ -56,10 +56,10 @@ concurrency:
 jobs:
     generate-and-deploy:
         runs-on: ubuntu-latest
-        timeout-minutes: 25
+        timeout-minutes: 45
         environment:
             name: github-pages
-            url: ${{ steps.deployment.outputs.page_url }}
+            url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
 
         steps:
             - name: Checkout repository
@@ -350,7 +350,7 @@ jobs:
                   DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
                   ENTITY_VERIFY_ONLINE: "1"
               run: |
-                  python improve_posts.py --docs ./docs --probation \
+                  python improve_posts.py --docs ./docs --probation --time-budget 20 \
                     --limit "${{ github.event.inputs.improve_limit || '5' }}" --verify-online --confirm || \
                     echo "WARNING: probation improve failed — continuing with the build"
 
@@ -446,9 +446,23 @@ jobs:
               with:
                   path: ./docs
 
-            # No continue-on-error: a failed deploy must fail the run, not pass silently.
+            # deploy-pages lists the run's artifacts right after upload; the listing is
+            # eventually consistent and can miss "github-pages" for a few seconds
+            # ("No artifacts named github-pages were found", run 46386893750: uploaded
+            # 09:04:33, deploy at 09:04:33). First attempt may fail; the retry after a
+            # pause has NO continue-on-error, so a real failure still fails the run.
             - name: Deploy to GitHub Pages
               id: deployment
+              continue-on-error: true
+              uses: actions/deploy-pages@v4
+
+            - name: Wait before deploy retry
+              if: steps.deployment.outcome == 'failure'
+              run: sleep 45
+
+            - name: Deploy to GitHub Pages (retry)
+              id: deployment_retry
+              if: steps.deployment.outcome == 'failure'
               uses: actions/deploy-pages@v4
 
             - name: Summary
@@ -459,7 +473,7 @@ jobs:
                     echo "## Deployment"
                     echo "| Metric | Value |"
                     echo "|--------|-------|"
-                    echo "| URL | ${{ steps.deployment.outputs.page_url }} |"
+                    echo "| URL | ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }} |"
                     echo "| Posts | $post_count |"
                     echo "| Sitemap URLs | ${{ env.sitemap_url_count }} |"
                     echo "| Trigger | ${{ github.event_name }} |"

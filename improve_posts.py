@@ -387,6 +387,13 @@ def main():
         help="rewrite every remaining IMPROVE post this run (same as --limit 0)",
     )
     ap.add_argument("--attempts", type=int, default=3)
+    ap.add_argument(
+        "--time-budget",
+        type=float,
+        default=0,
+        help="minutes; stop starting new posts after this (0 = no limit). Lets CI "
+        "finish, record attempts and commit instead of being killed by the job timeout",
+    )
     ap.add_argument("--backup-dir", default=".quality_review_backups")
     ap.add_argument(
         "--verify-online", action="store_true", help="PyPI/npm check of product names"
@@ -439,7 +446,14 @@ def main():
     cfg = yaml.safe_load(open(a.config, encoding="utf-8")) or {}
     bs = BlogSystem(cfg)
     report = {"improved": [], "failed": []}
+    import time
+
+    _t0 = time.monotonic()
     for r, d, pj in cands:
+        if a.time_budget and (time.monotonic() - _t0) / 60 >= a.time_budget:
+            print(f"\n⏱  time budget of {a.time_budget:g} min reached — stopping; "
+                  "the rest stay queued for the next run")
+            break
         slug = r["slug"]
         print(f"\n→ {slug}")
         try:
