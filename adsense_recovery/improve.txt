@@ -7,6 +7,8 @@ docs/build-a-search-system-in-2026-semantic-keyword/	retag,template_eeat_schema
 docs/multi-agent-systems-why-failures-hide/	retag,template_eeat_schema
 docs/build-agent-workflows-that-survive-restarts/	retag,template_eeat_schema
 docs/ship-evals-before-your-agent-ships/	retag,template_eeat_schema
+docs/audit-logs-that-scale-skip-the-3am-fire-drills/	retag,template_eeat_schema
+docs/code-ai-wont-rewrite/	retag,template_eeat_schema
 docs/ai-revives-unloved-legacy-codebases/	retag,template_eeat_schema
 docs/idp-for-ai-2026-stack-evolution/	retag,template_eeat_schema
 docs/observability-2026-ditch-the-three-pillars/	retag,reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema
@@ -57,6 +59,7 @@ docs/self-healing-pipelines-argo-vs-crossplane-in-2026/	retag,template_eeat_sche
 docs/why-your-routing-layer-will-collapse-at-scale/	retag,template_eeat_schema
 docs/hpa-vs-keda-vs-karpenter-autoscaling-traps/	retag,retitle_descriptive,noindex_probation_until_fixed,template_eeat_schema
 docs/python-deps-uv-vs-poetry-vs-pip-tools/	retag,template_eeat_schema
+docs/big-model-api-vs-fine-tune-the-2026-math/	retag,template_eeat_schema
 docs/agent-drift-the-failure-mode-you-didnt-log/	retag,template_eeat_schema
 docs/prompt-injection-what-breaks-first-in-prod/	retag,template_eeat_schema
 docs/ai-payments-break-in-m-pesa-first/	retag,reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema
@@ -71,6 +74,7 @@ docs/memory-systems-for-production-agents/	retag,template_eeat_schema
 docs/waf-and-bot-management-what-they-miss/	retag,reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema
 docs/agent-compliance-the-layer-you-build-after-failure/	retag,template_eeat_schema
 docs/agent-access-for-non-ai-engineers/	retag,reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema
+docs/buy-vs-build-ai-3-hard-rules-for-2026/	retag,template_eeat_schema
 docs/agentic-ai-cost-control-7-tools-one-backfire/	retag,template_eeat_schema
 docs/agent-drift-why-prod-breaks-without-human-checkpoints/	retag,template_eeat_schema
 docs/scope-agent-permissions-per-task/	retag,template_eeat_schema
@@ -132,7 +136,6 @@ docs/most-llm-cost-dashboards-lie/	retag,retitle_descriptive,reduce_illustrative
 docs/mcp-hidden-cost-traps/	retag,retitle_descriptive,noindex_probation_until_fixed,template_eeat_schema
 docs/self-service-is-broken-without-ai-ops/	add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema
 docs/agents-create-incidents-at-2am/	retag,template_eeat_schema
-docs/code-ai-wont-rewrite/	add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema
 docs/ai-stole-system-design/	retag,template_eeat_schema
 docs/ai-ui-tools-promise-vs-production/	add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema
 docs/agent-platform-abstractions-a-case-study/	retag,template_eeat_schema
@@ -179,7 +182,6 @@ docs/2026-ai-stack-solo-saas-cost-showdown/	retag,retitle_descriptive,template_e
 docs/mobile-first-ai-fails-you-didnt-plan/	add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema
 docs/redis-vs-valkey-vs-dragonfly-which-in-memory-store/	retag,reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema
 docs/fraud-detection-rules-vs-scoring-where-they-meet/	add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema
-docs/audit-logs-that-scale-skip-the-3am-fire-drills/	add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema
 docs/purpose-built-beats-general-ai-tools/	add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema
 docs/contract-testing-is-not-optional/	add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema
 docs/aws-local-zones-vs-localstack-ai-microservices-in/	add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema
@@ -246,14 +248,12 @@ docs/evaluate-agents-with-spark-vs-custom-harness/	add_primary_sources,retag,red
 docs/iso-20022-where-payment-rails-actually-break/	add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema
 docs/llm-agents-why-monoliths-win/	add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema
 docs/saga-pattern-orchestration-vs-choreography-in-payments/	add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema
-docs/big-model-api-vs-fine-tune-the-2026-math/	add_primary_sources,retag,reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema
 docs/latency-trade-offs-nairobi-teams-beat-global-ai-providers/	add_primary_sources,retag,reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema
 docs/audit-logs-ship-them-fast-keep-them-forever/	add_primary_sources,retag,reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema
 docs/prompts-are-code-how-to-measure-their-value/	add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema
 docs/k6-vs-locust-traffic-models-that-lie/	add_primary_sources,retitle_descriptive,reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema
 docs/why-leader-election-fails-on-cloud-networks/	add_primary_sources,noindex_probation_until_fixed,template_eeat_schema
 docs/platform-engineering-roi-metrics-that-fund-teams/	add_primary_sources,retag,noindex_probation_until_fixed,template_eeat_schema
-docs/buy-vs-build-ai-3-hard-rules-for-2026/	add_primary_sources,retag,reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema
 docs/graphql-vs-rest-vs-trpc-2026s-api-fight/	add_primary_sources,retag,retitle_descriptive,noindex_probation_until_fixed,template_eeat_schema
 docs/staging-wont-catch-prod-bugs-make/	add_primary_sources,retag,reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema
 docs/red-teaming-agents-without-killing-velocity/	add_primary_sources,retag,reduce_illustrative_scenarios,noindex_probation_until_fixed,template_eeat_schema

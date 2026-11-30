@@ -396,7 +396,7 @@ jobs:
               run: |
                   python scripts/generate_og_images.py \
                     --posts-dir ./docs --output-dir ./docs/static/og \
-                    --base-url "https://kubailabs.com" --patch-html
+                    --base-url "https://kubailabs.com" --patch-html --prune
                   og_count=$(ls ./docs/static/og/*.png 2>/dev/null | wc -l)
                   echo "og_image_count=${og_count}" >> $GITHUB_ENV
 

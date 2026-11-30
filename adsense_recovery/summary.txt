@@ -1,8 +1,1 @@
-posts=457 DELETE=191 IMPROVE=266 (indexed=122, noindex probation=144)
-    53  Off-expertise YMYL/career advice with invented figures
-    49  Misleading title/URL: unsupported first-person or numeric claim
-    49  Duplicate search intent
-    20  Clickbait title with zero sources
-     9  Substance is invented scenarios
-     7  Unsourced event claim in title
-     4  Unsourced opinion: no primary sources, no code
+posts=266 DELETE=0 IMPROVE=266 (indexed=126, noindex probation=140)

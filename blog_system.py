@@ -2711,6 +2711,7 @@ class BlogSystem:
                 "--base-url",
                 base_url,
                 "--patch-html",
+                "--prune",
             ]
 
             font_dir = Path("static/fonts")

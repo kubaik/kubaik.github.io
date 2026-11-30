@@ -124,3 +124,14 @@ First probation rewrite run (2026-11-30)
   never-tried posts first, and stops after 3 failed attempts.
 * adsense_recovery_triage.py marks a probation post DELETE after 3 failed
   automated rewrites, so no post stays hidden-but-live indefinitely.
+
+OG image cleanup (2026-11-30)
+-----------------------------
+* scripts/generate_og_images.py now renders cards only for real posts (dirs with
+  post.json). It used to rglob every index.html, so tombstones, tag/, page/ and
+  legal pages each got an unused PNG/SVG.
+* New --prune: deletes .png/.svg cards that belong to no current post and that
+  no built page/feed references. Refuses to run if no post.json is found.
+  Wired into blog_system.generate_og_images() and the workflow OG step.
+* Tested on a copy of docs/: 2,947 -> 532 files (266 PNG + 266 SVG),
+  28 MB -> 4.4 MB, 0 broken og:image references.

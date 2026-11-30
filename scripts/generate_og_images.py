@@ -264,6 +264,44 @@ def update_og_image_in_html(html: str, new_url: str) -> str:
     return html
 
 
+def post_slugs(site_dir: Path) -> set:
+    """Real articles only: top-level dirs that hold a post.json. Tombstones
+    ("Post removed" pages), tag/, page/, author/ and legal pages have no
+    post.json and use the site default OG image, so they never get a card."""
+    return {p.parent.name for p in site_dir.glob("*/post.json")}
+
+
+def referenced_og_files(site_dir: Path) -> set:
+    """File names under static/og/ that any built page, feed or JSON points at."""
+    rx = re.compile(r"static/og/([A-Za-z0-9._-]+)")
+    refs = set()
+    for pattern in ("**/*.html", "*.xml", "*.json", "*/post.json"):
+        for f in site_dir.glob(pattern):
+            try:
+                refs.update(rx.findall(f.read_text(encoding="utf-8", errors="replace")))
+            except OSError:
+                continue
+    return refs
+
+
+def prune_og_images(site_dir: Path, output_dir: Path, posts: set) -> int:
+    """Delete .png/.svg cards that belong to no current post and that no page
+    references (deleted/retired posts, old tag pages, tombstones)."""
+    if not posts:
+        print("  prune skipped: no post.json found (refusing to empty static/og/)")
+        return 0
+    refs = referenced_og_files(site_dir)
+    removed = 0
+    for f in output_dir.iterdir():
+        if f.suffix.lower() not in (".png", ".svg") or not f.is_file():
+            continue
+        if f.stem in posts or f.name in refs:
+            continue
+        f.unlink()
+        removed += 1
+    return removed
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Generate per-article OG images")
     parser.add_argument(
@@ -286,6 +324,11 @@ def main() -> int:
         help="Patch og:image in HTML files after generating images",
     )
     parser.add_argument(
+        "--prune",
+        action="store_true",
+        help="Delete OG cards that belong to no current post and are not referenced",
+    )
+    parser.add_argument(
         "--limit",
         type=int,
         default=0,
@@ -298,7 +341,11 @@ def main() -> int:
     font_dir = Path(args.font_dir) if args.font_dir else None
     base_url = args.base_url.rstrip("/")
 
-    html_files = list(site_dir.rglob("index.html"))
+    posts = post_slugs(site_dir)
+    # Only real articles get a card. rglob("index.html") used to render cards
+    # for tombstones, tag/page listings and legal pages too (~2,400 unused PNG/SVG).
+    html_files = [site_dir / slug / "index.html" for slug in sorted(posts)
+                  if (site_dir / slug / "index.html").exists()]
     if args.limit:
         html_files = html_files[: args.limit]
 
@@ -351,6 +398,8 @@ def main() -> int:
             errors += 1
 
     print(f"\nDone. Generated: {generated}, Skipped: {skipped}, Errors: {errors}")
+    if args.prune:
+        print(f"Pruned {prune_og_images(site_dir, output_dir, posts)} unused OG image(s)")
     return 0 if errors == 0 else 1
 
 
