@@ -141,7 +141,7 @@ docs/stop-assuming-payment-apis-never-fail/	Tags absent from body: Mobile Money,
 docs/stop-putting-llm-keys-in-env/	Tags absent from body: LLMs, Containers, Reliability
 docs/stop-the-writes-zero-downtime-db-migrations/	Tags absent from body: Databases, Distributed Systems, Messaging
 docs/store-data-once-serve-everywhere-cheaper/	Tags absent from body: Distributed Systems, Python
-docs/structured-logging-searchable-at-scale/	Tags absent from body: Observability, Data Engineering, Google Cloud
+docs/structured-logging-searchable-at-scale/	Tags absent from body: Observability, Data Engineering
 docs/structured-outputs-schema-vs-reality/	Tags absent from body: LLMs
 docs/test-ai-code-without-testing-the-ai/	Tags absent from body: LLMs
 docs/tool-calls-under-load-async-batch-vs-fire-and-forget/	Tags absent from body: API Design, Performance, Messaging
@@ -155,5 +155,6 @@ docs/when-velocity-is-hard-to-measure-evaluating-engineering/	Unverifiable first
 docs/when-your-agent-goes-silent-degrade-gracefully/	Tags absent from body: Reliability, LLMs, Identity & Access
 docs/which-agent-stack-survives-3g/	Tags absent from body: Distributed Systems, LLMs
 docs/why-progressive-web-apps-fail-on-2g-and-how-to-fix/	Tags absent from body: Backend Engineering
+docs/why-your-multi-agent-system-degraded-slowly/	Tags absent from body: Performance, Observability
 docs/your-platform-team-is-too-big/	Tags absent from body: Engineering Careers, Reliability
 docs/zero-trust-ai-skip-the-latency-tax/	Tags absent from body: Identity & Access, Performance

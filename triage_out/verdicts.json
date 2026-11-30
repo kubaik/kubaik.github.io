@@ -61,7 +61,7 @@
   "9-vibe-coding-traps-that-break-production-code": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2217
+    "words": 2324
   },
   "african-devs-ai-tools-that-work-now-2026": {
     "verdict": "IMPROVE",
@@ -99,7 +99,7 @@
   "agent-auth-where-the-docs-ended-up-lying": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2381
+    "words": 2431
   },
   "agent-code-review-7-traps-that-slip-through": {
     "verdict": "IMPROVE",
@@ -578,7 +578,7 @@
     "reasons": [
       "Tags absent from body: Containers, LLMs"
     ],
-    "words": 3047
+    "words": 2999
   },
   "cost-tools-fail-when-agents-scale-autonomously": {
     "verdict": "KEEP",
@@ -1369,7 +1369,7 @@
     "reasons": [
       "Tags absent from body: AI Agents, LLMs, Reliability"
     ],
-    "words": 2360
+    "words": 2605
   },
   "serve-4g-as-baseline-apps-in-2026": {
     "verdict": "KEEP",
@@ -1379,7 +1379,7 @@
   "settlement-vs-clearing-backend-engineers-guide": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2729
+    "words": 2642
   },
   "ship-evals-before-your-agent-ships": {
     "verdict": "IMPROVE",
@@ -1408,7 +1408,7 @@
   "sqlalchemy-vs-asyncpg-pooling-in-async-services": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2474
+    "words": 2516
   },
   "staging-wont-catch-prod-bugs-make": {
     "verdict": "IMPROVE",
@@ -1453,9 +1453,9 @@
   "structured-logging-searchable-at-scale": {
     "verdict": "IMPROVE",
     "reasons": [
-      "Tags absent from body: Observability, Data Engineering, Google Cloud"
+      "Tags absent from body: Observability, Data Engineering"
     ],
-    "words": 3856
+    "words": 3910
   },
   "structured-outputs-schema-vs-reality": {
     "verdict": "IMPROVE",
@@ -1539,7 +1539,7 @@
   "virtual-threads-what-actually-changes": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2929
+    "words": 2846
   },
   "waf-and-bot-management-what-they-miss": {
     "verdict": "KEEP",
@@ -1566,7 +1566,7 @@
   "websockets-vs-server-sent-events-latency-over-3g": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2543
+    "words": 2705
   },
   "when-flags-become-experiments": {
     "verdict": "IMPROVE",
@@ -1595,7 +1595,7 @@
     "reasons": [
       "Tags absent from body: Distributed Systems, LLMs"
     ],
-    "words": 2329
+    "words": 2406
   },
   "why-do-production-agents-still-need-humans": {
     "verdict": "KEEP",
@@ -1612,12 +1612,14 @@
     "reasons": [
       "Tags absent from body: Backend Engineering"
     ],
-    "words": 2362
+    "words": 2526
   },
   "why-your-multi-agent-system-degraded-slowly": {
-    "verdict": "KEEP",
-    "reasons": [],
-    "words": 2650
+    "verdict": "IMPROVE",
+    "reasons": [
+      "Tags absent from body: Performance, Observability"
+    ],
+    "words": 2244
   },
   "why-your-routing-layer-will-collapse-at-scale": {
     "verdict": "KEEP",
@@ -1646,6 +1648,6 @@
   "zig-vs-rust-vs-go-compile-errors-compared": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2463
+    "words": 2798
   }
 }

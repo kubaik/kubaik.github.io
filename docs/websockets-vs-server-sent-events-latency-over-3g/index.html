@@ -4,17 +4,17 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>WebSockets vs Server-Sent Events: latency over 3G - Kubai Kevin</title>
-        <meta name="description" content="Compare WebSocket and Server-Sent Events for real-time features on 3G/4G: reconnect behaviour, proxy timeouts, framing overhead, and how to measure each.">
+        <meta name="description" content="Compare WebSockets and SSE for mobile clients: frame and header overhead, idle-timeout disconnects, reconnect behavior, and how to measure each on your own traffic.">
         <meta name="keywords" content="3g, Eventsource, LowLatencyMessaging, Websockets, Realtime">
         <meta name="author" content="Kubai Kevin">
         <meta name="base-path" content="">
         <meta property="article:author" content="Kubai Kevin">
         <meta property="article:published_time" content="2026-08-21T07:12:18.738447">
-        <meta property="article:modified_time" content="2026-10-04T10:33:19.941085+00:00">
+        <meta property="article:modified_time" content="2026-11-30T12:51:36.278908+00:00">
         <meta property="article:section" content="Technology">
         <meta property="og:type" content="article">
         <meta property="og:title" content="WebSockets vs Server-Sent Events: latency over 3G">
-        <meta property="og:description" content="Compare WebSocket and Server-Sent Events for real-time features on 3G/4G: reconnect behaviour, proxy timeouts, framing overhead, and how to measure each.">
+        <meta property="og:description" content="Compare WebSockets and SSE for mobile clients: frame and header overhead, idle-timeout disconnects, reconnect behavior, and how to measure each on your own traffic.">
         <meta property="og:url" content="https://kubailabs.com/websockets-vs-server-sent-events-latency-over-3g/">
         <meta property="og:site_name" content="Kubai Kevin">
         <meta property="og:locale" content="en_US">
@@ -24,17 +24,21 @@
         <meta property="og:image:height" content="630">
         <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:title" content="WebSockets vs Server-Sent Events: latency over 3G">
-        <meta name="twitter:description" content="Compare WebSocket and Server-Sent Events for real-time features on 3G/4G: reconnect behaviour, proxy timeouts, framing overhead, and how to measure each.">
+        <meta name="twitter:description" content="Compare WebSockets and SSE for mobile clients: frame and header overhead, idle-timeout disconnects, reconnect behavior, and how to measure each on your own traffic.">
         <meta name="twitter:image" content="https://kubailabs.com/static/og/websockets-vs-server-sent-events-latency-over-3g.png">
         <meta name="twitter:site" content="@KubaiKevin">
 
         <link rel="canonical" href="https://kubailabs.com/websockets-vs-server-sent-events-latency-over-3g/">
-        <meta name="robots" content="noindex, follow">
+        <meta name="robots" content="index, follow">
+
+        <link rel="preconnect" href="https://pagead2.googlesyndication.com">
         <link rel="preconnect" href="https://googleads.g.doubleclick.net">
         <link rel="preconnect" href="https://www.google-analytics.com">
 
         <script>window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}window.gtag=window.gtag||gtag;(function(){var EU_EEA_UK=['AT','BE','BG','CY','CZ','DE','DK','EE','ES','FI','FR','GB','GR','HR','HU','IE','IS','IT','LI','LT','LU','LV','MT','NL','NO','PL','PT','RO','SE','SI','SK'];var mm=document.cookie.match(/(?:^|;) *cookie_consent_v1=([^;]*)/);var g=mm&&decodeURIComponent(mm[1])==='accepted';var s=g?'granted':'denied';gtag('consent','default',{region:EU_EEA_UK,ad_storage:s,ad_user_data:s,ad_personalization:s,analytics_storage:s,functionality_storage:s,personalization_storage:s,wait_for_update:g?0:500});})();</script>
         <script src="/static/consent.js" defer></script>
+
+            <meta name="google-adsense-account" content="ca-pub-4477679588953789">
     <meta name="google-site-verification" content="GAh_7S5n0fb7zkvYaKlkw_YS1PUDwCpOYs4E7-cZ4VI">
     <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DST4PJYK6V"></script>
@@ -44,8 +48,11 @@
     gtag('js', new Date());
     gtag('config', 'G-DST4PJYK6V', {anonymize_ip: true});
     </script>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4477679588953789" crossorigin="anonymous"></script>
 
-        
+            <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
         <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -54,11 +61,11 @@
       "@type": "Article",
       "@id": "https://kubailabs.com/websockets-vs-server-sent-events-latency-over-3g/#article",
       "headline": "WebSockets vs Server-Sent Events: latency over 3G",
-      "description": "Compare WebSocket and Server-Sent Events for real-time features on 3G/4G: reconnect behaviour, proxy timeouts, framing overhead, and how to measure each.",
+      "description": "Compare WebSockets and SSE for mobile clients: frame and header overhead, idle-timeout disconnects, reconnect behavior, and how to measure each on your own traffic.",
       "datePublished": "2026-08-21T07:12:18+00:00",
-      "dateModified": "2026-10-04T10:33:19+00:00",
-      "wordCount": 2793,
-      "timeRequired": "PT14M",
+      "dateModified": "2026-11-30T12:51:36+00:00",
+      "wordCount": 2933,
+      "timeRequired": "PT15M",
       "articleSection": "Technology",
       "inLanguage": "en-US",
       "author": {
@@ -205,7 +212,7 @@
             <header class="post-header">
                 <h1 itemprop="headline">WebSockets vs Server-Sent Events: latency over 3G</h1>
                 
-                <p class="post-lead">Compare WebSocket and Server-Sent Events for real-time features on 3G/4G: reconnect behaviour, proxy timeouts, framing overhead, and how to measure each.</p>
+                <p class="post-lead">Compare WebSockets and SSE for mobile clients: frame and header overhead, idle-timeout disconnects, reconnect behavior, and how to measure each on your own traffic.</p>
                 
                 
                 <div class="tags">
@@ -240,10 +247,10 @@
                         <a href="/about/">More about the author →</a>
                     </p>
                     <p class="author-meta" style="margin:0.4rem 0 0;font-size:0.82rem;color:#888;">
-                        14 min read
-                        &nbsp;·&nbsp; 2793 words
+                        15 min read
+                        &nbsp;·&nbsp; 2933 words
                         
-                        &nbsp;·&nbsp; Updated 2026-10-04
+                        &nbsp;·&nbsp; Updated 2026-11-30
                         
                         &nbsp;·&nbsp; <span title="Drafted by AI, topic-selected by the author — see the AI content policy">AI-assisted</span>
                     </p>
@@ -251,7 +258,7 @@
             </div>
             <div class="post-content" itemprop="articleBody">
                 <p>Real-time features on mobile networks fail in ways that staging environments rarely reproduce. A connection that works on office Wi-Fi can drop every 60 seconds on a train, and the cause is usually not the protocol itself but an idle timeout, a reconnect strategy, or a proxy that quietly buffers the stream. This article compares WebSockets and Server-Sent Events (SSE) for agent-style features — status feeds, live dashboards, chat — where the client is on intermittent mobile data and the backend sits behind a load balancer.</p>
-<p>The goal is not to declare a universal winner. It is to lay out the documented behaviour of each protocol, the failure modes that matter on unreliable links, and a way to measure which one actually performs better for your workload.</p>
+<p>The goal is not to declare a universal winner. It is to lay out the documented behaviour of each protocol, the failure modes that matter on unreliable links, and a way to measure which one actually performs better for a given workload.</p>
 <h2 id="why-the-comparison-is-not-obvious">Why the comparison is not obvious</h2>
 <p>Both protocols replace polling with a single long-lived connection, so both cut the round trips, TLS handshakes, and header overhead that make REST polling feel sluggish. Beyond that they diverge:</p>
 <ul>
@@ -260,9 +267,9 @@
 </ul>
 <p>The common assumption is that WebSockets are always lower latency. That is true for client-to-server messaging, where SSE has no equivalent path. It is not automatically true for server-to-client streaming, where SSE can be lighter because it avoids WebSocket framing and carries no masking bytes.</p>
 <p>The second common assumption is that SSE is always simpler to operate. That holds for client code, because browsers reconnect automatically. It does not hold for infrastructure, because a long-lived HTTP response is exactly the kind of connection that idle timeouts and buffering proxies are built to terminate.</p>
-<p>Both assumptions need testing against your own traffic. The rest of this article covers what to test and what tends to break.</p>
+<p>Both assumptions need testing against real traffic. The rest of this article covers what to test and what tends to break.</p>
 <h2 id="websockets-mechanics-and-failure-modes">WebSockets: mechanics and failure modes</h2>
-<p>A WebSocket connection starts as an HTTP/1.1 request with an <code>Upgrade: websocket</code> header. If the server accepts, the connection switches protocols and both peers exchange frames. RFC 6455 defines the frame format: a small header of 2 to 14 bytes depending on payload length, a masking bit on client-to-server frames, and a close-code registry (1000 normal closure, 1001 going away, 1006 abnormal closure) that lets clients distinguish a clean shutdown from a dropped link.</p>
+<p>A WebSocket connection starts as an HTTP/1.1 request with an <code>Upgrade: websocket</code> header. If the server accepts, the connection switches protocols and both peers exchange frames. RFC 6455 defines the frame format: a small header of 2 to 14 bytes depending on payload length, a masking bit on client-to-server frames, and a close-code registry (1000 normal closure, 1001 going away, 1006 abnormal closure) that lets clients distinguish a clean shutdown from a dropped link (<a href="https://www.rfc-editor.org/rfc/rfc6455">RFC 6455</a>).</p>
 <p>The small frame header is the main bandwidth argument for WebSockets over HTTP polling, where headers of 80 bytes or more are typical per request. Against SSE the comparison is closer, because SSE also avoids per-message request headers.</p>
 <p>Where WebSockets are the only practical option:</p>
 <ul>
@@ -271,7 +278,7 @@
 <li>You need binary payloads. SSE is text-only; binary data must be base64-encoded, which inflates it.</li>
 </ul>
 <p>The failure modes that show up on mobile networks:</p>
-<p><strong>Idle timeout disconnects.</strong> A load balancer or proxy closes connections that carry no traffic for a configured period. The AWS Application Load Balancer default idle timeout is 60 seconds and is configurable up to 4000 seconds. A client that loses signal for longer than the timeout comes back to a dead socket. The next send fails, and the client must reconnect from scratch.</p>
+<p><strong>Idle timeout disconnects.</strong> A load balancer or proxy closes connections that carry no traffic for a configured period. The AWS Application Load Balancer default idle timeout is 60 seconds and is configurable up to 4000 seconds (<a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/application-load-balancer-target-groups.html">ALB attributes</a>). A client that loses signal for longer than the timeout comes back to a dead socket. The next send fails, and the client must reconnect from scratch.</p>
 <p><strong>Reconnect storms.</strong> The browser <code>WebSocket</code> API does not reconnect automatically. Every client library implements its own backoff. If the backoff is a fixed delay, or has no jitter, a regional blip can bring thousands of clients back at the same instant. Exponential backoff with random jitter is the standard mitigation.</p>
 <p><strong>Ordering across instances.</strong> RFC 6455 guarantees ordering within a single connection. It says nothing about ordering across connections. If messages for one user can be served by more than one backend instance, you need a broker or a partition key to preserve order.</p>
 <p>A minimal Node.js WebSocket server:</p>
@@ -299,7 +306,7 @@ wss.on('connection', (ws) =&gt; {
 
 server.listen(8080, () =&gt; console.log('ws server on 8080'));
 </code></pre>
-<p>This echoes each message back with a server-side processing timestamp. Combined with <code>performance.now()</code> in the browser, that gives you a round-trip measurement you can log and aggregate.</p>
+<p>This echoes each message back with a server-side processing timestamp. Combined with <code>performance.now()</code> in the browser, that gives a round-trip measurement that can be logged and aggregated.</p>
 <p>A client wrapper with capped exponential backoff and jitter:</p>
 <pre><code class="language-javascript">const MAX_DELAY = 15000; // 15s cap
 let ws;
@@ -330,7 +337,7 @@ connect();
 <p>The cap prevents a client from waiting minutes after a brief outage. The jitter spreads reconnect attempts so that a shared network event does not synchronise every client. Without both, a reconnect storm is the predictable outcome.</p>
 <h2 id="server-sent-events-mechanics-and-failure-modes">Server-Sent Events: mechanics and failure modes</h2>
 <p>SSE is a long-lived HTTP response with <code>Content-Type: text/event-stream</code>. The client opens a GET request, and the server writes events as <code>data:</code> lines separated by blank lines. The browser parses them and dispatches <code>message</code> events. There is no protocol upgrade, no framing layer, and no masking.</p>
-<p>The parsing rules are defined in the HTML standard, and the format is deliberately simple:</p>
+<p>The parsing rules are defined in the HTML standard, and the format is deliberately simple (<a href="https://html.spec.whatwg.org/multipage/server-sent-events.html">HTML Living Standard, server-sent events</a>):</p>
 <pre><code>data: {&quot;agent_id&quot;:&quot;123&quot;,&quot;status&quot;:&quot;active&quot;}
 
 data: {&quot;agent_id&quot;:&quot;123&quot;,&quot;status&quot;:&quot;idle&quot;}
@@ -347,8 +354,8 @@ data: {&quot;agent_id&quot;:&quot;123&quot;,&quot;status&quot;:&quot;idle&quot;}
 <p><strong>Idle timeout disconnects.</strong> Same mechanism as WebSockets. An SSE stream that sends an event every few seconds is usually safe, but a stream that goes quiet for longer than the proxy timeout will be closed. Many deployments send a periodic comment line (<code>: keepalive</code>) as a heartbeat to keep the connection active. This is a workaround for the timeout, not a fix, and it costs bandwidth.</p>
 <p><strong>Proxy buffering.</strong> Some intermediaries buffer the response body before forwarding it, which defeats streaming entirely. The symptom is that events arrive in bursts rather than as they are produced. Disabling buffering is usually a response-header or proxy-configuration change, and it is the first thing to check when SSE latency looks wrong.</p>
 <p><strong>No client-to-server channel.</strong> Commands go over a separate HTTP request. That is an extra round trip per command, but for a dashboard where the user taps a button occasionally, it is not usually the bottleneck.</p>
-<p><strong>Automatic reconnect timing is not configurable in the client.</strong> <code>EventSource</code> retries on its own schedule; the server can suggest a delay with a <code>retry:</code> field, but the browser decides how to honour it. If you need backoff shaped to your network conditions, you wrap <code>EventSource</code> or use a fetch-based reader instead.</p>
-<p><strong>Message loss on reconnect.</strong> SSE has no delivery guarantee. Events in flight when the connection drops are gone. The server can send an <code>id:</code> field per event and the browser will send <code>Last-Event-ID</code> on reconnect, which lets you replay from a known point — but only if your backend stores recent events.</p>
+<p><strong>Automatic reconnect timing is not configurable in the client.</strong> <code>EventSource</code> retries on its own schedule; the server can suggest a delay with a <code>retry:</code> field, but the browser decides how to honour it. If backoff needs to be shaped to specific network conditions, wrap <code>EventSource</code> or use a fetch-based reader instead.</p>
+<p><strong>Message loss on reconnect.</strong> SSE has no delivery guarantee. Events in flight when the connection drops are gone. The server can send an <code>id:</code> field per event and the browser will send <code>Last-Event-ID</code> on reconnect, which lets a backend replay from a known point — but only if recent events are stored.</p>
 <p>A minimal FastAPI SSE endpoint:</p>
 <pre><code class="language-python">from fastapi import FastAPI, Request
 from fastapi.responses import StreamingResponse
@@ -380,7 +387,7 @@ async def sse_stream(agent_id: str, request: Request):
         headers={&quot;Cache-Control&quot;: &quot;no-cache&quot;, &quot;X-Accel-Buffering&quot;: &quot;no&quot;},
     )
 </code></pre>
-<p>The <code>X-Accel-Buffering: no</code> header disables buffering in nginx-style reverse proxies. The disconnect check prevents the generator from running forever after the client has gone away.</p>
+<p>The <code>X-Accel-Buffering: no</code> header disables buffering in nginx-style reverse proxies (<a href="https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_buffering">nginx proxy_buffering</a>). The disconnect check prevents the generator from running forever after the client has gone away.</p>
 <p>Client side:</p>
 <pre><code class="language-javascript">const es = new EventSource('/agent/123/stream');
 es.onmessage = (e) =&gt; {
@@ -392,7 +399,7 @@ es.onerror = () =&gt; {
   console.warn('SSE stream error; browser will retry');
 };
 </code></pre>
-<p>Note that <code>onerror</code> does not expose the HTTP status or the reason for the failure. If you need to distinguish an auth failure from a network drop, you have to probe separately:</p>
+<p>Note that <code>onerror</code> does not expose the HTTP status or the reason for the failure. If the difference between an auth failure and a network drop matters, probe separately:</p>
 <pre><code class="language-javascript">es.onerror = () =&gt; {
   fetch('/health', { method: 'HEAD' }).then((r) =&gt; {
     if (r.status === 401) showBanner('session expired');
@@ -434,7 +441,7 @@ es.onerror = () =&gt; {
 </tr>
 <tr>
 <td>Reconnect timing control</td>
-<td>Full, in your client</td>
+<td>Full, in client code</td>
 <td>Limited; server can hint via <code>retry:</code></td>
 </tr>
 <tr>
@@ -464,55 +471,60 @@ es.onerror = () =&gt; {
 </tr>
 </tbody>
 </table>
-<p>Neither column is a verdict. The table describes behaviour; which row matters depends on your workload.</p>
+<p>Neither column is a verdict. The table describes behaviour; which row matters depends on the workload.</p>
 <h2 id="how-to-measure-the-difference-for-your-workload">How to measure the difference for your workload</h2>
-<p>Published benchmarks are close to useless here because the result depends on your network path, your proxy configuration, and your event rate. Measure it yourself. The setup below is a template, not a result.</p>
+<p>Published benchmarks are close to useless here because the result depends on the network path, the proxy configuration, and the event rate. Measure it directly. The setup below is a template, not a result.</p>
 <p><strong>Define the workload.</strong> Pick representative numbers for concurrent clients, messages per client per second in each direction, and payload size. A status feed might be one server-to-client event every 2 seconds and one client-to-server command every 60 seconds. A chat might be several messages per second in both directions.</p>
 <p><strong>Instrument four things:</strong></p>
 <ol>
 <li><strong>End-to-end latency per message.</strong> Timestamp at the producer, timestamp at the consumer, subtract. Log the distribution, not just the mean. Report p50, p95, and p99.</li>
 <li><strong>Reconnect rate.</strong> Count connection establishments per minute across all clients. A healthy system shows a flat baseline; a spiking line means backoff or timeouts are wrong.</li>
 <li><strong>Message loss.</strong> Give every event a monotonic sequence number per stream. On the client, log gaps. A gap is either a dropped event or a reconnect that skipped replay.</li>
-<li><strong>Bytes transferred per session.</strong> Measure at the socket, not at your application layer. This is the number that matters for mobile data cost.</li>
+<li><strong>Bytes transferred per session.</strong> Measure at the socket, not at the application layer. This is the number that matters for mobile data cost.</li>
 </ol>
-<p><strong>Control the network.</strong> You cannot reproduce a 3G hand-off on office Wi-Fi. Use a network-conditioning tool to inject latency, packet loss, and bandwidth limits, and a scheduled link drop to simulate a hand-off. Record the drop duration and compare how long each client takes to recover.</p>
+<p><strong>Control the network.</strong> A 3G hand-off cannot be reproduced on office Wi-Fi. Use a network-conditioning tool to inject latency, packet loss, and bandwidth limits, and a scheduled link drop to simulate a hand-off. Record the drop duration and compare how long each client takes to recover. On Linux, <code>tc netem</code> provides delay, loss, and bandwidth shaping; on macOS and Windows, equivalent link-conditioner tools exist.</p>
 <p><strong>Compare like with like.</strong> Run both protocols against the same backend instance type, the same load balancer configuration, and the same event rate. Change one variable at a time. The most common measurement error is comparing a tuned WebSocket deployment against an untuned SSE one, or the reverse.</p>
-<p><strong>Watch the configuration, not just the protocol.</strong> The ALB idle timeout, the proxy buffering setting, and the client backoff parameters will dominate the result. If SSE reconnects every 60 seconds in your test, check the idle timeout before concluding anything about the protocol.</p>
-<p>The metrics that tell you where the protocol actually breaks are reconnect rate, loss rate, and bytes per session. Latency alone will mislead you, because a protocol that reconnects cleanly can show worse p99 latency while delivering a better user experience than one that holds a stale connection open.</p>
+<p><strong>Watch the configuration, not just the protocol.</strong> The ALB idle timeout, the proxy buffering setting, and the client backoff parameters will dominate the result. If SSE reconnects every 60 seconds in a test, check the idle timeout before concluding anything about the protocol.</p>
+<p>The metrics that show where the protocol actually breaks are reconnect rate, loss rate, and bytes per session. Latency alone will mislead, because a protocol that reconnects cleanly can show worse p99 latency while delivering a better user experience than one that holds a stale connection open.</p>
+<h2 id="worked-example-estimating-bytes-per-session">Worked example: estimating bytes per session</h2>
+<p>Consider an illustrative status feed with these assumptions, chosen only to show the arithmetic:</p>
+<ul>
+<li>10 events per minute per client, each with a 200-byte JSON payload.</li>
+<li>A 30-minute session.</li>
+<li>A WebSocket frame header of 2–14 bytes plus 4 bytes of client masking on client-to-server frames; server-to-client frames carry no mask.</li>
+<li>An SSE <code>data:</code> prefix of 6 bytes and a <code>\n\n</code> terminator of 2 bytes per event.</li>
+</ul>
+<p>For the server-to-client stream:</p>
+<ul>
+<li>WebSocket: 10 × 30 = 300 events per session. Payload bytes = 300 × 200 = 60,000 B. Frame headers at the small end (2 B) add 600 B; at the large end (14 B) add 4,200 B. Total range: roughly 60.6 KB to 64.2 KB.</li>
+<li>SSE: 300 events × (200 + 6 + 2) = 62,400 B ≈ 62.4 KB.</li>
+</ul>
+<p>The difference is in the low single-digit kilobytes per session — small next to the TCP/IP and TLS overhead that both protocols share. This is why framing is rarely the deciding factor for server-to-client traffic. The decision is usually driven by direction, binary support, reconnect semantics, and infrastructure behaviour, not by per-message bytes.</p>
+<p>The same arithmetic applied to a high-frequency feed — say 10 events per second — multiplies everything by 60. At that rate, the framing difference still matters less than whether the connection survives the session without reconnecting, because each reconnect costs a TLS handshake and a fresh HTTP round trip.</p>
 <h2 id="decision-checklist">Decision checklist</h2>
 <p>Work through these before choosing:</p>
 <ul>
 <li><strong>Is the client-to-server direction frequent?</strong> If commands are more than occasional, WebSockets avoid a round trip per command. If commands are rare, SSE plus a REST endpoint is fine.</li>
-<li><strong>Is the payload binary?</strong> SSE requires base64, which adds roughly 33% to the payload size. If you are streaming binary, use WebSockets.</li>
-<li><strong>Do you need replay after reconnect?</strong> Both protocols need application-level support. SSE's <code>Last-Event-ID</code> gives you a hook; WebSockets give you nothing, so you build it yourself.</li>
-<li><strong>What is your idle timeout, end to end?</strong> Check every hop: load balancer, reverse proxy, CDN, and any carrier-grade NAT in the path. The smallest value wins, and that is your effective maximum silence before a disconnect.</li>
-<li><strong>Can you configure buffering off?</strong> If a proxy in the path buffers responses and you cannot change it, SSE streaming will not work as intended.</li>
-<li><strong>What does your client do on disconnect?</strong> For SSE, the browser handles it. For WebSockets, you own it. Budget the implementation and testing time accordingly.</li>
-<li><strong>What is your mobile data budget per session?</strong> Estimate bytes per event including framing and headers, multiply by events per session, and compare against your users' data plans. This often decides the question on its own.</li>
+<li><strong>Is the payload binary?</strong> SSE requires base64, which adds roughly 33% to the payload size (4 characters per 3 bytes). If binary is being streamed, use WebSockets.</li>
+<li><strong>Is replay after reconnect needed?</strong> Both protocols need application-level support. SSE's <code>Last-Event-ID</code> gives a hook; WebSockets give nothing, so it must be built.</li>
+<li><strong>What is the idle timeout, end to end?</strong> Check every hop: load balancer, reverse proxy, CDN, and any carrier-grade NAT in the path. The smallest value wins, and that is the effective maximum silence before a disconnect.</li>
+<li><strong>Can buffering be configured off?</strong> If a proxy in the path buffers responses and that cannot be changed, SSE streaming will not work as intended.</li>
+<li><strong>What does the client do on disconnect?</strong> For SSE, the browser handles it. For WebSockets, the application owns it. Budget implementation and testing time accordingly.</li>
+<li><strong>What is the mobile data budget per session?</strong> Estimate bytes per event including framing and headers, multiply by events per session, and compare against typical data plans. This sometimes decides the question on its own.</li>
 </ul>
 <h2 id="common-failure-modes-and-how-to-diagnose-them">Common failure modes and how to diagnose them</h2>
 <p><strong>Disconnects at a suspiciously regular interval.</strong> Almost always a timeout. Compare the interval to the idle timeouts of every hop in the path. A 60-second interval points at a default that was never changed.</p>
 <p><strong>Events arrive in bursts.</strong> Buffering. Check response headers and proxy configuration. <code>X-Accel-Buffering: no</code> and equivalent settings are the usual fix.</p>
 <p><strong>Reconnect storm after an outage.</strong> Backoff without jitter, or a fixed retry interval. Add jitter and cap the maximum delay.</p>
 <p><strong>Latency grows over the life of a connection.</strong> Often a head-of-line blocking problem on a shared connection, or a client that is falling behind and buffering. Check whether the consumer is keeping up.</p>
-<p><strong>Messages arrive out of order.</strong> For WebSockets, check whether messages for one logical stream can reach more than one backend instance. For SSE, check whether your replay logic can deliver an old event after a newer one.</p>
+<p><strong>Messages arrive out of order.</strong> For WebSockets, check whether messages for one logical stream can reach more than one backend instance. For SSE, check whether replay logic can deliver an old event after a newer one.</p>
 <p><strong>Works on Wi-Fi, fails on mobile.</strong> Look for carrier-grade NAT idle timeouts and for networks that block the WebSocket upgrade. SSE over plain HTTPS traverses more networks without special handling.</p>
 <h2 id="recommendation">Recommendation</h2>
-<p>For read-heavy features — status feeds, dashboards, notification streams — SSE is usually the better default. It reuses HTTP infrastructure, the browser handles reconnection, and it is inspectable with standard tools. The costs are a separate path for client-to-server commands and a minimal error surface that you may need to work around.</p>
-<p>For bidirectional or binary features — chat, collaboration, telemetry upload — WebSockets are the practical choice. Budget time for reconnect logic, backoff with jitter, and idle-timeout configuration, because the browser will not do any of it for you.</p>
+<p>For read-heavy features — status feeds, dashboards, notification streams — SSE is usually the better default. It reuses HTTP infrastructure, the browser handles reconnection, and it is inspectable with standard tools. The costs are a separate path for client-to-server commands and a minimal error surface that may need to be worked around.</p>
+<p>For bidirectional or binary features — chat, collaboration, telemetry upload — WebSockets are the practical choice. Budget time for reconnect logic, backoff with jitter, and idle-timeout configuration, because the browser will not do any of it.</p>
 <p>A hybrid is often the right answer: SSE for the status stream, WebSockets opened only for the tab or view that needs two-way messaging. That keeps the common case cheap and confines the complexity to the feature that requires it.</p>
 <h2 id="what-to-do-in-the-next-30-minutes">What to do in the next 30 minutes</h2>
-<p>Open your load balancer configuration, find the idle timeout for the target group that serves your real-time endpoint, and write down the current value. Then find the same setting on every proxy between the load balancer and your application. If any value is lower than the longest silence your stream can produce, raise it and note the change. That single number, not the choice of protocol, is the most common cause of real-time features that work in staging and fail on a mobile network.</p>
-<h2 id="related-reading">Related reading</h2>
-<ul>
-<li><a href="https://kubailabs.com/mcp-servers-the-3-hidden-costs-nobody-quotes/">MCP servers: the 3 hidden costs nobody quotes</a></li>
-<li><a href="https://kubailabs.com/poolers-wont-save-your-serverless-db/">Poolers won’t save your serverless DB</a></li>
-<li>Ship 1MB pages on 4G: Starlink Africa case study</li>
-</ul>
-<h2 id="official-documentation">Official documentation</h2>
-<ul>
-<li><a href="https://fastapi.tiangolo.com/">FastAPI documentation</a></li>
-</ul>
+<p>Open the load balancer configuration, find the idle timeout for the target group that serves the real-time endpoint, and write down the current value. Then find the same setting on every proxy between the load balancer and the application. If any value is lower than the longest silence the stream can produce, raise it and note the change. That single number, more often than the choice of protocol, is the cause of real-time features that work in staging and fail on a mobile network.</p>
                 
                 
             </div>
@@ -526,8 +538,8 @@ es.onerror = () =&gt; {
                     <strong>How this article was made:</strong> Drafted with AI assistance
                     under <a href="/about/#editorial">Kubai Kevin's editorial rules</a>
                     and published by an automated pipeline without line-by-line human editing.
-                    It cites 1 primary-source
-                    domain; before publishing it passed
+                    It cites 4 primary-source
+                    domains; before publishing it passed
                     automated checks for topical scope, near-duplicate content, unsupported
                     claims and broken links. Verify figures against the linked sources before
                     relying on them.
@@ -547,16 +559,16 @@ es.onerror = () =&gt; {
                         <span class="related-meta">12 min read · 24 October 2026</span>
                     </a>
                     
-                    <a class="related-card" href="/serve-4g-as-baseline-apps-in-2026/">
-                        <h3>Serve 4G-as-baseline apps in 2026</h3>
-                        <p>Design APIs for 300 ms RTT, packet loss and data caps: payload budgets, stale-while-revalidate caching, adaptive fetch and honest measurement.</p>
-                        <span class="related-meta">14 min read · 3 July 2026</span>
-                    </a>
-                    
                     <a class="related-card" href="/ai-in-slow-networks-why-models-flop-where-data-costs-rise/">
                         <h3>AI in slow networks: why models flop where data costs rise</h3>
                         <p>How to cut payload size, round-trips and cost for AI features on 2G/3G networks, with a worked ASR example, failure modes and a measurement checklist.</p>
                         <span class="related-meta">14 min read · 5 July 2026</span>
+                    </a>
+                    
+                    <a class="related-card" href="/why-your-multi-agent-system-degraded-slowly/">
+                        <h3>Why your multi-agent system degraded slowly</h3>
+                        <p>How metadata creep, serialization cost, queueing and retry amplification quietly raise p99 latency in multi-agent systems, with instrumentation steps.</p>
+                        <span class="related-meta">12 min read · 9 August 2026</span>
                     </a>
                     
                 </div>

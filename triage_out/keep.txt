@@ -101,7 +101,6 @@ docs/webhooks-done-right-retries-that-dont-explode-in-2026/	-
 docs/websockets-vs-server-sent-events-latency-over-3g/	-
 docs/why-do-production-agents-still-need-humans/	-
 docs/why-leader-election-fails-on-cloud-networks/	-
-docs/why-your-multi-agent-system-degraded-slowly/	-
 docs/why-your-routing-layer-will-collapse-at-scale/	-
 docs/your-health-check-is-lying/	-
 docs/zig-vs-rust-vs-go-compile-errors-compared/	-

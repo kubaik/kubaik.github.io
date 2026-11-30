@@ -3,38 +3,42 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>9 Vibe coding traps that break production code - Kubai Kevin</title>
-        <meta name="description" content="Nine patterns that make AI-assisted prototypes fail under load, with the instrumentation to catch each one before it reaches production.">
+        <title>Common failure modes when AI-generated code reaches production - Kubai Kevin</title>
+        <meta name="description" content="Why AI-generated code passes happy-path tests and then degrades under concurrency, cold starts, and schema change, plus how to measure each risk.">
         <meta name="keywords" content="VibeCoding, VibeCodingTools, VibeCodingNextjs, VibeCodingRedis, VibeCodingPinecone, VibeCodingPrisma, Coding, Programming, Redis, Nextjs, Buildinpublic">
         <meta name="author" content="Kubai Kevin">
         <meta name="base-path" content="">
         <meta property="article:author" content="Kubai Kevin">
         <meta property="article:published_time" content="2026-07-01T08:04:40.099861">
-        <meta property="article:modified_time" content="2026-10-03T12:41:11.848012+00:00">
+        <meta property="article:modified_time" content="2026-11-30T12:54:24.715857+00:00">
         <meta property="article:section" content="Technology">
         <meta property="og:type" content="article">
-        <meta property="og:title" content="9 Vibe coding traps that break production code">
-        <meta property="og:description" content="Nine patterns that make AI-assisted prototypes fail under load, with the instrumentation to catch each one before it reaches production.">
+        <meta property="og:title" content="Common failure modes when AI-generated code reaches production">
+        <meta property="og:description" content="Why AI-generated code passes happy-path tests and then degrades under concurrency, cold starts, and schema change, plus how to measure each risk.">
         <meta property="og:url" content="https://kubailabs.com/9-vibe-coding-traps-that-break-production-code/">
         <meta property="og:site_name" content="Kubai Kevin">
         <meta property="og:locale" content="en_US">
         <meta property="og:image" content="https://kubailabs.com/static/og/9-vibe-coding-traps-that-break-production-code.png">
-        <meta property="og:image:alt" content="9 Vibe coding traps that break production code">
+        <meta property="og:image:alt" content="Common failure modes when AI-generated code reaches production">
         <meta property="og:image:width" content="1200">
         <meta property="og:image:height" content="630">
         <meta name="twitter:card" content="summary_large_image">
-        <meta name="twitter:title" content="9 Vibe coding traps that break production code">
-        <meta name="twitter:description" content="Nine patterns that make AI-assisted prototypes fail under load, with the instrumentation to catch each one before it reaches production.">
+        <meta name="twitter:title" content="Common failure modes when AI-generated code reaches production">
+        <meta name="twitter:description" content="Why AI-generated code passes happy-path tests and then degrades under concurrency, cold starts, and schema change, plus how to measure each risk.">
         <meta name="twitter:image" content="https://kubailabs.com/static/og/9-vibe-coding-traps-that-break-production-code.png">
         <meta name="twitter:site" content="@KubaiKevin">
 
         <link rel="canonical" href="https://kubailabs.com/9-vibe-coding-traps-that-break-production-code/">
-        <meta name="robots" content="noindex, follow">
+        <meta name="robots" content="index, follow">
+
+        <link rel="preconnect" href="https://pagead2.googlesyndication.com">
         <link rel="preconnect" href="https://googleads.g.doubleclick.net">
         <link rel="preconnect" href="https://www.google-analytics.com">
 
         <script>window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}window.gtag=window.gtag||gtag;(function(){var EU_EEA_UK=['AT','BE','BG','CY','CZ','DE','DK','EE','ES','FI','FR','GB','GR','HR','HU','IE','IS','IT','LI','LT','LU','LV','MT','NL','NO','PL','PT','RO','SE','SI','SK'];var mm=document.cookie.match(/(?:^|;) *cookie_consent_v1=([^;]*)/);var g=mm&&decodeURIComponent(mm[1])==='accepted';var s=g?'granted':'denied';gtag('consent','default',{region:EU_EEA_UK,ad_storage:s,ad_user_data:s,ad_personalization:s,analytics_storage:s,functionality_storage:s,personalization_storage:s,wait_for_update:g?0:500});})();</script>
         <script src="/static/consent.js" defer></script>
+
+            <meta name="google-adsense-account" content="ca-pub-4477679588953789">
     <meta name="google-site-verification" content="GAh_7S5n0fb7zkvYaKlkw_YS1PUDwCpOYs4E7-cZ4VI">
     <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DST4PJYK6V"></script>
@@ -44,8 +48,11 @@
     gtag('js', new Date());
     gtag('config', 'G-DST4PJYK6V', {anonymize_ip: true});
     </script>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4477679588953789" crossorigin="anonymous"></script>
 
-        
+            <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
         <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -53,11 +60,11 @@
     {
       "@type": "Article",
       "@id": "https://kubailabs.com/9-vibe-coding-traps-that-break-production-code/#article",
-      "headline": "9 Vibe coding traps that break production code",
-      "description": "Nine patterns that make AI-assisted prototypes fail under load, with the instrumentation to catch each one before it reaches production.",
+      "headline": "Common failure modes when AI-generated code reaches production",
+      "description": "Why AI-generated code passes happy-path tests and then degrades under concurrency, cold starts, and schema change, plus how to measure each risk.",
       "datePublished": "2026-07-01T08:04:40+00:00",
-      "dateModified": "2026-10-03T12:41:11+00:00",
-      "wordCount": 2205,
+      "dateModified": "2026-11-30T12:54:24+00:00",
+      "wordCount": 2275,
       "timeRequired": "PT11M",
       "articleSection": "Technology",
       "inLanguage": "en-US",
@@ -112,7 +119,7 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "9 Vibe coding traps that break production code",
+          "name": "Common failure modes when AI-generated code reaches production",
           "item": "https://kubailabs.com/9-vibe-coding-traps-that-break-production-code/"
         }
       ]
@@ -199,13 +206,13 @@
         <nav class="breadcrumb" aria-label="Breadcrumb">
             <a href="/">Home</a>
             <span>›</span>
-            <span>9 Vibe coding traps that break production code</span>
+            <span>Common failure modes when AI-generated code reaches production</span>
         </nav>
         <article class="blog-post" itemscope itemtype="https://schema.org/Article">
             <header class="post-header">
-                <h1 itemprop="headline">9 Vibe coding traps that break production code</h1>
+                <h1 itemprop="headline">Common failure modes when AI-generated code reaches production</h1>
                 
-                <p class="post-lead">Nine patterns that make AI-assisted prototypes fail under load, with the instrumentation to catch each one before it reaches production.</p>
+                <p class="post-lead">Why AI-generated code passes happy-path tests and then degrades under concurrency, cold starts, and schema change, plus how to measure each risk.</p>
                 
                 
                 <div class="tags">
@@ -246,76 +253,76 @@
                     </p>
                     <p class="author-meta" style="margin:0.4rem 0 0;font-size:0.82rem;color:#888;">
                         11 min read
-                        &nbsp;·&nbsp; 2205 words
+                        &nbsp;·&nbsp; 2275 words
                         
-                        &nbsp;·&nbsp; Updated 2026-10-03
+                        &nbsp;·&nbsp; Updated 2026-11-30
                         
                         &nbsp;·&nbsp; <span title="Drafted by AI, topic-selected by the author — see the AI content policy">AI-assisted</span>
                     </p>
                 </div>
             </div>
             <div class="post-content" itemprop="articleBody">
-                <p>Vibe coding — prompting an assistant, pasting a snippet, and moving on when the happy path works — is genuinely effective for prototypes. It becomes expensive when the prototype is promoted to production without anyone examining the assumptions baked into the generated code. The traps below are not tool defects. They are recurring mismatches between what a snippet assumes and what a production runtime actually does.</p>
+                <p>Vibe coding — prompting an assistant, pasting a snippet, and moving on when the happy path works — is effective for prototypes. It becomes expensive when the prototype is promoted to production without anyone examining the assumptions baked into the generated code. The traps below are not tool defects. They are recurring mismatches between what a snippet assumes and what a production runtime actually does.</p>
 <h2 id="why-this-list-exists">Why this list exists</h2>
-<p>The failure mode is consistent: code that passes a manual click-through test, ships, and then degrades under concurrency, cold starts, or schema change. Three representative shapes of that failure:</p>
+<p>The failure mode is consistent: code passes a manual click-through test, ships, and then degrades under concurrency, cold starts, or schema change. Three representative shapes:</p>
 <ul>
 <li>A Node runtime on a serverless platform whose memory ceiling is exceeded because a module-level cache or listener accumulates across invocations. The symptom is not a crash but rising billed memory and creeping latency as the event loop backs up.</li>
-<li>A Python ASGI service that silently drops requests under load because the worker count was left at a default that assumes fewer CPU cores than the instance provides.</li>
-<li>A React app where effects run without dependency arrays, causing redundant re-renders on every route change and inflating interaction latency.</li>
+<li>A Python ASGI service that drops requests under load because the worker count was left at a default that assumes fewer CPU cores than the instance provides.</li>
+<li>A React app where effects run without dependency arrays, causing redundant re-renders on every route change and inflating interaction latency. The React documentation is explicit that dependencies should include every reactive value the effect reads (<a href="https://react.dev/learn/removing-effect-dependencies">React: Removing Effect Dependencies</a>).</li>
 </ul>
-<p>None of these require exotic tooling to detect. They require deciding, before you ship, what you will measure.</p>
+<p>None of these require exotic tooling to detect. They require deciding, before shipping, what will be measured. The rest of this article is organized around that decision.</p>
 <h2 id="how-to-evaluate-any-tool-or-pattern">How to evaluate any tool or pattern</h2>
 <p>Rather than trust a ranking, instrument the four numbers that predict production pain:</p>
 <ol>
-<li><strong>Cold-start latency.</strong> Deploy the smallest realistic handler and invoke it after a forced idle period. On AWS Lambda, compare <code>Init Duration</code> in CloudWatch Logs across memory settings and architectures. On container platforms, measure time from request receipt to first byte after a scale-to-zero event.</li>
-<li><strong>Error rate under concurrency.</strong> Use a load tool such as k6 and ramp to a concurrency level above your expected peak. Watch for non-2xx responses and, more importantly, for responses that succeed but return stale or partial data.</li>
+<li><strong>Cold-start latency.</strong> Deploy the smallest realistic handler and invoke it after a forced idle period. On AWS Lambda, compare <code>Init Duration</code> in CloudWatch Logs across memory settings and architectures; the platform documents that provisioned concurrency pre-initializes execution environments to remove this cost (<a href="https://docs.aws.amazon.com/lambda/latest/dg/provisioned-concurrency.html">AWS Lambda: Provisioned concurrency</a>). On container platforms, measure time from request receipt to first byte after a scale-to-zero event.</li>
+<li><strong>Error rate under concurrency.</strong> Use a load tool such as k6 and ramp to a concurrency level above expected peak. Watch for non-2xx responses and, more importantly, for responses that succeed but return stale or partial data.</li>
 <li><strong>Dependency and bundle cost.</strong> For frontend code, run a bundle analyzer on the production build and record the parsed size of each chunk. For backend code, count transitive dependencies — a deep graph is a supply-chain and cold-start cost even when it is not a bundle cost.</li>
-<li><strong>On-call surface.</strong> Count how many distinct alerts a component can fire. A tool that generates five infrastructure stacks per deploy multiplies the number of things that can page you.</li>
+<li><strong>On-call surface.</strong> Count how many distinct alerts a component can fire. A tool that generates five infrastructure stacks per deploy multiplies the number of things that can page someone.</li>
 </ol>
-<p>Record these before and after adopting a tool. A change that improves developer velocity but doubles cold-start latency is a trade, not a win, and you should be able to state which side you chose.</p>
+<p>Record these before and after adopting a tool. A change that improves developer velocity but doubles cold-start latency is a trade, not a win, and the trade should be stated explicitly.</p>
 <h2 id="the-traps">The traps</h2>
 <h3 id="1-generated-code-with-unexamined-imports">1. Generated code with unexamined imports</h3>
 <p><strong>What it does:</strong> An assistant generates a complete function, test, or infrastructure definition from a prompt, usually with idiomatic structure.</p>
 <p><strong>Where it breaks:</strong> Generated snippets frequently import an entire SDK or utility library for a single function. On the server this inflates cold-start time and dependency surface; in a browser bundle it ships code the user never executes. The code passes review because it reads well, not because anyone audited the import graph.</p>
-<p><strong>What to do instead:</strong> After accepting a generated file, run your bundle analyzer or dependency tree and confirm every import is used. Treat the import list as part of the review, not an afterthought.</p>
+<p><strong>What to do instead:</strong> After accepting a generated file, run a bundle analyzer or dependency tree and confirm every import is used. Treat the import list as part of the review, not an afterthought.</p>
 <h3 id="2-copy-pasted-answers-from-stale-threads">2. Copy-pasted answers from stale threads</h3>
 <p><strong>What it does:</strong> Provides a ready-made snippet for an unfamiliar error message or API.</p>
 <p><strong>Where it breaks:</strong> Highly ranked answers are often written for runtimes several major versions old. A pattern that was correct for a callback-based API can be subtly wrong for a promise-based one, and the failure appears only under concurrency.</p>
-<p><strong>What to do instead:</strong> Before adopting a snippet, check the answer date against your runtime version and read the current official documentation for that API. If the documentation contradicts the answer, the documentation wins.</p>
+<p><strong>What to do instead:</strong> Before adopting a snippet, check the answer date against the runtime version and read the current official documentation for that API. If the documentation contradicts the answer, the documentation wins. Pin the runtime version in your project so future readers know which behavior was assumed.</p>
 <h3 id="3-server-components-with-client-side-assumptions">3. Server components with client-side assumptions</h3>
 <p><strong>What it does:</strong> Lets React components render on the server, reducing the JavaScript shipped to the browser.</p>
-<p><strong>Where it breaks:</strong> Streaming and suspense boundaries change when the client runtime becomes available. Third-party scripts that assume <code>document</code> or <code>window</code> exists at parse time fire too early, and analytics or tag managers silently lose events.</p>
-<p><strong>What to do instead:</strong> Load such scripts through the framework's script component with an explicit strategy, or move the logic into a server component. Verify by checking that your analytics tool records page views during a hard refresh, not just client-side navigation.</p>
+<p><strong>Where it breaks:</strong> Streaming and suspense boundaries change when the client runtime becomes available. Third-party scripts that assume <code>document</code> or <code>window</code> exists at parse time fire too early, and analytics or tag managers silently lose events. The React documentation notes that Server Components cannot use browser-only APIs such as <code>window</code>, and that client components are the place for interactivity (<a href="https://react.dev/reference/rsc/server-components">React: Server Components</a>).</p>
+<p><strong>What to do instead:</strong> Load such scripts through the framework's script component with an explicit strategy, or move the logic into a server component. Verify by checking that the analytics tool records page views during a hard refresh, not just client-side navigation.</p>
 <h3 id="4-orms-that-move-cost-from-sql-to-the-bundle">4. ORMs that move cost from SQL to the bundle</h3>
 <p><strong>What it does:</strong> Generates a typed client from a database schema so queries can be written in the application language.</p>
-<p><strong>Where it breaks:</strong> Two distinct problems get conflated. First, a generated client that is imported into client-side code can pull a large amount of code into the browser bundle even when only one model is used. Second, query patterns that look cheap in application code can produce N+1 queries or hydration waterfalls that dominate time-to-interactive on slow connections.</p>
-<p><strong>What to do instead:</strong> Keep the ORM on the server. If client code needs data, expose a narrow endpoint. Measure the production bundle before and after, and log query counts per request in staging so N+1 patterns surface before they reach users.</p>
+<p><strong>Where it breaks:</strong> Two distinct problems get conflated. First, a generated client imported into client-side code can pull a large amount of code into the browser bundle even when only one model is used. Second, query patterns that look cheap in application code can produce N+1 queries or hydration waterfalls that dominate time-to-interactive on slow connections.</p>
+<p><strong>What to do instead:</strong> Keep the ORM on the server. If client code needs data, expose a narrow endpoint. Measure the production bundle before and after, and log query counts per request in staging so N+1 patterns surface before they reach users. A per-request query counter is a few lines of middleware and catches this class of bug earlier than any code review.</p>
 <h3 id="5-serverless-databases-with-surprising-branch-semantics">5. Serverless databases with surprising branch semantics</h3>
 <p><strong>What it does:</strong> Provides a managed database with branching, often used to create ephemeral environments for testing or previews.</p>
 <p><strong>Where it breaks:</strong> Branch behavior varies by product. Some branches are read-only; some replicate schema but not data. Tests that write to a branch then fail — sometimes silently, if the test asserts on a value that happened to be present.</p>
-<p><strong>What to do instead:</strong> Read the branch documentation for the specific product and write one test that performs a write and asserts on the result. If writes are not supported, restructure the test to seed a separate database.</p>
+<p><strong>What to do instead:</strong> Read the branch documentation for the specific product and write one test that performs a write and asserts on the result. If writes are not supported, restructure the test to seed a separate database. The test itself is the documentation: it fails loudly the day the branch semantics change.</p>
 <h3 id="6-vector-databases-adopted-for-novelty">6. Vector databases adopted for novelty</h3>
 <p><strong>What it does:</strong> Provides managed similarity search over embeddings, typically for retrieval-augmented generation.</p>
 <p><strong>Where it breaks:</strong> Cost scales with stored vectors and query volume, and both grow silently. Increasing chunk count to improve retrieval quality multiplies storage; adding a reranking step multiplies queries. A prototype that costs little at a thousand vectors can become a recurring line item at a hundred thousand.</p>
-<p><strong>What to do instead:</strong> Instrument storage count and query volume from day one, and set a budget alert. Decide your chunking strategy before ingesting, because re-chunking means re-embedding and re-uploading the entire corpus.</p>
+<p><strong>What to do instead:</strong> Instrument storage count and query volume from day one, and set a budget alert. Decide the chunking strategy before ingesting, because re-chunking means re-embedding and re-uploading the entire corpus. Write the chunk size and overlap into a config file with a comment explaining the choice, so the next person does not re-tune it by intuition.</p>
 <h3 id="7-edge-functions-treated-as-free-latency">7. Edge functions treated as free latency</h3>
 <p><strong>What it does:</strong> Runs request handlers in data centers close to users.</p>
-<p><strong>Where it breaks:</strong> Edge runtimes are frequently more constrained than regional serverless runtimes. Cold starts can be longer, execution time limits are often shorter, and the runtime environment may lack APIs your code assumes. A handler that runs in 400 ms regionally can behave very differently at the edge.</p>
-<p><strong>What to do instead:</strong> Measure cold and warm latency from a location far from your origin before committing. Check the runtime's supported APIs against your dependencies. Reserve edge deployment for read-heavy, stateless handlers.</p>
+<p><strong>Where it breaks:</strong> Edge runtimes are frequently more constrained than regional serverless runtimes. Cold starts can be longer, execution time limits are often shorter, and the runtime environment may lack APIs your code assumes. A handler that runs quickly regionally can behave very differently at the edge.</p>
+<p><strong>What to do instead:</strong> Measure cold and warm latency from a location far from the origin before committing. Check the runtime's supported APIs against your dependencies. Reserve edge deployment for read-heavy, stateless handlers.</p>
 <h3 id="8-caches-with-default-eviction-policies">8. Caches with default eviction policies</h3>
 <p><strong>What it does:</strong> Serves frequently read data from memory, typically for sessions, rate limits, or hot lookups.</p>
-<p><strong>Where it breaks:</strong> Default eviction policies are chosen for general safety, not for your access pattern. A policy that evicts by recency can remove a hot key that is expensive to recompute, and concurrent requests then all recompute it at once — a cache stampede. The result is a latency spike and a burst of load on the backing database.</p>
-<p><strong>What to do instead:</strong> Choose an eviction policy that matches your data. If keys have meaningful TTLs, a TTL-based policy avoids evicting keys that are still valid. Add jitter to TTLs so keys do not expire simultaneously, and consider request coalescing for expensive keys.</p>
-<h3 id="9-infrastructure-as-code-that-generates-more-infrastructure-than-you-expect">9. Infrastructure-as-code that generates more infrastructure than you expect</h3>
+<p><strong>Where it breaks:</strong> Default eviction policies are chosen for general safety, not for a specific access pattern. Redis documents that when <code>maxmemory</code> is reached it uses the configured eviction policy, and that the default is <code>noeviction</code>, which returns errors on writes rather than evicting (<a href="https://redis.io/docs/latest/develop/reference/eviction/">Redis: Eviction policies</a>). A policy that evicts by recency can remove a hot key that is expensive to recompute, and concurrent requests then all recompute it at once — a cache stampede. The result is a latency spike and a burst of load on the backing database.</p>
+<p><strong>What to do instead:</strong> Choose an eviction policy that matches the data. If keys have meaningful TTLs, a TTL-based policy avoids evicting keys that are still valid. Add jitter to TTLs so keys do not expire simultaneously, and consider request coalescing for expensive keys.</p>
+<h3 id="9-infrastructure-as-code-that-generates-more-infrastructure-than-expected">9. Infrastructure-as-code that generates more infrastructure than expected</h3>
 <p><strong>What it does:</strong> Lets you define cloud resources in a general-purpose language instead of a declarative template.</p>
 <p><strong>Where it breaks:</strong> Abstractions can expand into many underlying resources. Each deploy may create multiple stacks, each with its own roles and policies. Generated policies are often broader than necessary, widening the blast radius of a compromised function and making drift hard to reason about.</p>
 <p><strong>What to do instead:</strong> After the first deploy, inspect the generated resources and policies directly in the cloud console. Compare the permissions granted against the permissions the function actually uses. Narrow them, and treat the generated output as a starting point rather than a finished artifact.</p>
 <h2 id="a-worked-example-diagnosing-a-rising-latency-service">A worked example: diagnosing a rising-latency service</h2>
-<p>Suppose a service on a serverless platform shows p99 latency climbing over several hours while request volume is flat. The reasoning path:</p>
+<p><em>Illustrative example.</em> Suppose a service on a serverless platform shows p99 latency climbing over several hours while request volume is flat. The reasoning path:</p>
 <ol>
 <li><strong>Rule out traffic.</strong> Confirm request rate and payload size are unchanged. If they are, the change is internal.</li>
-<li><strong>Check memory and duration together.</strong> If billed memory is rising while CPU time per request is stable, something is accumulating between invocations — a module-level map, an unbounded listener, or a cache with no eviction.</li>
-<li><strong>Look for event-loop delay.</strong> A blocked event loop shows up as request duration growing while downstream call latency stays flat. Instrument the gap between when a request is received and when your handler begins.</li>
+<li><strong>Check memory and duration together.</strong> If billed memory is rising while CPU time per request is stable, something is accumulating between invocations — a module-level map, an unbounded listener, or a cache with no eviction. On AWS Lambda, billed memory is set per function and duration is billed in 1 ms increments, so a rising memory figure across invocations points at state that survives warm reuse rather than at per-request work (<a href="https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html">AWS Lambda: Programming model</a>).</li>
+<li><strong>Look for event-loop delay.</strong> A blocked event loop shows up as request duration growing while downstream call latency stays flat. Instrument the gap between when a request is received and when the handler begins.</li>
 <li><strong>Bisect by reverting.</strong> If the growth started at a specific deploy, revert it and confirm the metric recovers. That converts a hypothesis into a fact.</li>
 <li><strong>Fix the root cause, not the symptom.</strong> Raising the memory limit buys time and increases cost; it does not stop the accumulation. Add a bound to the structure that is growing, or move the state out of the process.</li>
 </ol>
@@ -359,28 +366,17 @@
 </table>
 <h2 id="faq">FAQ</h2>
 <p><strong>Why do streaming server-rendered pages break analytics scripts?</strong> The client runtime becomes available after the initial HTML is streamed. Scripts that expect <code>document</code> at parse time run before hydration and lose events. Load them with an explicit strategy or move them server-side.</p>
-<p><strong>How do I estimate vector database cost before committing?</strong> Multiply your document count by your average chunks per document to get stored vectors, then estimate queries per user session times sessions per day. Both numbers grow as you tune retrieval quality, so set an alert on each rather than a one-time estimate.</p>
-<p><strong>Is raw SQL always cheaper than an ORM?</strong> No. Raw SQL costs engineering time for schema changes and typos; an ORM costs bundle size and can hide inefficient query patterns. The right choice depends on whether your bottleneck is developer time or request latency.</p>
-<p><strong>Why does a cache evict the key I use most?</strong> Eviction policies operate on the metadata they are given, not on your intuition about importance. If a policy evicts by recency and your hot key is not recently written, it becomes a candidate. Match the policy to your access pattern.</p>
+<p><strong>How do I estimate vector database cost before committing?</strong> Multiply document count by average chunks per document to get stored vectors, then estimate queries per user session times sessions per day. Both numbers grow as retrieval quality is tuned, so set an alert on each rather than relying on a one-time estimate.</p>
+<p><strong>Is raw SQL always cheaper than an ORM?</strong> No. Raw SQL costs engineering time for schema changes and typos; an ORM costs bundle size and can hide inefficient query patterns. The right choice depends on whether the bottleneck is developer time or request latency.</p>
+<p><strong>Why does a cache evict the key I use most?</strong> Eviction policies operate on the metadata they are given, not on intuition about importance. If a policy evicts by recency and the hot key is not recently written, it becomes a candidate. Match the policy to the access pattern.</p>
 <h2 id="final-recommendation">Final recommendation</h2>
 <p>Do not promote a prototype to production until you can state, for each external dependency, what happens under concurrency, cold start, and failure.</p>
 <ol>
-<li>Pick the one component in your stack you understand least.</li>
-<li>Write a load test that ramps above your expected peak and record error rate, p99 latency, and cold-start time.</li>
+<li>Pick the one component in the stack you understand least.</li>
+<li>Write a load test that ramps above expected peak and record error rate, p99 latency, and cold-start time.</li>
 <li>Compare those numbers against the same test run with the component removed or replaced.</li>
 </ol>
-<p><strong>Action for the next 30 minutes:</strong> open your project, run your production build with a bundle analyzer enabled, and list every dependency contributing more than 50 KB to a chunk the user downloads on first load. For each one, decide whether it is used on the critical path. Remove or defer at least one.</p>
-<h2 id="related-reading">Related reading</h2>
-<ul>
-<li><a href="https://kubailabs.com/vibe-coding-mvp-gem-prod-albatross/">Vibe coding: MVP gem, prod albatross</a></li>
-<li>AI freelance rates 2026: which stacks still pay</li>
-<li>Cut cold starts 70%: Lambda cost hack</li>
-</ul>
-<h2 id="official-documentation">Official documentation</h2>
-<ul>
-<li><a href="https://docs.aws.amazon.com/lambda/">AWS Lambda Developer Guide</a></li>
-<li><a href="https://react.dev/">React documentation</a></li>
-</ul>
+<p><strong>Action for the next 30 minutes:</strong> open the project, run the production build with a bundle analyzer enabled, and list every dependency contributing more than 50 KB to a chunk the user downloads on first load. For each one, decide whether it is used on the critical path. Remove or defer at least one.</p>
                 
                 
             </div>
@@ -394,7 +390,7 @@
                     <strong>How this article was made:</strong> Drafted with AI assistance
                     under <a href="/about/#editorial">Kubai Kevin's editorial rules</a>
                     and published by an automated pipeline without line-by-line human editing.
-                    It cites 2 primary-source
+                    It cites 3 primary-source
                     domains; before publishing it passed
                     automated checks for topical scope, near-duplicate content, unsupported
                     claims and broken links. Verify figures against the linked sources before
@@ -409,16 +405,16 @@
                 <h2>Related Articles</h2>
                 <div class="related-grid">
                     
-                    <a class="related-card" href="/mobile-first-ai-fails-you-didnt-plan/">
-                        <h3>Mobile-first AI fails you didn’t plan for</h3>
-                        <p>Why mobile-first AI features fail on slow, metered networks, what to measure, and which fixes reduce latency and data cost.</p>
-                        <span class="related-meta">13 min read · 26 August 2026</span>
-                    </a>
-                    
                     <a class="related-card" href="/2026-ai-stack-solo-saas-cost-showdown/">
                         <h3>Choosing an AI-first or hand-written SaaS stack</h3>
                         <p>A cost and risk framework for comparing AI-generated and hand-written SaaS stacks, with measurement protocols instead of invented benchmarks.</p>
                         <span class="related-meta">13 min read · 30 June 2026</span>
+                    </a>
+                    
+                    <a class="related-card" href="/mobile-first-ai-fails-you-didnt-plan/">
+                        <h3>Mobile-first AI fails you didn’t plan for</h3>
+                        <p>Why mobile-first AI features fail on slow, metered networks, what to measure, and which fixes reduce latency and data cost.</p>
+                        <span class="related-meta">13 min read · 26 August 2026</span>
                     </a>
                     
                     <a class="related-card" href="/buy-vs-build-ai-3-hard-rules-for-2026/">

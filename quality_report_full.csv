@@ -13,6 +13,7 @@ built-a-multi-agent-system-without-langgraph,85,2684,Built a multi-agent system 
 llm-drift-the-silent-quality-drop-metrics-miss,85,2178,LLM drift: the silent quality drop metrics miss,2026-07-04T20:16:21.808811,3,no markdown table | no FAQ section | E-E-A-T footer missing
 poolers-wont-save-your-serverless-db,85,2778,Poolers won’t save your serverless DB,2026-07-19T02:59:58.647198,3,no markdown table | no FAQ section | E-E-A-T footer missing
 queueing-theory-for-backend-capacity,85,3248,Queueing theory for backend capacity,2026-11-08T17:48:03.189777,3,no markdown table | no FAQ section | E-E-A-T footer missing
+9-vibe-coding-traps-that-break-production-code,87,2275,Common failure modes when AI-generated code reaches production,2026-07-01T08:04:40.099861,2,no fenced code block | E-E-A-T footer missing
 graphql-vs-rest-vs-trpc-2026s-api-fight,87,2534,"Choosing Between GraphQL, REST, and tRPC",2026-06-09T19:36:20.025671,2,no fenced code block | E-E-A-T footer missing
 istio-and-cilium-what-really-breaks-in-production,87,2675,Istio and Cilium: what really breaks in production,2026-06-24T09:26:52.873534,2,no fenced code block | no markdown table
 saga-pattern-orchestration-vs-choreography-in-payments,87,3184,Saga pattern: orchestration vs choreography in payments,2026-11-10T06:34:03.559543,2,no version-pinned tool | E-E-A-T footer missing
@@ -20,6 +21,7 @@ saga-pattern-orchestration-vs-choreography-in-payments,87,3184,Saga pattern: orc
 5-ways-to-find-hidden-latency-before-production,90,2752,Finding Latency Regressions Before They Reach Production,2026-06-30T22:23:14.312622,2,no FAQ section | E-E-A-T footer missing
 agent-architecture-the-new-model-trap,90,2909,Designing agent architectures with a deterministic policy layer,2026-09-27T04:24:45.945383,2,no FAQ section | E-E-A-T footer missing
 agent-auth-the-silent-deployment-killer,90,3012,Agent auth: the silent deployment killer,2026-07-30T08:41:42.797134,2,no markdown table | E-E-A-T footer missing
+agent-auth-where-the-docs-ended-up-lying,90,2736,Agent auth: where the docs ended up lying,2026-08-24T01:29:32.768869,2,no FAQ section | E-E-A-T footer missing
 agents-create-incidents-at-2am,90,2383,Agents create incidents at 2am,2026-08-06T08:07:50.591032,2,no markdown table | no FAQ section
 ai-codebases-two-onboarding-paths-that-actually-work,90,2633,AI codebases: two onboarding paths that actually work,2026-06-15T01:50:39.202489,2,no FAQ section | E-E-A-T footer missing
 ai-observability-isnt-monitoring-heres-why,90,2830,AI observability isn’t monitoring — here’s why,2026-06-25T21:25:57.740240,2,no markdown table | no FAQ section
@@ -28,6 +30,7 @@ boring-aws-lambda-layers-that-dont-lock,90,2422,Boring AWS Lambda layers that do
 canary-rollbacks-automate-the-decision-not-the-deploy,90,2568,"Canary rollbacks: automate the decision, not the deploy",2026-11-11T05:19:28.435654,2,no FAQ section | E-E-A-T footer missing
 cicd-for-ai-code-test-secure-rollback-fast,90,2457,"CI/CD for AI code: test, secure, rollback fast",2026-06-23T22:57:31.055816,2,no FAQ section | E-E-A-T footer missing
 code-ai-wont-rewrite,90,2305,Code AI won’t rewrite,2026-06-18T17:53:30.210099,2,no FAQ section | E-E-A-T footer missing
+core-web-vitals-what-actually-moves-the-needle,90,3062,Diagnosing Core Web Vitals failures with field data,2026-10-07T18:40:58.470278,2,no FAQ section | E-E-A-T footer missing
 cross-border-fintech-why-your-kyc-fails-in-dakar,90,3031,Cross-border fintech: why your KYC fails in Dakar,2026-10-05T04:47:06.453151,2,no markdown table | E-E-A-T footer missing
 debug-ai-agents-failures-arent-just-bugs,90,2267,Debug AI agents: failures aren't just bugs,2026-07-01T12:23:14.341291,2,no FAQ section | E-E-A-T footer missing
 dependency-confusion-npm-vs-pypi-defenses,90,2413,Dependency confusion: npm vs PyPI defenses,2026-11-29T06:22:32.851458,2,no FAQ section | E-E-A-T footer missing
@@ -45,18 +48,19 @@ pci-dss-architecture-12-requirements-that-matter,90,2933,PCI DSS architecture: 1
 platform-teams-agentic-world-struggle,90,2566,Platform Teams: Agentic World Struggle,2026-09-12T15:17:48.160046,2,no markdown table | no FAQ section
 prompts-are-code-how-to-measure-their-value,90,3830,Prompts are code: how to measure their value,2026-10-16T03:45:42.297442,2,no markdown table | E-E-A-T footer missing
 rbac-vs-abac-pick-by-blast-radius,90,2762,RBAC vs ABAC: pick by blast radius,2026-11-17T07:08:29.405540,2,no FAQ section | E-E-A-T footer missing
+sqlalchemy-vs-asyncpg-pooling-in-async-services,90,2546,SQLAlchemy vs asyncpg: pooling in async services,2026-11-03T05:54:22.435630,2,no FAQ section | E-E-A-T footer missing
 staging-wont-catch-prod-bugs-make,90,2106,Staging won't catch prod bugs. Make…,2026-10-19T18:32:38.061474,2,no FAQ section | E-E-A-T footer missing
 stop-trusting-agents-for-core-logic,90,2600,Stop trusting agents for core logic,2026-09-14T17:56:40.332505,2,no FAQ section | E-E-A-T footer missing
 store-data-once-serve-everywhere-cheaper,90,2397,"Store data once, serve everywhere: cheaper",2026-06-25T08:39:15.607832,2,no markdown table | no FAQ section
+structured-logging-searchable-at-scale,90,3965,Structured logging: searchable at scale,2026-11-12T19:42:54.742269,2,no markdown table | E-E-A-T footer missing
 unlock-python-313s-free-threaded-gil-for-web-apps,90,2761,Unlock Python 3.13's free-threaded GIL for web apps,2026-06-22T19:38:03.246787,1,AI filler (1): 'this article will'
+websockets-vs-server-sent-events-latency-over-3g,90,2933,WebSockets vs Server-Sent Events: latency over 3G,2026-08-21T07:12:18.738447,2,no FAQ section | E-E-A-T footer missing
 why-do-production-agents-still-need-humans,90,2549,Why do production agents still need humans?,2026-09-09T08:21:05.275755,2,no markdown table | E-E-A-T footer missing
-9-vibe-coding-traps-that-break-production-code,92,2205,9 Vibe coding traps that break production code,2026-07-01T08:04:40.099861,1,no fenced code block
 ai-features-as-tech-debt-or-golden-paths,92,2397,AI features as tech debt or golden paths,2026-07-17T02:53:25.164323,1,no fenced code block
 3-llm-context-techniques-when-each-fails,95,3064,3 LLM context techniques: when each fails,2026-11-01T17:48:05.092232,1,E-E-A-T footer missing
 7-adr-traps-that-cause-stale-decisions,95,2854,Architecture decision records: seven failure modes and fixes,2026-11-12T06:24:11.818109,1,E-E-A-T footer missing
 7-code-review-traps-when-ai-writes-half-your-code,95,2597,Reviewing AI-generated code: seven recurring failure modes,2026-06-11T05:25:07.580197,1,E-E-A-T footer missing
 african-devs-ai-tools-that-work-now-2026,95,2339,African devs: AI tools that work now (2026),2026-06-15T18:02:33.361894,1,E-E-A-T footer missing
-agent-auth-where-the-docs-ended-up-lying,95,2748,Agent auth: where the docs ended up lying,2026-08-24T01:29:32.768869,1,no FAQ section
 agent-compliance-the-layer-you-build-after-failure,95,3163,Agent compliance: the layer you build after failure,2026-09-22T03:58:54.260462,1,E-E-A-T footer missing
 agent-followed-instructions-too-literally-the-cron-job-trap,95,2498,"Bounding agent jobs: timeouts, retries, and silent hangs",2026-08-11T08:43:33.018896,1,E-E-A-T footer missing
 agent-frameworks-stop-rewriting-the-same-glue-code,95,2629,Agent frameworks: stop rewriting the same glue code,2026-08-10T11:51:32.452320,1,no FAQ section
@@ -91,7 +95,6 @@ codebase-due-diligence-read-the-tests-first,95,2653,Codebase due diligence: read
 commit-ownership-in-ai-pair-coding,95,2822,Commit ownership in AI pair coding,2026-08-31T12:27:42.708342,1,E-E-A-T footer missing
 compare-kafka-redpanda-nats-for-event-driven-systems,95,2939,"Compare Kafka, Redpanda, NATS for event-driven systems",2026-06-14T18:22:50.210273,1,E-E-A-T footer missing
 contract-testing-is-not-optional,95,3116,Contract testing is not optional,2026-10-18T13:52:46.472859,1,E-E-A-T footer missing
-core-web-vitals-what-actually-moves-the-needle,95,3127,Core Web Vitals: what actually moves the needle,2026-10-07T18:40:58.470278,1,no FAQ section
 cost-tools-fail-when-agents-scale-autonomously,95,2230,Cost tools fail when agents scale autonomously,2026-09-09T12:51:51.860483,1,no markdown table
 csrf-and-samesite-cookies-what-breaks,95,2588,CSRF and SameSite cookies: what breaks,2026-11-19T20:13:23.970256,1,E-E-A-T footer missing
 currency-switch-fails-in-ghana-one-config-file-to-rule,95,2524,Currency switch fails in Ghana: one config file to rule…,2026-08-13T08:44:44.433311,1,E-E-A-T footer missing
@@ -152,21 +155,26 @@ rust-rewrites-where-they-pay-off-where-they-dont,95,2393,"Rust rewrites: where t
 rust-sdk-vs-fastapi-for-llm-ops-trust-in-2026,95,2061,Rust SDK vs FastAPI for LLM ops: trust in 2026,2026-08-14T02:13:08.868429,1,no FAQ section
 sbom-attestation-that-gets-used,95,3362,SBOM + attestation that gets used,2026-10-03T10:43:42.064063,1,E-E-A-T footer missing
 self-service-ai-tooling-where-it-breaks-first,95,2914,Self-service AI tooling: where it breaks first,2026-09-16T09:53:25.584787,1,E-E-A-T footer missing
+self-service-is-broken-without-ai-ops,95,2710,Self-service is broken without AI ops,2026-08-24T12:59:05.104603,1,E-E-A-T footer missing
 serve-4g-as-baseline-apps-in-2026,95,2772,Serve 4G-as-baseline apps in 2026,2026-07-03T09:17:25.464667,1,no FAQ section
+settlement-vs-clearing-backend-engineers-guide,95,2845,Settlement vs clearing: backend engineer's guide,2026-09-28T04:25:56.078134,1,E-E-A-T footer missing
 soft-deletes-fail-what-breaks-first,95,2575,Soft deletes fail: what breaks first,2026-06-09T23:03:28.443649,1,no markdown table
 spot-ais-hidden-cost-spike-in-your-stack,95,2735,Spot AI’s hidden cost spike in your stack,2026-06-28T05:02:38.306656,1,no FAQ section
-sqlalchemy-vs-asyncpg-pooling-in-async-services,95,2578,SQLAlchemy vs asyncpg: pooling in async services,2026-11-03T05:54:22.435630,1,no FAQ section
 stop-the-writes-zero-downtime-db-migrations,95,2518,Stop the writes — zero-downtime DB migrations,2026-07-02T18:33:14.783703,1,no markdown table
 test-ai-code-without-testing-the-ai,95,3406,Test AI code without testing the AI,2026-07-01T18:05:47.823221,1,E-E-A-T footer missing
 tool-calling-stateless-beats-stateful-under-load,95,2269,Tool calling: stateless beats stateful under load,2026-06-19T09:01:43.310641,1,no FAQ section
 tool-calls-under-load-async-batch-vs-fire-and-forget,95,3101,Tool calls under load: async batch vs fire-and-forget,2026-06-13T10:23:27.741037,1,no markdown table
 vibe-code-works-great-fails-forever,95,2656,"Vibe code: works great, fails forever",2026-06-20T22:54:21.869130,1,no FAQ section
 vibe-coding-mvp-gem-prod-albatross,95,3217,"Vibe coding: MVP gem, prod albatross",2026-06-19T20:47:43.902749,1,E-E-A-T footer missing
+virtual-threads-what-actually-changes,95,2822,Virtual threads: what changes and what doesn't,2026-11-13T05:44:40.828684,1,E-E-A-T footer missing
 webhooks-done-right-retries-that-dont-explode-in-2026,95,2082,Webhooks done right: retries that don’t explode in 2026,2026-06-25T22:56:03.752249,1,no FAQ section
-websockets-vs-server-sent-events-latency-over-3g,95,2793,WebSockets vs Server-Sent Events: latency over 3G,2026-08-21T07:12:18.738447,1,no FAQ section
+which-agent-stack-survives-3g,95,2569,Which agent stack survives 3G?,2026-09-16T11:26:58.836815,1,E-E-A-T footer missing
 why-leader-election-fails-on-cloud-networks,95,2535,Why leader election fails on cloud networks,2026-10-17T03:37:16.451764,1,E-E-A-T footer missing
+why-progressive-web-apps-fail-on-2g-and-how-to-fix,95,2493,Why progressive web apps fail on 2G and how to fix…,2026-07-17T13:26:20.915553,1,E-E-A-T footer missing
+why-your-multi-agent-system-degraded-slowly,95,2396,Why your multi-agent system degraded slowly,2026-08-09T12:58:50.019727,1,E-E-A-T footer missing
 your-health-check-is-lying,95,2816,Your health check is lying…,2026-11-26T07:30:43.181709,1,no markdown table
 your-platform-team-is-too-big,95,3577,Your platform team is too big,2026-11-14T17:48:24.398877,1,no markdown table
+zig-vs-rust-vs-go-compile-errors-compared,95,2981,Zig vs Rust vs Go: compile errors compared,2026-10-15T16:35:21.697987,1,E-E-A-T footer missing
 7-bundling-decisions-that-still-matter,100,2857,7 bundling decisions that still matter,2026-10-10T05:00:55.208475,0,
 7-guardrails-for-safer-llm-apps,100,3658,7 guardrails for safer LLM apps,2026-10-25T15:48:20.553985,0,
 7-patterns-for-systems-that-wont-die-when-networks,100,3573,7 patterns for systems that won’t die when networks,2026-06-14T22:21:06.945498,0,
@@ -238,13 +246,10 @@ sandboxed-computer-use-agents-with-gvisor,100,2898,Sandboxed computer-use agents
 scope-agent-permissions-per-task,100,3910,Scope agent permissions per task,2026-09-19T09:21:55.925855,0,
 secure-file-uploads-where-pipelines-break,100,2697,Secure file uploads: where pipelines break,2026-11-22T19:14:11.020297,0,
 self-healing-pipelines-argo-vs-crossplane-in-2026,100,2592,Self-healing pipelines: Argo vs Crossplane in 2026,2026-06-25T13:16:29.832770,0,
-self-service-is-broken-without-ai-ops,100,2486,Self-service is broken without AI ops,2026-08-24T12:59:05.104603,0,
-settlement-vs-clearing-backend-engineers-guide,100,2929,Settlement vs clearing: backend engineer's guide,2026-09-28T04:25:56.078134,0,
 ship-evals-before-your-agent-ships,100,3146,Ship evals before your agent ships,2026-08-31T04:32:07.615642,0,
 spot-evictions-the-retry-logic-that-holds-up,100,2625,Spot evictions: the retry logic that holds up,2026-08-12T12:52:38.265562,0,
 stop-assuming-payment-apis-never-fail,100,2623,Stop assuming payment APIs never fail,2026-09-13T03:56:25.937261,0,
 stop-putting-llm-keys-in-env,100,2840,Stop Putting LLM Keys in .env,2026-09-17T04:06:21.695546,0,
-structured-logging-searchable-at-scale,100,3934,Structured logging: searchable at scale,2026-11-12T19:42:54.742269,0,
 structured-outputs-schema-vs-reality,100,2297,Structured outputs: schema vs. reality,2026-11-23T06:32:04.672620,0,
 supervisor-vs-swarm-vs-debate-vs-pipeline,100,3877,Supervisor vs swarm vs debate vs pipeline,2026-08-03T10:05:35.557297,0,
 tech-debt-when-half-your-stack-is-unfamiliar,100,2800,Tech debt: when half your stack is unfamiliar,2026-09-26T16:04:10.400734,0,
@@ -252,16 +257,11 @@ tool-calls-why-retries-stampede,100,2499,Tool calls: why retries stampede,2026-0
 track-ai-agent-costs-in-fractal-workflows,100,2481,Track AI agent costs in fractal workflows,2026-07-27T03:28:57.383047,0,
 use-feature-flags-to-deploy-ai-models-safely,100,2946,Use feature flags to deploy AI models safely,2026-06-20T20:49:06.113698,0,
 ussdsms-fallback-the-session-trap,100,3223,USSD/SMS fallback: the session trap,2026-11-06T19:03:57.266043,0,
-virtual-threads-what-actually-changes,100,2920,Virtual threads: what actually changes,2026-11-13T05:44:40.828684,0,
 waf-and-bot-management-what-they-miss,100,3168,WAF and bot management: what they miss,2026-11-09T22:06:13.878976,0,
 wasm-servers-beat-containers-here,100,2421,WASM servers beat containers here,2026-08-05T13:49:01.207694,0,
 webhook-delivery-that-survives-outages,100,2698,Webhook delivery that survives outages,2026-10-02T17:40:12.720490,0,
 when-flags-become-experiments,100,3017,When flags become experiments,2026-06-28T21:10:57.957002,0,
 when-velocity-is-hard-to-measure-evaluating-engineering,100,2741,When velocity is hard to measure: evaluating engineering…,2026-10-25T03:50:07.713142,0,
 when-your-agent-goes-silent-degrade-gracefully,100,2504,When your agent goes silent: degrade gracefully,2026-09-21T11:42:38.476648,0,
-which-agent-stack-survives-3g,100,2532,Which agent stack survives 3G?,2026-09-16T11:26:58.836815,0,
-why-progressive-web-apps-fail-on-2g-and-how-to-fix,100,2402,Why progressive web apps fail on 2G and how to fix…,2026-07-17T13:26:20.915553,0,
-why-your-multi-agent-system-degraded-slowly,100,2869,Why your multi-agent system degraded slowly,2026-08-09T12:58:50.019727,0,
 why-your-routing-layer-will-collapse-at-scale,100,2499,Why your routing layer will collapse at scale,2026-09-04T03:38:05.904453,0,
 zero-trust-ai-skip-the-latency-tax,100,2878,Zero-trust AI: skip the latency tax,2026-09-15T16:35:21.581708,0,
-zig-vs-rust-vs-go-compile-errors-compared,100,2606,Zig vs Rust vs Go: compile errors compared,2026-10-15T16:35:21.697987,0,

@@ -79,7 +79,7 @@
       </a>
       <a class="post-card" href="/structured-logging-searchable-at-scale/">
         <h3>Structured logging: searchable at scale</h3>
-        <p class="post-excerpt">Why free-text logs get slow and expensive at scale, and how a stable schema, shared logger, and value-based retention fix both problems.</p>
+        <p class="post-excerpt">How log schema, field cardinality, and retention shape search cost at scale, with concrete logger configuration and drift signals to monitor.</p>
         <p class="post-reading-time">20 min read · 12 November 2026</p>
       </a>
       <a class="post-card" href="/fastapi-vs-django-vs-flask-api-picks-for-2026/">
@@ -94,7 +94,7 @@
       </a>
       <a class="post-card" href="/sqlalchemy-vs-asyncpg-pooling-in-async-services/">
         <h3>SQLAlchemy vs asyncpg: pooling in async services</h3>
-        <p class="post-excerpt">How SQLAlchemy&#x27;s async engine and asyncpg&#x27;s pool actually relate, how to size pools against Postgres max_connections, and the failure modes that cause timeouts.</p>
+        <p class="post-excerpt">How SQLAlchemy&#x27;s async engine and asyncpg pools differ, how to size them against Postgres max_connections, and which failure modes bite first.</p>
         <p class="post-reading-time">13 min read · 3 November 2026</p>
       </a>
       <a class="post-card" href="/retire-api-versions-before-they-pile-up/">
@@ -159,13 +159,13 @@
       </a>
       <a class="post-card" href="/agent-auth-where-the-docs-ended-up-lying/">
         <h3>Agent auth: where the docs ended up lying</h3>
-        <p class="post-excerpt">OAuth2 and OIDC assume reliable clocks, stable power and trusted hardware. Here is what breaks on constrained agent networks, and how to measure it.</p>
+        <p class="post-excerpt">Design agent auth for USSD, SMS and battery-backed devices: device anchoring, network binding, split tokens, clock drift and failure detection.</p>
         <p class="post-reading-time">14 min read · 24 August 2026</p>
       </a>
       <a class="post-card" href="/websockets-vs-server-sent-events-latency-over-3g/">
         <h3>WebSockets vs Server-Sent Events: latency over 3G</h3>
-        <p class="post-excerpt">Compare WebSocket and Server-Sent Events for real-time features on 3G/4G: reconnect behaviour, proxy timeouts, framing overhead, and how to measure each.</p>
-        <p class="post-reading-time">14 min read · 21 August 2026</p>
+        <p class="post-excerpt">Compare WebSockets and SSE for mobile clients: frame and header overhead, idle-timeout disconnects, reconnect behavior, and how to measure each on your own traffic.</p>
+        <p class="post-reading-time">15 min read · 21 August 2026</p>
       </a>
       <a class="post-card" href="/evolve-your-monolith-without-rewriting-in-2026/">
         <h3>Evolve your monolith without rewriting in 2026</h3>
@@ -199,8 +199,8 @@
       </a>
       <a class="post-card" href="/why-your-multi-agent-system-degraded-slowly/">
         <h3>Why your multi-agent system degraded slowly</h3>
-        <p class="post-excerpt">Multi-agent systems can lose p99 responsiveness while every agent stays healthy. Here is how payload creep, queueing and retries compound, and how to measure it.</p>
-        <p class="post-reading-time">14 min read · 9 August 2026</p>
+        <p class="post-excerpt">How metadata creep, serialization cost, queueing and retry amplification quietly raise p99 latency in multi-agent systems, with instrumentation steps.</p>
+        <p class="post-reading-time">12 min read · 9 August 2026</p>
       </a>
       <a class="post-card" href="/mcp-servers-the-3-hidden-costs-nobody-quotes/">
         <h3>MCP servers: the 3 hidden costs nobody quotes</h3>

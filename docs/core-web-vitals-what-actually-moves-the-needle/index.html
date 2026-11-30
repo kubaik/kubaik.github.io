@@ -3,38 +3,42 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Core Web Vitals: what actually moves the needle - Kubai Kevin</title>
-        <meta name="description" content="A decision framework for Core Web Vitals: read field distributions, find fixed costs that hit the slow tail, and verify changes with segmented RUM.">
+        <title>Diagnosing Core Web Vitals failures with field data - Kubai Kevin</title>
+        <meta name="description" content="A practical method for turning Core Web Vitals dashboards into prioritised fixes, using segmented field data instead of lab scores.">
         <meta name="keywords" content="CoreWebVitals, Inp, Webdev, Dataengineering">
         <meta name="author" content="Kubai Kevin">
         <meta name="base-path" content="">
         <meta property="article:author" content="Kubai Kevin">
         <meta property="article:published_time" content="2026-10-07T18:40:58.470278">
-        <meta property="article:modified_time" content="2026-10-07T18:41:39.279221+00:00">
+        <meta property="article:modified_time" content="2026-11-30T12:57:05.445866+00:00">
         <meta property="article:section" content="Technology">
         <meta property="og:type" content="article">
-        <meta property="og:title" content="Core Web Vitals: what actually moves the needle">
-        <meta property="og:description" content="A decision framework for Core Web Vitals: read field distributions, find fixed costs that hit the slow tail, and verify changes with segmented RUM.">
+        <meta property="og:title" content="Diagnosing Core Web Vitals failures with field data">
+        <meta property="og:description" content="A practical method for turning Core Web Vitals dashboards into prioritised fixes, using segmented field data instead of lab scores.">
         <meta property="og:url" content="https://kubailabs.com/core-web-vitals-what-actually-moves-the-needle/">
         <meta property="og:site_name" content="Kubai Kevin">
         <meta property="og:locale" content="en_US">
         <meta property="og:image" content="https://kubailabs.com/static/og/core-web-vitals-what-actually-moves-the-needle.png">
-        <meta property="og:image:alt" content="Core Web Vitals: what actually moves the needle">
+        <meta property="og:image:alt" content="Diagnosing Core Web Vitals failures with field data">
         <meta property="og:image:width" content="1200">
         <meta property="og:image:height" content="630">
         <meta name="twitter:card" content="summary_large_image">
-        <meta name="twitter:title" content="Core Web Vitals: what actually moves the needle">
-        <meta name="twitter:description" content="A decision framework for Core Web Vitals: read field distributions, find fixed costs that hit the slow tail, and verify changes with segmented RUM.">
+        <meta name="twitter:title" content="Diagnosing Core Web Vitals failures with field data">
+        <meta name="twitter:description" content="A practical method for turning Core Web Vitals dashboards into prioritised fixes, using segmented field data instead of lab scores.">
         <meta name="twitter:image" content="https://kubailabs.com/static/og/core-web-vitals-what-actually-moves-the-needle.png">
         <meta name="twitter:site" content="@KubaiKevin">
 
         <link rel="canonical" href="https://kubailabs.com/core-web-vitals-what-actually-moves-the-needle/">
-        <meta name="robots" content="noindex, follow">
+        <meta name="robots" content="index, follow">
+
+        <link rel="preconnect" href="https://pagead2.googlesyndication.com">
         <link rel="preconnect" href="https://googleads.g.doubleclick.net">
         <link rel="preconnect" href="https://www.google-analytics.com">
 
         <script>window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}window.gtag=window.gtag||gtag;(function(){var EU_EEA_UK=['AT','BE','BG','CY','CZ','DE','DK','EE','ES','FI','FR','GB','GR','HR','HU','IE','IS','IT','LI','LT','LU','LV','MT','NL','NO','PL','PT','RO','SE','SI','SK'];var mm=document.cookie.match(/(?:^|;) *cookie_consent_v1=([^;]*)/);var g=mm&&decodeURIComponent(mm[1])==='accepted';var s=g?'granted':'denied';gtag('consent','default',{region:EU_EEA_UK,ad_storage:s,ad_user_data:s,ad_personalization:s,analytics_storage:s,functionality_storage:s,personalization_storage:s,wait_for_update:g?0:500});})();</script>
         <script src="/static/consent.js" defer></script>
+
+            <meta name="google-adsense-account" content="ca-pub-4477679588953789">
     <meta name="google-site-verification" content="GAh_7S5n0fb7zkvYaKlkw_YS1PUDwCpOYs4E7-cZ4VI">
     <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DST4PJYK6V"></script>
@@ -44,8 +48,11 @@
     gtag('js', new Date());
     gtag('config', 'G-DST4PJYK6V', {anonymize_ip: true});
     </script>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4477679588953789" crossorigin="anonymous"></script>
 
-        
+            <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
         <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -53,12 +60,12 @@
     {
       "@type": "Article",
       "@id": "https://kubailabs.com/core-web-vitals-what-actually-moves-the-needle/#article",
-      "headline": "Core Web Vitals: what actually moves the needle",
-      "description": "A decision framework for Core Web Vitals: read field distributions, find fixed costs that hit the slow tail, and verify changes with segmented RUM.",
+      "headline": "Diagnosing Core Web Vitals failures with field data",
+      "description": "A practical method for turning Core Web Vitals dashboards into prioritised fixes, using segmented field data instead of lab scores.",
       "datePublished": "2026-10-07T18:40:58+00:00",
-      "dateModified": "2026-10-07T18:41:39+00:00",
-      "wordCount": 3127,
-      "timeRequired": "PT16M",
+      "dateModified": "2026-11-30T12:57:05+00:00",
+      "wordCount": 3062,
+      "timeRequired": "PT15M",
       "articleSection": "Technology",
       "inLanguage": "en-US",
       "author": {
@@ -112,7 +119,7 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Core Web Vitals: what actually moves the needle",
+          "name": "Diagnosing Core Web Vitals failures with field data",
           "item": "https://kubailabs.com/core-web-vitals-what-actually-moves-the-needle/"
         }
       ]
@@ -199,13 +206,13 @@
         <nav class="breadcrumb" aria-label="Breadcrumb">
             <a href="/">Home</a>
             <span>›</span>
-            <span>Core Web Vitals: what actually moves the needle</span>
+            <span>Diagnosing Core Web Vitals failures with field data</span>
         </nav>
         <article class="blog-post" itemscope itemtype="https://schema.org/Article">
             <header class="post-header">
-                <h1 itemprop="headline">Core Web Vitals: what actually moves the needle</h1>
+                <h1 itemprop="headline">Diagnosing Core Web Vitals failures with field data</h1>
                 
-                <p class="post-lead">A decision framework for Core Web Vitals: read field distributions, find fixed costs that hit the slow tail, and verify changes with segmented RUM.</p>
+                <p class="post-lead">A practical method for turning Core Web Vitals dashboards into prioritised fixes, using segmented field data instead of lab scores.</p>
                 
                 
                 <div class="tags">
@@ -240,10 +247,10 @@
                         <a href="/about/">More about the author →</a>
                     </p>
                     <p class="author-meta" style="margin:0.4rem 0 0;font-size:0.82rem;color:#888;">
-                        16 min read
-                        &nbsp;·&nbsp; 3127 words
+                        15 min read
+                        &nbsp;·&nbsp; 3062 words
                         
-                        &nbsp;·&nbsp; Updated 2026-10-07
+                        &nbsp;·&nbsp; Updated 2026-11-30
                         
                         &nbsp;·&nbsp; <span title="Drafted by AI, topic-selected by the author — see the AI content policy">AI-assisted</span>
                     </p>
@@ -252,18 +259,18 @@
             <div class="post-content" itemprop="articleBody">
                 <p>The default configuration is fine right up until it isn't. Core Web Vitals failures in production rarely look like the scenarios a postmortem template anticipates. The work below covers how to choose the fix, what it costs to find out late, and what to monitor.</p>
 <h2 id="the-gap-between-the-docs-and-field-data">The gap between the docs and field data</h2>
-<p>The official Core Web Vitals documentation explains what the metrics are and how they are calculated. It is accurate. It is also written for a world where you control every byte on the page. Most teams shipping to users in multiple countries do not live in that world. They live in a world where a third-party tag manager injects a script that blocks the main thread for hundreds of milliseconds, where the largest contentful paint element is a hero image served from a CDN edge far from the user, and where the interaction to next paint metric is dominated by a single event handler that does synchronous layout.</p>
-<p>The docs do not tell you which of those to fix first. They do not tell you that field data and lab data will disagree, sometimes by a factor of two, and that the disagreement is the most useful signal available. They do not tell you that the metric thresholds are pass/fail lines, not goals, and that the distribution of your users matters more than the average.</p>
-<p>This article is about the decision layer that sits on top of the docs. It assumes familiarity with LCP, INP, and CLS. It assumes you have a RUM pipeline or at least access to the Chrome UX Report. It assumes a budget that is not infinite and a backlog that is not empty. The problem addressed here is the one that shows up after the docs have been read: given a dashboard full of red, which three changes actually move the field metric, and which five are cargo cult that will cost a sprint and change nothing.</p>
+<p>The official Core Web Vitals documentation explains what the metrics are and how they are calculated. It is accurate. It is also written for a world where you control every byte on the page. Many teams shipping to users in multiple countries do not live in that world. They live in a world where a third-party tag manager injects a script that blocks the main thread for hundreds of milliseconds, where the largest contentful paint element is a hero image served from a CDN edge far from the user, and where the interaction to next paint metric is dominated by a single event handler that does synchronous layout.</p>
+<p>The docs do not tell you which of those to fix first. They do not tell you that field data and lab data will disagree, sometimes by a factor of two, and that the disagreement is often the most useful signal available. They do not tell you that the metric thresholds are pass/fail lines, not goals, and that the distribution of your users matters more than the average.</p>
+<p>This article is about the decision layer that sits on top of the docs. It assumes familiarity with LCP, INP, and CLS, as defined in the <a href="https://web.dev/articles/vitals">web.dev Core Web Vitals guide</a>. It assumes you have a RUM pipeline or at least access to the Chrome UX Report via the <a href="https://developer.chrome.com/docs/crux/api">CrUX API</a>. It assumes a budget that is not infinite and a backlog that is not empty. The problem addressed here is the one that shows up after the docs have been read: given a dashboard full of red, which three changes actually move the field metric, and which five are cargo cult that will cost a sprint and change nothing.</p>
 <h2 id="prerequisites-and-what-you-will-build">Prerequisites and what you will build</h2>
-<p>You need access to field data. That can be the Chrome UX Report (CrUX) via the public API or BigQuery, or your own RUM. If you only have lab data from Lighthouse, fix that first — lab data is a diagnostic tool, not a scoreboard. The field metric is the one that matters for search ranking and, more importantly, for users.</p>
+<p>You need access to field data. That can be the Chrome UX Report via the public API or BigQuery, or your own RUM. If you only have lab data from Lighthouse, fix that first — lab data is a diagnostic tool, not a scoreboard. The field metric is the one that matters for search ranking and, more importantly, for users.</p>
 <p>You need a way to deploy a change and measure the field impact. That means either a canary deploy with RUM segmented by release, or a before/after comparison over a window long enough to average out day-of-week effects. For a medium-traffic site, a week is usually enough; a day is not.</p>
-<p>You will build a prioritization pass over your field data that separates three categories: changes that affect the metric for a large fraction of users, changes that affect it for a small fraction but by a large amount, and changes that affect the lab score but not the field metric. Then you will implement one change from the first category and verify it.</p>
+<p>You will build a prioritisation pass over your field data that separates three categories: changes that affect the metric for a large fraction of users, changes that affect it for a small fraction but by a large amount, and changes that affect the lab score but not the field metric. Then you will implement one change from the first category and verify it.</p>
 <h2 id="step-1-separate-the-metric-from-the-element">Step 1 — separate the metric from the element</h2>
 <p>Before touching code, determine which element is the LCP element for your users. This is not always the hero image. On a product listing page it is often the first product card image. On a news article it is often the headline text block. On a dashboard it might be a chart canvas that renders after data arrives.</p>
-<p>The LCP element is reported by the browser in the <code>PerformanceObserver</code> entry for <code>largest-contentful-paint</code>. If you are collecting RUM, you already have this. If you are not, CrUX does not break down by element — it gives the distribution of LCP times across your origin. That distribution is still useful: a p75 of 3.2s with a p50 of 1.8s indicates a long tail problem, not a median problem.</p>
+<p>The LCP element is reported by the browser in the <code>PerformanceObserver</code> entry for <code>largest-contentful-paint</code>. The <a href="https://w3c.github.io/largest-contentful-paint/">LCP specification</a> defines the entry, including the <code>element</code>, <code>url</code>, and <code>size</code> fields. If you are collecting RUM, you already have this. If you are not, CrUX does not break down by element — it gives the distribution of LCP times across your origin. That distribution is still useful: a p75 of 3.2s with a p50 of 1.8s indicates a long tail problem, not a median problem.</p>
 <p>Here is the first decision point. A p75 of 3.2s with a p50 of 1.8s means the majority of users are fine and a minority are not. The minority is usually one of three groups: users on slow connections, users far from your origin, or users on a specific device class where a script is slow. One change will not fix all three. Pick the group that is largest.</p>
-<p>A common trap is optimizing the median. Teams see a p50 of 1.8s and a p75 of 3.2s and assume the fix is to shave 200ms off the median. That moves the p50 to 1.6s and the p75 to 3.0s. It does not cross the threshold. The fix that crosses the threshold usually removes a fixed cost — a render-blocking script, a synchronous font load, a redirect — that affects the slow tail disproportionately.</p>
+<p>A common trap is optimising the median. Teams see a p50 of 1.8s and a p75 of 3.2s and assume the fix is to shave 200ms off the median. That moves the p50 to 1.6s and the p75 to 3.0s. It does not cross the threshold. The fix that crosses the threshold usually removes a fixed cost — a render-blocking script, a synchronous font load, a redirect — that affects the slow tail disproportionately.</p>
 <h2 id="step-2-find-the-fixed-costs-that-hit-the-tail">Step 2 — find the fixed costs that hit the tail</h2>
 <p>The tail is usually not caused by bandwidth. It is caused by fixed costs paid by every user but only visible on slow devices or slow connections. The three most common fixed costs seen in field data are:</p>
 <ol>
@@ -271,7 +278,7 @@
 <p>A third-party script that blocks the main thread. This shows up as a long task that delays LCP and INP. The script may be analytics, A/B testing, chat, or tag management. The fix is not necessarily to remove it — it is to load it after the LCP element has painted, or to move it to a web worker if it does not need DOM access.</p>
 </li>
 <li>
-<p>A font that is loaded synchronously and used for the LCP text block. If the LCP element is text and the font is not preloaded, the browser may wait for the font before painting. The fix is <code>font-display: swap</code> plus a preload hint, or a system font stack for the LCP text.</p>
+<p>A font that is loaded synchronously and used for the LCP text block. If the LCP element is text and the font is not preloaded, the browser may wait for the font before painting. The fix is <code>font-display: swap</code> plus a preload hint, or a system font stack for the LCP text. The <a href="https://www.w3.org/TR/css-font-loading-3/">CSS Font Loading specification</a> documents the <code>font-display</code> behaviour.</p>
 </li>
 <li>
 <p>A redirect chain. A single 301 from <code>example.com</code> to <code>www.example.com</code> to <code>www.example.com/en</code> adds two round trips before the HTML even starts. On a slow connection that can be hundreds of milliseconds of pure latency. The fix is to collapse the redirects at the edge.</p>
@@ -298,7 +305,9 @@ new PerformanceObserver((list) =&gt; {
     longTasks.push({
       startTime: entry.startTime,
       duration: entry.duration,
-      attribution: entry.attribution ? entry.attribution[0].name : null,
+      attribution: entry.attribution &amp;&amp; entry.attribution[0]
+        ? entry.attribution[0].name
+        : null,
     });
   }
 }).observe({ type: 'longtask', buffered: true });
@@ -316,24 +325,24 @@ window.addEventListener('load', () =&gt; {
   }, 2000);
 });
 </code></pre>
-<p>The gotcha: <code>largest-contentful-paint</code> entries are not final until the user interacts or the page is hidden. Sending on <code>load</code> may capture a candidate LCP that is later replaced by a larger element. For a diagnostic this is acceptable — you are looking for patterns, not exact numbers. For production RUM, use the <code>web-vitals</code> library, which handles this correctly.</p>
+<p>The gotcha: <code>largest-contentful-paint</code> entries are not final until the user interacts or the page is hidden. Sending on <code>load</code> may capture a candidate LCP that is later replaced by a larger element. For a diagnostic this is acceptable — you are looking for patterns, not exact numbers. For production RUM, use the <a href="https://github.com/GoogleChrome/web-vitals"><code>web-vitals</code> library</a>, which handles this correctly.</p>
 <h2 id="step-3-handle-the-interaction-metric-separately">Step 3 — handle the interaction metric separately</h2>
-<p>INP replaced FID as the responsiveness metric. The difference matters: FID measured only the delay before the first interaction, while INP measures the full duration of the interaction, including processing and presentation. A page can have a good FID and a bad INP if the event handler does a lot of work.</p>
+<p>INP replaced FID as the responsiveness metric. The difference matters: FID measured only the delay before the first interaction, while INP measures the full duration of the interaction, including processing and presentation. A page can have a good FID and a bad INP if the event handler does a lot of work. The <a href="https://w3c.github.io/event-timing/">INP specification</a> defines the event timing entries that INP is computed from.</p>
 <p>Field data for INP is harder to interpret because it is interaction-driven. A page with few interactions will have a noisy INP distribution. A page with many interactions will have a stable one. If INP p75 is bad, the first question is not "which handler is slow" but "which interactions are slow for the users who interact most."</p>
 <p>The most common INP problem in field data is a single handler that does synchronous layout. This is usually a scroll handler, a resize handler, or a click handler that reads <code>offsetHeight</code> or <code>getBoundingClientRect</code> and then writes to the DOM. The browser is forced to recalculate layout between the read and the write, and that cost is paid on every interaction.</p>
 <p>The fix is to batch reads and writes. Read all the values you need first, then write. If you are using a framework, this is often handled by the framework's scheduler, but not always — a direct DOM read in a React event handler still forces layout.</p>
 <p>A second common INP problem is a long task that is not an event handler at all. It is a script that runs on a timer or on an animation frame and blocks the main thread. The interaction happens to land during that task, and the input delay is attributed to the interaction. The fix is to move the work off the main thread or to break it into smaller chunks with <code>scheduler.yield()</code> or <code>setTimeout</code>.</p>
-<p>The decision rule: if the long task is under your control, break it up. If it is a third-party script, defer it or move it. If it is a framework hydration cost, the fix is usually to reduce the amount of JavaScript that hydrates on the initial load, not to optimize the hydration itself.</p>
+<p>The decision rule: if the long task is under your control, break it up. If it is a third-party script, defer it or move it. If it is a framework hydration cost, the fix is usually to reduce the amount of JavaScript that hydrates on the initial load, not to optimise the hydration itself.</p>
 <h2 id="step-4-treat-cls-as-a-layout-contract-not-a-metric">Step 4 — treat CLS as a layout contract, not a metric</h2>
 <p>CLS is the metric most likely to be gamed and least likely to be gamed successfully. The common cargo cult is to add <code>min-height</code> to every container and call it done. That works for images and ads, but it does not fix the two most common CLS causes in field data: late-loading fonts and dynamically injected content above the fold.</p>
-<p>Late-loading fonts cause CLS when the fallback font has different metrics than the web font. The fix is not <code>font-display: swap</code> alone — that trades invisible text for layout shift. The fix is either a font with metrics close to the fallback (<code>size-adjust</code>, <code>ascent-override</code>) or a system font stack for the above-the-fold text.</p>
-<p>Dynamically injected content above the fold causes CLS when a banner, a cookie notice, or a personalized recommendation block is inserted after the initial paint. The fix is to reserve the space in the initial HTML, even if the content is empty. If the content is inserted by a third-party script, you cannot control the insertion — but you can control the container. Reserve the height, and the shift becomes a fill.</p>
+<p>Late-loading fonts cause CLS when the fallback font has different metrics than the web font. The fix is not <code>font-display: swap</code> alone — that trades invisible text for layout shift. The fix is either a font with metrics close to the fallback (<code>size-adjust</code>, <code>ascent-override</code>) or a system font stack for the above-the-fold text. The <a href="https://www.w3.org/TR/css-fonts-4/">CSS Fonts Module Level 4</a> documents these descriptors.</p>
+<p>Dynamically injected content above the fold causes CLS when a banner, a cookie notice, or a personalised recommendation block is inserted after the initial paint. The fix is to reserve the space in the initial HTML, even if the content is empty. If the content is inserted by a third-party script, you cannot control the insertion — but you can control the container. Reserve the height, and the shift becomes a fill.</p>
 <p>A layout contract is a rule that says: every element above the fold has a reserved size in the initial HTML. If that rule is enforced in code review, CLS stops being a metric to chase and becomes a property of the page. That is the only version of CLS work that scales.</p>
 <h2 id="step-5-verify-with-field-data-not-lab-data">Step 5 — verify with field data, not lab data</h2>
 <p>After shipping a change, the verification is not a Lighthouse run. It is a comparison of field data before and after, segmented by the user group you were targeting. If targeting slow connections, segment by effective connection type. If targeting a geography, segment by country. If targeting a device class, segment by device memory or hardware concurrency.</p>
 <p>The comparison window matters. Core Web Vitals field data is typically reported as a 28-day rolling window in CrUX. A change shipped today will not be fully reflected for 28 days. If you need faster feedback, you need your own RUM with a shorter window. A week of RUM data is usually enough to see a directional change if the change is large.</p>
 <p>A common mistake is to compare the p75 before and after without segmenting. If the change affected only 10% of users, the p75 may not move at all even though the change worked. The p75 is a percentile of the whole distribution. A change that fixes the worst 10% may not move the p75 if the 75th percentile was already in the fixed group. Look at the p90 and p99 as well.</p>
-<p>Here is a simple before/after table structure that makes the segmentation visible. The numbers are illustrative.</p>
+<p>The table below is an illustrative example of the shape of a before/after comparison, not measured data. The numbers are chosen to show the pattern to look for.</p>
 <table>
 <thead>
 <tr>
@@ -386,7 +395,7 @@ window.addEventListener('load', () =&gt; {
 <p><strong>What about soft navigation?</strong> Soft navigations — client-side route changes in a single-page app — are measured differently and are not part of Core Web Vitals as of the current documentation. If your app is a SPA, your field data may undercount the user experience because each route change is not a new page load. The soft navigation API is available in some browsers but is not universal. Do not build your strategy around it yet.</p>
 <h2 id="failure-modes-to-watch-for">Failure modes to watch for</h2>
 <ul>
-<li><strong>Optimizing the median when the tail is the problem.</strong> A 200ms median improvement rarely crosses a threshold. A fixed-cost removal often does.</li>
+<li><strong>Optimising the median when the tail is the problem.</strong> A 200ms median improvement rarely crosses a threshold. A fixed-cost removal often does.</li>
 <li><strong>Trusting a single Lighthouse run as verification.</strong> Lab data cannot see third-party scripts that are blocked in the lab profile or CDN latency in regions you are not testing from.</li>
 <li><strong>Comparing unsegmented p75 before and after.</strong> A change that helps 10% of users may leave p75 unchanged. Segment first, then compare.</li>
 <li><strong>Shipping a change and checking CrUX the next day.</strong> The CrUX window is 28 days. Without your own RUM, you have no fast feedback loop.</li>
@@ -395,17 +404,6 @@ window.addEventListener('load', () =&gt; {
 </ul>
 <h2 id="where-to-go-from-here">Where to go from here</h2>
 <p>The next 30 minutes: open your RUM dashboard or the CrUX API, pick the metric with the worst p75, and segment it by effective connection type. If the slow-connection segment is more than twice as slow as the fast-connection segment, your bottleneck is a fixed cost — a redirect, a blocking script, or a font — and that is your next ticket. If the segments are close, your bottleneck is in the median path, and you should look at the LCP element and the long tasks that precede it. Either way, you now have a decision, not a dashboard.</p>
-<h2 id="related-reading">Related reading</h2>
-<ul>
-<li><a href="https://kubailabs.com/why-progressive-web-apps-fail-on-2g-and-how-to-fix/">Why progressive web apps fail on 2G and how to fix…</a></li>
-<li><a href="https://kubailabs.com/big-model-api-vs-fine-tune-the-2026-math/">Big model API vs fine-tune: the 2026 math</a></li>
-<li>Why scaling agents kills plain logs</li>
-</ul>
-<h2 id="official-documentation">Official documentation</h2>
-<ul>
-<li><a href="https://web.dev/articles/vitals">web.dev: Web Vitals</a></li>
-<li><a href="https://react.dev/">React documentation</a></li>
-</ul>
                 
                 
             </div>
@@ -419,7 +417,7 @@ window.addEventListener('load', () =&gt; {
                     <strong>How this article was made:</strong> Drafted with AI assistance
                     under <a href="/about/#editorial">Kubai Kevin's editorial rules</a>
                     and published by an automated pipeline without line-by-line human editing.
-                    It cites 2 primary-source
+                    It cites 5 primary-source
                     domains; before publishing it passed
                     automated checks for topical scope, near-duplicate content, unsupported
                     claims and broken links. Verify figures against the linked sources before
@@ -434,22 +432,22 @@ window.addEventListener('load', () =&gt; {
                 <h2>Related Articles</h2>
                 <div class="related-grid">
                     
+                    <a class="related-card" href="/why-progressive-web-apps-fail-on-2g-and-how-to-fix/">
+                        <h3>Why progressive web apps fail on 2G and how to fix it</h3>
+                        <p>Diagnose and fix PWA slowness on 2G-class links: measure the critical path, cut blocking bytes, render HTML early, and cache at the edge.</p>
+                        <span class="related-meta">12 min read · 17 July 2026</span>
+                    </a>
+                    
                     <a class="related-card" href="/7-bundling-decisions-that-still-matter/">
                         <h3>7 bundling decisions that still matter</h3>
                         <p>A practical review of seven bundling and code-splitting choices, their failure modes, and how to measure whether they help your app.</p>
                         <span class="related-meta">14 min read · 10 October 2026</span>
                     </a>
                     
-                    <a class="related-card" href="/latency-trade-offs-nairobi-teams-beat-global-ai-providers/">
-                        <h3>Latency trade-offs: Nairobi teams beat global AI providers</h3>
-                        <p>How to measure client-side latency, payload size and abandonment, then decide between hosted and regional AI inference on break-even arithmetic.</p>
-                        <span class="related-meta">13 min read · 26 July 2026</span>
-                    </a>
-                    
-                    <a class="related-card" href="/mobile-first-ai-fails-you-didnt-plan/">
-                        <h3>Mobile-first AI fails you didn’t plan for</h3>
-                        <p>Why mobile-first AI features fail on slow, metered networks, what to measure, and which fixes reduce latency and data cost.</p>
-                        <span class="related-meta">13 min read · 26 August 2026</span>
+                    <a class="related-card" href="/9-vibe-coding-traps-that-break-production-code/">
+                        <h3>Common failure modes when AI-generated code reaches production</h3>
+                        <p>Why AI-generated code passes happy-path tests and then degrades under concurrency, cold starts, and schema change, plus how to measure each risk.</p>
+                        <span class="related-meta">11 min read · 1 July 2026</span>
                     </a>
                     
                 </div>
