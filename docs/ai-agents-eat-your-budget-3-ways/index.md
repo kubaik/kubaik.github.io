@@ -1,10 +1,10 @@
 # AI agents eat your budget 3 ways
 
-## Why happy-path docs stop being useful in production
+## Why single-request documentation stops being useful in production
 
-Most AI agent tutorials end at a prompt and a success case. Provider documentation describes a single clean request: the request goes out, a response comes back, tokens are billed. That model is accurate and almost useless once an agent runs continuously, because production agents are not single API calls. They are systems in which retries, timeouts, queues, cold starts and concurrency interact. Each interaction has a cost, and most of those costs are invisible until they are instrumented.
+Provider documentation describes a single request: the request goes out, a response comes back, tokens are billed. That model is accurate and nearly useless once an agent runs continuously, because production agents are not single API calls. They are systems in which retries, timeouts, queues, cold starts and concurrency interact. Each interaction has a cost, and most of those costs stay invisible until they are instrumented.
 
-The documented behavior of an LLM API is usually per-request: you are billed for input and output tokens on requests that return a response. What the docs typically do not describe is the system-level behavior around that request. A retry is a new request. A timeout is a request that may still be in flight. A queued job is a request that has not started yet. When these overlap, the bill and the latency both grow in ways that are not obvious from reading the API reference.
+The documented behavior of an LLM API is usually per-request: input and output tokens on requests that return a response are billed. What the docs typically do not describe is the system-level behavior around that request. A retry is a new request. A timeout is a request that may still be in flight. A queued job is a request that has not started yet. When these overlap, both the bill and the latency grow in ways that are not obvious from reading the API reference.
 
 This article covers three cost vectors that dominate production agent budgets, then shows how to measure each one, how to cap it, and where the common failure modes hide.
 
@@ -20,7 +20,7 @@ The arithmetic is simple and worth writing down:
 - Retries that reach the provider: 3
 - Total input tokens processed: 500 × (1 + 3) = 2,000 tokens
 
-Whether you are billed for all 2,000 or only the successful 500 depends on the provider's policy for failed or errored requests, and that policy is worth verifying directly rather than assuming. Even when failed requests are not billed, they still count against rate limits at many providers, which means a retry storm can push you into throttling even when your token spend looks flat.
+Whether all 2,000 are billed or only the successful 500 depends on the provider's policy for failed or errored requests, and that policy is worth verifying directly rather than assuming. Even when failed requests are not billed, they still count against rate limits at many providers, which means a retry storm can push you into throttling even when token spend looks flat. The OpenAI rate-limits documentation, for example, describes limits applied per request regardless of whether the request ultimately succeeds, and Anthropic's API errors reference documents which HTTP status codes are retryable, which is the input to any sane retry policy ([OpenAI rate limits](https://platform.openai.com/docs/guides/rate-limits), [Anthropic API errors](https://docs.anthropic.com/en/api/errors)).
 
 ### 2. Wall-clock inflation from timeouts and backoff
 
@@ -32,9 +32,11 @@ A timeout is not a single number. It is at least three numbers that multiply:
 
 If the per-attempt timeout is 5 seconds, the backoff doubles from 1 second, and the maximum attempts is 3, the worst-case wall-clock time is not 15 seconds. It is the sum of each attempt's timeout plus each backoff: 5 + 1 + 5 + 2 + 5 = 18 seconds. Add jitter and the number moves again. The client-facing timeout must be larger than this worst case, or users see failures while the system is still retrying.
 
+The HTTP semantics behind this are specified in RFC 9110, which defines how clients should handle timeouts and how servers signal retryable conditions via status codes such as 503 and the `Retry-After` header ([RFC 9110](https://www.rfc-editor.org/rfc/rfc9110)). Honoring `Retry-After` where present is cheaper than blind exponential backoff, because the server has told you when it expects to be ready.
+
 ### 3. Resource drift in long-running processes
 
-Agents that hold connections, streaming buffers or in-memory context for the duration of a request accumulate resources. When requests time out, those resources are not always released promptly. A process that runs for hours can accumulate memory, file descriptors and open HTTP connections faster than a short-lived process. This is not usually a token cost, but it is a real cost in instance size, restart frequency and operational attention.
+Agents that hold connections, streaming buffers or in-memory context for the duration of a request accumulate resources. When requests time out, those resources are not always released promptly. A process that runs for hours can accumulate memory, file descriptors and open HTTP connections faster than a short-lived process. This is not usually a token cost, but it is a real cost in instance size, restart frequency and operational attention. The `httpx` client documentation notes that a client holds a connection pool and should be closed or reused deliberately rather than recreated per call, which is one concrete place this drift originates ([httpx clients](https://www.python-httpx.org/advanced/clients/)).
 
 ## How to measure each vector
 
@@ -57,7 +59,7 @@ Then compute, per trace:
 - Wall-clock time from first attempt start to final result
 - Whether the final result was a success or a give-up
 
-With this data you can answer the questions that matter. What fraction of your token spend goes to attempts that did not produce the final answer? What is the p95 wall-clock time for traces that retried versus traces that did not? How often does the client timeout fire while the orchestrator is still retrying?
+With this data you can answer the questions that matter. What fraction of token spend goes to attempts that did not produce the final answer? What is the p95 wall-clock time for traces that retried versus traces that did not? How often does the client timeout fire while the orchestrator is still retrying?
 
 A useful comparison to run before and after any change:
 
@@ -150,10 +152,8 @@ BACKOFF_BASE_SECONDS = 1.0
 redis = Redis(host="localhost", port=6379, db=0, decode_responses=True)
 logger = structlog.get_logger()
 
-
 class AgentError(Exception):
     pass
-
 
 def estimate_cost(input_tokens: int, output_tokens: int) -> float:
     return (
@@ -161,14 +161,6 @@ def estimate_cost(input_tokens: int, output_tokens: int) -> float:
         + output_tokens * OUTPUT_PRICE_PER_TOKEN
     )
 
-
-@backoff.on_exception(
-    backoff.expo,
-    (httpx.HTTPStatusError, httpx.TimeoutException),
-    max_tries=MAX_ATTEMPTS,
-    base=BACKOFF_BASE_SECONDS,
-    jitter=backoff.full_jitter,
-)
 async def call_llm(prompt: str) -> dict:
     headers = {
         "authorization": f"Bearer {API_KEY}",
@@ -268,11 +260,11 @@ async def agent_workflow(prompt: str) -> dict:
     raise AgentError("unreachable")
 ```
 
-Note that the retry decorator and the outer loop both count attempts. In production, pick one place to own retries. Having both means the decorator can retry inside a single loop iteration, and your attempt accounting will not match reality. The example above is deliberately structured so the loop is the only retry owner; remove the decorator or move its logic into the loop before deploying.
+Note that `call_llm` is plain here and the loop owns retries. Do not also decorate `call_llm` with `backoff.on_exception`: having both means the decorator can retry inside a single loop iteration, and your attempt accounting will not match reality. Pick one place to own retries. The `backoff` library documents that `on_exception` retries independently of any outer loop, which is exactly the composition hazard to avoid ([backoff usage](https://github.com/litl/backoff#usage)).
 
 ## Rate limiting with an atomic check
 
-A naive check-then-set rate limiter has a race: two workers can both read "under limit" and both proceed. The fix is a single atomic operation. Redis supports this with a Lua script:
+A naive check-then-set rate limiter has a race: two workers can both read "under limit" and both proceed. The fix is a single atomic operation. Redis supports this with a Lua script, executed atomically on the server:
 
 ```lua
 -- KEYS[1]: rate limit key
@@ -296,7 +288,6 @@ end
 return current
 """
 
-
 async def check_rate_limit(user_id: str, limit: int, window_ms: int) -> bool:
     key = f"ratelimit:{user_id}"
     try:
@@ -307,7 +298,7 @@ async def check_rate_limit(user_id: str, limit: int, window_ms: int) -> bool:
     return int(count) <= limit
 ```
 
-Decide explicitly whether a Redis outage should fail open (allow traffic) or fail closed (reject traffic). Failing open protects availability but can produce a retry storm. Failing closed protects the provider but produces user-visible errors. There is no default that is right for every system.
+Decide explicitly whether a Redis outage should fail open (allow traffic) or fail closed (reject traffic). Failing open protects availability but can produce a retry storm. Failing closed protects the provider but produces user-visible errors. There is no default that is right for every system. The Redis documentation on `EVAL` and on scripting confirms that the script runs atomically, which is the property the limiter depends on ([Redis EVAL](https://redis.io/docs/latest/commands/eval/)).
 
 ## Caching
 
@@ -315,7 +306,6 @@ Caching identical prompts is the cheapest way to reduce token spend, but it intr
 
 ```python
 CACHE_TTL_SECONDS = 300
-
 
 async def cached_agent(prompt: str) -> dict:
     digest = hashlib.sha256(prompt.encode("utf-8")).hexdigest()
@@ -330,7 +320,7 @@ async def cached_agent(prompt: str) -> dict:
     return result
 ```
 
-Two cautions. First, only cache prompts whose answers are genuinely deterministic for your use case; an agent that incorporates current data will serve stale answers. Second, cache keys derived from raw prompt text will miss on trivial whitespace differences. Normalize the prompt before hashing if that matters.
+Two cautions. First, only cache prompts whose answers are genuinely deterministic for your use case; an agent that incorporates current data will serve stale answers. Second, cache keys derived from raw prompt text will miss on trivial whitespace differences. Normalize the prompt before hashing if that matters. `setex` is documented to set the key with an expiry in seconds, which is the behavior relied on here ([Redis SETEX](https://redis.io/docs/latest/commands/setex/)).
 
 ## Failure modes to watch for
 

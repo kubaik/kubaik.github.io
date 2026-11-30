@@ -1,10 +1,10 @@
 # AI answers first, judgment later
 
-AI assistants have changed the order of operations in junior engineering work. The first answer to most technical questions now arrives in seconds, and it usually compiles. Mentoring models that assume the junior's first move is to ask a human are built on an assumption that no longer holds. The useful question is not how to restore the old order, but how to restructure mentoring so that AI-generated answers become the start of a review conversation rather than the end of one.
+AI assistants have changed the order of operations in junior engineering work. The first answer to most technical questions now arrives in seconds and usually compiles. Mentoring models that assume a junior's first move is to ask a human rest on an assumption that no longer holds. The useful question is not how to restore the old order, but how to restructure mentoring so that AI-generated answers become the start of a review conversation rather than the end of one.
 
 ## The stance: AI-first answers are fine, AI-first judgment is not
 
-The problem is not that junior engineers consult an AI assistant before asking a senior. The problem is that they stop after the first answer. Assistants are good at producing plausible, syntactically correct, context-free code. They are bad at knowing which of several plausible answers applies to a specific system, with its particular failure modes, on-call rotation, and regulatory constraints.
+The problem is not that junior engineers consult an AI assistant before asking a senior. The problem is that they stop after the first answer. Assistants are good at producing plausible, syntactically correct, context-free code. They are bad at knowing which of several plausible answers applies to a specific system with its particular failure modes, on-call rotation, and regulatory constraints.
 
 Mentoring therefore shifts from being the source of answers to being the source of judgment: the person who asks "what happens when this times out?" and "who gets paged when it does?"
 
@@ -29,7 +29,7 @@ The common advice — tell juniors to ask a human before asking AI — sounds se
 A useful framing is to treat the assistant as a very fast, very confident intern who has read every public blog post but has never been on call for the service in question. Three properties follow.
 
 1. **Fluent, not grounded.** It produces code that looks like it belongs in the repository, without knowing whether the service uses synchronous HTTP or an event bus, whether the datastore is relational or key-value, or whether the team has a rule against new dependencies.
-2. **Confident under uncertainty.** The model does not reliably signal "I am guessing" in a way a junior can detect. A junior who has not yet built a mental model of what correct looks like in the domain cannot distinguish a textbook answer from a production answer.
+2. **Confident under uncertainty.** Language models generate text token by token from learned distributions, and the output format does not carry a calibrated confidence signal a reader can rely on; a plausible completion and a correct one look the same on the page. A junior who has not yet built a mental model of what correct looks like in the domain cannot distinguish a textbook answer from a production answer. Treat any confidence conveyed in prose as unverified until checked against a primary source.
 3. **Optimizes for the question asked, not the question that should have been asked.** Ask "how do I retry this HTTP call?" and you get a retry loop. You do not get "should this call be retried at all, or is it non-idempotent, so retrying will double-charge the customer?"
 
 Under this model, the mentor supplies the context the model lacks and teaches the junior to ask for it. That is a different skill from explaining how a retry loop works.
@@ -62,7 +62,7 @@ The rule of thumb: **if the answer depends on facts that are not in the public c
 
 The argument is not that juniors should route everything through AI. Several categories keep the human-first rule, and pretending otherwise is the failure mode on the other side.
 
-**Anything with a security or compliance dimension.** An assistant will readily generate code that logs a full request body, including auth tokens, because the prompt did not say not to. A junior who does not yet know what counts as sensitive data cannot evaluate that output. Security review has to be human, and the earlier a junior learns to flag it, the better.
+**Anything with a security or compliance dimension.** An assistant will readily generate code that logs a full request body, including auth tokens, because the prompt did not say not to. A junior who does not yet know what counts as sensitive data cannot evaluate that output. Security review has to be human, and the earlier a junior learns to flag it, the better. This is not a matter of taste: the OWASP Top Ten lists broken access control and cryptographic failures among the most common classes of web application risk, and both are easy to introduce with a plausible-looking snippet ([OWASP Top Ten](https://owasp.org/www-project-top-ten/)).
 
 **Anything where the junior cannot yet tell a good answer from a bad one.** This is the core skill gap. A junior with two years of experience can evaluate a retry loop. A junior in the first month cannot evaluate a database migration strategy, because they have never seen one fail. For those questions, the human answers first and explains why the AI's likely answer would have been wrong. That comparison is the lesson.
 
@@ -87,6 +87,8 @@ A concrete example makes the shift tangible. Suppose a junior is asked to add re
 The prompt itself is the design review. It forces the junior to decide which errors are retryable, whether the call is idempotent, how long to wait, and what to do about duplicate charges. The AI will produce code; the junior will already have done the thinking. When the code comes back, the mentor's review is not "does this retry loop work?" but "did you get the idempotency key right, and what happens if the third attempt also fails?" That is a conversation about failure modes, which is what mentoring is for.
 
 A useful exercise is to have the junior paste the prompt and the AI's response into the pull request description. The reviewer can then see exactly what context was given. If the prompt omits the idempotency requirement, the reviewer catches it before the code is written rather than after.
+
+The retry semantics in that prompt are not invented; they follow from the HTTP specification, which defines the idempotent methods and states that a client should not automatically retry a request unless it knows the method is idempotent or can detect that the request was not applied ([RFC 9110, §9.2.2](https://www.rfc-editor.org/rfc/rfc9110.html#name-idempotent-methods)). The `Idempotency-Key` header used by many payment APIs is a de facto convention rather than a standard, so the junior must confirm it against the specific vendor's documentation rather than assume it.
 
 ## The failure mode nobody warns about: silent wrong answers
 
@@ -115,7 +117,7 @@ def call_with_retry(url, payload, max_attempts=3):
             time.sleep((2 ** attempt) + random.uniform(0, 1))
 ```
 
-This code is plausible and wrong for most payment APIs. `raise_for_status()` raises on 4xx as well as 5xx, so a 400 (bad request) is retried three times, wasting quota and delaying the error. There is no idempotency key, so a retry after a timeout can double-charge. And `timeout=2` is a connect-and-read timeout, not a total deadline, so a slow-drip response can exceed it.
+This code is plausible and wrong for most payment APIs. `raise_for_status()` raises on 4xx as well as 5xx, so a 400 (bad request) is retried three times, wasting quota and delaying the error. There is no idempotency key, so a retry after a timeout can double-charge. And `timeout=2` is a connect-and-read timeout, not a total deadline, so a slow-drip response can exceed it. The `requests` documentation describes the `timeout` parameter as the number of seconds to wait for the server to send data before giving up, and notes that it is not a limit on total download time ([requests: timeouts](https://requests.readthedocs.io/en/latest/user/quickstart/#timeouts)).
 
 A mentored junior would have written the prompt with those constraints, and the resulting code would look different. The more important outcome is that the junior now knows why the naive version is wrong. That knowledge transfers to the next API they integrate, with or without AI.
 
@@ -130,6 +132,21 @@ Instrument the function with a counter for attempts per error class, and run it 
 - A response that trickles bytes should be cut off at the total deadline, not merely at each socket read.
 
 The commands are ordinary: start the stub locally, point the function's URL at it, and read the counters from the log. The value is not the specific numbers but the habit — every assumption in the prompt should have a test that would fail if the assumption were false.
+
+### Illustrative example of the measurement
+
+*The following numbers are illustrative, not measured.* Suppose the stub server is configured to return a 400 on the first request and a 500 on the next two, and the function's attempt counter is logged as `(error_class, attempt_number)`. A correct implementation produces the sequence `(400, 1)` followed by a stop, then, on a separate run against the 500-only stub, `(500, 1)`, `(500, 2)`, `(500, 3)`. A buggy implementation that retries 4xx produces `(400, 1)`, `(400, 2)`, `(400, 3)` and the test fails on the first assertion. The exercise is to write the assertion before running the code, so the test encodes the requirement rather than the output.
+
+## Turning the practices into a team checklist
+
+The practices above are easy to state and easy to drop under deadline pressure. A short checklist, applied to every AI-assisted pull request, keeps them alive:
+
+1. **Prompt in the description.** The prompt that produced the code is pasted in, or a one-line summary if it is long.
+2. **Named assumption.** At least one sentence beginning "This assumes…" that identifies a fact not visible in the diff.
+3. **Verification note.** One line on how the change was checked — a test, a manual run against a stub, a query plan — and what would have failed if the assumption were wrong.
+4. **Uncertainty line.** One line on what the author is least sure about, which is where the reviewer starts.
+
+A reviewer who sees all four can review the reasoning, not just the code. A reviewer who sees none should ask for them before reading the diff, because the diff alone hides the context that produced it.
 
 ## What to do in the next 30 minutes
 

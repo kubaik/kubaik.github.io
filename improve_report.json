@@ -1,90 +1,93 @@
 {
   "improved": [
     {
-      "slug": "observability-2026-ditch-the-three-pillars",
-      "attempts": 2,
-      "retitled": false
-    },
-    {
-      "slug": "tech-debt-when-half-your-stack-is-unfamiliar",
+      "slug": "ai-agents-eat-your-budget-3-ways",
       "attempts": 1,
       "retitled": false
     },
     {
-      "slug": "agent-permissions-the-mistake-that-breaks-production",
+      "slug": "ai-answers-first-judgment-later",
+      "attempts": 1,
+      "retitled": false
+    },
+    {
+      "slug": "gateway-api-wont-fix-your-ingress-mess",
       "attempts": 2,
       "retitled": false
     },
     {
-      "slug": "llmops-2026-evaluation-stack-that-replaced-rag-dashboards",
+      "slug": "kyc-integrations-the-data-you-shouldnt-store",
+      "attempts": 1,
+      "retitled": false
+    },
+    {
+      "slug": "redis-vs-valkey-vs-dragonfly-which-in-memory-store",
       "attempts": 2,
       "retitled": false
     },
     {
-      "slug": "red-teaming-agents-without-killing-velocity",
-      "attempts": 2,
-      "retitled": false
-    },
-    {
-      "slug": "agent-code-review-7-traps-that-slip-through",
-      "attempts": 2,
+      "slug": "ebpf-observability-in-2026-what-actually-works",
+      "attempts": 1,
       "retitled": true
     }
   ],
   "failed": [
     {
-      "slug": "ai-errors-hide-in-plain-latency",
+      "slug": "audit-logs-ship-them-fast-keep-them-forever",
       "errors": [
         "too many 'illustrative' scenarios (max 2)"
       ]
     },
     {
-      "slug": "ai-experimentation-guardrails-not-gates",
+      "slug": "boring-aws-lambda-layers-that-dont-lock",
       "errors": [
         "only 1 primary-source domain(s); need 2"
       ]
     },
     {
-      "slug": "aws-local-zones-vs-localstack-ai-microservices-in",
-      "errors": [
-        "dead/unverifiable links: https://docs.aws.amazon.com/local-zones/latest/userguide/getting-started.html, https://docs.aws.amazon.com/local-zones/latest/userguide/what-is-local-zones.html"
-      ]
-    },
-    {
-      "slug": "detect-lazy-agents-without-false-alarms",
-      "errors": [
-        "too many 'illustrative' scenarios (max 2)"
-      ]
-    },
-    {
-      "slug": "model-router-keep-it-simple-keep-it-local",
-      "errors": [
-        "dead/unverifiable links: https://www.uvicorn.org/deployment/"
-      ]
-    },
-    {
-      "slug": "pick-one-stripe-lemon-squeezy-paddle-in-2026",
-      "errors": [
-        "too many 'illustrative' scenarios (max 2)"
-      ]
-    },
-    {
-      "slug": "property-based-testing-vs-example-tests-the-bug-gap",
-      "errors": [
-        "only 1 primary-source domain(s); need 2"
-      ]
-    },
-    {
-      "slug": "soft-deletes-fail-what-breaks-first",
+      "slug": "database-restore-drills-that-mean-something",
       "errors": [
         "only 1 primary-source domain(s); need 2",
-        "dead/unverifiable links: https://www.postgresql.org/docs/current/planner-statistics.html"
+        "too many 'illustrative' scenarios (max 2)",
+        "title length out of range"
       ]
     },
     {
-      "slug": "when-velocity-is-hard-to-measure-evaluating-engineering",
+      "slug": "ussdsms-fallback-the-session-trap",
+      "errors": [
+        "only 1 primary-source domain(s); need 2"
+      ]
+    },
+    {
+      "slug": "ai-chats-hidden-wcag-fails",
+      "errors": [
+        "unbalanced code fences"
+      ]
+    },
+    {
+      "slug": "orchestration-tax-kills-multi-agent-systems",
+      "errors": [
+        "only 0 primary-source domain(s); need 2",
+        "too many 'illustrative' scenarios (max 2)"
+      ]
+    },
+    {
+      "slug": "7-ways-to-measure-prompt-platform-roi-in-2026",
       "errors": [
         "too many 'illustrative' scenarios (max 2)"
+      ]
+    },
+    {
+      "slug": "log-audit-costs-without-breaking-compliance",
+      "errors": [
+        "only 0 primary-source domain(s); need 2",
+        "too many 'illustrative' scenarios (max 2)"
+      ]
+    },
+    {
+      "slug": "mcp-hidden-cost-traps",
+      "errors": [
+        "clickbait title"
       ]
     }
   ]

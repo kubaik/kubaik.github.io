@@ -1,31 +1,17 @@
 {
  "7-ways-to-measure-prompt-platform-roi-in-2026": {
-  "attempts": 1,
+  "attempts": 2,
   "last_errors": [
    "too many 'illustrative' scenarios (max 2)"
   ],
-  "last_attempt_at": "2026-11-30T14:11:52+00:00"
- },
- "ai-agents-eat-your-budget-3-ways": {
-  "attempts": 1,
-  "last_errors": [
-   "only 0 primary-source domain(s); need 2"
-  ],
-  "last_attempt_at": "2026-11-30T10:32:46+00:00"
- },
- "ai-answers-first-judgment-later": {
-  "attempts": 1,
-  "last_errors": [
-   "only 0 primary-source domain(s); need 2"
-  ],
-  "last_attempt_at": "2026-11-30T10:32:46+00:00"
+  "last_attempt_at": "2026-11-30T18:15:56+00:00"
  },
  "ai-chats-hidden-wcag-fails": {
-  "attempts": 1,
+  "attempts": 2,
   "last_errors": [
-   "only 0 primary-source domain(s); need 2"
+   "unbalanced code fences"
   ],
-  "last_attempt_at": "2026-11-30T12:57:05+00:00"
+  "last_attempt_at": "2026-11-30T18:15:56+00:00"
  },
  "ai-errors-hide-in-plain-latency": {
   "attempts": 2,
@@ -49,11 +35,11 @@
   "last_attempt_at": "2026-11-30T16:50:14+00:00"
  },
  "audit-logs-ship-them-fast-keep-them-forever": {
-  "attempts": 1,
+  "attempts": 2,
   "last_errors": [
    "too many 'illustrative' scenarios (max 2)"
   ],
-  "last_attempt_at": "2026-11-30T10:32:46+00:00"
+  "last_attempt_at": "2026-11-30T18:15:56+00:00"
  },
  "aws-local-zones-vs-localstack-ai-microservices-in": {
   "attempts": 2,
@@ -63,18 +49,20 @@
   "last_attempt_at": "2026-11-30T17:46:27+00:00"
  },
  "boring-aws-lambda-layers-that-dont-lock": {
-  "attempts": 1,
+  "attempts": 2,
   "last_errors": [
    "only 1 primary-source domain(s); need 2"
   ],
-  "last_attempt_at": "2026-11-30T10:32:46+00:00"
+  "last_attempt_at": "2026-11-30T18:15:56+00:00"
  },
  "database-restore-drills-that-mean-something": {
-  "attempts": 1,
+  "attempts": 2,
   "last_errors": [
-   "too many 'illustrative' scenarios (max 2)"
+   "only 1 primary-source domain(s); need 2",
+   "too many 'illustrative' scenarios (max 2)",
+   "title length out of range"
   ],
-  "last_attempt_at": "2026-11-30T12:21:06+00:00"
+  "last_attempt_at": "2026-11-30T18:15:56+00:00"
  },
  "detect-lazy-agents-without-false-alarms": {
   "attempts": 2,
@@ -83,42 +71,20 @@
   ],
   "last_attempt_at": "2026-11-30T17:46:27+00:00"
  },
- "ebpf-observability-in-2026-what-actually-works": {
-  "attempts": 1,
+ "log-audit-costs-without-breaking-compliance": {
+  "attempts": 2,
   "last_errors": [
    "only 0 primary-source domain(s); need 2",
-   "clickbait title"
-  ],
-  "last_attempt_at": "2026-11-30T14:11:52+00:00"
- },
- "gateway-api-wont-fix-your-ingress-mess": {
-  "attempts": 1,
-  "last_errors": [
-   "dead/unverifiable links: https://gateway-api.sigs.k8s.io/concepts/api-overview/, https://gateway-api.sigs.k8s.io/concepts/conformance/, https://gateway-api.sigs.k8s.io/concepts/status/, https://gateway-api.sigs.k8s.io/reference/spec/#gateway.networking.k8s.io/v1.Gateway, https://gateway-api.sigs.k8s.io/reference/spec/#gateway.networking.k8s.io/v1.Listener"
-  ],
-  "last_attempt_at": "2026-11-30T12:21:06+00:00"
- },
- "kyc-integrations-the-data-you-shouldnt-store": {
-  "attempts": 1,
-  "last_errors": [
-   "too many 'illustrative' scenarios (max 2)",
-   "dead/unverifiable links: https://finance.ec.europa.eu/financial-crime/anti-money-laundering-and-counter-terrorist-financing-eu_en, https://www.edpb.europa.eu/our-work-tools/our-documents/recommendations/recommendations-01-2020-measures-supplement-transfer_en"
-  ],
-  "last_attempt_at": "2026-11-30T12:21:06+00:00"
- },
- "log-audit-costs-without-breaking-compliance": {
-  "attempts": 1,
-  "last_errors": [
    "too many 'illustrative' scenarios (max 2)"
   ],
-  "last_attempt_at": "2026-11-30T14:11:52+00:00"
+  "last_attempt_at": "2026-11-30T18:15:56+00:00"
  },
  "mcp-hidden-cost-traps": {
-  "attempts": 1,
+  "attempts": 2,
   "last_errors": [
    "clickbait title"
   ],
-  "last_attempt_at": "2026-11-30T16:50:14+00:00"
+  "last_attempt_at": "2026-11-30T18:15:56+00:00"
  },
  "model-router-keep-it-simple-keep-it-local": {
   "attempts": 2,
@@ -135,12 +101,12 @@
   "last_attempt_at": "2026-11-30T16:50:14+00:00"
  },
  "orchestration-tax-kills-multi-agent-systems": {
-  "attempts": 1,
+  "attempts": 2,
   "last_errors": [
    "only 0 primary-source domain(s); need 2",
    "too many 'illustrative' scenarios (max 2)"
   ],
-  "last_attempt_at": "2026-11-30T14:11:52+00:00"
+  "last_attempt_at": "2026-11-30T18:15:56+00:00"
  },
  "pick-one-stripe-lemon-squeezy-paddle-in-2026": {
   "attempts": 2,
@@ -155,14 +121,6 @@
    "only 1 primary-source domain(s); need 2"
   ],
   "last_attempt_at": "2026-11-30T17:46:27+00:00"
- },
- "redis-vs-valkey-vs-dragonfly-which-in-memory-store": {
-  "attempts": 1,
-  "last_errors": [
-   "only 0 primary-source domain(s); need 2",
-   "too many 'illustrative' scenarios (max 2)"
-  ],
-  "last_attempt_at": "2026-11-30T14:11:52+00:00"
  },
  "sandboxed-computer-use-agents-with-gvisor": {
   "attempts": 1,
@@ -180,11 +138,11 @@
   "last_attempt_at": "2026-11-30T17:46:27+00:00"
  },
  "ussdsms-fallback-the-session-trap": {
-  "attempts": 1,
+  "attempts": 2,
   "last_errors": [
-   "only 0 primary-source domain(s); need 2"
+   "only 1 primary-source domain(s); need 2"
   ],
-  "last_attempt_at": "2026-11-30T12:57:05+00:00"
+  "last_attempt_at": "2026-11-30T18:15:56+00:00"
  },
  "when-velocity-is-hard-to-measure-evaluating-engineering": {
   "attempts": 2,

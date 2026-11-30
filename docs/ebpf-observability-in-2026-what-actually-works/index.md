@@ -1,14 +1,8 @@
-# eBPF observability in 2026: what actually works
+# Writing eBPF Programs That Pass the Verifier
 
-The conventional advice on eBPF is incomplete in one specific, costly way: it stops at "hello world" and never explains the verifier failures that make teams roll back. This walks through the failure modes and the reasoning behind the fix.
+eBPF promises zero-instrumentation profiling, runtime security enforcement, and packet-level visibility without recompiling applications. In practice, the tooling surface is raw, kernel version requirements are strict, and a verifier rejection at load time can look like a kernel bug. Teams commonly see a kernel warning after deploying a new eBPF program; the stack trace ends in a BPF trampoline or JIT path and dmesg shows a verifier rejection such as `invalid mem access off=-480 size=16`. That message means the program tried to dereference kernel memory directly instead of using the safe helpers such as `bpf_probe_read_kernel`. The fix is architectural rather than a one-line patch.
 
-## Why eBPF projects stall
-
-eBPF promises zero-instrumentation profiling, runtime security enforcement, and packet-level visibility without recompiling applications. In practice, the tooling surface is raw, kernel version requirements are strict, and the learning curve is steep. The part that trips people up is that a verifier rejection at load time can look like a kernel bug, and the error messages rarely map cleanly to the underlying rule.
-
-Teams commonly see a kernel warning or panic after deploying a new eBPF program. The stack trace may end in a BPF trampoline or JIT path, and dmesg shows a verifier rejection with a line like `invalid mem access off=-480 size=16`. That message means the program tried to dereference kernel memory directly instead of using the safe helpers such as `bpf_probe_read_kernel`. The verifier enforces this strictly, and the fix is architectural rather than a one-line patch.
-
-This article covers the two eBPF use cases that justify the complexity: production observability and runtime security. Both require a modern kernel and toolchain, and both are stable enough to deploy if you avoid the common traps.
+This article covers two eBPF use cases that justify the complexity: production observability and runtime security. Both require a modern kernel and toolchain, and both are stable enough to deploy if the common traps are avoided.
 
 ## Prerequisites and what you will build
 
@@ -17,7 +11,7 @@ To follow this guide you need:
 - A Linux host with kernel 6.6 or later. Kernel 6.8 is a reasonable target because it includes `bpf_iter` infrastructure for efficient map iteration and BPF LSM support. Verify with `uname -r`.
 - clang 18 and LLVM 18. Older versions may reject valid programs with `unreachable insn` errors. Install with `apt install clang-18 llvm-18`.
 - libbpf 1.3.0 or later, built from source with static libraries enabled to avoid runtime linker issues.
-- A container runtime that permits the required capabilities. Loading eBPF programs generally requires `CAP_BPF` and often `CAP_SYS_ADMIN` or `CAP_PERFMON` depending on the program type.
+- A container runtime that permits the required capabilities. Loading eBPF programs generally requires `CAP_BPF` and often `CAP_SYS_ADMIN` or `CAP_PERFMON` depending on the program type. The kernel documents these capabilities in its BPF documentation.
 
 You will build two artifacts:
 
@@ -71,6 +65,8 @@ Apply and reboot:
 sudo sysctl --system
 sudo reboot
 ```
+
+Note that `kernel.unprivileged_bpf_disabled=0` permits unprivileged users to load eBPF programs, which is a security trade-off. On production hosts, leave it at the default and run loaders with the required capabilities instead.
 
 After reboot, verify BPF is usable:
 
@@ -233,7 +229,7 @@ int trace_execve(struct trace_event_raw_sys_enter *ctx)
     u64 *blocked = bpf_map_lookup_elem(&block_list, &key);
     if (!blocked || !*blocked) return 0;
 
-    u32 uid = bpf_get_current_uid_gid();
+    u32 uid = bpf_get_current_uid_gid() & 0xFFFFFFFF;
     if (uid == 1000) { // Block UID 1000
         bpf_override_return(ctx, -1); // EPERM
     }
@@ -260,7 +256,7 @@ sudo -u user1000 bash -c 'ls /'
 # Should print "bash: /bin/ls: Operation not permitted"
 ```
 
-Note: `bpf_override_return` is only supported on functions annotated with `ALLOW_ERROR_INJECTION` and requires the kernel to be built with `CONFIG_BPF_KPROBE_OVERRIDE`. Check `/proc/kallsyms` for the target symbol and verify error injection support before relying on this technique.
+Note: `bpf_override_return` is only supported on functions annotated with `ALLOW_ERROR_INJECTION` and requires the kernel to be built with `CONFIG_BPF_KPROBE_OVERRIDE`. Check `/proc/kallsyms` for the target symbol and verify error injection support before relying on this technique. The kernel documents this constraint in the BPF helper reference.
 
 ## Step 3 — handle edge cases and errors
 
@@ -418,7 +414,7 @@ Do not trust any published overhead number, including the ones in this article. 
 4. Use `bpftool prog show` to confirm the program is attached and `bpftool map show` to verify map sizes. Check `/sys/kernel/debug/tracing/trace_pipe` for verifier warnings.
 5. Measure the eBPF program's own CPU cost with `perf top -g` or by comparing `getrusage` before and after. The kernel's `bpf_stats_enabled` sysctl exposes per-program run time and run count via `bpftool prog show`.
 
-A realistic expectation is that a well-written kprobe adds single-digit microseconds per invocation. Whether that matters depends entirely on your invocation rate. A kprobe on `tcp_retransmit_skb` fires rarely, so the aggregate cost is negligible. A kprobe on a function called millions of times per second will dominate your CPU profile regardless of how efficient the BPF program is.
+A realistic expectation is that a well-written kprobe adds single-digit microseconds per invocation. Whether that matters depends entirely on your invocation rate. A kprobe on `tcp_retransmit_skb` fires rarely, so the aggregate cost is negligible. A kprobe on a function called millions of times per second will dominate your CPU profile regardless of how efficient the BPF program is. The kernel's own BPF documentation describes the verifier's complexity limits, which cap how much work a single program can do.
 
 ## Common failure modes
 
@@ -483,28 +479,4 @@ sudo bpftrace -e 'kprobe:tcp_retransmit_skb { @start[tid] = nsecs; } kretprobe:t
 
 Run it for 60 seconds under your normal workload, then compare the histogram against the same histogram collected with the kprobe disabled. If the difference in the p99 bucket is larger than your error budget, do not deploy the kprobe in production. If it is smaller, you have a measured baseline to justify the deployment.
 
-## Related reading
-
-- [Kernel and EBS Tuning That Cuts EC2 CPU Overhead](https://kubailabs.com/drop-ec2-bills-70-without-code/)
-- [Internal developer platform: adoption traps](https://kubailabs.com/internal-platform-adoption-one-metric-kills-velocity/)
-- [Remote salary: negotiate without sounding cheap](https://kubailabs.com/remote-salary-negotiate-without-sounding-cheap/)
-
-## Official documentation
-
-- [Kubernetes documentation](https://kubernetes.io/docs/home/)
-- [Prometheus documentation](https://prometheus.io/docs/)
-- [ebpf.io: What is eBPF?](https://ebpf.io/what-is-ebpf/)
-
----
-
-### About this article
-
-**Written by:** [Kubai Kevin](/about/), software developer based in Nairobi, Kenya.
-
-**How this article was produced:** This article was drafted by an automated LLM pipeline and passed automated checks (length, uniqueness, citation and claim filters). It has not been individually reviewed or edited line by line by a human before publication. Figures, benchmarks and scenarios are illustrative unless a source is linked; verify against official documentation before relying on them in production. See the [AI content policy](/ai-content-policy/).
-
-**Corrections:** Report errors via the [contact page](/contact/).
-
-**Last generated:** August 2026
-
-<!-- enhanced:v1 -->
+For primary references, see the kernel's [BPF documentation](https://docs.kernel.org/bpf/index.html), the [libbpf API reference](https://libbpf.readthedocs.io/en/latest/api.html), the kernel's [BPF verifier documentation](https://docs.kernel.org/bpf/verifier.html), and the [bpftrace reference guide](https://bpftrace.org/docs/).

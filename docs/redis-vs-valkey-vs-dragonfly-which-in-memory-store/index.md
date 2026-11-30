@@ -1,18 +1,20 @@
 # Redis vs Valkey vs Dragonfly: which in-memory store?
 
-Most in-memory store incidents are quiet: no errors, just wrong answers or latency spikes. A frequent root cause is a default nobody remembers choosing — an eviction policy, a blocking command in an admin script, or an atomicity assumption carried over from a previous server. This article is about the mechanisms that differ between Redis, Valkey and Dragonfly, the failure modes each introduces, and a decision framework you can apply to your own workload.
+## The problem: quiet failures, not loud ones
 
-The core problem: choosing an in-memory store by benchmark numbers instead of by the compatibility and concurrency mechanisms that determine whether existing code and operational practices survive a migration.
+Many in-memory store incidents are quiet. There is no error, just wrong answers or latency spikes. A frequent root cause is a default nobody remembers choosing: an eviction policy, a blocking command in an admin script, or an atomicity assumption carried over from a previous server. Selecting a store by benchmark numbers alone ignores the compatibility and concurrency mechanisms that determine whether existing code and operational practices survive a migration.
 
-## The fork in the road: what actually changed when Valkey forked Redis
+This article covers the mechanisms that differ between Redis, Valkey and Dragonfly, the failure modes each introduces, and a decision framework that can be applied to a specific workload.
 
-Redis Ltd. relicensed Redis from BSD-3-Clause to a dual RSALv2/SSPLv1 license. The Linux Foundation then forked the last BSD-licensed code line (Redis 7.2.4) as Valkey. For a developer choosing a store, the politics matter less than what the fork point implies.
+## The fork in the road: what changed when Valkey forked Redis
 
-Valkey starts from Redis 7.2.4. Every command, configuration directive and module API that existed in 7.2.4 is present in Valkey by construction. If an application uses `SET key value EX 60 NX`, `XADD`, `EVAL` or `CLIENT TRACKING`, Valkey implements it because the code is the same code. Divergence begins after the fork: Valkey has its own release cadence, its own new features (changes to replication internals, new commands), and its own security patches.
+Redis Ltd. relicensed Redis from BSD-3-Clause to a dual RSALv2/SSPLv1 license. The Linux Foundation then forked the last BSD-licensed code line (Redis 7.2.4) as Valkey. For a developer choosing a store, the licensing politics matter less than what the fork point implies.
 
-The practical consequence: a client library written for Redis 7.2.4 connects to Valkey and works. A client written for a later Redis release also works for the commands that existed in 7.2.4, but any command added after the fork returns an error against Valkey unless Valkey has independently added it. That is the compatibility line to draw for a codebase: list the commands actually called, and check them against the Valkey command reference, not against the latest Redis reference.
+Valkey starts from Redis 7.2.4. Every command, configuration directive and module API that existed in 7.2.4 is present in Valkey by construction. If an application uses `SET key value EX 60 NX`, `XADD`, `EVAL` or `CLIENT TRACKING`, Valkey implements it because the code is the same code. Divergence begins after the fork: Valkey has its own release cadence, its own new features, and its own security patches.
 
-Dragonfly takes a different path. It is a from-scratch implementation of the Redis protocol (RESP) and command set, designed around a shared-nothing, multithreaded architecture. It is not a fork; it reimplements commands. Compatibility is therefore a matter of what Dragonfly has implemented, not what it inherited. The Dragonfly documentation maintains a compatibility page listing supported commands and known differences. An application that uses only strings, hashes, lists, sets, sorted sets and pub/sub is likely a drop-in. An application that relies on Lua scripting with `redis.call`, on modules, or on specific `DEBUG` subcommands should verify each one before committing.
+The practical consequence: a client library written for Redis 7.2.4 connects to Valkey and works. A client written for a later Redis release also works for the commands that existed in 7.2.4, but any command added after the fork returns an error against Valkey unless Valkey has independently added it. That is the compatibility line to draw for a codebase: list the commands actually called, and check them against the [Valkey command reference](https://valkey.io/commands/), not against the latest Redis reference.
+
+Dragonfly takes a different path. It is a from-scratch implementation of the Redis protocol (RESP) and command set, designed around a multithreaded, shared-nothing architecture. It is not a fork; it reimplements commands. Compatibility is therefore a matter of what Dragonfly has implemented, not what it inherited. The [Dragonfly documentation](https://www.dragonflydb.io/docs) maintains a compatibility page listing supported commands and known differences. An application that uses only strings, hashes, lists, sets, sorted sets and pub/sub is likely a drop-in. An application that relies on Lua scripting with `redis.call`, on modules, or on specific `DEBUG` subcommands should verify each one before committing.
 
 So the first decision axis is not performance. It is: **how much of the Redis surface does the application actually use, and which implementation covers that surface with the least behavioral risk?**
 
@@ -22,18 +24,18 @@ Redis, and Valkey, which inherits the same event-loop design, executes commands 
 
 When a command is slow, everything behind it waits. Slow commands fall into a few categories:
 
-- **O(N) commands on large collections.** `KEYS *`, `SMEMBERS` on a set with millions of members, `HGETALL` on a huge hash, `ZRANGE` with a wide range, `SORT` without `LIMIT`, `LRANGE` over a long list. These block the event loop for the duration of the scan.
-- **Expiry storms.** If many keys share the same TTL — for example, a cache warm-up that sets `EX 3600` on a million keys at once — they all become eligible for expiry in the same second. Redis uses a lazy plus active expiry strategy; the active cycle samples keys, but a large enough cohort can still produce latency spikes.
+- **O(N) commands on large collections.** `KEYS *`, `SMEMBERS` on a set with millions of members, `HGETALL` on a huge hash, `ZRANGE` with a wide range, `SORT` without `LIMIT`, `LRANGE` over a long list. These block the event loop for the duration of the scan. The [Redis documentation for `KEYS`](https://redis.io/docs/latest/commands/keys/) explicitly warns that it is intended for debugging and special operations and should not be used in regular application code.
+- **Expiry storms.** If many keys share the same TTL — for example, a cache warm-up that sets `EX 3600` on a large number of keys at once — they all become eligible for expiry in the same second. Redis uses a lazy plus active expiry strategy; the active cycle samples keys, but a large enough cohort can still produce latency spikes.
 - **Large `DEL` or `FLUSHALL`.** Deleting a big key frees memory incrementally but still runs on the main thread. `UNLINK` moves the free to a background thread and is the correct tool for large keys.
-- **Persistence forks.** `BGSAVE` and `BGREWRITEAOF` fork the process. On Linux, fork is copy-on-write, but the page-table copy itself is proportional to the size of the process's memory map. A 64 GB instance with millions of small allocations can take a noticeable pause at fork time, and writes during the save increase the copy-on-write footprint.
+- **Persistence forks.** `BGSAVE` and `BGREWRITEAOF` fork the process. On Linux, fork is copy-on-write, but the page-table copy itself is proportional to the size of the process's memory map. A large instance with millions of small allocations can take a noticeable pause at fork time, and writes during the save increase the copy-on-write footprint. The [Redis persistence documentation](https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/) describes the fork and copy-on-write behavior.
 
 A typical failure mode: p99 latency on `GET` jumps from sub-millisecond to tens of milliseconds for a few seconds, with no change in request rate. The cause is often a background save coinciding with a burst of writes, or a single `KEYS` call from an admin script. The fix is not a faster server; it is removing the blocking command and controlling persistence timing.
 
-Dragonfly's architecture addresses this directly. It uses multiple threads, with each thread owning a shard of the keyspace, and a different memory management approach (it advertises a "dashtable" structure for the hash table). A single Dragonfly instance can use multiple cores, so a slow command on one shard does not necessarily block commands on another. That is a real architectural difference, and it matters when the workload is CPU-bound on the Redis side — high-throughput `GET`/`SET` with large values, or heavy `EVAL` usage.
+Dragonfly's architecture addresses this directly. It uses multiple threads, with each thread owning a shard of the keyspace, and a different memory management approach. A single Dragonfly instance can use multiple cores, so a slow command on one shard does not necessarily block commands on another. That is a real architectural difference, and it matters when the workload is CPU-bound on the Redis side — high-throughput `GET`/`SET` with large values, or heavy `EVAL` usage.
 
-The trade-off is behavioral compatibility. Multithreaded execution changes atomicity guarantees that code may implicitly rely on. In Redis, a Lua script is atomic: no other command runs while it executes. Dragonfly's documentation states that scripts are executed atomically as well, but the underlying concurrency model means multi-key operations that span shards should be verified. Commands like `MGET` across keys that hash to different shards, or transactions (`MULTI`/`EXEC`) that touch multiple keys, may have different performance characteristics or, in edge cases, different semantics. The Dragonfly docs call out which commands are unsupported or behave differently; read that list against the code.
+The trade-off is behavioral compatibility. Multithreaded execution changes atomicity guarantees that code may implicitly rely on. In Redis, a Lua script is atomic: no other command runs while it executes. Dragonfly's documentation states that scripts are executed atomically as well, but the underlying concurrency model means multi-key operations that span shards should be verified. Commands like `MGET` across keys that hash to different shards, or transactions (`MULTI`/`EXEC`) that touch multiple keys, may have different performance characteristics or, in edge cases, different semantics. Read the Dragonfly compatibility list against the code.
 
-The mechanism to internalize: **single-threaded execution gives simple atomicity and predictable per-command latency, at the cost of head-of-line blocking. Multithreaded execution removes head-of-line blocking, at the cost of a more complex compatibility surface.** Neither is universally better; the question is which failure mode the workload can tolerate.
+The mechanism to internalize: **single-threaded execution gives simple atomicity and predictable per-command latency, at the cost of head-of-line blocking. Multithreaded execution reduces head-of-line blocking, at the cost of a more complex compatibility surface.** Neither is universally better; the question is which failure mode the workload can tolerate.
 
 ## Picking by workload shape, not by benchmark chart
 
@@ -72,7 +74,7 @@ The most common migration failure is not a command that returns an error. It is 
 
 Consider expiry. Redis expires keys lazily on access and actively in a background cycle. The exact moment a key disappears is not guaranteed to be the TTL boundary; it is "at or after" the TTL. If an application uses the presence of a key as a lock (`SET lock:resource value NX EX 30`), it already depends on atomic set-with-expiry. All three implementations support this command, but the value returned by `TTL` immediately after setting can differ by a few milliseconds across implementations. Code that branches on `ttl == -2` to detect expiry is fragile; code that relies on atomic `SET NX EX` returning nil when the lock is held is robust.
 
-A more subtle case: `SCAN` guarantees. Redis's `SCAN` provides a set of guarantees (elements present for the entire iteration are returned; elements never present are never returned) but does not guarantee a consistent snapshot. If `SCAN` iterates keys for a background job, and the store is migrated to an implementation with different rehashing behavior, the iteration order and the number of calls can change. That is usually fine, but a job that assumes it will finish in a fixed number of `SCAN` calls may not.
+A more subtle case: `SCAN` guarantees. The [Redis `SCAN` documentation](https://redis.io/docs/latest/commands/scan/) states its guarantees precisely: elements present for the entire iteration are returned; elements never present are never returned; but a consistent snapshot is not guaranteed. If `SCAN` iterates keys for a background job, and the store is migrated to an implementation with different rehashing behavior, the iteration order and the number of calls can change. That is usually fine, but a job that assumes it will finish in a fixed number of `SCAN` calls may not.
 
 The fix is a compatibility test suite that runs against all candidate stores. It does not need to be large. A minimal example in Python using `redis-py`, which works with Valkey and, for supported commands, Dragonfly:
 
@@ -122,11 +124,11 @@ if __name__ == "__main__":
     print("compatibility checks passed")
 ```
 
-Run this against the current Redis instance, then against Valkey and Dragonfly. If a test fails, a behavioral difference has been found before it reaches production. The test is illustrative; extend it with the exact commands the application calls. That list can be extracted by enabling command logging on a staging instance — for example, with `MONITOR` for a short window, or by reviewing the client library's command usage.
+Run this against the current Redis instance, then against Valkey and Dragonfly. If a test fails, a behavioral difference has been found before it reaches production. Extend it with the exact commands the application calls. That list can be extracted by enabling command logging on a staging instance — for example, with `MONITOR` for a short window, or by reviewing the client library's command usage.
 
 ### Worked example: scoping the migration from one command list
 
-Suppose a 60-second `MONITOR` capture on a staging instance yields the following distinct commands, with counts (illustrative figures):
+Suppose a 60-second `MONITOR` capture on a staging instance yields the distinct commands below, with counts. (The counts are illustrative; the method is what matters.)
 
 | Command | Calls in 60 s | Notes |
 |---|---|---|
@@ -149,7 +151,7 @@ The output of this exercise is a concrete migration scope: one script to test un
 
 ### The failover trap
 
-Replication and failover are another migration trap. Redis uses asynchronous replication by default. If the primary fails before a write reaches the replica, the write is lost after failover. Valkey inherits this model. Dragonfly has its own replication implementation; check its documentation for consistency guarantees and failover behavior. If the application uses `WAIT` to ensure a write reached N replicas, verify that `WAIT` is supported and behaves as expected on the target store. This is not a theoretical concern: a cache that loses writes on failover is usually acceptable, but a store used for session data or idempotency keys may not be.
+Replication and failover are another migration trap. Redis uses asynchronous replication by default. If the primary fails before a write reaches the replica, the write is lost after failover. The [Redis replication documentation](https://redis.io/docs/latest/operate/oss_and_stack/management/replication/) describes this trade-off and the `WAIT` command, which blocks until a write is acknowledged by a given number of replicas or a timeout elapses. Valkey inherits this model. Dragonfly has its own replication implementation; check its documentation for consistency guarantees and failover behavior. If the application uses `WAIT`, verify that it is supported and behaves as expected on the target store. A cache that loses writes on failover is usually acceptable, but a store used for session data or idempotency keys may not be.
 
 ## What to watch after the switch
 

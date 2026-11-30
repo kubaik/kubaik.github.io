@@ -2,15 +2,13 @@
 
 ## The stance: Gateway API is an ownership boundary, not an Ingress upgrade
 
-The Kubernetes Gateway API tends to expose the difference between routing that works and routing that is trustworthy. It often looks fine in staging because staging never sees the traffic pattern that breaks it. This article covers the part that usually goes wrong.
-
-The Gateway API is not a better Ingress. It is a different contract between the platform team and everyone else. Platform teams adopting it because Ingress is "deprecated" or "limited" risk inheriting a second, parallel configuration surface with its own CRDs, its own RBAC model, and its own upgrade treadmill — while the original Ingress objects stay exactly where they are, because removing them breaks every tenant who filed a ticket last quarter.
+Kubernetes HTTP routing has two APIs in wide use: the stable `networking.k8s.io/v1` Ingress API and the Gateway API. The Gateway API is not a better Ingress. It is a different contract between the platform team and everyone else. Platform teams adopting it because Ingress is "deprecated" or "limited" risk inheriting a second, parallel configuration surface with its own CRDs, its own RBAC model, and its own upgrade treadmill — while the original Ingress objects stay exactly where they are, because removing them breaks every tenant who filed a ticket last quarter.
 
 The contrarian position is simple: if the problem is that developers cannot self-serve HTTP routing safely, Gateway API is worth the migration cost. If the problem is that Ingress manifests are messy, Gateway API will make them messier, because it offers more knobs and more ways to misconfigure them. The API is not the fix; the ownership model it enables is. What follows is how to tell which situation applies before spending a quarter on a migration that changes nothing for users.
 
 ## Why "Ingress is deprecated, migrate" is the wrong reason
 
-Ingress is not deprecated. The `networking.k8s.io/v1` Ingress API is stable and has been since Kubernetes 1.19. It is frozen in the sense that the community is not adding features to it, but frozen is not removed. The Gateway API project itself describes Ingress as continuing to be supported. Claims that Ingress is going away usually stem from confusion with the old `extensions/v1beta1` version that was removed, or from vendor material that wants customers on a newer controller.
+Ingress is not deprecated. The `networking.k8s.io/v1` Ingress API is stable and has been since Kubernetes 1.19, as documented in the [Kubernetes Ingress API reference](https://kubernetes.io/docs/reference/kubernetes-api/service-resources/ingress-v1/). It is frozen in the sense that the community is not adding features to it, but frozen is not removed. The Gateway API project itself describes Ingress as continuing to be supported. Claims that Ingress is going away usually stem from confusion with the old `extensions/v1beta1` version that was removed in Kubernetes 1.22, or from vendor material that wants customers on a newer controller.
 
 The practical consequence: a migration driven by deprecation fear has no deadline and no forcing function. Teams start it, discover that every annotation on every Ingress maps to a different Gateway API filter or policy attachment, and stall halfway with both APIs live. That half-migrated state is worse than either endpoint, because there are now two routing planes, two sets of debugging tools, and two places a request can be misrouted.
 
@@ -26,7 +24,7 @@ What actually changes for platform teams is not the YAML. It is that the API for
 | `Gateway` | Namespaced (usually a platform namespace) | Platform team | Which listeners (ports, protocols, hostnames, TLS) are exposed, and which namespaces may attach routes |
 | `HTTPRoute` (and `GRPCRoute`, `TLSRoute`) | Namespaced (tenant namespace) | Application team | How a specific host/path/header maps to backends |
 
-The `Gateway` object has an `allowedRoutes` field on each listener that controls which namespaces can attach an `HTTPRoute` to it. That single field is the delegation mechanism. Set to `Same` (the default), only routes in the Gateway's own namespace can attach, and the result is Ingress with extra steps. Set to `All` or a label selector, and application teams can create routes in their own namespaces without a ticket for every new path. That is the operational change. Everything else is syntax.
+The `Gateway` object has an `allowedRoutes` field on each listener that controls which namespaces can attach an `HTTPRoute` to it. That single field is the delegation mechanism. Set to `Same` (the default), only routes in the Gateway's own namespace can attach, and the result is Ingress with extra steps. Set to `All` or a label selector, and application teams can create routes in their own namespaces without a ticket for every new path. That is the operational change. Everything else is syntax. The field semantics are defined in the [Gateway API specification](https://gateway-api.sigs.k8s.io/references/spec/).
 
 A minimal, correct example that shows the boundary. The platform team creates the Gateway in a `platform-ingress` namespace:
 
@@ -90,7 +88,7 @@ First, most teams should not run their own Gateway controller. The Gateway API i
 
 Second, the one-big-shared-Gateway pattern is still the right default for most clusters. The Gateway API supports many Gateways, but each listener consumes a port and a certificate, and a fleet of per-team Gateways is a fleet of load balancers. Start with one shared Gateway per environment and use `allowedRoutes` for delegation. Split only for a hard isolation requirement (separate TLS certs per business unit, separate IP allowlists, separate WAF policy).
 
-Third, the debugging instinct is the same. When a route does not work, the question is still "did the controller see it, and did it accept it?" Gateway API improves this: every `Gateway` and `HTTPRoute` has a `status.parents` section with `conditions` that report whether the route was accepted, resolved, and programmed. That is more structured than reading controller logs to find out why an annotation was ignored, but it is the same investigation.
+Third, the debugging instinct is the same. When a route does not work, the question is still "did the controller see it, and did it accept it?" Gateway API improves this: every `Gateway` and `HTTPRoute` has a `status.parents` section with `conditions` that report whether the route was accepted, resolved, and programmed, as described in the [Gateway API status documentation](https://gateway-api.sigs.k8s.io/guides/). That is more structured than reading controller logs to find out why an annotation was ignored, but it is the same investigation.
 
 ## The decision rule: delegate or wait
 
