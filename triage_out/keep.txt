@@ -5,7 +5,6 @@ docs/7-skills-senior-engineers-need-now-agents-are-live/	-
 docs/7-ways-to-measure-prompt-platform-roi-in-2026/	-
 docs/9-vibe-coding-traps-that-break-production-code/	-
 docs/african-fintech-agents-the-compliance-cliff-most-miss/	-
-docs/agent-architecture-the-new-model-trap/	-
 docs/agent-auth-where-the-docs-ended-up-lying/	-
 docs/agent-compliance-in-african-fintech-the-cbn-gap/	-
 docs/agent-drift-why-it-hurts-ux/	-

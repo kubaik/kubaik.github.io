@@ -23,7 +23,7 @@
   "3-llm-context-techniques-when-each-fails": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 3020
+    "words": 2994
   },
   "3-ways-container-builds-got-3x-faster-in-2026": {
     "verdict": "IMPROVE",
@@ -125,12 +125,12 @@
     "reasons": [
       "Tags absent from body: Africa Tech"
     ],
-    "words": 2239
+    "words": 2226
   },
   "african-fintech-agents-the-compliance-cliff-most-miss": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 1863
+    "words": 2002
   },
   "agent-access-for-non-ai-engineers": {
     "verdict": "IMPROVE",
@@ -140,9 +140,11 @@
     "words": 3045
   },
   "agent-architecture-the-new-model-trap": {
-    "verdict": "KEEP",
-    "reasons": [],
-    "words": 3130
+    "verdict": "IMPROVE",
+    "reasons": [
+      "Tags absent from body: AI Agents, LLMs, Software Architecture"
+    ],
+    "words": 2701
   },
   "agent-audit-trails-event-log-vs-state-snapshots": {
     "verdict": "IMPROVE",
@@ -156,7 +158,7 @@
     "reasons": [
       "Tags absent from body: Identity & Access"
     ],
-    "words": 2164
+    "words": 2508
   },
   "agent-auth-where-the-docs-ended-up-lying": {
     "verdict": "KEEP",
@@ -187,7 +189,7 @@
     "reasons": [
       "Tags absent from body: Reliability, Identity & Access, LLMs"
     ],
-    "words": 3196
+    "words": 3086
   },
   "agent-context-short-term-vs-long-term-memory": {
     "verdict": "IMPROVE",
@@ -444,14 +446,14 @@
   "ai-codebases-two-onboarding-paths-that-actually-work": {
     "verdict": "IMPROVE",
     "reasons": [
-      "Tags absent from body: LLMs, Reliability, CI/CD"
+      "Tags absent from body: LLMs, Reliability, CI/CD, Testing"
     ],
-    "words": 2402
+    "words": 2446
   },
   "ai-cost-attribution-without-the-spreadsheet-hell": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2950
+    "words": 2942
   },
   "ai-era-promotions-hinge-on-this-one-thing": {
     "verdict": "IMPROVE",
@@ -577,7 +579,7 @@
     "reasons": [
       "Tags absent from body: CI/CD, LLMs"
     ],
-    "words": 2798
+    "words": 2469
   },
   "ai-native-apps-break-when-you-copy-old-rules": {
     "verdict": "IMPROVE",
@@ -656,7 +658,7 @@
     "reasons": [
       "Tags absent from body: LLMs, Reliability, Containers"
     ],
-    "words": 2643
+    "words": 2800
   },
   "ai-rollouts-live-or-die-by-flags": {
     "verdict": "IMPROVE",
@@ -715,7 +717,7 @@
     "reasons": [
       "Tags absent from body: Reliability, Engineering Careers"
     ],
-    "words": 2262
+    "words": 2721
   },
   "ai-ui-generation-what-it-fixed-and-what-still-breaks": {
     "verdict": "IMPROVE",

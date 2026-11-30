@@ -4,17 +4,17 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Agent compliance: the layer you build after failure - Kubai Kevin</title>
-        <meta name="description" content="Pre-execution policy gates miss most agent compliance failures. Build a decision trace that reconstructs what happened, why, and what would have stopped it.">
+        <meta name="description" content="Why pre-execution policy alone misses most agent compliance failures, and how to design a decision trace that reconstructs them.">
         <meta name="keywords" content="AgentGovernance, ComplianceFailure, AiAgentCompliance, Ai">
         <meta name="author" content="Kubai Kevin">
         <meta name="base-path" content="">
         <meta property="article:author" content="Kubai Kevin">
         <meta property="article:published_time" content="2026-09-22T03:58:54.260462">
-        <meta property="article:modified_time" content="2026-10-04T10:48:46.756730+00:00">
+        <meta property="article:modified_time" content="2026-11-30T08:05:17.930927+00:00">
         <meta property="article:section" content="Technology">
         <meta property="og:type" content="article">
         <meta property="og:title" content="Agent compliance: the layer you build after failure">
-        <meta property="og:description" content="Pre-execution policy gates miss most agent compliance failures. Build a decision trace that reconstructs what happened, why, and what would have stopped it.">
+        <meta property="og:description" content="Why pre-execution policy alone misses most agent compliance failures, and how to design a decision trace that reconstructs them.">
         <meta property="og:url" content="https://kubailabs.com/agent-compliance-the-layer-you-build-after-failure/">
         <meta property="og:site_name" content="Kubai Kevin">
         <meta property="og:locale" content="en_US">
@@ -24,17 +24,21 @@
         <meta property="og:image:height" content="630">
         <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:title" content="Agent compliance: the layer you build after failure">
-        <meta name="twitter:description" content="Pre-execution policy gates miss most agent compliance failures. Build a decision trace that reconstructs what happened, why, and what would have stopped it.">
+        <meta name="twitter:description" content="Why pre-execution policy alone misses most agent compliance failures, and how to design a decision trace that reconstructs them.">
         <meta name="twitter:image" content="https://kubailabs.com/static/og/agent-compliance-the-layer-you-build-after-failure.png">
         <meta name="twitter:site" content="@KubaiKevin">
 
         <link rel="canonical" href="https://kubailabs.com/agent-compliance-the-layer-you-build-after-failure/">
-        <meta name="robots" content="noindex, follow">
+        <meta name="robots" content="index, follow">
+
+        <link rel="preconnect" href="https://pagead2.googlesyndication.com">
         <link rel="preconnect" href="https://googleads.g.doubleclick.net">
         <link rel="preconnect" href="https://www.google-analytics.com">
 
         <script>window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}window.gtag=window.gtag||gtag;(function(){var EU_EEA_UK=['AT','BE','BG','CY','CZ','DE','DK','EE','ES','FI','FR','GB','GR','HR','HU','IE','IS','IT','LI','LT','LU','LV','MT','NL','NO','PL','PT','RO','SE','SI','SK'];var mm=document.cookie.match(/(?:^|;) *cookie_consent_v1=([^;]*)/);var g=mm&&decodeURIComponent(mm[1])==='accepted';var s=g?'granted':'denied';gtag('consent','default',{region:EU_EEA_UK,ad_storage:s,ad_user_data:s,ad_personalization:s,analytics_storage:s,functionality_storage:s,personalization_storage:s,wait_for_update:g?0:500});})();</script>
         <script src="/static/consent.js" defer></script>
+
+            <meta name="google-adsense-account" content="ca-pub-4477679588953789">
     <meta name="google-site-verification" content="GAh_7S5n0fb7zkvYaKlkw_YS1PUDwCpOYs4E7-cZ4VI">
     <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DST4PJYK6V"></script>
@@ -44,8 +48,11 @@
     gtag('js', new Date());
     gtag('config', 'G-DST4PJYK6V', {anonymize_ip: true});
     </script>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4477679588953789" crossorigin="anonymous"></script>
 
-        
+            <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
         <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -54,10 +61,10 @@
       "@type": "Article",
       "@id": "https://kubailabs.com/agent-compliance-the-layer-you-build-after-failure/#article",
       "headline": "Agent compliance: the layer you build after failure",
-      "description": "Pre-execution policy gates miss most agent compliance failures. Build a decision trace that reconstructs what happened, why, and what would have stopped it.",
+      "description": "Why pre-execution policy alone misses most agent compliance failures, and how to design a decision trace that reconstructs them.",
       "datePublished": "2026-09-22T03:58:54+00:00",
-      "dateModified": "2026-10-04T10:48:46+00:00",
-      "wordCount": 3281,
+      "dateModified": "2026-11-30T08:05:17+00:00",
+      "wordCount": 3163,
       "timeRequired": "PT16M",
       "articleSection": "Technology",
       "inLanguage": "en-US",
@@ -205,7 +212,7 @@
             <header class="post-header">
                 <h1 itemprop="headline">Agent compliance: the layer you build after failure</h1>
                 
-                <p class="post-lead">Pre-execution policy gates miss most agent compliance failures. Build a decision trace that reconstructs what happened, why, and what would have stopped it.</p>
+                <p class="post-lead">Why pre-execution policy alone misses most agent compliance failures, and how to design a decision trace that reconstructs them.</p>
                 
                 
                 <div class="tags">
@@ -246,22 +253,22 @@
                     </p>
                     <p class="author-meta" style="margin:0.4rem 0 0;font-size:0.82rem;color:#888;">
                         16 min read
-                        &nbsp;·&nbsp; 3281 words
+                        &nbsp;·&nbsp; 3163 words
                         
-                        &nbsp;·&nbsp; Updated 2026-10-04
+                        &nbsp;·&nbsp; Updated 2026-11-30
                         
                         &nbsp;·&nbsp; <span title="Drafted by AI, topic-selected by the author — see the AI content policy">AI-assisted</span>
                     </p>
                 </div>
             </div>
             <div class="post-content" itemprop="articleBody">
-                <p>The workaround gets copy-pasted forward long after the original reason is forgotten. Benchmarks for a governance layer that don't state their failure conditions aren't worth much. This article covers what comes after the happy path.</p>
-<h2 id="the-conventional-wisdom-and-why-its-incomplete">The conventional wisdom (and why it's incomplete)</h2>
-<p>The conventional wisdom says that agent systems need governance from day one. Put a policy engine in front of every tool call, log every decision, require human approval for anything that touches production data, and compliance incidents will not happen. This sounds responsible. It is also a common reason agent platforms stall at prototype stage: the governance layer becomes a tax on every iteration, and teams either abandon the project or bolt on a minimal, brittle gate that passes audits rather than prevents failures.</p>
-<p>The incomplete part is the assumption that governance is a <em>preventive</em> control. In practice, most compliance-relevant failures in agent systems are not prevented by pre-execution gates. They are discovered after the fact — by a customer complaint, a regulator inquiry, a security review, or a sudden spike in a cost dashboard. The governance layer that actually matters is the one built <em>after</em> that failure. It is the reconstruction layer: the ability to answer, within hours, what the agent did, why it did it, what data it touched, and what should have stopped it.</p>
-<p>The argument here is that the post-failure governance layer is the real deliverable. Pre-execution policy is necessary but insufficient. The teams that recover fastest from a compliance incident are not the ones with the most elaborate approval workflows — they are the ones with immutable, queryable traces that let them reconstruct the decision path and patch the specific gap. The part that trips people up is that most agent frameworks optimize for <em>action</em> (tool calls, model invocations) and treat <em>reconstruction</em> as an afterthought, which is exactly backwards when compliance is on the line.</p>
-<h2 id="what-happens-when-the-standard-advice-is-followed-literally">What happens when the standard advice is followed literally</h2>
-<p>Following the standard advice means building a policy engine, a human-in-the-loop queue, and a logging pipeline. In a typical stack — an agent built on a framework that wraps a hosted chat model behind a FastAPI service — the result looks something like this:</p>
+                <p>A policy gate that blocks a prohibited tool call is cheap and useful. It is also, on its own, a weak basis for compliance in agent systems, because a large share of compliance-relevant failures involve permitted tool calls made with the wrong context. The argument of this article is that the governance artifact that carries the most weight after a failure is the decision trace: an append-only record of sequence, argument provenance, and policy outcomes that lets an investigator reconstruct what happened without correlating logs by hand.</p>
+<h2 id="the-conventional-wisdom-and-where-it-stops">The conventional wisdom and where it stops</h2>
+<p>The standard advice for agent governance is to put a policy engine in front of every tool call, log every decision, require human approval for anything touching production data, and treat the result as sufficient. That advice is responsible in intent and correct for a specific class of failures. It also has a predictable failure mode: the governance layer becomes a tax on every iteration, teams either abandon the project or ship a minimal gate that satisfies a review checklist without preventing the failures that actually occur.</p>
+<p>The incomplete assumption is that governance is primarily a <em>preventive</em> control. Many compliance-relevant failures in agent systems are discovered after the fact — through a customer complaint, a regulator inquiry, a security review, or an anomaly in a cost or access dashboard. The capability that determines how quickly a team recovers is not the breadth of its approval workflow but the quality of its reconstruction: the ability to answer, within hours, what the agent did, why it did it, what data it touched, and what should have stopped it.</p>
+<p>Pre-execution policy is necessary for categorical rules. It is insufficient for context-dependent ones. The sections below explain why, then describe the trace design that closes the gap.</p>
+<h2 id="what-the-standard-advice-produces">What the standard advice produces</h2>
+<p>Following the standard advice literally produces a policy engine, a human-in-the-loop queue, and a logging pipeline. In a typical stack — an agent built on a framework that wraps a hosted chat model behind a FastAPI service — the policy layer looks something like this:</p>
 <pre><code class="language-python"># policy_gate.py — the standard pre-execution check
 from fastapi import HTTPException
 from pydantic import BaseModel
@@ -286,32 +293,32 @@ def check_policy(call: ToolCall, role: str):
         raise HTTPException(403, &quot;amount exceeds policy&quot;)
     return True
 </code></pre>
-<p>This works for the obvious cases. It fails for the ones that actually cause compliance incidents.</p>
-<p>A common failure mode: the agent calls <code>read_customer_record</code> with a <code>user_id</code> that belongs to a different tenant because the retrieval step mixed up context from a shared vector store. The policy gate sees a permitted tool and a permitted role. It passes. The data leak is not in the tool call; it is in the <em>argument provenance</em>. Pre-execution policy almost never inspects how an argument was constructed.</p>
-<p>Another common pattern: the agent chains three permitted calls — <code>read_customer_record</code>, <code>summarize</code>, <code>send_email</code> — and the summary includes PII that the email tool then sends to an external address. Each call passes policy individually. The composite action violates data-handling rules. This is the classic confused-deputy problem, and it is well documented in agent security literature. Pre-execution gates that evaluate calls in isolation cannot catch it.</p>
-<p>What happens next is predictable. The incident surfaces weeks later. The team scrambles to reconstruct what happened. If only the final tool call was logged, they cannot. If every call was logged but not the model's reasoning or the retrieval context, they cannot explain <em>why</em> the agent chose that customer record. The governance layer that would have helped — a full decision trace — was never built, because the standard advice focused on stopping actions, not explaining them.</p>
-<h2 id="a-different-mental-model">A different mental model</h2>
-<p>Think of governance as two layers: the <em>brake</em> and the <em>flight recorder</em>. The brake is pre-execution policy. The flight recorder is post-execution reconstruction. A common pattern is to invest heavily in the brake and treat the recorder as an infrastructure afterthought. When compliance is a real requirement, the recorder deserves at least as much design attention as the brake.</p>
-<p>The flight recorder has three properties that pre-execution policy cannot provide:</p>
+<p>This handles the obvious cases: an ungoverned tool, a role that is not permitted, an amount over a limit. It does not handle the cases that most often cause incidents.</p>
+<p><strong>Argument provenance.</strong> The agent calls <code>read_customer_record</code> with a <code>user_id</code> that belongs to a different tenant because a retrieval step mixed context from a shared vector store. The policy gate sees a permitted tool and a permitted role, and passes. The leak is not in the tool or the role; it is in how the argument was constructed. A gate that evaluates the call in isolation cannot see that.</p>
+<p><strong>Composite actions.</strong> The agent chains three individually permitted calls — <code>read_customer_record</code>, <code>summarize</code>, <code>send_email</code> — and the summary includes personal data that the email tool then sends to an external address. Each call passes policy. The composite action violates data-handling rules. This is a confused-deputy pattern: the agent exercises its own permissions on behalf of a less-privileged input, and a per-call gate has no view of the chain.</p>
+<p>The consequence is predictable. The incident surfaces weeks later. If only the final tool call was logged, the team cannot reconstruct the path. If every call was logged but not the retrieval context or the model's inputs, they cannot explain <em>why</em> the agent chose that record. The trace that would have helped was never built, because the standard advice focused on stopping actions rather than explaining them.</p>
+<h2 id="two-layers-the-brake-and-the-flight-recorder">Two layers: the brake and the flight recorder</h2>
+<p>A useful mental model is to separate governance into two layers. The <em>brake</em> is pre-execution policy: it stops actions that are categorically prohibited. The <em>flight recorder</em> is post-execution reconstruction: it records enough that any decision can be replayed and explained. The common pattern is to invest heavily in the brake and treat the recorder as an infrastructure afterthought. When compliance is a real requirement, the recorder deserves at least as much design attention.</p>
+<p>The recorder provides three properties the brake cannot:</p>
 <ol>
 <li>
-<p><strong>Temporal completeness.</strong> It captures the sequence, not just the final state. You can see that the agent retrieved document A, then document B, then synthesized a response that combined them. Policy gates see the synthesis call, not the retrieval chain.</p>
+<p><strong>Temporal completeness.</strong> It captures the sequence, not just the final state. An investigator can see that the agent retrieved document A, then document B, then synthesized a response combining them. A policy gate sees the synthesis call, not the retrieval chain that fed it.</p>
 </li>
 <li>
-<p><strong>Argument provenance.</strong> It records not just that <code>read_customer_record(user_id="cus_123")</code> was called, but that <code>cus_123</code> came from a vector search result with a similarity score of 0.82 against a query that included a different tenant's identifier. This is the difference between "the agent read a record" and "the agent read the wrong record because the retrieval step leaked context."</p>
+<p><strong>Argument provenance.</strong> It records not just that <code>read_customer_record(user_id="cus_123")</code> was called, but that <code>cus_123</code> came from a vector search result with a particular similarity score against a query that included a different tenant's identifier. That is the difference between "the agent read a record" and "the agent read the wrong record because retrieval leaked context."</p>
 </li>
 <li>
-<p><strong>Counterfactual clarity.</strong> It lets you ask, after the fact, what would have stopped this. Was it a missing policy rule? A retrieval filter? A model prompt that should have included a tenant constraint? You can only answer that if you have the full trace.</p>
+<p><strong>Counterfactual clarity.</strong> It allows the question, after the fact, of what would have stopped this: a missing policy rule, a retrieval filter, a prompt constraint, or a session-key change. That question is answerable only with the full trace.</p>
 </li>
 </ol>
-<p>The mental shift is from <em>preventing</em> to <em>reconstructing</em>. Prevention is probabilistic — something will be missed. Reconstruction is deterministic — if it was logged, it can be replayed. The governance layer that matters is the one that turns an incident from a multi-week forensic mystery into a two-hour query.</p>
-<h2 id="a-worked-example-refund-issued-to-the-wrong-customer">A worked example: refund issued to the wrong customer</h2>
-<p>Consider a customer-support agent running as a serverless function with a key-value store for session state and a search index for retrieval. The agent has access to <code>get_order</code>, <code>issue_refund</code>, and <code>send_email</code>. A compliance-relevant failure occurs when the agent issues a refund to the wrong customer because the session ID was reused across two concurrent conversations — a race condition in the state store.</p>
-<p>With only pre-execution policy, the trace looks like this:</p>
+<p>The shift is from <em>preventing</em> to <em>reconstructing</em>. Prevention is probabilistic; something will be missed. Reconstruction is deterministic if the relevant data was logged: the decision can be replayed. The goal is to turn an incident from a multi-week forensic project into a short query.</p>
+<h2 id="a-worked-example-refund-issued-against-the-wrong-session">A worked example: refund issued against the wrong session</h2>
+<p>Consider a customer-support agent running as a serverless function with a key-value store for session state and a search index for retrieval. It has access to <code>get_order</code>, <code>issue_refund</code>, and <code>send_email</code>. A compliance-relevant failure occurs when the agent issues a refund against the wrong order because the session key was reused across two concurrent conversations — a race condition in the state store.</p>
+<p>With only pre-execution policy and a minimal audit log, the record looks like this:</p>
 <pre><code class="language-json">{&quot;timestamp&quot;: &quot;2026-01-15T10:23:41Z&quot;, &quot;tool&quot;: &quot;issue_refund&quot;, &quot;args&quot;: {&quot;order_id&quot;: &quot;ord_9981&quot;, &quot;amount&quot;: 120}, &quot;result&quot;: &quot;success&quot;}
 </code></pre>
-<p>This tells you a refund happened. It does not tell you which conversation triggered it, which user was authenticated, or what the agent's reasoning was. Reconstructing the incident requires correlating request IDs, stream records, and application logs — a process that typically takes hours across two engineers.</p>
-<p>With a flight-recorder layer, the trace includes the decision context:</p>
+<p>This establishes that a refund happened. It does not establish which conversation triggered it, which user was authenticated, or what the agent's inputs were. Reconstruction requires correlating request IDs, stream records, and application logs — work that spans multiple systems and typically consumes hours of engineering time.</p>
+<p>With a decision trace, the record carries the decision context:</p>
 <pre><code class="language-json">{
   &quot;trace_id&quot;: &quot;tr_7f3a9c&quot;,
   &quot;span&quot;: &quot;tool_call&quot;,
@@ -322,27 +329,24 @@ def check_policy(call: ToolCall, role: str):
     &quot;session_id&quot;: &quot;sess_abc&quot;,
     &quot;authenticated_user&quot;: &quot;user_5521&quot;,
     &quot;concurrent_session&quot;: &quot;sess_xyz&quot;,
-    &quot;model_reasoning&quot;: &quot;User requested refund for order mentioned in previous message.&quot;
+    &quot;model_input_summary&quot;: &quot;User requested refund for order mentioned in previous message.&quot;
   },
   &quot;policy_checks&quot;: [{&quot;rule&quot;: &quot;refund_max_500&quot;, &quot;passed&quot;: true}],
   &quot;latency_ms&quot;: 412
 }
 </code></pre>
-<p>With this, the reconstruction is a single query: find all traces where <code>session_id</code> was shared across <code>authenticated_user</code> values. The root cause — session reuse — is visible in seconds. The fix is a session key that includes the authenticated user ID, plus a policy rule that rejects tool calls when the session's user does not match the authenticated user.</p>
-<h3 id="reasoning-through-the-cost-with-stated-assumptions">Reasoning through the cost, with stated assumptions</h3>
+<p>The reconstruction is now a single query: find traces where <code>session_id</code> was shared across distinct <code>authenticated_user</code> values. The root cause — session reuse — is visible immediately. The fix is a session key that includes the authenticated user ID, plus a policy rule that rejects tool calls when the session's user does not match the authenticated user.</p>
+<p>Note the field named <code>model_input_summary</code> rather than <code>model_reasoning</code>. A model's chain-of-thought is itself a generated artifact, not a faithful log of computation. It belongs in the trace as one input among several — alongside retrieval scores, tool arguments, and policy results — and should not be treated as ground truth.</p>
+<h3 id="reasoning-about-cost-with-stated-assumptions">Reasoning about cost with stated assumptions</h3>
 <p>The cost comparison is arithmetic, not a benchmark. State the assumptions and the conclusion follows.</p>
-<p>Assume a forensic process that requires two engineers working four hours each: 8 engineer-hours. At a fully loaded rate of $95/hour, that is 8 × $95 = $760 per incident. Assume instead a trace query that takes one engineer 15 minutes: 0.25 × $95 = $23.75, roughly $24. The difference is $736 per incident.</p>
-<p>The dollar figure matters less than the ratio: time-to-remediation drops from days to hours, which matters when a regulator is asking for a timeline. If you want your own numbers rather than these illustrative ones, measure three things: (a) the wall-clock time from incident report to root-cause identification, logged in your incident tracker; (b) the number of engineers involved, from the incident channel; (c) the fully loaded hourly rate your finance team uses for internal chargebacks. Multiply (a) × (b) × (c) for the pre-trace baseline, then repeat after the trace schema is in place. The measurement is cheap; the point is to replace intuition with a number you can defend.</p>
-<p>A second example: an agent that summarizes customer emails and posts them to a chat channel. The agent uses a retrieval step that pulls from a shared index. A compliance failure occurs when a summary includes a customer's full credit card number because the retrieval step surfaced a document containing it. Pre-execution policy permitted the <code>post_to_slack</code> call. The flight recorder shows that the retrieved document had a <code>pii_flag</code> field set to <code>true</code>, but the agent's prompt did not instruct it to redact. The fix is a pre-retrieval filter on <code>pii_flag</code> and a post-retrieval redaction step. Without the trace, the team would likely have blamed the model or added a generic "do not include PII" instruction, which is unreliable.</p>
-<p>These are not exotic scenarios. They are the ordinary shape of agent failures: correct tool calls with incorrect context. The governance layer that catches them is the one that records context, not just calls.</p>
-<h2 id="the-cases-where-the-conventional-wisdom-is-right">The cases where the conventional wisdom is right</h2>
-<p>Pre-execution policy is not useless. It is exactly right for a specific class of failures: those where the action itself is categorically prohibited, regardless of context. If an agent is never allowed to delete a production database, a policy gate that blocks <code>drop_table</code> is correct and sufficient. If an agent must never issue a refund above $500 without human approval, a policy gate is the right control. These are <em>action-level</em> rules, and they are cheap to enforce.</p>
-<p>The conventional wisdom is also right about human-in-the-loop for high-stakes, low-frequency actions. If an agent can wire money, a human approval step is appropriate. The mistake is extending that logic to every action. A support agent that reads customer records thousands of times a day cannot have a human approve each read. The governance layer for that agent must be the flight recorder, not the approval queue.</p>
-<p>Finally, the conventional wisdom is right that governance must be designed, not accreted. But "designed" should mean designing the trace schema and the query interface first, then adding policy rules as gaps are discovered. Many teams do the reverse: they design policy rules first and treat logging as an infrastructure concern. That ordering is why post-incident reconstruction is so painful.</p>
-<h2 id="how-to-decide-which-approach-fits">How to decide which approach fits</h2>
+<p><em>Illustrative example.</em> Assume a forensic process that requires two engineers for four hours each: 8 engineer-hours. At a fully loaded rate of $95/hour, that is 8 × $95 = $760 per incident. Assume a trace query that takes one engineer 15 minutes: 0.25 × $95 = $23.75, roughly $24. The difference is $736 per incident. These rates are assumed, not measured; substitute your own.</p>
+<p>The ratio matters more than the dollar figure: time-to-remediation falls from days to hours, which matters when a regulator is asking for a timeline. To produce your own numbers, measure three things: (a) wall-clock time from incident report to root-cause identification, from your incident tracker; (b) the number of engineers involved, from the incident channel; (c) the fully loaded hourly rate your finance team uses for internal chargebacks. Multiply (a) × (b) × (c) for the pre-trace baseline, then repeat after the trace schema is in place. The measurement is cheap, and it replaces intuition with a number you can defend.</p>
+<h2 id="the-cases-where-pre-execution-policy-is-the-right-answer">The cases where pre-execution policy is the right answer</h2>
+<p>Pre-execution policy is not useless. It is exactly right for failures where the action itself is categorically prohibited, regardless of context. If an agent is never allowed to delete a production database, a gate that blocks <code>drop_table</code> is correct and sufficient. If a refund above a fixed threshold must always have human approval, a gate is the right control. These are action-level rules, and they are cheap to enforce.</p>
+<p>The conventional wisdom is also right about human-in-the-loop for high-stakes, low-frequency actions. If an agent can move money, an approval step is appropriate. The mistake is extending that logic to every action. A support agent that reads customer records thousands of times a day cannot have a human approve each read; the queue becomes the bottleneck and the approvals become rubber stamps, which is worse than no approval because it creates a record of review that did not happen.</p>
+<p>Finally, the conventional wisdom is right that governance must be designed rather than accreted. The disagreement is about ordering. Designing the trace schema and query interface first, then deriving policy rules from observed trace data, tends to produce a system that can both prevent and explain. Designing policy rules first and treating logging as an infrastructure concern is why post-incident reconstruction is so often painful.</p>
+<h2 id="choosing-between-the-two">Choosing between the two</h2>
 <p>The decision hinges on two questions: how reversible are the agent's actions, and how sensitive is the data it touches?</p>
-<p>If actions are reversible and data is low-sensitivity — for example, an agent that drafts internal documentation — pre-execution policy is probably enough. A simple allowlist of tools and a basic audit log will satisfy most reviews.</p>
-<p>If actions are irreversible or data is sensitive — refunds, emails to customers, access to PII — the flight recorder is required. The rule of thumb: if a regulator could ask "show me exactly why the agent did this," the trace must answer that question without human archaeology.</p>
 <table>
 <thead>
 <tr>
@@ -370,46 +374,49 @@ def check_policy(call: ToolCall, role: str):
 <tr>
 <td>Irreversible</td>
 <td>High</td>
-<td>Pre-execution policy + decision trace + human approval + automated replay</td>
+<td>Pre-execution policy + decision trace + human approval + replay testing</td>
 </tr>
 </tbody>
 </table>
-<p>For most teams building customer-facing agents, the answer is the third row or fourth row. That means the flight recorder is not optional. It is the primary control, and policy is the secondary one.</p>
-<h2 id="common-objections-and-responses">Common objections, and responses</h2>
-<p><strong>"Decision traces are too expensive to store."</strong> Do the arithmetic with your own volume. A trace with full context — retrieval documents, model reasoning, tool args — might be 2–5 KB per step. An agent that executes 50 steps per conversation and handles 10,000 conversations per day generates 50 × 10,000 × 3 KB ≈ 1.5 GB per day, or roughly 45 GB per month. At S3 Standard pricing (around $0.023 per GB-month), that is about $1 per month for storage. The compute to write it is negligible. The real cost is schema design effort, not storage.</p>
-<p><strong>"Model reasoning can't be logged because it contains PII."</strong> It can. Redact at write time using a deterministic tokenizer, or store reasoning in a separate encrypted store with stricter access controls. The trace does not need to contain raw PII; it needs to contain enough to reconstruct the decision. A hash of the PII plus a pointer to the source document is often sufficient.</p>
-<p><strong>"Our agent framework doesn't support this."</strong> Most frameworks expose callback hooks or event emitters that let you capture steps. If yours doesn't, wrap the tool-calling interface. The flight recorder is a cross-cutting concern; it should not depend on framework support.</p>
-<p><strong>"We'll add it after we have an incident."</strong> That is the definition of building governance after a failure, which is the thesis of this article. The point is that the <em>reconstruction</em> layer should exist before it is needed, because the incident will not wait for a schema design. The brake can be minimal; the recorder should be ready.</p>
-<h2 id="failure-modes-of-the-flight-recorder-itself">Failure modes of the flight recorder itself</h2>
-<p>A flight recorder is not automatically trustworthy. Three failure modes are worth designing against.</p>
-<p><strong>Sampling.</strong> If traces are sampled to control volume — say, one in ten — the incident almost certainly falls in the unsampled nine. For compliance-relevant paths, log at 100%. Sample only high-volume, low-sensitivity spans.</p>
-<p><strong>Mutable storage.</strong> If traces live in a store where application code has write access to existing records, the trace is not evidence. Write once, then restrict the application's credentials to append-only. If the store supports object-lock or immutability windows, use them.</p>
-<p><strong>Schema drift.</strong> The trace schema will be extended as the agent gains tools. If old records lack fields the query layer expects, reconstruction queries silently return incomplete results. Version the schema, and make the query layer fail loudly on unknown versions rather than returning partial rows.</p>
-<p>A fourth, subtler failure: traces that record the model's <em>stated</em> reasoning rather than the actual inputs. A model's chain-of-thought is itself a generated artifact, not a faithful log of computation. Treat it as one input among several — alongside retrieval scores, tool arguments, and policy results — not as ground truth.</p>
-<h2 id="what-changes-if-the-recorder-is-treated-as-primary">What changes if the recorder is treated as primary</h2>
-<p>If teams treated the flight recorder as the primary governance artifact, several things would change. First, the trace schema would be a first-class design document, reviewed alongside the agent's prompt and tool definitions. Second, incident response would be a query, not a project. Third, policy rules would be derived from trace analysis — seeing which contexts lead to violations and writing rules that target those contexts, rather than guessing. Fourth, compliance reviews would shift from "show us your approval workflow" to "show us a trace of a real decision," which is a much stronger answer.</p>
-<p>The cultural change is the hardest part. Pre-execution policy feels like control. The flight recorder feels like overhead until the first incident, at which point it feels like the only thing that mattered. The teams that internalize this build agents that are not just governed but <em>explainable</em>, which is increasingly the actual regulatory requirement.</p>
+<p>For customer-facing agents that touch account data, the answer is usually one of the bottom two rows. In those rows the decision trace is a primary control, not an optional extra.</p>
+<h2 id="failure-modes-of-the-trace-itself">Failure modes of the trace itself</h2>
+<p>A decision trace is not automatically trustworthy. Four failure modes are worth designing against.</p>
+<p><strong>Sampling.</strong> If traces are sampled to control volume — one in ten, say — a compliance-relevant incident is likely to fall in the unsampled portion. Log compliance-relevant paths at 100% and sample only high-volume, low-sensitivity spans. If you must sample, sample deterministically by trace ID so a known incident can be re-requested at full fidelity.</p>
+<p><strong>Mutable storage.</strong> If traces live in a store where application code can modify existing records, the trace is not evidence. Write once, then restrict the application's credentials to append-only. Object stores offer retention and immutability controls that can enforce this at the storage layer; see the <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html">Amazon S3 Object Lock documentation</a> for one implementation of write-once retention.</p>
+<p><strong>Schema drift.</strong> The trace schema will be extended as the agent gains tools. If old records lack fields the query layer expects, reconstruction queries silently return incomplete results. Version the schema and make the query layer fail loudly on unknown versions rather than returning partial rows.</p>
+<p><strong>Stated reasoning treated as fact.</strong> As noted above, a model's chain-of-thought is a generated artifact. A trace that records only the model's narrative of its reasoning, without the retrieval scores, tool arguments, and policy outcomes that surrounded it, will produce confident and wrong post-incident explanations.</p>
+<h2 id="what-to-instrument">What to instrument</h2>
+<p>The trace has to be built from whatever the runtime exposes. In practice that means three instrumentation points.</p>
+<p><strong>Model invocations.</strong> Record the request (or a redacted summary), the response, the model identifier, and the token counts. If your provider returns a request identifier, store it so the raw exchange can be retrieved later within the provider's retention window. The <a href="https://opentelemetry.io/docs/specs/semconv/gen-ai/">OpenTelemetry semantic conventions for generative AI</a> define attribute names for these spans, which keeps the schema portable across vendors.</p>
+<p><strong>Tool calls.</strong> Record the tool name, arguments, result status, and — critically — the provenance of each argument: which retrieval result, which prior tool output, which user message produced it. This is the field most often omitted and the one that answers the most incident questions.</p>
+<p><strong>Policy decisions.</strong> Record every check, including the ones that passed. A trace that only records denials cannot show that a gate was reached and let something through, which is exactly the fact an investigator needs when the question is "why wasn't this blocked?"</p>
+<p>For the transport and storage layer, <a href="https://opentelemetry.io/docs/">OpenTelemetry</a> provides vendor-neutral SDKs and a collector that can fan traces out to multiple backends. A columnar store or a search index is a reasonable destination for the query patterns described here; the choice matters less than the schema.</p>
+<h2 id="handling-personal-data-in-traces">Handling personal data in traces</h2>
+<p>A common objection is that decision traces cannot contain model inputs or retrieval documents because those contain personal data. The trace does not need raw values; it needs enough to reconstruct the decision.</p>
+<p>Three techniques cover most cases. First, store a keyed hash of sensitive identifiers and keep the mapping in a separate, access-controlled store, so a trace can be correlated without exposing the value. Second, redact at write time using a deterministic tokenizer, so the same value maps to the same token across a trace and can be followed without being read. Third, store high-sensitivity content in a separate encrypted store with stricter access controls and reference it by pointer from the trace.</p>
+<p>These techniques interact with data-protection obligations. Under the <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj">GDPR</a>, personal data must be processed lawfully and kept no longer than necessary, and data-subject rights such as access and erasure apply to records that identify a person. A trace that stores only keyed hashes and pointers is easier to reconcile with erasure requests than one that embeds raw content. Retention periods should be set deliberately and enforced at the storage layer rather than by application code.</p>
+<h2 id="common-objections">Common objections</h2>
+<p><strong>"Traces are too expensive to store."</strong> Do the arithmetic with your own volume. A trace step with retrieval references, tool arguments, and policy outcomes might be 2–5 KB. An agent that executes 50 steps per conversation and handles 10,000 conversations per day generates 50 × 10,000 × 3 KB ≈ 1.5 GB per day, or roughly 45 GB per month. At an object-storage rate of about $0.023 per GB-month, that is on the order of $1 per month for storage. The real cost is schema design and query tooling, not bytes.</p>
+<p><strong>"The framework doesn't support this."</strong> Most agent frameworks expose callback hooks or event emitters that let you capture steps. If yours does not, wrap the tool-calling interface. The recorder is a cross-cutting concern and should not depend on framework support.</p>
+<p><strong>"We'll add it after we have an incident."</strong> That is the definition of building governance after a failure, which is the premise of this article. The reconstruction layer should exist before it is needed, because the incident will not wait for a schema design. The brake can start minimal; the recorder should be ready.</p>
+<h2 id="a-completeness-check">A completeness check</h2>
+<p>Run a tabletop exercise before the first incident. Pick a plausible failure — a refund against the wrong order, a summary containing personal data — and try to answer, using only the trace, four questions: which conversation triggered it, which user was authenticated, what inputs the model saw, and which rule would have blocked it. If any question cannot be answered from the trace alone, the schema has a gap.</p>
+<p>This exercise takes about an hour and is far cheaper than discovering the gap during a real inquiry. It also produces a concrete list of schema changes, which is more actionable than a general instruction to "log more."</p>
 <h2 id="summary">Summary</h2>
-<p>The governance layer that matters after a compliance-relevant failure is not the policy gate built before it. It is the decision trace built to reconstruct it. Pre-execution policy catches categorical violations; it does not catch wrong-context actions, which are a large share of agent failures. A flight recorder that captures sequence, argument provenance, and counterfactual clarity turns a multi-hour forensic project into a short query. The conventional wisdom is right about action-level rules and human approval for high-stakes actions, but wrong about treating logging as an afterthought. Design the trace schema first, derive policy from it, and treat reconstruction as the primary control.</p>
+<p>Pre-execution policy catches categorical violations. It does not catch wrong-context actions or composite actions, which are a large share of agent failures. A decision trace that captures sequence, argument provenance, and policy outcomes turns a multi-hour forensic project into a short query. The conventional wisdom is right about action-level rules and human approval for high-stakes actions, and wrong about treating logging as an afterthought. Design the trace schema first, derive policy from it, and treat reconstruction as a primary control.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
 <p><strong>What is a compliance-relevant failure in an agent system?</strong>
-It is any action or outcome that violates a legal, regulatory, or contractual obligation — for example, a data leak, an unauthorized transaction, or a failure to honor a deletion request. These failures are often not caused by a prohibited tool call but by a permitted call with incorrect context, such as the wrong customer record or an unredacted PII field. The governance layer that addresses them must capture context, not just actions.</p>
-<p><strong>How can agent decisions be logged without storing PII?</strong>
-Store hashes or tokens instead of raw values, and keep a separate, access-controlled mapping if you need to resolve them. For model reasoning, redact at write time using a deterministic tokenizer or store it in an encrypted store with stricter IAM policies. The trace needs enough to reconstruct the decision path, not the raw data itself. This approach is compatible with GDPR and CCPA if the mapping store is properly governed.</p>
-<p><strong>Why isn't pre-execution policy enough for agent governance?</strong>
-Pre-execution policy evaluates each tool call in isolation, so it cannot detect composite violations (e.g., three permitted calls that together leak data) or argument-provenance errors (e.g., a permitted tool called with an argument from the wrong tenant). Those are the failure modes that most often trigger compliance incidents. Policy is necessary for categorical rules but insufficient for context-dependent ones.</p>
-<p><strong>What can be used to build a decision trace for agents?</strong>
-OpenTelemetry with custom spans is a common foundation, paired with a storage backend such as ClickHouse or OpenSearch. Agent-specific tracing products exist, but a lightweight wrapper around the tool-calling interface is often enough. The key is to define a schema that includes provenance, not just the call and result.</p>
-<p><strong>How do I know my trace is complete enough?</strong>
-Run a tabletop exercise. Pick a plausible incident — a refund to the wrong customer, a summary containing PII — and try to answer, using only the trace, which conversation triggered it, which user was authenticated, what the model saw, and which rule would have blocked it. If any of those questions cannot be answered from the trace alone, the schema has a gap. This exercise takes an hour and is far cheaper than discovering the gap during a real inquiry.</p>
+Any action or outcome that violates a legal, regulatory, or contractual obligation — a data leak, an unauthorized transaction, a failure to honor a deletion request. These are often caused not by a prohibited tool call but by a permitted call with incorrect context, such as the wrong customer record or an unredacted personal-data field. The governance layer that addresses them must capture context, not just actions.</p>
+<p><strong>How can agent decisions be logged without storing personal data?</strong>
+Store keyed hashes or tokens instead of raw values, and keep a separate, access-controlled mapping if resolution is needed. Redact at write time with a deterministic tokenizer, or store high-sensitivity content in an encrypted store and reference it by pointer. The trace needs enough to reconstruct the decision path, not the raw data itself.</p>
+<p><strong>Why isn't pre-execution policy enough?</strong>
+Pre-execution policy evaluates each tool call in isolation, so it cannot detect composite violations (three permitted calls that together leak data) or argument-provenance errors (a permitted tool called with an argument from the wrong tenant). Policy is necessary for categorical rules and insufficient for context-dependent ones.</p>
+<p><strong>What can be used to build a decision trace?</strong>
+OpenTelemetry with custom spans is a common foundation, paired with a storage backend suited to your query patterns. Agent-specific tracing products exist, but a wrapper around the tool-calling interface is often enough. The key is a schema that includes provenance, not just the call and result.</p>
+<p><strong>How do I know the trace is complete enough?</strong>
+Run the tabletop exercise described above. If the four questions cannot be answered from the trace alone, the schema has a gap.</p>
 <h2 id="your-next-30-minutes">Your next 30 minutes</h2>
-<p>Open the tool-calling wrapper in your agent and add a single structured log line that captures the provenance of one argument — for example, the document ID and similarity score that produced an <code>order_id</code>. Run one conversation, then query that log for the provenance field. If the question "where did this argument come from" can be answered in under a minute, you have the beginning of a flight recorder. If it cannot, you have just found the gap that a compliance incident would expose.</p>
-<h2 id="related-reading">Related reading</h2>
-<ul>
-<li><a href="https://kubailabs.com/agent-governance-opa-vs-kyverno-after-our-incident/">Agent Governance: OPA vs Kyverno in Kubernetes</a></li>
-<li><a href="https://kubailabs.com/african-fintech-agents-the-compliance-cliff-most-miss/">African fintech agents: the compliance cliff most miss</a></li>
-<li><a href="https://kubailabs.com/agent-architecture-the-new-model-trap/">Agent architecture: the new model trap</a></li>
-</ul>
+<p>Open the tool-calling wrapper in your agent and add a single structured log line that captures the provenance of one argument — for example, the document ID and similarity score that produced an <code>order_id</code>. Run one conversation, then query the log for that provenance field. If the question "where did this argument come from" can be answered in under a minute, you have the start of a decision trace. If it cannot, you have found the gap that a compliance incident would expose.</p>
                 
                 
             </div>
@@ -423,7 +430,7 @@ Run a tabletop exercise. Pick a plausible incident — a refund to the wrong cus
                     <strong>How this article was made:</strong> Drafted with AI assistance
                     under <a href="/about/#editorial">Kubai Kevin's editorial rules</a>
                     and published by an automated pipeline without line-by-line human editing.
-                    It cites 0 primary-source
+                    It cites 3 primary-source
                     domains; before publishing it passed
                     automated checks for topical scope, near-duplicate content, unsupported
                     claims and broken links. Verify figures against the linked sources before
@@ -450,10 +457,10 @@ Run a tabletop exercise. Pick a plausible incident — a refund to the wrong cus
                         <span class="related-meta">18 min read · 25 October 2026</span>
                     </a>
                     
-                    <a class="related-card" href="/prompt-injection-what-breaks-first-in-prod/">
-                        <h3>Prompt injection: what breaks first in prod</h3>
-                        <p>Why prompt injection defeats prompt-level defenses, and how to bound the blast radius with tool allowlists, argument scoping, URL filtering and confirmation gates.</p>
-                        <span class="related-meta">15 min read · 27 September 2026</span>
+                    <a class="related-card" href="/debug-ai-agent-failures-differently/">
+                        <h3>Debug AI agent failures differently</h3>
+                        <p>Structured logs catch infrastructure faults; behavior traces catch hallucinations and prompt drift. How to instrument both, measure detection time, and pick a stack.</p>
+                        <span class="related-meta">13 min read · 27 June 2026</span>
                     </a>
                     
                 </div>

@@ -13,6 +13,7 @@ docs/7-idp-shifts-for-ai-feature-delivery/	Tags absent from body: LLMs, Vector S
 docs/7-patterns-for-systems-that-wont-die-when-networks/	Tags absent from body: Data Engineering, Messaging, Engineering Careers
 docs/african-devs-ai-tools-that-work-now-2026/	Tags absent from body: Africa Tech
 docs/agent-access-for-non-ai-engineers/	Tags absent from body: LLMs, Reliability, Distributed Systems
+docs/agent-architecture-the-new-model-trap/	Tags absent from body: AI Agents, LLMs, Software Architecture
 docs/agent-audit-trails-event-log-vs-state-snapshots/	Tags absent from body: LLMs, Distributed Systems, Reliability
 docs/agent-auth-the-silent-deployment-killer/	Tags absent from body: Identity & Access
 docs/agent-code-review-7-traps-that-slip-through/	Tags absent from body: Engineering Management, Distributed Systems
@@ -44,7 +45,7 @@ docs/ai-chats-hidden-wcag-fails/	Tags absent from body: LLMs
 docs/ai-code-in-prod-postmortems-still-work/	Tags absent from body: Reliability, LLMs
 docs/ai-code-traps-copilot-vs-cursor-smackdown/	Tags absent from body: LLMs
 docs/ai-codebase-onboarding-2-paths-tested/	Tags absent from body: LLMs
-docs/ai-codebases-two-onboarding-paths-that-actually-work/	Tags absent from body: LLMs, Reliability, CI/CD
+docs/ai-codebases-two-onboarding-paths-that-actually-work/	Tags absent from body: LLMs, Reliability, CI/CD, Testing
 docs/ai-era-promotions-hinge-on-this-one-thing/	Tags absent from body: LLMs, CI/CD, Reliability
 docs/ai-errors-hide-in-plain-latency/	Tags absent from body: LLMs, Performance, Vector Search
 docs/ai-experimentation-guardrails-not-gates/	Tags absent from body: LLMs, Platform Engineering, AWS

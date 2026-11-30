@@ -4,17 +4,17 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>AI revives unloved legacy codebases - Kubai Kevin</title>
-        <meta name="description" content="A practical stack for maintaining legacy code: static analysis, generated characterization tests, and LLM documentation, with failure modes and a 30-minute first step.">
+        <meta name="description" content="A practical pipeline for static analysis, characterization tests and comment extraction on neglected codebases, with containment and measurement guidance.">
         <meta name="keywords" content="Legacy, PsalmStaticAnalyzer, CodeqlLegacyPhp, OllamaLocalLlm, Ai, Llm, Github">
         <meta name="author" content="Kubai Kevin">
         <meta name="base-path" content="">
         <meta property="article:author" content="Kubai Kevin">
         <meta property="article:published_time" content="2026-06-29T19:46:50.080007">
-        <meta property="article:modified_time" content="2026-10-04T09:54:12.679821+00:00">
+        <meta property="article:modified_time" content="2026-11-30T08:10:56.972040+00:00">
         <meta property="article:section" content="Technology">
         <meta property="og:type" content="article">
         <meta property="og:title" content="AI revives unloved legacy codebases">
-        <meta property="og:description" content="A practical stack for maintaining legacy code: static analysis, generated characterization tests, and LLM documentation, with failure modes and a 30-minute first step.">
+        <meta property="og:description" content="A practical pipeline for static analysis, characterization tests and comment extraction on neglected codebases, with containment and measurement guidance.">
         <meta property="og:url" content="https://kubailabs.com/ai-revives-unloved-legacy-codebases/">
         <meta property="og:site_name" content="Kubai Kevin">
         <meta property="og:locale" content="en_US">
@@ -24,17 +24,21 @@
         <meta property="og:image:height" content="630">
         <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:title" content="AI revives unloved legacy codebases">
-        <meta name="twitter:description" content="A practical stack for maintaining legacy code: static analysis, generated characterization tests, and LLM documentation, with failure modes and a 30-minute first step.">
+        <meta name="twitter:description" content="A practical pipeline for static analysis, characterization tests and comment extraction on neglected codebases, with containment and measurement guidance.">
         <meta name="twitter:image" content="https://kubailabs.com/static/og/ai-revives-unloved-legacy-codebases.png">
         <meta name="twitter:site" content="@KubaiKevin">
 
         <link rel="canonical" href="https://kubailabs.com/ai-revives-unloved-legacy-codebases/">
-        <meta name="robots" content="noindex, follow">
+        <meta name="robots" content="index, follow">
+
+        <link rel="preconnect" href="https://pagead2.googlesyndication.com">
         <link rel="preconnect" href="https://googleads.g.doubleclick.net">
         <link rel="preconnect" href="https://www.google-analytics.com">
 
         <script>window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}window.gtag=window.gtag||gtag;(function(){var EU_EEA_UK=['AT','BE','BG','CY','CZ','DE','DK','EE','ES','FI','FR','GB','GR','HR','HU','IE','IS','IT','LI','LT','LU','LV','MT','NL','NO','PL','PT','RO','SE','SI','SK'];var mm=document.cookie.match(/(?:^|;) *cookie_consent_v1=([^;]*)/);var g=mm&&decodeURIComponent(mm[1])==='accepted';var s=g?'granted':'denied';gtag('consent','default',{region:EU_EEA_UK,ad_storage:s,ad_user_data:s,ad_personalization:s,analytics_storage:s,functionality_storage:s,personalization_storage:s,wait_for_update:g?0:500});})();</script>
         <script src="/static/consent.js" defer></script>
+
+            <meta name="google-adsense-account" content="ca-pub-4477679588953789">
     <meta name="google-site-verification" content="GAh_7S5n0fb7zkvYaKlkw_YS1PUDwCpOYs4E7-cZ4VI">
     <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DST4PJYK6V"></script>
@@ -44,8 +48,11 @@
     gtag('js', new Date());
     gtag('config', 'G-DST4PJYK6V', {anonymize_ip: true});
     </script>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4477679588953789" crossorigin="anonymous"></script>
 
-        
+            <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
         <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -54,11 +61,11 @@
       "@type": "Article",
       "@id": "https://kubailabs.com/ai-revives-unloved-legacy-codebases/#article",
       "headline": "AI revives unloved legacy codebases",
-      "description": "A practical stack for maintaining legacy code: static analysis, generated characterization tests, and LLM documentation, with failure modes and a 30-minute first step.",
+      "description": "A practical pipeline for static analysis, characterization tests and comment extraction on neglected codebases, with containment and measurement guidance.",
       "datePublished": "2026-06-29T19:46:50+00:00",
-      "dateModified": "2026-10-04T09:54:12+00:00",
-      "wordCount": 3002,
-      "timeRequired": "PT15M",
+      "dateModified": "2026-11-30T08:10:56+00:00",
+      "wordCount": 3103,
+      "timeRequired": "PT16M",
       "articleSection": "Technology",
       "inLanguage": "en-US",
       "author": {
@@ -205,7 +212,7 @@
             <header class="post-header">
                 <h1 itemprop="headline">AI revives unloved legacy codebases</h1>
                 
-                <p class="post-lead">A practical stack for maintaining legacy code: static analysis, generated characterization tests, and LLM documentation, with failure modes and a 30-minute first step.</p>
+                <p class="post-lead">A practical pipeline for static analysis, characterization tests and comment extraction on neglected codebases, with containment and measurement guidance.</p>
                 
                 
                 <div class="tags">
@@ -240,18 +247,18 @@
                         <a href="/about/">More about the author →</a>
                     </p>
                     <p class="author-meta" style="margin:0.4rem 0 0;font-size:0.82rem;color:#888;">
-                        15 min read
-                        &nbsp;·&nbsp; 3002 words
+                        16 min read
+                        &nbsp;·&nbsp; 3103 words
                         
-                        &nbsp;·&nbsp; Updated 2026-10-04
+                        &nbsp;·&nbsp; Updated 2026-11-30
                         
                         &nbsp;·&nbsp; <span title="Drafted by AI, topic-selected by the author — see the AI content policy">AI-assisted</span>
                     </p>
                 </div>
             </div>
             <div class="post-content" itemprop="articleBody">
-                <p>Legacy codebases rarely rot because the language is old or the patterns are dated. They rot because the context around them disappears: the original developers leave, product priorities shift, and the infrastructure that ran the tests gets decommissioned. What remains is a repo with a README that says "run <code>docker-compose up</code> and you're good," a pinned runtime nobody has installed locally, and a CI job that last ran eighteen months ago.</p>
-<p>The gap is not primarily technical. It is cognitive. Maintenance teams inherit systems where the only shared understanding lives in someone's head or in a chat thread from two years ago. AI tools are often pitched as a way to bridge that gap, but most tutorials assume a clean repo, a recent runtime, and a maintainer who still believes in tests. The realistic starting point is a repo nobody has touched in six months, an outage that just happened, and a stakeholder asking about a missing invoice.</p>
+                <p>Legacy codebases rarely rot because the language is old or the patterns are dated. They rot because the context around them disappears: the original developers leave, product priorities shift, and the infrastructure that ran the tests gets decommissioned. What remains is a repository with a README that says "run <code>docker-compose up</code> and you're good," a pinned runtime nobody has installed locally, and a CI job that last ran eighteen months ago.</p>
+<p>The gap is not primarily technical. It is cognitive. Maintenance teams inherit systems where the only shared understanding lives in someone's head or in a chat thread from two years ago. AI tools are often pitched as a way to bridge that gap, but most tutorials assume a clean repository, a recent runtime, and a maintainer who still believes in tests. The realistic starting point is a repository nobody has touched in six months, an outage that just happened, and a stakeholder asking about a missing invoice.</p>
 <p>Treating a single AI assistant as a replacement for all that missing context rarely works. What works better is treating AI as a force multiplier for the genuinely scarce resource: human attention. Instead of asking a model to write a new feature, ask tooling to surface the parts of the system most likely to break, explain why they are risky, and suggest the smallest change that reduces risk. The goal is not to replace developers. It is to give them a map when the trail has been overgrown.</p>
 <h2 id="what-the-stack-actually-consists-of">What the stack actually consists of</h2>
 <p>"AI" in this context is shorthand for several tools that each do one thing and hand off to the next:</p>
@@ -262,9 +269,9 @@
 <li>A <strong>documentation extractor</strong> that turns comments, TODOs, and function signatures into a rough spec a product owner can react to.</li>
 </ul>
 <p>The glue between these is ordinary scripting. None of the individual pieces is novel; the value comes from running them together on every change and routing the output to a human who can triage it.</p>
-<p>A key property makes this tractable: the tooling does not need to understand the entire codebase. It only needs to understand the slice of code that is changing. That is why the approach scales to repos that are far too large to reason about end to end.</p>
+<p>A key property makes this tractable: the tooling does not need to understand the entire codebase. It only needs to understand the slice of code that is changing. That is why the approach scales to repositories that are far too large to reason about end to end.</p>
 <h2 id="step-1-bootstrap-a-minimal-ci-pipeline">Step 1: Bootstrap a minimal CI pipeline</h2>
-<p>Most legacy repos either have no CI or have a single job whose tests are already broken. The first useful step is a pipeline that runs analysis and uploads results as artifacts, without gating merges yet.</p>
+<p>Most legacy repositories either have no CI or have a single job whose tests are already broken. The first useful step is a pipeline that runs analysis and uploads results as artifacts, without gating merges yet. GitHub Actions workflows are defined in YAML under <code>.github/workflows</code> and triggered by events such as <code>push</code> and <code>pull_request</code> (<a href="https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax">GitHub Actions workflow syntax</a>).</p>
 <pre><code class="language-yaml">name: Legacy Maintenance
 
 on:
@@ -298,7 +305,7 @@ jobs:
           name: psalm-report
           path: psalm.json
 </code></pre>
-<p>The important detail is pinning the runtime to match production. If the analyzer runs under a newer PHP than the application, it will parse syntax the application cannot execute and miss the errors that actually matter. This is also why a static analyzer that requires a modern runtime is often unusable on a legacy PHP codebase: the analyzer's own requirements become the blocker.</p>
+<p>The important detail is pinning the runtime to match production. If the analyzer runs under a newer PHP than the application, it will parse syntax the application cannot execute and miss the errors that actually matter. This is also why a static analyzer that requires a modern runtime is often unusable on a legacy PHP codebase: the analyzer's own requirements become the blocker. Psalm documents which PHP versions it supports and how to configure its analysis level in its own documentation (<a href="https://psalm.dev/docs/">Psalm documentation</a>). CodeQL's PHP support and query packs are described in the CodeQL documentation (<a href="https://docs.github.com/en/code-security/code-scanning/introduction-to-code-scanning/about-code-scanning-with-codeql">CodeQL supported languages</a>).</p>
 <h2 id="step-2-generate-characterization-tests">Step 2: Generate characterization tests</h2>
 <p>The most valuable tests on a legacy system are not unit tests of intended behavior. They are characterization tests: tests that record what the code currently does, so that any change to that behavior is visible. Generated tests are rarely elegant, but they fail when behavior changes, which is exactly the signal a maintenance team needs.</p>
 <p>A test generator walks the AST, extracts function signatures, generates inputs, runs each function in isolation, and records the output or exception. The core loop looks like this:</p>
@@ -364,7 +371,7 @@ if __name__ == &quot;__main__&quot;:
             print(f&quot;FAIL: {test['name']} with {test['params']}&quot;)
             print(result[&quot;exception&quot;])
 </code></pre>
-<p>Two things matter here. First, <code>repr()</code> is used when building the call so that strings are quoted correctly; naive string interpolation produces invalid PHP for any string parameter. Second, the generator runs application code, so it must never touch a real database, filesystem, or network. The failure-mode section below covers containment.</p>
+<p>Two things matter here. First, <code>repr()</code> is used when building the call so that strings are quoted correctly; naive string interpolation produces invalid PHP for any string parameter. Second, the generator runs application code, so it must never touch a real database, filesystem, or network. The failure-mode section below covers containment. The <code>subprocess.run</code> behavior used here — capturing stdout and stderr separately and returning a non-zero <code>returncode</code> on failure — is documented in the Python standard library (<a href="https://docs.python.org/3/library/subprocess.html">subprocess documentation</a>).</p>
 <p>In practice, most generated cases are trivial, a minority fail because the function throws or returns an unexpected type, and those failures become the seed for real tests written by a human.</p>
 <h2 id="step-3-turn-comments-into-candidate-specs">Step 3: Turn comments into candidate specs</h2>
 <p>Legacy code is full of comments that encode requirements nobody wrote down: "should handle null input," "must validate email," "TODO: race condition here." Extracting them and asking a local model to restate each as a test case or an API fragment produces a rough spec that is useful for a conversation, not for direct execution.</p>
@@ -393,7 +400,7 @@ result = subprocess.run(
 
 print(result.stdout)
 </code></pre>
-<p>The output is noisy and should be treated as a draft. Its value is that it gives a product owner something concrete to correct, which is faster than asking them to describe the system from memory. The instruction to say "too vague" rather than guess is deliberate: models will otherwise invent a plausible requirement that nobody ever asked for.</p>
+<p>The output is noisy and should be treated as a draft. Its value is that it gives a product owner something concrete to correct, which is faster than asking them to describe the system from memory. The instruction to say "too vague" rather than guess is deliberate: models will otherwise invent a plausible requirement that nobody ever asked for. OpenAPI 3.0 has a published specification if you want the draft fragments to be structurally valid (<a href="https://spec.openapis.org/oas/v3.0.3.html">OpenAPI Specification 3.0.3</a>).</p>
 <h2 id="step-4-glue-the-outputs-into-a-single-summary">Step 4: Glue the outputs into a single summary</h2>
 <p>The point of the pipeline is to produce one short, opinionated summary per pull request rather than four separate noisy reports. A script reads each tool's output, filters to high-signal items, and posts a comment.</p>
 <pre><code class="language-yaml">- name: Generate PR summary
@@ -404,25 +411,26 @@ print(result.stdout)
   env:
     GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 </code></pre>
-<p>The filtering rules matter more than the formatting. A useful default is to show only analyzer findings on lines the pull request actually changed, plus any characterization test that flipped from pass to fail. Everything else stays in the artifact for later.</p>
+<p>The filtering rules matter more than the formatting. A useful default is to show only analyzer findings on lines the pull request actually changed, plus any characterization test that flipped from pass to fail. Everything else stays in the artifact for later. The <code>gh pr comment</code> command and its <code>--body-file</code> flag are part of the GitHub CLI manual (<a href="https://cli.github.com/manual/gh_pr_comment">GitHub CLI <code>gh pr comment</code></a>).</p>
 <h2 id="how-to-measure-whether-this-is-working">How to measure whether this is working</h2>
 <p>Claims about AI-assisted maintenance are easy to make and hard to verify. Rather than trusting a summary table, instrument the pipeline and compare against a baseline period.</p>
 <p>What to record, per week:</p>
 <ul>
-<li><strong>Analyzer findings on changed lines.</strong> Count only findings that touch code in the diff. Total repo findings will fall slowly and is a misleading metric.</li>
+<li><strong>Analyzer findings on changed lines.</strong> Count only findings that touch code in the diff. Total repository findings will fall slowly and is a misleading metric.</li>
 <li><strong>Characterization tests that flipped.</strong> A test going from pass to fail on an unchanged function is a signal worth investigating; a test that never runs is not.</li>
 <li><strong>Time from PR open to first human review.</strong> This measures whether the summary is helping or adding noise.</li>
 <li><strong>Incidents by category.</strong> Classify each production incident by the file or subsystem involved, then check whether any analyzer finding had already flagged that location. This is the only honest way to evaluate "prediction" claims.</li>
 <li><strong>CI wall-clock time for the fast job.</strong> If the fast job exceeds a few minutes, developers will stop reading its output.</li>
 </ul>
 <p>A concrete comparison method: pick a four-week baseline before enabling the pipeline, record the metrics above, then enable the pipeline and record the same metrics for four weeks. Compare medians, not totals, and note any confounders such as a release freeze or a staffing change. A pipeline that shortens review time but does not reduce incidents is still useful; a pipeline that does neither is overhead.</p>
+<p>To make the incident metric concrete, the join is mechanical. Export the incident list with the file path recorded in each report, export the analyzer findings with their file and line, and compute the intersection over the baseline window. The output is a count, not a percentage, and that count is what a team can defend in a review.</p>
 <h2 id="failure-modes-and-how-to-contain-them">Failure modes and how to contain them</h2>
 <h3 id="hallucinated-architecture">Hallucinated architecture</h3>
 <p>Asked to reverse-engineer a call graph from a partial codebase, a language model will produce a plausible diagram containing functions that do not exist and relationships that were never in the code. The output looks authoritative because it is well formatted.</p>
 <p>Containment: use models for narrow, verifiable tasks such as drafting a test case or restating a comment. Do not use them to reconstruct system architecture. If a generated diagram is useful, verify each edge against a real call-site search before acting on it.</p>
 <h3 id="analyzer-false-confidence">Analyzer false confidence</h3>
 <p>Static analyzers infer types from docblocks and usage. A function documented as returning <code>array</code> but returning <code>array|string</code> in practice will be analyzed as if it always returns an array, producing false negatives on the union case. The tool is not lying; it is reasoning from the annotations it was given.</p>
-<p>Containment: treat a clean analyzer run as "no findings under these assumptions," not "no bugs." Where a type is intentionally dynamic, add a suppression with a comment explaining why, so the suppression is itself documented.</p>
+<p>Containment: treat a clean analyzer run as "no findings under these assumptions," not "no bugs." Where a type is intentionally dynamic, add a suppression with a comment explaining why, so the suppression is itself documented. Psalm's own docs cover <code>@psalm-suppress</code> and the reasoning behind baseline files for adopting an analyzer on an existing codebase (<a href="https://psalm.dev/docs/running_psalm/dealing_with_code_issues/">Psalm issue handling</a>).</p>
 <h3 id="destructive-generated-tests">Destructive generated tests</h3>
 <p>Randomized inputs against real code can call functions that delete files, drop tables, or send email. A test that passes because the target directory happened to be empty is not a safe test.</p>
 <p>Containment: run the generator in a container with a read-only root filesystem and an explicit writable mount for temporary output, and point it at a disposable database.</p>
@@ -432,7 +440,7 @@ print(result.stdout)
   -w /app \
   python:3.11 python scripts/test_generator.py
 </code></pre>
-<p>Even with <code>--read-only</code>, any network access should be blocked, since a function that posts to a webhook will otherwise fire during test generation.</p>
+<p>Even with <code>--read-only</code>, any network access should be blocked, since a function that posts to a webhook will otherwise fire during test generation. The <code>--read-only</code> and <code>-v</code> flags are documented in the Docker CLI reference (<a href="https://docs.docker.com/reference/cli/docker/container/run/">Docker run reference</a>).</p>
 <h3 id="the-pipeline-becomes-the-bottleneck">The pipeline becomes the bottleneck</h3>
 <p>Running every analyzer on every pull request adds minutes to each build. When the added time is large, developers start ignoring the output, which defeats the purpose.</p>
 <p>Containment: split into a fast job (static analysis, a couple of minutes) that posts a summary immediately, and a slow job (test generation) that runs asynchronously and publishes results as an artifact. Allow merges on the fast job alone.</p>
@@ -445,7 +453,7 @@ print(result.stdout)
 <li><strong>Static analysis for legacy PHP.</strong> The analyzer must run under a PHP version the codebase can actually parse, and must emit machine-readable output. Verify this before committing: an analyzer that requires a modern runtime cannot analyze code pinned to an old one.</li>
 <li><strong>Security analysis.</strong> Look for one that integrates with the existing CI provider, supports the application's language, and allows custom queries for patterns specific to the codebase, such as a homegrown template engine.</li>
 <li><strong>Local model runtime.</strong> A local runtime avoids per-token costs and keeps source code off third-party servers, which matters for regulated codebases. The tradeoff is that local models are weaker than hosted frontier models on complex reasoning.</li>
-<li><strong>AST parsing library.</strong> Choose one that is actively maintained and handles the exact language version in the repo. Parser correctness determines whether generated tests are meaningful.</li>
+<li><strong>AST parsing library.</strong> Choose one that is actively maintained and handles the exact language version in the repository. Parser correctness determines whether generated tests are meaningful.</li>
 <li><strong>CI provider.</strong> Any provider with artifact upload and pull-request comments will do.</li>
 </ul>
 <p>A small model (roughly 3B parameters) is adequate for summarization and comment extraction. A mid-size model (roughly 8B) handles drafting test cases better. Neither is reliable for architectural reasoning, and neither should be given write access to production systems.</p>
@@ -458,7 +466,7 @@ print(result.stdout)
 <li>The architecture is a ball of mud with no module boundaries. Analysis findings will be correct and useless, because every change touches everything.</li>
 <li>The team has already decided the system must be replaced. In that case, effort is better spent on a strangler-fig migration, where AI tooling can help generate the seam tests but cannot decide the boundaries.</li>
 </ul>
-<p>The approach is also a poor fit when the codebase is small and healthy. If a repo has tests, a working build, and a maintainer who understands it, the overhead of an analysis pipeline exceeds the benefit.</p>
+<p>The approach is also a poor fit when the codebase is small and healthy. If a repository has tests, a working build, and a maintainer who understands it, the overhead of an analysis pipeline exceeds the benefit.</p>
 <p>For teams with limited infrastructure budgets, the stack is viable on commodity hardware: a small VPS running a local model runtime and a hosted CI account are sufficient. No GPU cluster is required for the summarization and comment-extraction tasks described here.</p>
 <h2 id="a-worked-example-of-triage">A worked example of triage</h2>
 <p>Suppose the analyzer reports forty findings on a pull request that changed three files. A reasonable triage sequence:</p>
@@ -470,7 +478,7 @@ print(result.stdout)
 </ol>
 <p>This sequence takes perhaps twenty minutes for six findings. The value is not that the analyzer found six things; it is that it turned an open-ended question ("is this change safe?") into a bounded list.</p>
 <h2 id="a-note-on-cost-and-latency">A note on cost and latency</h2>
-<p>Costs depend entirely on choices: a hosted CI provider's free tier for public repos, a local model runtime on existing hardware, and open-source analyzers can bring marginal cost close to zero. Hosted model APIs and larger runners add up quickly. Before adopting, estimate the per-pull-request cost of each component and multiply by the team's merge frequency.</p>
+<p>Costs depend entirely on choices: a hosted CI provider's free tier for public repositories, a local model runtime on existing hardware, and open-source analyzers can bring marginal cost close to zero. Hosted model APIs and larger runners add up quickly. Before adopting, estimate the per-pull-request cost of each component and multiply by the team's merge frequency.</p>
 <p>The same applies to latency. Static analysis on a mid-sized codebase typically completes in under a minute; security analysis is slower on first run because it downloads and compiles query packs, then faster on subsequent runs with a warm cache. Test generation is the slowest component and should not block merges.</p>
 <h2 id="what-to-do-in-the-next-30-minutes">What to do in the next 30 minutes</h2>
 <p>Pick one legacy repository you have been avoiding. Run a static analyzer against it in a container so you do not have to install anything locally, and capture the machine-readable output:</p>
@@ -478,13 +486,7 @@ print(result.stdout)
   ghcr.io/vimeo/psalm:5.22 \
   psalm --output-format=json --no-cache -m src/ &gt; psalm.json
 </code></pre>
-<h1 id="then-count-the-findings-by-file-and-open-the-file-with-the-most-fix-the-top-three-findings-that-are-unambiguous-unused-variables-undefined-variables-obviously-wrong-types-and-commit-do-not-attempt-to-fix-everything-the-goal-of-the-first-session-is-to-prove-that-the-analyzer-runs-that-its-output-is-readable-and-that-at-least-one-finding-was-real-everything-else-in-this-article-builds-on-that-first-result">Then count the findings by file and open the file with the most. Fix the top three findings that are unambiguous — unused variables, undefined variables, obviously wrong types — and commit. Do not attempt to fix everything; the goal of the first session is to prove that the analyzer runs, that its output is readable, and that at least one finding was real. Everything else in this article builds on that first result.</h1>
-<h2 id="related-reading">Related reading</h2>
-<ul>
-<li><a href="https://kubailabs.com/code-ai-wont-rewrite/">Code AI won’t rewrite</a></li>
-<li><a href="https://kubailabs.com/map-legacy-code-with-ai-before-it-breaks/">Map legacy code with AI before it breaks</a></li>
-<li><a href="https://kubailabs.com/ai-fixes-legacy-code-nobody-owns/">AI fixes legacy code nobody owns</a></li>
-</ul>
+<p>Then count the findings by file and open the file with the most. Fix the top three findings that are unambiguous — unused variables, undefined variables, obviously wrong types — and commit. Do not attempt to fix everything; the goal of the first session is to prove that the analyzer runs, that its output is readable, and that at least one finding was real. Everything else in this article builds on that first result.</p>
                 
                 
             </div>
@@ -498,7 +500,7 @@ print(result.stdout)
                     <strong>How this article was made:</strong> Drafted with AI assistance
                     under <a href="/about/#editorial">Kubai Kevin's editorial rules</a>
                     and published by an automated pipeline without line-by-line human editing.
-                    It cites 0 primary-source
+                    It cites 6 primary-source
                     domains; before publishing it passed
                     automated checks for topical scope, near-duplicate content, unsupported
                     claims and broken links. Verify figures against the linked sources before
@@ -508,6 +510,19 @@ print(result.stdout)
                 </p>
                 
             </div>
+            
+            <section class="related-posts">
+                <h2>Related Articles</h2>
+                <div class="related-grid">
+                    
+                    <a class="related-card" href="/ai-codebases-two-onboarding-paths-that-actually-work/">
+                        <h3>AI codebases: two onboarding paths that actually work</h3>
+                        <p>Two governance models for AI-generated code: treat it as an opaque dependency or a versioned artifact. How to choose and measure.</p>
+                        <span class="related-meta">13 min read · 15 June 2026</span>
+                    </a>
+                    
+                </div>
+            </section>
             
         </article>
     </main>

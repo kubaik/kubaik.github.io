@@ -4,17 +4,17 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>AI cost attribution without the spreadsheet hell - Kubai Kevin</title>
-        <meta name="description" content="How to attribute AI inference costs to users, features and models: instrumentation, cardinality limits, sampling error, and a 30-minute first step.">
+        <meta name="description" content="How to build per-feature, per-tenant AI cost attribution: cardinality budgeting, identity propagation, sampling error, and reconciliation against provider usage.">
         <meta name="keywords" content="AiCostAttribution, AiObservabilityTools, Opentelemetry, GrafanaAiDashboards, AiCostBreakdown, Ai, Llm">
         <meta name="author" content="Kubai Kevin">
         <meta name="base-path" content="">
         <meta property="article:author" content="Kubai Kevin">
         <meta property="article:published_time" content="2026-08-07T13:11:54.801112">
-        <meta property="article:modified_time" content="2026-10-04T10:12:38.119182+00:00">
+        <meta property="article:modified_time" content="2026-11-30T08:07:35.338513+00:00">
         <meta property="article:section" content="Technology">
         <meta property="og:type" content="article">
         <meta property="og:title" content="AI cost attribution without the spreadsheet hell">
-        <meta property="og:description" content="How to attribute AI inference costs to users, features and models: instrumentation, cardinality limits, sampling error, and a 30-minute first step.">
+        <meta property="og:description" content="How to build per-feature, per-tenant AI cost attribution: cardinality budgeting, identity propagation, sampling error, and reconciliation against provider usage.">
         <meta property="og:url" content="https://kubailabs.com/ai-cost-attribution-without-the-spreadsheet-hell/">
         <meta property="og:site_name" content="Kubai Kevin">
         <meta property="og:locale" content="en_US">
@@ -24,17 +24,21 @@
         <meta property="og:image:height" content="630">
         <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:title" content="AI cost attribution without the spreadsheet hell">
-        <meta name="twitter:description" content="How to attribute AI inference costs to users, features and models: instrumentation, cardinality limits, sampling error, and a 30-minute first step.">
+        <meta name="twitter:description" content="How to build per-feature, per-tenant AI cost attribution: cardinality budgeting, identity propagation, sampling error, and reconciliation against provider usage.">
         <meta name="twitter:image" content="https://kubailabs.com/static/og/ai-cost-attribution-without-the-spreadsheet-hell.png">
         <meta name="twitter:site" content="@KubaiKevin">
 
         <link rel="canonical" href="https://kubailabs.com/ai-cost-attribution-without-the-spreadsheet-hell/">
-        <meta name="robots" content="noindex, follow">
+        <meta name="robots" content="index, follow">
+
+        <link rel="preconnect" href="https://pagead2.googlesyndication.com">
         <link rel="preconnect" href="https://googleads.g.doubleclick.net">
         <link rel="preconnect" href="https://www.google-analytics.com">
 
         <script>window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}window.gtag=window.gtag||gtag;(function(){var EU_EEA_UK=['AT','BE','BG','CY','CZ','DE','DK','EE','ES','FI','FR','GB','GR','HR','HU','IE','IS','IT','LI','LT','LU','LV','MT','NL','NO','PL','PT','RO','SE','SI','SK'];var mm=document.cookie.match(/(?:^|;) *cookie_consent_v1=([^;]*)/);var g=mm&&decodeURIComponent(mm[1])==='accepted';var s=g?'granted':'denied';gtag('consent','default',{region:EU_EEA_UK,ad_storage:s,ad_user_data:s,ad_personalization:s,analytics_storage:s,functionality_storage:s,personalization_storage:s,wait_for_update:g?0:500});})();</script>
         <script src="/static/consent.js" defer></script>
+
+            <meta name="google-adsense-account" content="ca-pub-4477679588953789">
     <meta name="google-site-verification" content="GAh_7S5n0fb7zkvYaKlkw_YS1PUDwCpOYs4E7-cZ4VI">
     <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DST4PJYK6V"></script>
@@ -44,8 +48,11 @@
     gtag('js', new Date());
     gtag('config', 'G-DST4PJYK6V', {anonymize_ip: true});
     </script>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4477679588953789" crossorigin="anonymous"></script>
 
-        
+            <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
         <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -54,10 +61,10 @@
       "@type": "Article",
       "@id": "https://kubailabs.com/ai-cost-attribution-without-the-spreadsheet-hell/#article",
       "headline": "AI cost attribution without the spreadsheet hell",
-      "description": "How to attribute AI inference costs to users, features and models: instrumentation, cardinality limits, sampling error, and a 30-minute first step.",
+      "description": "How to build per-feature, per-tenant AI cost attribution: cardinality budgeting, identity propagation, sampling error, and reconciliation against provider usage.",
       "datePublished": "2026-08-07T13:11:54+00:00",
-      "dateModified": "2026-10-04T10:12:38+00:00",
-      "wordCount": 3050,
+      "dateModified": "2026-11-30T08:07:35+00:00",
+      "wordCount": 3023,
       "timeRequired": "PT15M",
       "articleSection": "Technology",
       "inLanguage": "en-US",
@@ -205,7 +212,7 @@
             <header class="post-header">
                 <h1 itemprop="headline">AI cost attribution without the spreadsheet hell</h1>
                 
-                <p class="post-lead">How to attribute AI inference costs to users, features and models: instrumentation, cardinality limits, sampling error, and a 30-minute first step.</p>
+                <p class="post-lead">How to build per-feature, per-tenant AI cost attribution: cardinality budgeting, identity propagation, sampling error, and reconciliation against provider usage.</p>
                 
                 
                 <div class="tags">
@@ -246,9 +253,9 @@
                     </p>
                     <p class="author-meta" style="margin:0.4rem 0 0;font-size:0.82rem;color:#888;">
                         15 min read
-                        &nbsp;·&nbsp; 3050 words
+                        &nbsp;·&nbsp; 3023 words
                         
-                        &nbsp;·&nbsp; Updated 2026-10-04
+                        &nbsp;·&nbsp; Updated 2026-11-30
                         
                         &nbsp;·&nbsp; <span title="Drafted by AI, topic-selected by the author — see the AI content policy">AI-assisted</span>
                     </p>
@@ -256,8 +263,8 @@
             </div>
             <div class="post-content" itemprop="articleBody">
                 <h2 id="the-gap-between-the-demo-and-the-invoice">The gap between the demo and the invoice</h2>
-<p>AI features are cheap to prototype and expensive to operate. A prompt change, a new retry loop, a stale vector index, or one customer pasting a 40-page document into a chat box can move the monthly bill by an order of magnitude. The engineering team sees latency and error rates. Finance sees a single line item. Nobody sees which feature, which customer, or which model produced the spend.</p>
-<p>Cost attribution is the layer that closes that gap. It is not a cost-cutting project. It is a visibility project: the output is a number a product manager can defend and act on, such as "this feature costs roughly two cents per active user per month, so we can either raise the price or cut usage by a fifth and hold margin."</p>
+<p>AI features are cheap to prototype and expensive to operate. A prompt change, a new retry loop, a stale vector index, or one customer pasting a long document into a chat box can move the monthly bill substantially. The engineering team sees latency and error rates. Finance sees a single line item. Nobody sees which feature, which customer, or which model produced the spend.</p>
+<p>Cost attribution is the layer that closes that gap. It is not primarily a cost-cutting project. It is a visibility project: the output is a number a product manager can defend and act on, such as "this feature costs roughly two cents per active user per month, so we can either raise the price or cut usage by a fifth and hold margin."</p>
 <p>Two failure modes dominate:</p>
 <ul>
 <li>A firehose of raw logs that nobody can query in time to answer a question.</li>
@@ -281,7 +288,7 @@
 <li><strong>Aggregatable dimensions</strong> (feature, model, region, status) go on metrics. These have bounded value sets and are safe to group by.</li>
 <li><strong>Identity dimensions</strong> (user ID, tenant ID, session ID, request ID) go on traces or event records, not on metrics. You query them individually when investigating, and you never group a metric by them.</li>
 </ul>
-<p>A useful rule: if a dimension can take more than a few hundred distinct values in a month, it does not belong on a metric.</p>
+<p>A useful rule: if a dimension can take more than a few hundred distinct values in a month, it does not belong on a metric. This is the same guidance Prometheus gives in its documentation on instrumenting applications, which explicitly warns against labels whose values are unbounded, such as user IDs or email addresses (<a href="https://prometheus.io/docs/practices/instrumentation/">Prometheus: instrumentation</a>).</p>
 <h2 id="what-to-instrument">What to instrument</h2>
 <p>The minimum useful record for a single AI call contains:</p>
 <ul>
@@ -294,10 +301,10 @@
 <li>Retry count and final status.</li>
 <li>Wall-clock latency.</li>
 </ul>
-<p>Token counts must come from the provider response, not from a local tokenizer estimate, whenever the provider returns them. Local estimates drift from the billed count, and the drift is systematic rather than random, so it does not average out.</p>
+<p>Token counts must come from the provider response, not from a local tokenizer estimate, whenever the provider returns them. Local estimates drift from the billed count, and the drift is systematic rather than random, so it does not average out. The OpenAI API, for example, returns a <code>usage</code> object on completions and embeddings responses containing <code>prompt_tokens</code>, <code>completion_tokens</code>, and <code>total_tokens</code>, which is the figure the bill is computed from (<a href="https://platform.openai.com/docs/api-reference/chat/object">OpenAI API reference: usage</a>).</p>
 <h3 id="propagating-identity-through-the-request-chain">Propagating identity through the request chain</h3>
 <p>The most common silent failure is losing the user ID somewhere between the edge and the inference call. Symptoms: a large share of usage attributed to a single <code>unknown</code> or <code>default</code> bucket, or attribution that matches the total bill but not any individual customer.</p>
-<p>Propagate identity as a request header or context value set at the edge, and read it at every hop. In an AWS API Gateway to Lambda setup, a mapping template can inject the header into the event so the function does not depend on the client sending it. In a service mesh, the same value travels as a header between services.</p>
+<p>Propagate identity as a request header or context value set at the edge, and read it at every hop. In an AWS API Gateway to Lambda setup, a mapping template can inject the header into the event so the function does not depend on the client sending it (<a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/models-mappings.html">AWS: API Gateway mapping templates</a>). In a service mesh, the same value travels as a header between services.</p>
 <p>Handle the disconnect case explicitly. If a client drops the connection mid-stream, the provider may still bill for the tokens generated. Record the identity at the start of the call, not at the end, so a cancelled request still carries its owner. If the identity genuinely is absent, write an explicit sentinel value rather than an empty string, because empty strings often get dropped by serializers and silently become <code>null</code>.</p>
 <h2 id="sampling-how-to-measure-the-error-instead-of-guessing">Sampling: how to measure the error instead of guessing</h2>
 <p>At high volume, recording every call is wasteful. Sampling is the standard answer, but the error it introduces has to be measured, not assumed.</p>
@@ -352,7 +359,7 @@
 <td>Schema churn; backfill pain</td>
 </tr>
 <tr>
-<td>Managed APM or observability platform</td>
+<td>Managed observability platform</td>
 <td>Per request</td>
 <td>Seconds</td>
 <td>Per-host or per-ingest fees</td>
@@ -364,7 +371,7 @@
 <h3 id="provider-side-exports-as-a-baseline">Provider-side exports as a baseline</h3>
 <p>Every major model provider exposes usage data somewhere: a usage API, a billing export, or a dashboard. Use it as the ground truth for reconciliation, not as the attribution system. It typically aggregates per API key, which means all features sharing a key collapse into one number. The value of provider exports is that they tell you whether your instrumentation is wrong. If your internal total and the provider total diverge by more than a few percent over a week, you have a bug, and finding it is worth more than any dashboard.</p>
 <h3 id="cloud-billing-tags-as-a-coarse-fallback">Cloud billing tags as a coarse fallback</h3>
-<p>Resource tags let you slice a cloud bill without writing instrumentation. The limits are structural: tags attach to resources or invocations, not to individual requests, and billing data refreshes on a delay measured in hours to a day. That makes tags suitable for a monthly reconciliation and unsuitable for debugging a spike that started twenty minutes ago. A frequent failure is a missing tag on one code path, which quietly moves its cost into an untagged bucket rather than raising an error.</p>
+<p>Resource tags let you slice a cloud bill without writing instrumentation. The limits are structural: tags attach to resources or invocations, not to individual requests, and billing data refreshes on a delay measured in hours to a day. AWS documents that cost allocation tag data is refreshed roughly every 24 hours, which makes tags suitable for a monthly reconciliation and unsuitable for debugging a spike that started twenty minutes ago (<a href="https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html">AWS: cost allocation tags</a>). A frequent failure is a missing tag on one code path, which quietly moves its cost into an untagged bucket rather than raising an error.</p>
 <h3 id="metrics-pipelines">Metrics pipelines</h3>
 <p>A counters-based pipeline is the cheapest way to get fresh, low-cardinality attribution. The design constraint is the cardinality budget described earlier. Watch for:</p>
 <ul>
@@ -460,7 +467,7 @@ def calculate_cost(tokens_input: int, tokens_output: int, model: str) -&gt; floa
 <p>The exception to all of this is a spend small enough that a monthly invoice is self-explanatory. Below a few hundred dollars a month, a tagged provider export is usually sufficient, and building a pipeline is premature.</p>
 <h2 id="frequently-asked-questions">Frequently asked questions</h2>
 <p><strong>How do I add instrumentation without slowing down the API?</strong></p>
-<p>Use asynchronous, batched export rather than synchronous per-request calls to a backend. In Node.js, the OpenTelemetry tracing SDK exports spans through a batch span processor, which queues spans and flushes them on an interval, so the request path only pays the cost of creating the span. In Python, the equivalent is a batch span processor rather than a simple one, which exports on the calling thread. Measure the actual overhead rather than trusting a figure: run a load test with instrumentation disabled, then enabled, and compare the 95th and 99th percentiles of latency. Overhead that appears in the median but not the tail usually means a synchronous export somewhere in the path.</p>
+<p>Use asynchronous, batched export rather than synchronous per-request calls to a backend. In Node.js, the OpenTelemetry tracing SDK exports spans through a batch span processor, which queues spans and flushes them on an interval, so the request path only pays the cost of creating the span. In Python, the equivalent is a batch span processor rather than a simple one, which exports on the calling thread. Measure the actual overhead rather than trusting a figure: run a load test with instrumentation disabled, then enabled, and compare the 95th and 99th percentiles of latency. Overhead that appears in the median but not the tail usually means a synchronous export somewhere in the path. The OpenTelemetry specification documents the batch processor's queueing and export behaviour (<a href="https://opentelemetry.io/docs/specs/otel/trace/sdk/#batching-span-processor">OpenTelemetry: batch span processor</a>).</p>
 <p><strong>What is the easiest way to get per-user attribution without changing the AI code?</strong></p>
 <p>Set the identity at the edge and read it from the request context at the inference call. In AWS, an API Gateway mapping template can inject a header into the Lambda event so the function does not rely on the client. If the AI call happens inside a library you do not control, wrap the call site and attach the identity to the surrounding span. The failure to watch for is cancellation: record identity before the call starts, so a disconnected client still leaves an attributable record.</p>
 <p><strong>How do I reconcile my numbers with the provider's invoice?</strong></p>
@@ -469,12 +476,6 @@ def calculate_cost(tokens_input: int, tokens_output: int, model: str) -&gt; floa
 <p>When the volume makes full-fidelity recording expensive relative to the spend being tracked, and when per-feature accuracy tolerances are loose enough to accept sampling error. Keep exact counters for totals, sample only the detailed records, and measure the error against the provider's ground truth before trusting the estimates.</p>
 <h2 id="one-thing-to-do-in-the-next-30-minutes">One thing to do in the next 30 minutes</h2>
 <p>Pick one AI feature in production and add three counters to it: total calls, total input tokens, and total output tokens, each tagged only with the feature name and the model name. Do not add user IDs yet. Deploy it, and let it run for a day. Tomorrow, compare the token totals against the provider's usage export for the same period. If they match within a few percent, your token accounting is sound and you can safely add dimensions. If they do not, you have found the bug that would have made every downstream dashboard wrong, and you found it before building anything on top of it.</p>
-<h2 id="related-reading">Related reading</h2>
-<ul>
-<li><a href="https://kubailabs.com/most-llm-cost-dashboards-lie/">Most LLM cost dashboards lie…</a></li>
-<li><a href="https://kubailabs.com/agentic-ai-cost-control-7-tools-one-backfire/">Agentic AI cost control: 7 tools, one backfire</a></li>
-<li><a href="https://kubailabs.com/cloud-agents-burned-18k-8-tools-that-didnt-work/">Why Cloud Cost Tools Miss Agent-Driven GPU Spend</a></li>
-</ul>
                 
                 
             </div>
@@ -488,7 +489,7 @@ def calculate_cost(tokens_input: int, tokens_output: int, model: str) -&gt; floa
                     <strong>How this article was made:</strong> Drafted with AI assistance
                     under <a href="/about/#editorial">Kubai Kevin's editorial rules</a>
                     and published by an automated pipeline without line-by-line human editing.
-                    It cites 0 primary-source
+                    It cites 4 primary-source
                     domains; before publishing it passed
                     automated checks for topical scope, near-duplicate content, unsupported
                     claims and broken links. Verify figures against the linked sources before
@@ -513,12 +514,6 @@ def calculate_cost(tokens_input: int, tokens_output: int, model: str) -&gt; floa
                         <h3>Postmortems for AI agents: drift, cost, replay</h3>
                         <p>How to run postmortems on AI agents: capture prompts and model versions, measure drift and cost per session, and choose between log-based and instrumented pipelines.</p>
                         <span class="related-meta">12 min read · 29 June 2026</span>
-                    </a>
-                    
-                    <a class="related-card" href="/apm-is-blind-to-your-ai-agents/">
-                        <h3>APM is blind to your AI agents</h3>
-                        <p>Traditional APM monitors transport, not semantics. See how to instrument retrieval quality, token cost, and answer correctness in AI agent pipelines.</p>
-                        <span class="related-meta">12 min read · 25 September 2026</span>
                     </a>
                     
                 </div>
