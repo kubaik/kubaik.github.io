@@ -1,120 +1,72 @@
 docs/2026-ai-stack-solo-saas-cost-showdown/	Tags absent from body: AI Agents, LLMs
-docs/2026-alert-triage-when-opsgenie-slept-for-you/	Tags absent from body: LLMs, Reliability
-docs/2026-tech-salaries-where-cuts-stopped-where-raises/	Tags absent from body: Engineering Careers
-docs/3-ways-container-builds-got-3x-faster-in-2026/	Tags absent from body: Containers, Performance
-docs/40-ai-code-meant-60-more-alerts/	Tags absent from body: Reliability, CI/CD
-docs/5-ai-tools-that-let-us-ship-faster-than-sf-teams/	Tags absent from body: Reliability, Africa Tech
 docs/5-ways-to-find-hidden-latency-before-production/	Tags absent from body: Performance, Observability, Distributed Systems
-docs/7-async-practices-that-cut-meeting-load/	Tags absent from body: Engineering Management
 docs/7-bundling-decisions-that-still-matter/	Tags absent from body: Backend Engineering
 docs/7-code-review-traps-when-ai-writes-half-your-code/	Tags absent from body: LLMs, Engineering Management, Platform Engineering, Identity & Access
 docs/7-guardrails-for-safer-llm-apps/	Tags absent from body: AI Agents, Identity & Access
-docs/7-idp-shifts-for-ai-feature-delivery/	Tags absent from body: LLMs, Vector Search, Platform Engineering
 docs/7-patterns-for-systems-that-wont-die-when-networks/	Tags absent from body: Data Engineering, Messaging, Engineering Careers
 docs/african-devs-ai-tools-that-work-now-2026/	Tags absent from body: Africa Tech
 docs/agent-access-for-non-ai-engineers/	Tags absent from body: LLMs, Reliability, Distributed Systems
 docs/agent-architecture-the-new-model-trap/	Tags absent from body: AI Agents, LLMs, Software Architecture
-docs/agent-audit-trails-event-log-vs-state-snapshots/	Tags absent from body: LLMs, Distributed Systems, Reliability
 docs/agent-auth-the-silent-deployment-killer/	Tags absent from body: Identity & Access
 docs/agent-code-review-7-traps-that-slip-through/	Tags absent from body: Engineering Management, Distributed Systems
-docs/agent-code-review-gap-nobody-admits/	Tags absent from body: LLMs, Engineering Management
 docs/agent-compliance-the-layer-you-build-after-failure/	Tags absent from body: Reliability, Identity & Access, LLMs
 docs/agent-context-short-term-vs-long-term-memory/	Tags absent from body: Distributed Systems, Payments
 docs/agent-drift-the-failure-mode-you-didnt-log/	Tags absent from body: LLMs, Vector Search, Reliability
 docs/agent-drift-why-prod-breaks-without-human-checkpoints/	Tags absent from body: LLMs, Messaging
-docs/agent-flooded-our-api-with-bad-calls-overnight/	Tags absent from body: API Design, Distributed Systems
 docs/agent-frameworks-stop-rewriting-the-same-glue-code/	Tags absent from body: Distributed Systems, LLMs
 docs/agent-platform-abstractions-a-case-study/	Tags absent from body: Distributed Systems, LLMs
 docs/agent-slos-measure-what-agents-actually-do/	Tags absent from body: Observability, AI Agents
-docs/agent-systems-circuit-breakers-are-not-enough/	Tags absent from body: Reliability, LLMs
 docs/agent-tracing-when-logs-lie-and-metrics-mislead/	Tags absent from body: Distributed Systems, Messaging
 docs/agentic-ai-cost-control-7-tools-one-backfire/	Tags absent from body: LLMs, Observability
 docs/agentic-systems-architecture-principles-that-hold/	Tags absent from body: Distributed Systems, LLMs
 docs/agentic-workflows-surviving-network-partitions/	Tags absent from body: LLMs, Messaging
 docs/agents-create-incidents-at-2am/	Tags absent from body: Reliability, Containers
 docs/agents-keep-breaking-prod-3-boundary-rules-you-still-need/	Tags absent from body: Payments, LLMs
-docs/ai-agent-postmortem-human-loop-vs-blind-replay/	Tags absent from body: Reliability, LLMs
-docs/ai-agent-postmortems-the-three-surprises/	Tags absent from body: Reliability, LLMs
-docs/ai-agent-postmortems-trace-vs-logs-vs-code/	Tags absent from body: Reliability, LLMs, Observability
-docs/ai-agents-killed-dev-tool-sales-cycles/	Tags absent from body: LLMs, Containers
-docs/ai-alert-triage-cut-pages-80-in-production/	Tags absent from body: LLMs, Reliability
 docs/ai-answers-first-judgment-later/	Tags absent from body: Engineering Careers, LLMs, Distributed Systems, Reliability
-docs/ai-apps-break-when-you-treat-them-like-regular-software/	Tags absent from body: LLMs, Reliability
-docs/ai-ate-the-niches-first/	Tags absent from body: LLMs
 docs/ai-chats-hidden-wcag-fails/	Tags absent from body: LLMs
 docs/ai-code-in-prod-postmortems-still-work/	Tags absent from body: Reliability, LLMs
-docs/ai-code-traps-copilot-vs-cursor-smackdown/	Tags absent from body: LLMs
-docs/ai-codebase-onboarding-2-paths-tested/	Tags absent from body: LLMs
 docs/ai-codebases-two-onboarding-paths-that-actually-work/	Tags absent from body: LLMs, Reliability, CI/CD, Testing
-docs/ai-era-promotions-hinge-on-this-one-thing/	Tags absent from body: LLMs, CI/CD, Reliability
 docs/ai-errors-hide-in-plain-latency/	Tags absent from body: LLMs, Performance, Vector Search
 docs/ai-experimentation-guardrails-not-gates/	Tags absent from body: LLMs, Platform Engineering, AWS
 docs/ai-features-as-tech-debt-or-golden-paths/	Tags absent from body: Reliability, LLMs, Platform Engineering
-docs/ai-features-m-pesa-paystack-flutterwave-traps/	Tags absent from body: Messaging, Distributed Systems
-docs/ai-freelance-rates-2026-which-stacks-still-pay/	Tags absent from body: LLMs, Engineering Careers, Distributed Systems, Messaging
 docs/ai-glue-code-3-ways-to-avoid-duct-taping-models/	Tags absent from body: LLMs, CI/CD, Engineering Careers
-docs/ai-in-local-currency-costs-that-surprise/	Tags absent from body: Observability, Reliability
 docs/ai-in-slow-networks-why-models-flop-where-data-costs-rise/	Tags absent from body: Vector Search, Mobile Money
-docs/ai-interviews-break-systems-5-real-mistakes-in-2026/	Tags absent from body: Containers, Engineering Careers
 docs/ai-made-self-service-platforms-trivial-in-2026/	Tags absent from body: LLMs, CI/CD
 docs/ai-memory-systems-context-that-survives-sessions/	Tags absent from body: AI Agents, Payments
 docs/ai-model-poisoning-3-real-attacks-on-datasets/	Tags absent from body: CI/CD, LLMs
-docs/ai-native-apps-break-when-you-copy-old-rules/	Tags absent from body: LLMs, Distributed Systems
 docs/ai-native-apps-forget-the-old-stack/	Templated outline (50% of H2s reused across corpus); Tags absent from body: LLMs, AI Agents, Serverless
 docs/ai-observability-isnt-monitoring-heres-why/	Tags absent from body: LLMs, Vector Search
-docs/ai-observability-the-metrics-that-matter/	Tags absent from body: LLMs, Vector Search
-docs/ai-on-slow-networks-nairobi-teams-2026-playbook/	Tags absent from body: Africa Tech, LLMs, Distributed Systems
 docs/ai-ops-vs-human-ops-the-incidents-that-broke-them/	Tags absent from body: Reliability, AI Agents, CI/CD
 docs/ai-payments-break-in-m-pesa-first/	Tags absent from body: Distributed Systems, Messaging
-docs/ai-reshaped-my-engineering-principles/	Tags absent from body: LLMs, CI/CD, Python
 docs/ai-revives-unloved-legacy-codebases/	Tags absent from body: LLMs, Reliability, Containers
-docs/ai-rollouts-live-or-die-by-flags/	Tags absent from body: Reliability, LLMs
-docs/ai-sales-cycles-3x-faster-40-less-talk/	Tags absent from body: LLMs, Distributed Systems
 docs/ai-scanners-overlook-real-vulns/	Tags absent from body: Observability, Reliability
-docs/ai-steals-junior-tasks-3-skills-that-protect-pay/	Tags absent from body: Engineering Careers, LLMs
 docs/ai-stole-system-design/	Tags absent from body: Engineering Careers, LLMs
-docs/ai-supply-chain-attacks-what-actually-broke/	Tags absent from body: Engineering Careers, LLMs
 docs/ai-tools-wont-help-if-everyone-writes-the-same-code/	Tags absent from body: Reliability, Engineering Careers
-docs/ai-ui-generation-what-it-fixed-and-what-still-breaks/	Tags absent from body: LLMs
-docs/ai-ui-tools-broke-my-react-flow-heres-why/	Tags absent from body: LLMs
 docs/ai-ui-tools-promise-vs-production/	Tags absent from body: LLMs
 docs/ai-wrote-the-docs-humans-wrote-the-gaps/	Tags absent from body: API Design, Messaging
 docs/alerts-2026-ai-turns-false-alarms-to-silence/	Tags absent from body: Reliability, Messaging
-docs/api-attacks-rising-40-the-3-patterns-to-block-now/	Tags absent from body: API Design, Distributed Systems
-docs/apm-lied-about-our-ai-incidents/	Tags absent from body: Reliability, LLMs
 docs/audit-logs-that-scale-skip-the-3am-fire-drills/	Tags absent from body: Java, Reliability
 docs/audit-trails-for-ai-agents-what-breaks-first/	Tags absent from body: Payments, Distributed Systems
 docs/aws-cloudwatch-synthetics-for-ai-pipelines/	Tags absent from body: CI/CD, Payments
 docs/background-jobs-why-restarts-lose-work/	Tags absent from body: Messaging
 docs/backpressure-in-streaming-pipelines-the-silent-killer/	Tags absent from body: Messaging, Reliability
-docs/bank-apis-broke-under-african-2g/	Tags absent from body: Africa Tech, Distributed Systems
 docs/big-model-api-vs-fine-tune-the-2026-math/	Tags absent from body: LLMs
 docs/boring-aws-lambda-layers-that-dont-lock/	Tags absent from body: TypeScript, Distributed Systems
-docs/build-in-public-without-burning-out/	Tags absent from body: Performance
 docs/buy-vs-build-ai-3-hard-rules-for-2026/	Tags absent from body: LLMs, Payments
 docs/canary-rollbacks-automate-the-decision-not-the-deploy/	Tags absent from body: CI/CD
-docs/cdc-pipeline-death-spiral-one-bad-llm-call-can-crash/	Tags absent from body: LLMs, Data Engineering, PostgreSQL, Messaging
-docs/choose-no-code-only-when/	Tags absent from body: LLMs
 docs/cicd-for-ai-code-test-secure-rollback-fast/	Tags absent from body: LLMs, Testing
-docs/cicd-for-django-in-20ms-africa-networks/	Tags absent from body: Containers, Africa Tech
-docs/cicd-pipelines-stall-with-gpu-pods-2026-benchmarks/	Tags absent from body: CI/CD, Containers
-docs/circleci-still-beats-github-actions-at-50k-builds/	Tags absent from body: Africa Tech
+docs/cicd-pipelines-stall-with-gpu-pods-2026-benchmarks/	Tags absent from body: CI/CD, AI Agents, Containers
 docs/claude-code-after-a-year-daily-wins/	Tags absent from body: CI/CD, Identity & Access
-docs/cloud-agents-burned-18k-8-tools-that-didnt-work/	Tags absent from body: Messaging, LLMs
 docs/commit-ownership-in-ai-pair-coding/	Tags absent from body: Containers, LLMs, AI Agents, Africa Tech
-docs/context-windows-live-longer-than-you-think/	Tags absent from body: LLMs, Distributed Systems
 docs/contract-testing-is-not-optional/	Tags absent from body: API Design, AI Agents
 docs/core-web-vitals-what-actually-moves-the-needle/	Tags absent from body: Containers, LLMs
-docs/cpu-based-autoscaling-is-mostly-wrong/	Tags absent from body: LLMs, Reliability
 docs/csrf-and-samesite-cookies-what-breaks/	Tags absent from body: Payments
 docs/currency-switch-fails-in-ghana-one-config-file-to-rule/	Tags absent from body: API Design, Payments
-docs/cut-false-positives-85-with-this-ci-security-trick/	Tags absent from body: Containers
 docs/database-restore-drills-that-mean-something/	Tags absent from body: Databases, Reliability
 docs/debug-ai-agent-failures-differently/	Tags absent from body: LLMs, Reliability, Observability
 docs/debug-ai-agents-failures-arent-just-bugs/	Tags absent from body: LLMs, Reliability, Vector Search
 docs/debugging-techniques-that-outlast-any-framework/	Tags absent from body: Backend Engineering
 docs/dependency-confusion-npm-vs-pypi-defenses/	Tags absent from body: Distributed Systems, Security, Containers
-docs/dependency-pinning-the-lockfile-lie/	Tags absent from body: Distributed Systems, TypeScript
 docs/detect-lazy-agents-without-false-alarms/	Tags absent from body: LLMs, Serverless
 docs/detecting-silent-agent-failures/	Tags absent from body: LLMs, Observability
 docs/distributed-locks-safe-only-with-fencing/	Tags absent from body: Distributed Systems, AWS
@@ -122,159 +74,83 @@ docs/docs-that-survive-the-bus-factor-fix/	Tags absent from body: Engineering Ma
 docs/double-entry-ledger-concurrent-write-errors/	Tags absent from body: Payments, CI/CD
 docs/drift-detection-the-plan-that-lies/	Tags absent from body: Reliability, Distributed Systems
 docs/duckdb-in-production-when-it-replaces-a-warehouse/	Tags absent from body: Data Engineering, AWS, Distributed Systems
-docs/event-driven-beats-agent-driven-910-times/	Tags absent from body: Distributed Systems, Messaging
 docs/event-sourcing-pay-the-complexity-tax-only-here/	Tags absent from body: Distributed Systems, Data Engineering
 docs/evolve-your-monolith-without-rewriting-in-2026/	Tags absent from body: Distributed Systems, Software Architecture
-docs/feature-flags-became-ai-rollout-platforms/	Tags absent from body: LLMs
-docs/fintech-features-break-in-ghana-the-real-fix/	Tags absent from body: Fintech
-docs/fix-ai-agent-failures-postmortem-guide/	Tags absent from body: Reliability, LLMs
 docs/foreign-ai-models-vs-sovereign-fintech-stacks-2026-reality/	Tags absent from body: LLMs, Python
-docs/found-niche-in-2026-saas-that-ai-cant-copy/	Tags absent from body: LLMs
 docs/fraud-detection-rules-vs-scoring-where-they-meet/	Tags absent from body: Fintech, Observability
-docs/freelance-vs-full-time-african-devs-real-tradeoffs/	Tags absent from body: Engineering Careers, Africa Tech
 docs/gateway-api-wont-fix-your-ingress-mess/	Tags absent from body: API Design, Platform Engineering, Identity & Access
 docs/global-state-is-the-wrong-tool-for-ai-features/	Tags absent from body: LLMs, TypeScript
 docs/golden-paths-become-load-bearing-walls/	Tags absent from body: LLMs, Reliability
 docs/golden-paths-that-dont-handcuff/	Tags absent from body: Platform Engineering, Containers
 docs/graphql-vs-rest-vs-trpc-2026s-api-fight/	Tags absent from body: Reliability, LLMs
 docs/hallucination-detection-metrics-that-mislead/	Tags absent from body: LLMs
-docs/hire-for-agents-not-autocomplete/	Tags absent from body: Engineering Careers, AI Agents, Reliability, Messaging
 docs/hpa-vs-keda-vs-karpenter-autoscaling-traps/	Tags absent from body: Containers, Messaging, Serverless
 docs/http3-changes-less-than-the-demos-imply/	Tags absent from body: Backend Engineering
 docs/human-in-the-loop-when-agents-need-a-human-veto/	Tags absent from body: LLMs, Distributed Systems, Payments
 docs/idempotency-keys-what-they-fix-what-they-dont/	Tags absent from body: Distributed Systems, Payments, API Design
 docs/iso-20022-where-payment-rails-actually-break/	Tags absent from body: Mobile Money
 docs/istio-and-cilium-what-really-breaks-in-production/	Tags absent from body: Identity & Access, CI/CD
-docs/json-modes-silent-failures-exposed/	Tags absent from body: LLMs, Redis
-docs/kill-noisy-alerts-the-triage-system-that-restored-sleep/	Tags absent from body: Observability, Reliability, LLMs
 docs/kyc-integrations-the-data-you-shouldnt-store/	Tags absent from body: Messaging
 docs/latency-trade-offs-nairobi-teams-beat-global-ai-providers/	Tags absent from body: Africa Tech, LLMs
 docs/llm-agents-why-monoliths-win/	Tags absent from body: LLMs, Containers
 docs/llm-drift-the-silent-quality-drop-metrics-miss/	Tags absent from body: LLMs, Vector Search, Reliability
 docs/llm-eval-drift-that-users-notice-first/	Tags absent from body: LLMs, AI Agents
-docs/llm-evals-skip-the-hype-track-these-4-metrics/	Tags absent from body: LLMs, CI/CD, Observability, Vector Search
 docs/llm-metrics-that-stop-wasting-time/	Tags absent from body: LLMs, Reliability, Vector Search
-docs/llm-output-metrics-that-actually-move-the-needle/	Tags absent from body: LLMs, CI/CD, Observability
 docs/llm-risks-underestimated-in-owasp-top-10/	Tags absent from body: LLMs, AI Agents, Observability
 docs/llmops-2026-evaluation-stack-that-replaced-rag-dashboards/	Tags absent from body: LLMs, Vector Search, MLOps
 docs/local-llm-agents-vllm-vs-ollama-for-fintech/	Tags absent from body: AI Agents, LLMs
 docs/m-pesa-daraja-20-your-2026-migration-checklist/	Tags absent from body: Mobile Money, API Design, Identity & Access
-docs/m-pesa-failures-cost-us-40-hours/	Tags absent from body: Mobile Money, Messaging
-docs/marketing-without-budget-5k-mrr-in-18-months/	Tags absent from body: Backend Engineering
-docs/mcp-vs-a2a-pick-the-wrong-layer/	Tags absent from body: Identity & Access, LLMs
-docs/mentoring-without-formal-authority-the-invisible-mandate/	Unverifiable first-person experience claims x1 (not human_reviewed); Tags absent from body: Engineering Careers, Engineering Management
-docs/message-queues-vs-event-streams-7-traps/	Tags absent from body: Messaging
-docs/micro-saas-niches-eaten-by-ai-in-2026/	Tags absent from body: LLMs, Engineering Careers
-docs/migrations-stop-running-them-live/	Tags absent from body: Distributed Systems, Databases, CI/CD
 docs/mobile-first-ai-fails-you-didnt-plan/	Tags absent from body: Serverless, Vector Search, AWS
 docs/model-evals-the-gaps-that-let-drift-slip-through/	Tags absent from body: LLMs, MLOps, AI Agents
 docs/model-router-keep-it-simple-keep-it-local/	Tags absent from body: LLMs
 docs/most-llm-cost-dashboards-lie/	Tags absent from body: LLMs, AI Agents
-docs/move-images-50-faster-in-2026-with-starlink-cdn/	Tags absent from body: Performance, Serverless, Containers
-docs/multi-agent-systems-break-first/	Tags absent from body: LLMs, Payments, Messaging
-docs/multi-agent-systems-when-they-quietly-degrade/	Tags absent from body: LLMs, Observability, Reliability
-docs/negotiate-2026-pay-when-ai-steals-40-of-your-job/	Tags absent from body: Backend Engineering
-docs/negotiate-pay-in-2026-with-ai-proof-points/	Tags absent from body: Engineering Careers, Reliability
-docs/negotiate-salaries-with-ai-skills-in-2026/	Tags absent from body: Engineering Careers, LLMs
-docs/neon-vs-planetscale-vs-turso-which-broke-first/	Tags absent from body: Distributed Systems, PostgreSQL
 docs/nextjs-15-vs-remix-vs-sveltekit-2026-choices/	Tags absent from body: Performance
-docs/nodejs-memory-leak-find-it-in-10-min/	Tags absent from body: TypeScript, Containers, CI/CD
 docs/normalize-vs-denormalize-the-readwrite-split/	Tags absent from body: Databases, Payments
 docs/oauth-21-migration-what-breaks-in-existing-integrations/	Tags absent from body: Identity & Access
 docs/observability-2026-ditch-the-three-pillars/	Tags absent from body: Data Engineering, Messaging
-docs/observe-llm-features-90-faster/	Tags absent from body: LLMs, Vector Search
-docs/offline-agent-workflows-for-last-mile-ops/	Tags absent from body: Payments
 docs/on-call-without-derailing-projects/	Tags absent from body: Reliability
-docs/one-payment-stack-for-kenya-nigeria-ghana/	Tags absent from body: Africa Tech, Reliability
-docs/open-source-contributions-the-credibility-trap/	Tags absent from body: Engineering Careers
 docs/orchestration-tax-kills-multi-agent-systems/	Tags absent from body: Distributed Systems, Serverless
 docs/pci-dss-architecture-12-requirements-that-matter/	Tags absent from body: Payments, Identity & Access
-docs/portfolio-projects-that-hire-remote-senior-devs/	Tags absent from body: Engineering Careers, Containers, Distributed Systems
-docs/portfolio-that-hires-show-constraints-not-code/	Tags absent from body: Engineering Careers, Distributed Systems
-docs/postgres-17-buried-redis-s3-cron/	Tags absent from body: Performance, AWS
 docs/postgres-17-swallowed-redis-kafka-timescale/	Tags absent from body: Messaging, Databases
-docs/pr-checklists-are-dead-ai-agents-do-reviews-now/	Tags absent from body: AI Agents, LLMs
 docs/prevent-ownership-drift-when-velocity-explodes/	Tags absent from body: LLMs, Reliability
-docs/price-ai-proof-skills-in-2026/	Tags absent from body: Engineering Careers, LLMs, Reliability
-docs/price-your-remote-job-like-a-new-york-dev/	Tags absent from body: Engineering Careers
-docs/promotions-in-the-ai-era-the-mechanism/	Tags absent from body: Engineering Careers, Reliability, LLMs
-docs/prompt-injection-got-the-hype-poison-data-ruined-us/	Tags absent from body: LLMs, Identity & Access, Observability
-docs/prompt-injections-hidden-aws-tax/	Tags absent from body: LLMs, AWS
 docs/prompts-are-code-how-to-measure-their-value/	Tags absent from body: LLMs, AI Agents, CI/CD
 docs/property-based-testing-vs-example-tests-the-bug-gap/	Tags absent from body: Payments, Distributed Systems
 docs/purpose-built-beats-general-ai-tools/	Tags absent from body: LLMs, Python
-docs/pypi-poisoned-models-hit-prod-in-2025/	Tags absent from body: Backend Engineering
 docs/python-deps-uv-vs-poetry-vs-pip-tools/	Tags absent from body: Distributed Systems, Containers
 docs/queueing-theory-for-backend-capacity/	Tags absent from body: Observability
 docs/rbac-vs-abac-pick-by-blast-radius/	Tags absent from body: AI Agents
-docs/rebalance-pay-when-ai-fills-half-your-role/	Tags absent from body: Engineering Careers, Reliability
 docs/reconciling-mobile-money-edge-cases-banks-ignore/	Tags absent from body: Distributed Systems, Messaging
 docs/red-teaming-agents-without-killing-velocity/	Tags absent from body: AI Agents, LLMs, CI/CD, Messaging
 docs/redis-vs-valkey-vs-dragonfly-which-in-memory-store/	Tags absent from body: Databases, Distributed Systems
 docs/regulations-forced-better-apis-the-2026-fintech/	Tags absent from body: Payments, Messaging
-docs/remote-premium-rates-skills-ai-cant-copy/	Tags absent from body: Reliability, Engineering Careers
-docs/remote-salary-negotiate-without-sounding-cheap/	Tags absent from body: Payments
-docs/remote-work-in-2026-which-tools-survived/	Tags absent from body: Containers, Engineering Careers
-docs/replace-managed-services-with-postgres-17/	Tags absent from body: PostgreSQL, LLMs
 docs/retire-api-versions-before-they-pile-up/	Tags absent from body: Testing, AI Agents
 docs/rogue-agent-api-calls-stop-the-bleeding/	Tags absent from body: LLMs, Reliability
-docs/runbooks-vs-ai-which-cuts-outages-50/	Tags absent from body: LLMs, Reliability, CI/CD
 docs/rust-rewrites-where-they-pay-off-where-they-dont/	Tags absent from body: Distributed Systems, LLMs
 docs/saga-pattern-orchestration-vs-choreography-in-payments/	Tags absent from body: Distributed Systems, Engineering Careers, Identity & Access
 docs/sandboxed-computer-use-agents-with-gvisor/	Tags absent from body: LLMs, Containers
 docs/sbom-attestation-that-gets-used/	Tags absent from body: Reliability, Containers
-docs/security-engineering-isnt-a-ladder/	Tags absent from body: Engineering Careers, Reliability, LLMs
-docs/self-service-ai-tooling-the-permission-trap/	Tags absent from body: AI Agents, LLMs, Reliability
 docs/self-service-ai-tooling-where-it-breaks-first/	Tags absent from body: LLMs
 docs/self-service-is-broken-without-ai-ops/	Tags absent from body: AI Agents, LLMs, Reliability
-docs/senior-engineer-the-bar-moved-nobody-updated-the-rubric/	Tags absent from body: Engineering Careers, LLMs
-docs/senior-engineer-title-inflation-in-2026/	Tags absent from body: LLMs, Engineering Careers
-docs/senior-role-projects-3-real-paths/	Tags absent from body: Engineering Careers, Containers
-docs/senior-without-the-title-what-stalls-engineers/	Unverifiable first-person experience claims x1 (not human_reviewed); Tags absent from body: Engineering Careers, Payments, Reliability
-docs/ship-1mb-pages-on-4g-starlink-africa-case-study/	Tags absent from body: Africa Tech, AI Agents, Observability
 docs/ship-evals-before-your-agent-ships/	Tags absent from body: LLMs, Observability, Distributed Systems
-docs/ship-logs-at-50k-eps-opentelemetry-fluent-bit-clickhouse/	Tags absent from body: Data Engineering, Java
-docs/skip-m-pesa-build-one-api-for-3-african-markets/	Tags absent from body: Africa Tech, Distributed Systems
-docs/slos-for-agentic-features-beyond-latency/	Tags absent from body: Performance, LLMs
-docs/small-language-models-the-classifier-trap/	Tags absent from body: LLMs, Payments
 docs/soft-deletes-fail-what-breaks-first/	Tags absent from body: Databases, Performance
 docs/staging-wont-catch-prod-bugs-make/	Tags absent from body: Reliability, CI/CD, LLMs
-docs/starlink-in-production-what-changed-in-our-stack/	Tags absent from body: API Design, Reliability
-docs/stay-relevant-when-tools-change-faster-than-you-can/	Tags absent from body: CI/CD
 docs/stop-assuming-payment-apis-never-fail/	Tags absent from body: Mobile Money, API Design
-docs/stop-false-positives-in-ci-scanning-now/	Tags absent from body: Containers
-docs/stop-guessing-tech-stacks-validate-tools-in-2-hours/	Tags absent from body: Containers, Reliability
 docs/stop-putting-llm-keys-in-env/	Tags absent from body: LLMs, Containers, Reliability
 docs/stop-the-writes-zero-downtime-db-migrations/	Tags absent from body: Databases, Distributed Systems, Messaging
 docs/store-data-once-serve-everywhere-cheaper/	Tags absent from body: Distributed Systems, Python
-docs/stride-is-a-checklist-not-a-threat-model/	Tags absent from body: Identity & Access, LLMs
 docs/structured-logging-searchable-at-scale/	Tags absent from body: Observability, Data Engineering, Google Cloud
 docs/structured-outputs-schema-vs-reality/	Tags absent from body: LLMs
-docs/technical-debt-defend-priorities-to-stakeholders/	Tags absent from body: Engineering Management, Reliability, CI/CD
 docs/test-ai-code-without-testing-the-ai/	Tags absent from body: LLMs
-docs/tool-calling-patterns-patterns-that-survive-load-vs/	Tags absent from body: Reliability, AI Agents
 docs/tool-calls-under-load-async-batch-vs-fire-and-forget/	Tags absent from body: API Design, Performance, Messaging
-docs/trim-llm-bills-3-finops-moves-that-work/	Tags absent from body: LLMs, Cloud Cost
-docs/two-engineer-classes-the-ai-tool-norm-trap/	Tags absent from body: Backend Engineering
 docs/use-feature-flags-to-deploy-ai-models-safely/	Tags absent from body: CI/CD, Containers
 docs/ussdsms-fallback-the-session-trap/	Tags absent from body: AI Agents, Distributed Systems
-docs/velocity-up-ownership-down-team-scaling-trap/	Tags absent from body: Reliability
 docs/vibe-code-works-great-fails-forever/	Tags absent from body: Reliability, Distributed Systems, Python
 docs/vibe-coding-mvp-gem-prod-albatross/	Tags absent from body: Reliability
 docs/webhook-delivery-that-survives-outages/	Tags absent from body: Messaging, Distributed Systems
-docs/webhooks-2026-retries-idempotency-and-the-9995/	Tags absent from body: Messaging, Distributed Systems
 docs/when-flags-become-experiments/	Tags absent from body: CI/CD, Containers
 docs/when-velocity-is-hard-to-measure-evaluating-engineering/	Unverifiable first-person experience claims x2 (not human_reviewed); Tags absent from body: Reliability, Engineering Careers
 docs/when-your-agent-goes-silent-degrade-gracefully/	Tags absent from body: Reliability, LLMs, Identity & Access
 docs/which-agent-stack-survives-3g/	Tags absent from body: Distributed Systems, LLMs
-docs/which-ai-wrappers-made-money-in-2026/	Tags absent from body: LLMs, Vector Search, Reliability
-docs/who-owns-ai-generated-code/	Tags absent from body: LLMs, Identity & Access
-docs/who-signs-off-on-ai-code/	Tags absent from body: Reliability, Identity & Access, LLMs
-docs/why-ai-interviewers-failed-68-of-us-in-2026/	Tags absent from body: Engineering Careers, LLMs, Payments, PostgreSQL
-docs/why-does-my-agent-version-break-clients/	Tags absent from body: AI Agents, Containers, CI/CD, Software Architecture
-docs/why-does-my-model-drift-after-deploy/	Tags absent from body: CI/CD, LLMs
-docs/why-platform-metrics-lie/	Tags absent from body: LLMs, Platform Engineering
 docs/why-progressive-web-apps-fail-on-2g-and-how-to-fix/	Tags absent from body: Backend Engineering
-docs/why-scaling-agents-kills-plain-logs/	Tags absent from body: Reliability, Software Architecture
 docs/your-platform-team-is-too-big/	Tags absent from body: Engineering Careers, Reliability
 docs/zero-trust-ai-skip-the-latency-tax/	Tags absent from body: Identity & Access, Performance

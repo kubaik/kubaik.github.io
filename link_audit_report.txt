@@ -1,2 +1,2 @@
 ✅ Internal link audit: PASS
-   457 posts checked — no broken internal links found.
+   266 posts checked — no broken internal links found.
