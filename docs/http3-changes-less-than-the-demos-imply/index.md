@@ -8,11 +8,11 @@ This article covers where HTTP/3 and QUIC genuinely change backend behavior, whe
 
 ## The mechanism, briefly and precisely
 
-QUIC is a transport protocol built on UDP. It folds together what TCP, TLS 1.3, and part of HTTP/2 stream multiplexing used to do in separate layers. The parts that matter for backend work:
+QUIC is a transport protocol built on UDP, specified in [RFC 9000](https://www.rfc-editor.org/rfc/rfc9000). It folds together what TCP, TLS 1.3, and part of HTTP/2 stream multiplexing used to do in separate layers. The parts that matter for backend work:
 
-- **Streams are independent at the transport layer.** A lost packet on one stream does not block delivery on another, because QUIC tracks loss per stream rather than per connection. TCP has no concept of streams, so a lost segment stalls everything behind it at the kernel level — the head-of-line blocking HTTP/2 could not fix because it sat above TCP.
+- **Streams are independent at the transport layer.** A lost packet on one stream does not block delivery on another, because QUIC tracks loss per stream rather than per connection ([RFC 9000, Section 2](https://www.rfc-editor.org/rfc/rfc9000#section-2)). TCP has no concept of streams, so a lost segment stalls everything behind it at the kernel level — the head-of-line blocking HTTP/2 could not fix because it sat above TCP.
 - **Connection establishment is shorter.** A first connection combines the transport handshake and the TLS 1.3 handshake, so it typically needs one round trip before application data. Repeat connections can use 0-RTT resumption. A TCP plus TLS 1.3 handshake needs more round trips before the first byte of application data.
-- **Connection migration is built in.** A QUIC connection is identified by a connection ID, not by the four-tuple of source IP, source port, destination IP, and destination port. A client switching from Wi-Fi to cellular can keep the connection alive. TCP cannot do this without help from a higher layer.
+- **Connection migration is built in.** A QUIC connection is identified by a connection ID, not by the four-tuple of source IP, source port, destination IP, and destination port ([RFC 9000, Section 5.1](https://www.rfc-editor.org/rfc/rfc9000#section-5.1)). A client switching from Wi-Fi to cellular can keep the connection alive. TCP cannot do this without help from a higher layer.
 - **Encryption is mandatory, not optional.** There is no cleartext QUIC in the deployed web. Header protection means middleboxes cannot inspect or rewrite transport headers the way they can with TCP.
 
 That last point is the one that quietly breaks things. More on it below.
@@ -38,7 +38,7 @@ The CPU row is not a footnote. QUIC moves encryption and congestion control into
 
 ## Where the demos mislead
 
-The typical HTTP/3 demo shows a page load on a simulated lossy mobile connection, with HTTP/3 winning on time to first byte and full load time. That result is real and well documented. It is also not the workload most backend teams optimize.
+The typical HTTP/3 demo shows a page load on a simulated lossy mobile connection, with HTTP/3 winning on time to first byte and full load time. That result is real and documented in the protocol's own rationale ([RFC 9000, Section 1](https://www.rfc-editor.org/rfc/rfc9000#section-1)). It is also not the workload most backend teams optimize.
 
 Three patterns where the demo does not transfer:
 
@@ -48,7 +48,7 @@ Three patterns where the demo does not transfer:
 
 **3. Anything behind a middlebox that drops UDP.** This failure mode produces the most confused incident reports. Corporate firewalls, some VPNs, and older network equipment block or rate-limit UDP/443. The client usually falls back to HTTP/2, but fallback is not guaranteed to be fast, and if HTTP/2 was disabled at the edge because "we're on HTTP/3 now," those users are broken outright.
 
-The third point is the one to internalize: **HTTP/3 is additive, never a replacement at the edge.** Keep HTTP/2 and HTTP/1.1 listeners. The `Alt-Svc` header is how a server advertises HTTP/3 availability so clients can attempt it and fall back cleanly.
+The third point is the one to internalize: **HTTP/3 is additive, never a replacement at the edge.** Keep HTTP/2 and HTTP/1.1 listeners. The `Alt-Svc` header is how a server advertises HTTP/3 availability so clients can attempt it and fall back cleanly ([RFC 7838](https://www.rfc-editor.org/rfc/rfc7838)).
 
 ## A decision framework
 
@@ -72,7 +72,7 @@ The server advertises HTTP/3 with a response header like:
 Alt-Svc: h3=":443"; ma=86400
 ```
 
-`ma` is the max-age in seconds the client may remember the advertisement. If the header is served and the UDP listener then breaks, clients keep trying HTTP/3 for up to `ma` seconds before falling back. A short `ma` during rollout is a cheap safety valve.
+`ma` is the max-age in seconds the client may remember the advertisement, defined in [RFC 7838, Section 3](https://www.rfc-editor.org/rfc/rfc7838#section-3). If the header is served and the UDP listener then breaks, clients keep trying HTTP/3 for up to `ma` seconds before falling back. A short `ma` during rollout is a cheap safety valve.
 
 ### Health checks must not assume UDP
 
@@ -84,7 +84,7 @@ QUIC has its own idle timeout and its own loss detection. If the application lay
 
 ### Observability
 
-QUIC exposes `qlog`, a structured JSON event log for connection-level events. It is the packet-capture equivalent at the protocol layer, and it is the tool to reach for when a connection behaves strangely. On the server side, make sure access logs record the negotiated protocol version per request — many default log formats do not, which makes it impossible to answer "did this user get HTTP/3 or fall back?" after the fact.
+QUIC exposes `qlog`, a structured JSON event log for connection-level events, specified in an [IETF draft](https://datatracker.ietf.org/doc/draft-ietf-quic-qlog-main-schema/). It is the packet-capture equivalent at the protocol layer, and it is the tool to reach for when a connection behaves strangely. On the server side, make sure access logs record the negotiated protocol version per request — many default log formats do not, which makes it impossible to answer "did this user get HTTP/3 or fall back?" after the fact.
 
 ### The middlebox problem in reverse
 
@@ -115,7 +115,7 @@ Illustrative arithmetic, not a measurement: assume a client on a network with 10
 - **Health checks that pass while UDP is blocked.** Add a protocol-aware check or an alert on session ratio.
 - **Logging without protocol version.** You cannot debug what you cannot see.
 - **CPU surprises at the edge.** Userspace crypto costs more per byte than kernel TCP with offload. Size accordingly.
-- **Treating 0-RTT as free.** 0-RTT resumption has replay considerations; do not use it for non-idempotent requests without understanding the tradeoff.
+- **Treating 0-RTT as free.** 0-RTT resumption has replay considerations; do not use it for non-idempotent requests without understanding the tradeoff ([RFC 9000, Section 9.2](https://www.rfc-editor.org/rfc/rfc9000#section-9.2)).
 
 ## The broader lesson
 

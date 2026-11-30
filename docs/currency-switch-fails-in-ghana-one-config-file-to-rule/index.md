@@ -2,7 +2,7 @@
 
 A recurring failure mode in multi-country payment backends is a currency switch that silently resolves to the wrong currency. The UI renders Ghanaian cedi, the log line says the service fell back to Kenyan shillings, and no exception is thrown. The symptom is confusing because nothing looks broken: the request succeeds, a price is returned, and only the currency is wrong.
 
-This article covers the underlying cause, a layered fix, and how to verify the fix before it reaches production. The examples use Node.js and Python, but the pattern applies to any stack.
+This article covers the underlying cause, a layered fix, and how to verify the fix before it reaches production. The examples use Node.js and Python, but the pattern applies to any stack. Currency codes follow ISO 4217, which defines the three-letter alphabetic codes used throughout ([ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)).
 
 ## The failure mode
 
@@ -194,7 +194,7 @@ A passing unit test on the extractor is necessary but not sufficient. What matte
 - The resolved currency on every request, tagged by provider.
 - The count of requests that hit the fallback path or threw, tagged by provider.
 
-Both should be exported as counters. A non-zero fallback counter after a deploy is the signal that a provider is sending the currency somewhere the extractor does not look.
+Both should be exported as counters. A non-zero fallback counter after a deploy is the signal that a provider is sending the currency somewhere the extractor does not look. The Prometheus client libraries use counter metrics for exactly this kind of monotonic event ([Prometheus metric types](https://prometheus.io/docs/concepts/metric_types/)).
 
 For replay, a load-testing tool that can issue requests with custom headers, query strings, and bodies works. A minimal k6 script:
 
@@ -294,7 +294,7 @@ The value of centralizing is not the code itself — it is that the candidate li
 
 These are related but distinct problems that surface in the same systems.
 
-**Webhook signature mismatch.** The webhook handler extracts the currency from the body while the signature was generated over the header. The HMAC fails even though the payload is genuine. Fix: normalize the currency to canonical form before signature verification, and verify against the raw bytes the sender signed.
+**Webhook signature mismatch.** The webhook handler extracts the currency from the body while the signature was generated over the header. The HMAC fails even though the payload is genuine. Fix: normalize the currency to canonical form before signature verification, and verify against the raw bytes the sender signed. Stripe's documentation describes this pattern of verifying against the raw request body ([Stripe webhook signatures](https://docs.stripe.com/webhooks/signatures)).
 
 **Index selectivity collapse.** After enabling multi-currency, a `prices` table indexed on `(product_id, currency)` can become unattractive to the planner if the same product has many currency rows. A partial index for the currencies that dominate query traffic can help:
 
@@ -303,13 +303,15 @@ CREATE INDEX idx_prices_product_currency ON prices (product_id, currency)
 WHERE currency IN ('NGN', 'GHS', 'KES');
 ```
 
-Measure before adding this. Check the query plan with `EXPLAIN ANALYZE` on the actual workload; a partial index that does not match the query predicate will not be used.
+Measure before adding this. Check the query plan with `EXPLAIN ANALYZE` on the actual workload; a partial index that does not match the query predicate will not be used. PostgreSQL's documentation on partial indexes covers the planner behavior ([PostgreSQL partial indexes](https://www.postgresql.org/docs/current/indexes-partial.html)).
 
 **UI/API currency divergence.** The UI reads the currency from `navigator.language` instead of the API response, so it renders one currency while the API charges in another. Fix: make the API response the single source of truth, and if the currency is communicated via a header, expose it to the browser:
 
 ```http
 Access-Control-Expose-Headers: X-Currency
 ```
+
+Custom response headers are not readable by cross-origin JavaScript unless listed in `Access-Control-Expose-Headers` ([MDN CORS documentation](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS)).
 
 **Rate limiting by the wrong key.** A rate limiter keyed on client IP misbehaves when traffic is routed through shared CDN edges. Keying on the currency header is one option, but it changes the semantics of the limit — you are now limiting per currency rather than per client. Decide deliberately which axis you want to throttle on.
 

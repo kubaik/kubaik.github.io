@@ -1,84 +1,84 @@
 {
   "improved": [
     {
-      "slug": "agentic-systems-architecture-principles-that-hold",
+      "slug": "claude-code-after-a-year-daily-wins",
       "attempts": 1,
       "retitled": false
     },
     {
-      "slug": "agentic-workflows-surviving-network-partitions",
+      "slug": "compare-kafka-redpanda-nats-for-event-driven-systems",
       "attempts": 1,
       "retitled": false
     },
     {
-      "slug": "ai-code-in-prod-postmortems-still-work",
+      "slug": "contract-testing-is-not-optional",
       "attempts": 1,
       "retitled": false
     },
     {
-      "slug": "ai-glue-code-3-ways-to-avoid-duct-taping-models",
+      "slug": "csrf-and-samesite-cookies-what-breaks",
       "attempts": 1,
       "retitled": false
     },
     {
-      "slug": "ai-native-apps-forget-the-old-stack",
+      "slug": "currency-switch-fails-in-ghana-one-config-file-to-rule",
       "attempts": 1,
       "retitled": false
     },
     {
-      "slug": "ai-ops-pagerduty-vs-opsgenie-which-burns-your-team",
-      "attempts": 3,
-      "retitled": false
-    },
-    {
-      "slug": "ai-scanners-overlook-real-vulns",
+      "slug": "dependency-confusion-npm-vs-pypi-defenses",
       "attempts": 1,
       "retitled": false
     },
     {
-      "slug": "ai-ui-tools-promise-vs-production",
+      "slug": "drift-detection-the-plan-that-lies",
+      "attempts": 1,
+      "retitled": true
+    },
+    {
+      "slug": "fraud-detection-rules-vs-scoring-where-they-meet",
+      "attempts": 2,
+      "retitled": false
+    },
+    {
+      "slug": "graphql-vs-rest-vs-trpc-2026s-api-fight",
+      "attempts": 1,
+      "retitled": true
+    },
+    {
+      "slug": "http3-changes-less-than-the-demos-imply",
       "attempts": 1,
       "retitled": false
     },
     {
-      "slug": "canary-rollbacks-automate-the-decision-not-the-deploy",
+      "slug": "human-in-the-loop-when-agents-need-a-human-veto",
       "attempts": 1,
       "retitled": false
     },
     {
-      "slug": "cicd-for-ai-code-test-secure-rollback-fast",
-      "attempts": 1,
-      "retitled": false
-    },
-    {
-      "slug": "cicd-pipelines-stall-with-gpu-pods-2026-benchmarks",
-      "attempts": 1,
-      "retitled": false
+      "slug": "k6-vs-locust-traffic-models-that-lie",
+      "attempts": 2,
+      "retitled": true
     }
   ],
   "failed": [
     {
-      "slug": "ai-agents-eat-your-budget-3-ways",
-      "errors": [
-        "only 0 primary-source domain(s); need 2"
-      ]
-    },
-    {
-      "slug": "ai-answers-first-judgment-later",
-      "errors": [
-        "only 0 primary-source domain(s); need 2"
-      ]
-    },
-    {
-      "slug": "audit-logs-ship-them-fast-keep-them-forever",
+      "slug": "database-restore-drills-that-mean-something",
       "errors": [
         "too many 'illustrative' scenarios (max 2)"
       ]
     },
     {
-      "slug": "boring-aws-lambda-layers-that-dont-lock",
+      "slug": "gateway-api-wont-fix-your-ingress-mess",
       "errors": [
-        "only 1 primary-source domain(s); need 2"
+        "dead/unverifiable links: https://gateway-api.sigs.k8s.io/concepts/api-overview/, https://gateway-api.sigs.k8s.io/concepts/conformance/, https://gateway-api.sigs.k8s.io/concepts/status/, https://gateway-api.sigs.k8s.io/reference/spec/#gateway.networking.k8s.io/v1.Gateway, https://gateway-api.sigs.k8s.io/reference/spec/#gateway.networking.k8s.io/v1.Listener"
+      ]
+    },
+    {
+      "slug": "kyc-integrations-the-data-you-shouldnt-store",
+      "errors": [
+        "too many 'illustrative' scenarios (max 2)",
+        "dead/unverifiable links: https://finance.ec.europa.eu/financial-crime/anti-money-laundering-and-counter-terrorist-financing-eu_en, https://www.edpb.europa.eu/our-work-tools/our-documents/recommendations/recommendations-01-2020-measures-supplement-transfer_en"
       ]
     }
   ]

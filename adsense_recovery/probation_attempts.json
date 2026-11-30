@@ -64,12 +64,34 @@
   ],
   "last_attempt_at": "2026-11-30T10:32:46+00:00"
  },
+ "database-restore-drills-that-mean-something": {
+  "attempts": 1,
+  "last_errors": [
+   "too many 'illustrative' scenarios (max 2)"
+  ],
+  "last_attempt_at": "2026-11-30T12:21:06+00:00"
+ },
  "detect-lazy-agents-without-false-alarms": {
   "attempts": 1,
   "last_errors": [
    "too many 'illustrative' scenarios (max 2)"
   ],
   "last_attempt_at": "2026-11-30T09:28:41+00:00"
+ },
+ "gateway-api-wont-fix-your-ingress-mess": {
+  "attempts": 1,
+  "last_errors": [
+   "dead/unverifiable links: https://gateway-api.sigs.k8s.io/concepts/api-overview/, https://gateway-api.sigs.k8s.io/concepts/conformance/, https://gateway-api.sigs.k8s.io/concepts/status/, https://gateway-api.sigs.k8s.io/reference/spec/#gateway.networking.k8s.io/v1.Gateway, https://gateway-api.sigs.k8s.io/reference/spec/#gateway.networking.k8s.io/v1.Listener"
+  ],
+  "last_attempt_at": "2026-11-30T12:21:06+00:00"
+ },
+ "kyc-integrations-the-data-you-shouldnt-store": {
+  "attempts": 1,
+  "last_errors": [
+   "too many 'illustrative' scenarios (max 2)",
+   "dead/unverifiable links: https://finance.ec.europa.eu/financial-crime/anti-money-laundering-and-counter-terrorist-financing-eu_en, https://www.edpb.europa.eu/our-work-tools/our-documents/recommendations/recommendations-01-2020-measures-supplement-transfer_en"
+  ],
+  "last_attempt_at": "2026-11-30T12:21:06+00:00"
  },
  "llmops-2026-evaluation-stack-that-replaced-rag-dashboards": {
   "attempts": 1,

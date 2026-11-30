@@ -1,18 +1,20 @@
 # Dependency confusion: npm vs PyPI defenses
 
-The first time a package called `internal-utils` appeared on the public npm registry, it wasn't a mistake. It was a probe. The name matched a private package used inside a company's build pipeline, and the attacker was betting that some CI job would resolve the public version before the private one. This is dependency confusion, and the bet pays off more often than it should because the default configuration of most package managers treats public and private registries as interchangeable sources for the same name. The fix isn't a single setting; it's a combination of registry-side controls, client-side resolution rules, and a shift in how teams think about namespace ownership. This post compares the two dominant ecosystems — npm and PyPI — on the axes that actually determine whether you're exposed: how each resolves a package name when multiple sources are configured, what tooling exists to lock resolution to a trusted source, and what the registry itself does to prevent namespace squatting. It ends with a concrete step you can take in the next 30 minutes to audit your own exposure.
+Dependency confusion is an attack on name resolution, not on code. An attacker publishes a package to a public registry using a name that an organization also uses internally, then waits for a build to resolve the public copy. The mechanism works because most package managers treat a package name as a key and a registry as a source, and when more than one source is configured, the client has to pick a winner. That pick is where the risk lives.
 
-## Why the npm/PyPI split is the wrong frame
+The two largest ecosystems made different trade-offs here. npm has scopes, which give a client a syntactic way to say "this name comes from this registry." PyPI has a flat, global namespace, which means the client has no such handle and the index configuration becomes the control point. A mitigation that works in one ecosystem can produce false confidence in the other, which matters for polyglot builds where a Node service and a Python pipeline share an internal artifact repository.
 
-Most write-ups frame dependency confusion as a package-manager problem: "npm is vulnerable, use scoped packages" or "PyPI doesn't support namespaces, so you're stuck." That framing misses the point. The vulnerability lives in the gap between how a client resolves a name and how a registry assigns ownership. npm and PyPI made different trade-offs there, and those trade-offs shape what defenses are available to you. Comparing them head-to-head is useful not because one is "safer" in the abstract, but because the failure modes differ enough that a mitigation that works on one ecosystem can give you false confidence on the other.
+## Why the npm/PyPI split is the useful frame
 
-The comparison matters most for teams running polyglot builds — a Node service and a Python data pipeline in the same monorepo, sharing an internal artifact registry. If you assume the npm scoping model applies to Python, you'll leave a hole. If you assume PyPI's flat namespace means you can't defend at all, you'll over-invest in network controls and under-invest in the resolution rules that actually stop the attack.
+Framing dependency confusion as "npm is vulnerable" or "PyPI has no namespaces, so you're stuck" misses the actual structure. The vulnerability lives in the gap between how a client resolves a name and how a registry assigns ownership. npm and PyPI made different choices in that gap, and those choices determine which defenses are available.
+
+Comparing the two is useful because the failure modes differ enough that a mitigation proven on one side can leave a hole on the other. A team that assumes npm's scoping model carries over to Python will under-configure its index. A team that assumes PyPI's flat namespace makes defense impossible will over-invest in network controls and under-invest in the resolution rules that actually stop the attack.
 
 ## How npm resolves a name when two registries answer
 
-npm's client resolves a package by name and version against a configured registry. The default registry is the public npm registry. When you configure a private registry — via `.npmrc` or a scoped registry — you can tell npm to send requests for a given scope (e.g. `@mycompany`) to a specific URL. The key detail: scoped packages are resolved by scope, and unscoped packages fall through to whatever the default registry is. If your private packages are unscoped, and your `.npmrc` sets a private registry as default but doesn't prevent fallback, a missing private package can resolve from the public registry.
+The npm client resolves a package by name and version against a configured registry. The default is the public npm registry. A project can map a scope to a different registry in `.npmrc`, and the client will then send requests for that scope to the mapped URL. The documented behavior is that scoped packages are routed by scope, while unscoped packages go to the configured default registry ([npm registry configuration](https://docs.npmjs.com/cli/v10/using-npm/registry)).
 
-Here's the minimal `.npmrc` that pins a scope to a private registry:
+A minimal `.npmrc` that pins a scope to an internal registry looks like this:
 
 ```ini
 @mycompany:registry=https://npm.internal.example.com/
@@ -20,15 +22,15 @@ Here's the minimal `.npmrc` that pins a scope to a private registry:
 registry=https://registry.npmjs.org/
 ```
 
-This configuration sends `@mycompany/*` requests only to the internal registry. Unscoped packages still go to the public registry. That's the intended model: scope your internal packages, and the client will never ask the public registry for them. The failure mode is when a team publishes an internal package unscoped — say `mycompany-utils` — and relies on the private registry being the default. If the default is ever the public registry (a fresh CI container without the `.npmrc`, a developer's laptop, a Docker build that copies the wrong config), the package resolves publicly. An attacker who registers `mycompany-utils` on npm wins.
+With this file, `@mycompany/*` requests go only to the internal registry, and unscoped packages still go to the public registry. That is the intended model: scope internal packages, and the client never asks the public registry for them. The failure mode appears when a team publishes an internal package unscoped — `mycompany-utils`, for example — and relies on the private registry being the default. If the default is ever the public registry, whether because a fresh CI container lacks the `.npmrc`, a laptop was never configured, or a Docker build copied the wrong file, the package resolves publicly. An attacker who registered `mycompany-utils` on npm wins.
 
-npm's defense is therefore structural: use scopes, and make the scope mandatory in your build. That's enforceable with a preinstall script or a CI check that fails if any dependency outside `@mycompany` resolves to a non-public registry, or vice versa. It's not automatic, but the mechanism exists and is well-documented.
+The defense is structural rather than automatic: use scopes, and make the scope mandatory in the build. That can be enforced with a CI check that fails when a scoped package resolves to a host outside the allowlist, or when an unscoped package with an internal-looking name resolves to the public registry. The mechanism exists; it just has to be wired up.
 
 ## How PyPI resolves a name when there is no namespace
 
-PyPI has no concept of scopes. A package name is global and flat. `requests` is `requests`; there is no `@mycompany/requests`. This is a deliberate design choice with a long history, and it means the npm-style mitigation — pin a scope to a private registry — has no direct equivalent. When you configure pip to use an internal index (via `--index-url` or `--extra-index-url`), pip will query the configured index or indexes for a package name. If you use `--extra-index-url` to add a private index alongside PyPI, pip will consider candidates from both. The resolver picks the highest version that satisfies the requirement, regardless of which index it came from.
+PyPI has no scopes. A package name is global and flat, so `requests` is `requests` and there is no `@mycompany/requests` equivalent. The pip documentation describes index configuration through `--index-url`, which replaces the default index, and `--extra-index-url`, which adds additional indexes ([pip install options](https://pip.pypa.io/en/stable/cli/pip_install/)).
 
-That behavior is the core of the PyPI dependency confusion risk. If an attacker publishes a package on PyPI with the same name as your internal package and a higher version number, pip can prefer the public one. The `--extra-index-url` flag is the usual culprit because it's additive: it tells pip "also look here," not "only look here." The safer configuration is `--index-url` pointing at a single index that proxies PyPI, so there is one source of truth. But many internal setups use `--extra-index-url` because it's simpler to bolt onto an existing PyPI workflow.
+The distinction between those two flags is the core of the PyPI risk. `--extra-index-url` is additive: pip collects candidates from every configured index and the resolver selects among them. If an attacker publishes a package on PyPI with the same name as an internal package and a higher version, pip can prefer the public one. `--index-url` pointing at a single index that proxies PyPI avoids the ambiguity because there is only one source of truth.
 
 ```bash
 # Risky: pip may resolve from either index
@@ -39,41 +41,41 @@ pip install --index-url https://pypi.org/simple \
 pip install --index-url https://pypi.internal.example.com/simple mypackage
 ```
 
-The second form requires your internal index to proxy PyPI and to serve internal packages under the same namespace. Tools like Artifactory, Nexus, and devpi can do this, but the precedence rules differ. The point is that on PyPI the defense is architectural — you control the index and its resolution order — rather than syntactic. There is no scope to pin.
+The second form requires the internal index to proxy PyPI and serve internal packages from the same endpoint. Repository managers such as Artifactory, Nexus, and devpi can be configured this way, but their precedence rules differ and need to be tested rather than assumed. The point is that on PyPI the defense is architectural — you control the index and its resolution order — rather than syntactic. There is no scope to pin.
 
 ## Head-to-head: where each ecosystem gives you leverage
 
-The axes that matter for dependency confusion are: namespace ownership, client-side resolution control, registry-side namespace protection, and the maturity of tooling to enforce a single source of truth.
+The axes that matter are namespace ownership, client-side resolution control, registry-side namespace protection, and the maturity of tooling for enforcing a single source of truth.
 
 | Axis | npm | PyPI |
 |---|---|---|
 | Namespace model | Scoped (`@scope/name`) and unscoped | Flat, no namespaces |
 | Client resolution control | Scope-to-registry mapping in `.npmrc` | Index URL configuration; `--extra-index-url` is additive |
-| Registry-side namespace protection | Scope ownership is tied to the npm org; unscoped names are first-come | No namespace reservation; name squatting is possible |
-| Enforcement tooling | Lockfiles pin resolved URLs; CI can check registry host per package | Lockfiles (`requirements.txt` with hashes, `poetry.lock`, `pip-tools`) pin versions and hashes, not index origin by default |
-| Typical failure mode | Unscoped internal package resolved from public registry in a fresh environment | `--extra-index-url` lets a higher public version win |
+| Registry-side namespace protection | Scope ownership is tied to the npm organization; unscoped names are first-come | No namespace reservation; name squatting is possible |
+| Enforcement tooling | Lockfiles record resolved URLs; CI can check registry host per package | Lockfiles pin versions and hashes; index origin is recorded by some tools and not others |
+| Typical failure mode | Unscoped internal package resolved from the public registry in a fresh environment | `--extra-index-url` lets a higher public version win |
 
-The table shows the asymmetry clearly. npm gives you a syntactic handle — the scope — that maps directly to a registry URL. PyPI gives you no such handle; you have to control the index itself. That doesn't make PyPI less secure in practice, but it does mean the mitigation is different and easier to get wrong if you're porting an npm mental model.
+The asymmetry is the takeaway. npm gives you a syntactic handle — the scope — that maps directly to a registry URL. PyPI gives you no such handle, so you have to control the index itself. That does not make PyPI less secure in principle, but it does mean the mitigation is different and easier to get wrong when porting an npm mental model.
 
 ## The lockfile question: does pinning actually help?
 
-Lockfiles are often presented as the answer to dependency confusion. They help, but not in the way teams assume. A lockfile records the exact version and, in npm's case, the resolved URL for each dependency. If your lockfile says `mycompany-utils` resolved from `https://npm.internal.example.com/`, then a fresh `npm ci` will fetch from that URL. That's a real defense: it prevents a silent switch to the public registry as long as the lockfile is committed and CI uses `npm ci` rather than `npm install`.
+Lockfiles are often presented as the answer to dependency confusion. They help, but not in the way teams assume. npm's `package-lock.json` records the resolved version and, for each dependency, a `resolved` URL. A fresh `npm ci` installs from the lockfile rather than re-resolving ranges, so a committed lockfile prevents a silent switch to the public registry for packages already recorded in it ([npm ci](https://docs.npmjs.com/cli/v10/commands/npm-ci)).
 
-But lockfiles don't help when the package isn't in the lockfile yet. The attack often happens during the first install of a new internal package, or when a developer adds a dependency without a lockfile update. And in Python, `requirements.txt` with pinned versions and hashes (via `pip-compile --generate-hashes`) protects against tampering with a known package, but it doesn't record which index a package came from. If an attacker publishes a higher version of an internal package on PyPI, and your requirements file pins the internal version, you're safe. If it pins a range or the internal version isn't available, you're not.
+The limit is that lockfiles only protect what is already in them. The attack often lands during the first install of a new internal package, or when a developer adds a dependency without regenerating the lockfile. In Python, `requirements.txt` with pinned versions and hashes, generated for example by `pip-compile --generate-hashes`, protects against tampering with a known package, but it does not record which index a package came from ([pip-tools](https://pip-tools.readthedocs.io/en/latest/)). If an attacker publishes a higher version of an internal package on PyPI and the requirements file pins the internal version, the pin holds. If it pins a range, or the internal version is unavailable in the environment, it does not.
 
-The more interesting question is whether lockfiles should record index origin as a first-class field. npm's `package-lock.json` does include a `resolved` URL, which is a de facto origin record. Python's lockfile formats vary; `poetry.lock` records the source repository for each package, which is closer to what you want. If you're on pip-tools, you get hashes but not origin. That's a gap worth knowing about when you choose tooling.
+Whether lockfiles should record index origin as a first-class field is the more interesting question. npm's `resolved` URL is a de facto origin record. Python lockfile formats vary: Poetry's lockfile records a source repository per package, while pip-tools output carries hashes but not origin. That gap is worth knowing when choosing tooling, because it determines whether a CI check can answer "where did this package come from?" without extra instrumentation.
 
 ## Registry-side controls: what each registry actually offers
 
-On the npm side, scope ownership is tied to an npm organization. If you own `@mycompany` on npm, no one else can publish under that scope. That's a strong guarantee, and it's the reason scoped packages are the recommended pattern for internal code. Unscoped names have no such protection: the first publisher wins, and npm's dispute process is reactive.
+On npm, scope ownership is tied to an npm organization. If an organization owns `@mycompany` on the public registry, no one else can publish under that scope, which is why scoped packages are the recommended pattern for internal code. Unscoped names have no such protection: the first publisher wins, and npm's dispute process is reactive.
 
-PyPI has no equivalent reservation. Anyone can register any unused name. There have been proposals and community discussions about namespace support, but as of the current PyPI model, the flat namespace is the reality. The practical implication: if your internal package name is guessable and not already taken on PyPI, an attacker can take it. Defending on PyPI means either (a) registering your internal names on PyPI defensively (a practice sometimes called "name squatting your own packages") or (b) ensuring your builds never consult PyPI for those names. Option (b) is more reliable; option (a) is a stopgap that costs you maintenance overhead and doesn't scale past a handful of names.
+PyPI has no equivalent reservation. Anyone can register any unused name, and the flat namespace is the current model. The practical implication is that if an internal package name is guessable and not already taken on PyPI, an attacker can take it. Defending on PyPI means either registering internal names on PyPI defensively or ensuring builds never consult PyPI for those names. The first option is a stopgap with ongoing maintenance cost and does not scale past a handful of names. The second is more reliable.
 
-A private index that proxies PyPI and applies an allowlist or a precedence rule is the robust answer. The registry-side control isn't on PyPI; it's on your proxy. That's a meaningful difference from npm, where the registry itself enforces scope ownership.
+A private index that proxies PyPI and applies an allowlist or a precedence rule is the robust answer. The registry-side control is not on PyPI; it is on the proxy. That is a meaningful difference from npm, where the registry itself enforces scope ownership.
 
-## A detection script you can run today
+## A detection script to run against an npm lockfile
 
-The most useful thing you can do in the next 30 minutes is audit which of your dependencies resolve from a public registry when they shouldn't. Here's a small Node script that reads `package-lock.json` and flags any package whose `resolved` URL is not your internal registry, grouped by scope. It's not a complete defense, but it surfaces the packages that are one misconfiguration away from being hijacked.
+The most useful immediate step is an audit of which dependencies resolve from a public registry when they should not. The script below reads `package-lock.json`, flags scoped packages whose `resolved` URL is not the internal host, and flags unscoped packages with internal-looking names that resolve publicly. It is not a complete defense, but it surfaces the packages that are one misconfiguration away from being hijacked.
 
 ```javascript
 // audit-lockfile.js — run with: node audit-lockfile.js
@@ -106,48 +108,41 @@ if (offenders.length) {
 }
 ```
 
-For Python, the equivalent check is to inspect `poetry.lock` for the `source` field, or to run `pip download --no-deps -d /tmp/pkg <name>` against your configured index and inspect the URL. Neither is as clean as the npm lockfile, which is itself a signal about the relative maturity of origin-tracking in the two ecosystems.
+For Python, the equivalent check is to inspect `poetry.lock` for the per-package source field, or to run `pip download --no-deps -d /tmp/pkg <name>` against the configured index and inspect the URL it fetched. Neither is as clean as the npm lockfile, which is itself a signal about the relative maturity of origin tracking in the two ecosystems.
 
-## Who should pick which mitigation
+## Measuring exposure rather than guessing
 
-The recommendation is conditional, and it depends on which ecosystem dominates your build and how much control you have over the registry layer.
+Claims about how exposed a codebase is should come from instrumentation, not intuition. Three measurements are worth setting up.
 
-Use npm's scoping model as your primary defense if you're a Node-first team and you can enforce scoped internal packages across all repos. The scope-to-registry mapping in `.npmrc` plus a CI check on the lockfile's `resolved` URLs gives you a strong, low-overhead posture. The weakness: it relies on discipline. An unscoped internal package or a missing `.npmrc` in a Docker build reopens the hole. Pair it with a preinstall check that fails if any `@mycompany/*` package resolves outside the internal host.
+First, count the packages in each lockfile whose origin differs from the expected origin. For npm, that is the script above. For Python, parse the lockfile and compare each package's recorded source against the allowlist. Record the count per repository and track it over time; a rising count is a regression.
 
-Use a proxying private index as your primary defense if you're Python-first or polyglot. On PyPI there is no scope to pin, so the index is the control point. Configure pip with a single `--index-url` pointing at a proxy that serves both internal and public packages with a defined precedence rule, and avoid `--extra-index-url` in CI. This is more infrastructure work than the npm approach, but it's the only reliable option on a flat namespace. The weakness: proxy misconfiguration can silently fall back to PyPI, so you need monitoring on the proxy's resolution logs, not just on the client config.
+Second, log index resolution at the proxy. A repository manager that proxies PyPI can log which upstream served each request. Compare the log against the list of names the organization considers internal. A request for an internal name that was served by the upstream PyPI proxy rather than the internal repository is exactly the event to alert on.
 
-If you're on both ecosystems, do both. The npm scope model and the Python proxy model are complementary, and a polyglot monorepo that applies only one is exposed on the other side. The shared principle: make the source of truth singular and enforce it at build time, not at review time.
+Third, test the failure mode directly in a disposable environment. Remove the `.npmrc` or the pip index configuration, run an install with a lockfile present, and observe whether the install succeeds and from where. This reproduces the "fresh CI container" scenario rather than assuming it behaves like a developer laptop.
 
-## Frequently Asked Questions
+None of these measurements requires a benchmark. They produce counts and log lines that either match the expected configuration or do not.
 
-**How does dependency confusion actually work in npm?**
-An attacker publishes a package to the public npm registry with the same name as an internal package. If a build environment resolves that name from the public registry — because the internal package is unscoped and the default registry is public, or because a `.npmrc` is missing — the attacker's code runs in your build. The defense is scoping internal packages and pinning the scope to a private registry.
+## Failure-mode analysis: how the defenses break
 
-**Why is `--extra-index-url` dangerous in pip?**
-Because it adds a second index without changing the precedence rules. pip considers candidates from both indexes and picks the highest version that satisfies the requirement. If an attacker publishes a higher version of your internal package on PyPI, pip can prefer it. Using a single `--index-url` that points at a proxy with defined precedence avoids this.
+Each mitigation has a characteristic way of failing, and knowing the failure mode is more useful than knowing the mitigation exists.
 
-**Can I just register my internal package names on PyPI to block attackers?**
-You can, and some teams do, but it doesn't scale and it's reactive. You'd have to register every internal name, keep them updated, and hope you never miss one. A private index that controls resolution is a more durable fix because it doesn't depend on owning names on a public registry.
+The npm scope defense fails through drift. A new internal library gets published unscoped because the publishing pipeline never enforced the scope, or a `.npmrc` is missing from a container image because the build copied only `package.json`. The lockfile still records the public URL, so `npm ci` faithfully installs the attacker's package. The control that catches this is a CI gate on the lockfile contents, not a policy document.
 
-**Do lockfiles prevent dependency confusion?**
-They help for packages already in the lockfile, because npm records the resolved URL and `npm ci` honors it. They don't help for new packages or for Python lockfiles that record versions and hashes but not index origin. Lockfiles are a useful layer, not a complete defense.
+The PyPI proxy defense fails through fallback. A proxy configured to serve internal packages first and fall through to PyPI will do exactly that when an internal package is missing or renamed. The fallback is often intentional — it keeps builds working when an internal package is temporarily unavailable — but it is also the path the attack takes. The control that catches this is proxy-side logging with an alert on internal names served upstream.
+
+The lockfile defense fails through staleness. A lockfile protects the dependency graph as recorded, but a developer who runs `npm install <new-package>` or `pip install <new-package>` outside the lockfile workflow bypasses it entirely. The control is to make lockfile regeneration part of the review process and to run installs in CI with the frozen or locked mode that fails when the lockfile and manifest disagree.
+
+## A decision checklist
+
+Use the following to choose a primary defense. It is written as questions because the right answer depends on the build.
+
+- Is every internal npm package published under an organization-owned scope? If not, the scope defense is not yet available and publishing policy is the first fix.
+- Does CI install with the lockfile-enforcing command (`npm ci` rather than `npm install`)? If not, the lockfile provides no guarantee in CI.
+- Does every Python build use a single `--index-url` pointing at a proxy with defined precedence? If `--extra-index-url` appears anywhere in CI configuration, treat that as an open finding.
+- Does the proxy log which upstream served each internal name, and is there an alert when the answer is the public upstream?
+- Can a new engineer reproduce a build from a clean container using only committed configuration files? If not, the configuration that protects resolution is not actually committed.
 
 ## The 30-minute audit
 
-Open your repository's `.npmrc` and `package-lock.json` (or `pyproject.toml` and `poetry.lock` for Python). Search the lockfile for `resolved` URLs (npm) or `source` entries (poetry) and count how many point at a public registry for packages you believe are internal. If the count is greater than zero, you have a configuration gap to close before the next deploy — and the audit script above will tell you exactly which packages are exposed.
-
-## Official documentation
-
-- [Docker documentation](https://docs.docker.com/)
-
----
-
-### About this article
-
-**Written by:** [Kubai Kevin](/about/) — software developer based in Nairobi, Kenya.
-
-**How this article was produced:** This site uses an automated LLM pipeline designed and maintained by the author. Before publication, drafts are screened automatically for minimum length, near-duplicate content, invented or unsourced claims and citations, unverifiable product names, and broken internal links. Individual line-by-line human editing is not performed on every post. Figures, benchmarks and scenarios are illustrative unless a source is linked; verify them against official documentation before relying on them in production. See the [AI content policy](/ai-content-policy/).
-
-**Corrections:** Report errors via the [contact page](/contact/). Corrections are applied promptly.
-
-**Last generated:** November 2026
+Open the repository's `.npmrc` and `package-lock.json`, or `pyproject.toml` and `poetry.lock` for a Python project. Run the audit script above, or for Python grep the lockfile for source entries and compare them against the expected internal repository. Count how many packages you believe are internal but resolve from a public registry. If the count is greater than zero, the next commit should close that gap: add the scope mapping or move the build to a single proxied index, then re-run the audit to confirm the count is zero.
+===

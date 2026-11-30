@@ -1,16 +1,16 @@
-# Drift detection: the plan that lies
+# Terraform Drift Detection: Separating Observation from Remediation
 
-Terraform's `plan` is often treated as the source of truth for infrastructure state. The documentation describes it as a way to preview changes, and in a clean environment it does exactly that. But in any estate that has been running for more than a few weeks, `plan` becomes a negotiation between three unreliable narrators: the state file, the provider's read logic, and the actual cloud API. Drift detection is the discipline of finding out which one is lying before an `apply` does something irreversible.
+Terraform's `plan` is often treated as the source of truth for infrastructure state. The documentation describes it as a way to preview changes, and in a clean environment it does exactly that. But in any estate that has been running for more than a few weeks, `plan` becomes a negotiation between three unreliable narrators: the state file, the provider's read logic, and the actual cloud API. Drift detection is the discipline of finding out which one is misleading you before an `apply` does something irreversible.
 
 The problem this article addresses: teams assume `terraform plan` will surface drift, but a plan only shows drift for attributes the provider actually reads back and compares. Everything else — tags applied by a policy engine, security group rules added by an incident responder, IAM roles modified by a break-glass script — stays invisible until the next apply silently reverts it, or worse, fails halfway through because a resource was deleted out-of-band. What follows covers how to build drift detection that catches the invisible cases, how to remediate without causing an outage, and how to recognize when remediation is the wrong move.
 
 ## How drift detection actually works under the hood
 
-Terraform and OpenTofu share the same core model: a state file maps resource addresses to real infrastructure IDs, and each provider implements a `Read` function that fetches the current attributes of a resource. During `plan`, the core calls `Read` for every resource in state, compares the result to the configuration, and produces a diff. Drift is any difference between the refreshed state and the configuration that was not caused by a change in the configuration itself.
+Terraform and OpenTofu share the same core model: a state file maps resource addresses to real infrastructure IDs, and each provider implements a `Read` function that fetches the current attributes of a resource. During `plan`, the core calls `Read` for every resource in state, compares the result to the configuration, and produces a diff. Drift is any difference between the refreshed state and the configuration that was not caused by a change in the configuration itself. The `-refresh-only` flag is documented as a mode that refreshes state and proposes updates to the state and root outputs only, without proposing changes to resources ([Terraform plan documentation](https://developer.hashicorp.com/terraform/cli/commands/plan)).
 
 Three properties of that model matter for detection design:
 
-1. **Drift is provider-defined.** A provider only reports drift for attributes it chooses to read. The AWS provider, for example, reads back most resource attributes, but computed fields and fields with `computed: true` in the schema are not compared against configuration. If a tag is added outside Terraform, whether it shows up in `plan` depends on whether that provider version includes tags in its read path and whether the configuration manages them.
+1. **Drift is provider-defined.** A provider only reports drift for attributes it chooses to read. The AWS provider, for example, reads back most resource attributes, but computed fields and fields marked computed in the schema are not compared against configuration. If a tag is added outside Terraform, whether it shows up in `plan` depends on whether that provider version includes tags in its read path and whether the configuration manages them.
 
 2. **Refresh can be skipped or stale.** `terraform plan -refresh=false` uses the cached state without calling the provider. That is faster, but it cannot detect drift. Conversely, `-refresh-only` performs the refresh and shows the drift as a diff without proposing configuration changes — this is the closest thing to a pure drift report that the core offers.
 
@@ -28,7 +28,7 @@ A common failure mode is a scheduled `terraform apply` that is supposed to "fix 
 - **Classify:** parse the plan output and decide whether each drift is benign (a tag added by a cost tool), dangerous (a security group rule opened to 0.0.0.0/0), or ambiguous (a resource deleted out-of-band).
 - **Remediate:** only for classified-benign drift, run a targeted `apply` with the exact resource addresses. Everything else goes to a human queue.
 
-`-detailed-exitcode` is the key primitive: it returns 0 for no changes, 1 for an error, and 2 for a non-empty diff. That makes it usable as a CI gate without parsing human-readable output.
+`-detailed-exitcode` is the key primitive: it returns 0 for no changes, 1 for an error, and 2 for a non-empty diff, as documented in the plan command reference ([Terraform plan documentation](https://developer.hashicorp.com/terraform/cli/commands/plan)). That makes it usable as a CI gate without parsing human-readable output.
 
 ```bash
 #!/usr/bin/env bash
@@ -48,7 +48,7 @@ case "$status" in
 esac
 ```
 
-The JSON output is the important artifact. It contains `resource_changes` with an `actions` array (`["no-op"]`, `["update"]`, `["delete"]`, `["create"]`, `["read"]`). Filtering for `update` where the `before` and `after` differ outside of known-noise attributes is how signal gets separated from the constant churn of computed timestamps and provider-generated IDs.
+The JSON output is the important artifact. It contains `resource_changes` with an `actions` array (`["no-op"]`, `["update"]`, `["delete"]`, `["create"]`, `["read"]`). Filtering for `update` where the `before` and `after` differ outside of known-noise attributes is how signal gets separated from the constant churn of computed timestamps and provider-generated IDs. The JSON format is versioned and documented in the [Terraform JSON output format reference](https://developer.hashicorp.com/terraform/internals/json-format).
 
 Note that `-refresh-only` with `-out` still writes a plan file. That plan, if applied, would commit the refreshed values to state. The observe stage should discard it after extracting JSON — never hand it to an apply step. If the pipeline archives plan files for audit, archive them in a location the remediation job cannot read.
 
@@ -65,7 +65,7 @@ A workable classification framework has four buckets:
 | Structural | Resource deleted out-of-band, replaced with different ID | Human review, check for data loss before recreate |
 | Provider noise | Computed attributes, timestamps, provider-generated IDs | Suppress via ignore_changes or post-processing filter |
 
-The `ignore_changes` lifecycle argument is the documented mechanism for telling Terraform not to compare specific attributes. It is appropriate for attributes that are intentionally managed outside Terraform — for example, a tag applied by a cloud governance tool. It is not appropriate as a blanket fix for noise, because it also hides real drift on those attributes.
+The `ignore_changes` lifecycle argument is the documented mechanism for telling Terraform not to compare specific attributes ([Terraform lifecycle meta-argument documentation](https://developer.hashicorp.com/terraform/language/meta-arguments/lifecycle)). It is appropriate for attributes that are intentionally managed outside Terraform — for example, a tag applied by a cloud governance tool. It is not appropriate as a blanket fix for noise, because it also hides real drift on those attributes.
 
 ```hcl
 resource "aws_s3_bucket" "logs" {
@@ -86,7 +86,7 @@ Classification itself can live in a few places. A small script that reads `drift
 
 There are three remediation patterns, and they have very different risk profiles.
 
-**Targeted apply.** `terraform apply -target=aws_s3_bucket.logs` applies only the resources matching the address. This is the safest automated remediation because the blast radius is explicit. The caveat, documented by HashiCorp, is that `-target` is intended for exceptional situations, not routine use — it can leave the rest of the state inconsistent with configuration. For drift remediation of a single cosmetic resource, that trade-off is usually acceptable, but it should be logged and reviewed.
+**Targeted apply.** `terraform apply -target=aws_s3_bucket.logs` applies only the resources matching the address. This is the safest automated remediation because the blast radius is explicit. The caveat, documented by HashiCorp, is that `-target` is intended for exceptional situations, not routine use — it can leave the rest of the state inconsistent with configuration ([Terraform apply documentation](https://developer.hashicorp.com/terraform/cli/commands/apply)). For drift remediation of a single cosmetic resource, that trade-off is usually acceptable, but it should be logged and reviewed.
 
 **Full apply from a clean plan.** Running `terraform apply` on a saved plan file that was generated after a refresh. This is the normal path, but it remediates *all* drift at once, including the security-relevant changes that were supposed to wait for a human. It is only safe when the classification step has confirmed the plan contains nothing but benign drift.
 
@@ -94,7 +94,7 @@ There are three remediation patterns, and they have very different risk profiles
 
 The counterintuitive part is that automated remediation is most valuable for the *least* important drift. Cosmetic tag drift is high-volume, low-risk, and tedious to fix manually — perfect for automation. Security drift is low-volume, high-risk, and exactly the kind of change that should interrupt someone. Teams that automate both end up with an auto-apply pipeline that can silently revert a security fix applied during an incident, which is a much worse outcome than a noisy alert.
 
-A worked example makes the trade-off concrete. Suppose a scan reports three drifted resources: a bucket missing a `CostCenter` tag, a security group with an added ingress rule on port 22 from a troubleshooting session, and a queue whose retention setting was changed by hand. Under the framework above, the tag is cosmetic and can be targeted-applied automatically. The security group rule is security-relevant and pages a human, who decides whether the rule was a legitimate temporary exception (update config) or a mistake (revert). The queue change is ambiguous: it is not security-relevant, but it may have been made deliberately to handle a backlog, so auto-reverting it could cause message loss. The classification rule that separates the queue from the tag is not "is it metadata" but "would reverting this destroy data or state." Encoding that question as a resource-type allowlist for auto-remediation is a small amount of work that prevents most of the painful incidents.
+*Illustrative example.* Suppose a scan reports three drifted resources: a bucket missing a `CostCenter` tag, a security group with an added ingress rule on port 22 from a troubleshooting session, and a queue whose retention setting was changed by hand. Under the framework above, the tag is cosmetic and can be targeted-applied automatically. The security group rule is security-relevant and pages a human, who decides whether the rule was a legitimate temporary exception (update config) or a mistake (revert). The queue change is ambiguous: it is not security-relevant, but it may have been made deliberately to handle a backlog, so auto-reverting it could cause message loss. The classification rule that separates the queue from the tag is not "is it metadata" but "would reverting this destroy data or state." Encoding that question as a resource-type allowlist for auto-remediation is a small amount of work that prevents most of the painful incidents.
 
 ## Measuring drift: what to track and what to ignore
 
@@ -119,14 +119,14 @@ To measure them, instrument the pipeline at three points. Record a timestamp whe
 
 **The module that manages the same resource twice.** Two workspaces or two modules managing overlapping resources will each see the other's changes as drift and fight. This is not a detection problem; it is an ownership problem that detection will surface loudly and repeatedly until someone fixes the boundary.
 
-**The compliance trap.** Where personal data is in scope, drift on resources that store or process it is not cosmetic. A security group rule that opens a database to the internet, or an S3 bucket policy that removes a public access block, is a potential personal data breach. Detection pipelines for these resources should feed into the incident response process, not the auto-remediation queue. The audit trail of who changed what and when is itself a requirement under accountability principles — which means the drift log needs to be retained and tamper-evident, not just printed to CI output.
+**The compliance trap.** Where personal data is in scope, drift on resources that store or process it is not cosmetic. A security group rule that opens a database to the internet, or an S3 bucket policy that removes a public access block, is a potential personal data breach. Detection pipelines for these resources should feed into the incident response process, not the auto-remediation queue. The audit trail of who changed what and when is itself a requirement under accountability principles in data protection regimes such as the GDPR ([GDPR Article 5, principles relating to processing](https://gdpr-info.eu/art-5-gdpr/)) — which means the drift log needs to be retained and tamper-evident, not just printed to CI output.
 
 ## Tools and approaches worth considering
 
 There is no single tool that solves drift detection end-to-end, but several categories are well-established:
 
 - **Native plan-based detection:** `terraform plan -refresh-only -detailed-exitcode` plus JSON parsing. This is the lowest-dependency option and works identically on OpenTofu.
-- **Policy-as-code engines:** engines such as OPA/Conftest can evaluate the plan JSON against rules — for example, "no security group may allow 0.0.0.0/0 on port 22" — which turns drift classification into a policy problem rather than a custom script.
+- **Policy-as-code engines:** engines such as Open Policy Agent's `conftest` can evaluate the plan JSON against rules — for example, "no security group may allow 0.0.0.0/0 on port 22" — which turns drift classification into a policy problem rather than a custom script ([OPA documentation](https://www.openpolicyagent.org/docs/latest/)).
 - **Cloud-native config recorders:** AWS Config, Azure Policy, and GCP's asset inventory can detect out-of-band changes independently of Terraform state. They are useful as a second opinion because they do not depend on the state file being accurate.
 - **Commercial drift platforms:** several vendors offer continuous drift detection with dashboards. They are worth evaluating if the estate is large enough that building the classification layer in-house is a full-time job, but the underlying mechanism is still refresh-and-compare, so the same failure modes apply.
 

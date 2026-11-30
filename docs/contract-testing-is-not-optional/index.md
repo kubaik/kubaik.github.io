@@ -24,7 +24,7 @@ A typical failure mode: Team A owns the orders service, Team B owns notification
 
 The general shape of this bug: the test that was supposed to catch the break was testing a *copy* of the integration. Staging is a copy. Mocks are copies. The only artifact that isn't a copy is the consumer's actual expectations, encoded somewhere the provider's CI can run against.
 
-A second failure mode: the end-to-end suite grows slow and flaky, teams stop trusting it, and merges happen on red because "it's probably the flaky one." Integration breakage ships anyway, and the signal that would have caught it is gone.
+A second failure mode: the end-to-end suite grows slow and flaky, teams stop trusting it, and merges happen on red because "it's probably the flaky one." Integration breakage ships anyway, and the signal that would have caught it is gone. Google's testing guidance makes the same point structurally: the larger and more integrated the test, the slower and more brittle it becomes, which is why the recommended shape is many small fast tests and few large ones ([Google Testing Blog](https://testing.googleblog.com/2015/04/just-say-no-to-more-end-to-end-tests.html)).
 
 A third: the provider team doesn't know who its consumers are. A change breaks something, the incident channel fills with people from a team the provider has never heard of, and there was no way to run the consumers' checks because the consumers never published them anywhere reachable.
 
@@ -34,7 +34,7 @@ The shift that makes this work: **the contract belongs to the consumer.** The pr
 
 This inverts the usual direction. Instead of the provider publishing a spec and hoping consumers conform, consumers publish their expectations and the provider verifies against them. The provider's CI runs every consumer's contract; a change that would break a consumer turns the build red before the change ships, and the output names the consumer and the field.
 
-This is the model behind consumer-driven contract testing tools. Pact is the best-known open-source implementation, and Pact Broker is the component that stores contracts and tracks which provider versions have verified which consumer versions. The model is tool-agnostic: a crude version can be built from JSON fixtures in a shared repository plus a CI job that replays them. The discipline matters more than the tool.
+This is the model behind consumer-driven contract testing tools. Pact is the best-known open-source implementation, and Pact Broker is the component that stores contracts and tracks which provider versions have verified which consumer versions ([Pact documentation](https://docs.pact.io/)). The model is tool-agnostic: a crude version can be built from JSON fixtures in a shared repository plus a CI job that replays them. The discipline matters more than the tool.
 
 Four properties define the model:
 
@@ -48,7 +48,7 @@ Four properties define the model:
 
 ## What a contract looks like
 
-Pact's documentation describes the flow: consumers generate pact files (JSON documents describing requests and expected responses), publish them to a broker, and providers run a verification step that replays those requests against the real provider and asserts the responses match. The broker tracks which provider versions have verified which consumer versions, so "is this provider version safe to deploy?" becomes a lookup rather than a guess.
+Pact's documentation describes the flow: consumers generate pact files (JSON documents describing requests and expected responses), publish them to a broker, and providers run a verification step that replays those requests against the real provider and asserts the responses match ([Pact: how it works](https://docs.pact.io/getting_started/how_pact_works)). The broker tracks which provider versions have verified which consumer versions, so "is this provider version safe to deploy?" becomes a lookup rather than a guess.
 
 A minimal consumer-side contract in Pact's JavaScript DSL looks roughly like this. The exact API varies by language and binding version, so check the docs for yours.
 
@@ -100,6 +100,8 @@ Suppose orders-service wants to remove `email` because a new `contact` object re
 
 The reasoning to show explicitly: the contract did not make the change impossible. It moved the moment of discovery from a production incident to a pull request, where someone can still choose among the three options. That timing shift is the entire value proposition. Whether the provider ultimately removes the field matters less than the fact that the decision was made deliberately.
 
+A second worked case shows where matchers matter. Suppose the contract in the previous section had been written with an exact-value assertion — `total: 4500` rather than `integer(4500)`. A provider that starts returning `4600` for the same order would fail verification even though the consumer handles any positive integer fine. The failure is a false positive, and false positives are how a contract suite loses credibility. The rule that follows: assert on *shape and type* for values that legitimately vary (prices, timestamps, IDs), and assert on *exact values* only for enum-like fields where the consumer's logic branches. Every matcher choice is a statement about what the consumer actually depends on.
+
 ## Measuring whether it helps
 
 Claims about "fewer incidents" are easy to make and hard to defend. What can be measured, and how:
@@ -123,7 +125,7 @@ Contract testing does not replace everything, and pretending otherwise would be 
 
 **Very small systems.** With two services owned by one team, a shared test suite that imports both and asserts the integration is simpler and catches the same bugs. Contract testing earns its keep when ownership is split and the provider can't easily run the consumer's code.
 
-**Event-driven and async systems.** Message contracts are possible — Pact supports them — but they are more complex than request/response because ordering and delivery guarantees matter. Budget more setup time and expect rougher edges.
+**Event-driven and async systems.** Message contracts are possible — Pact supports them — but they are more complex than request/response because ordering and delivery guarantees matter ([Pact: message contracts](https://docs.pact.io/getting_started/how_pact_works#messages)). Budget more setup time and expect rougher edges.
 
 ## A decision checklist
 
@@ -144,7 +146,7 @@ The cost side, honestly: expect a few days of setup for the first provider-consu
 
 **"Our API is internal, we don't need contracts."** Internal APIs are where this matters most, because there is no external pressure to keep them stable. External APIs have customers who complain; internal APIs have consumers who silently break. The absence of a contract makes internal changes more dangerous, not less.
 
-**"We use OpenAPI, isn't that a contract?"** An OpenAPI spec describes what the provider *can* return. A contract describes what the consumer *requires*. These are different sets, and the gap between them is where breakage lives. An OpenAPI spec is a reasonable starting point for generating a consumer contract, but the consumer still has to narrow it to what it actually uses.
+**"We use OpenAPI, isn't that a contract?"** An OpenAPI spec describes what the provider *can* return. A contract describes what the consumer *requires*. These are different sets, and the gap between them is where breakage lives. An OpenAPI spec is a reasonable starting point for generating a consumer contract, but the consumer still has to narrow it to what it actually uses. The OpenAPI specification itself is a description language for HTTP APIs, not a consumer-expectation format ([OpenAPI Specification](https://spec.openapis.org/oas/latest.html)).
 
 **"This is just more tests to maintain."** It is more tests, but they fail for one reason: a real integration break. They don't flake on network, they don't need a database, and they run in seconds. The maintenance cost is usually lower than the end-to-end suite they let you shrink.
 

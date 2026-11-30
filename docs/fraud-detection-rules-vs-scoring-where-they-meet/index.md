@@ -46,9 +46,9 @@ Start with the rules gate. These are policy, not pattern. They are the condition
 
 ```python
 # rules_gate.py — pure functions, no I/O, deterministic
-# Each rule returns (fired: bool, reason_code: str)
+# Each rule returns a reason code; an empty list means "no hard block"
 
-def hard_block_rules(txn, device, history):
+def hard_block_rules(txn, device, history, now):
     reasons = []
 
     # Policy: sanctioned jurisdictions
@@ -60,12 +60,14 @@ def hard_block_rules(txn, device, history):
         reasons.append('DENYLISTED_DEVICE')
 
     # Policy: card reported stolen in the last 24h
-    if history.get('card_reported_stolen_at') and \
-       (now() - history['card_reported_stolen_at']) < timedelta(hours=24):
+    reported = history.get('card_reported_stolen_at')
+    if reported is not None and (now - reported) < timedelta(hours=24):
         reasons.append('CARD_REPORTED_STOLEN')
 
     return reasons
 ```
+
+The `now` argument is passed in rather than read from the clock inside the function. That keeps the gate testable: a unit test can pin `now` and assert on the exact reason codes without freezing time. Pure functions with injected time are also easy to replay against historical traffic when a rule change is proposed.
 
 Note what these rules are *not*: they are not "amount > $500", not "velocity > 5/hour", not "country mismatch". Those are pattern signals. They belong in the model, or as features feeding the score, because the right threshold for them changes with the fraud landscape and with your customer base. A hard-coded `amount > $500` block is a rule masquerading as policy, and it will be the rule that blocks a legitimate customer buying a laptop and generates a support ticket nobody can resolve.
 
@@ -152,13 +154,15 @@ Because fraud systems are evaluated against moving targets, the useful disciplin
 
 None of these require a specific vendor or platform. They require that the decision path emits structured events, which is an argument for the three-file shape above: a pure gate, a model wrapper that returns its features, and a policy layer that stamps the final decision with its source.
 
+Two standards are worth reading before instrumenting anything. The **Payment Card Industry Data Security Standard** (PCI DSS) constrains what cardholder data you may store and where, which affects what you can log in those structured events; the current standard and supporting documents are published on the [PCI Security Standards Council site](https://www.pcisecuritystandards.org/). For the data model itself, the **OpenTelemetry** project defines a vendor-neutral way to emit the decision events described above as spans and attributes, documented in the [OpenTelemetry documentation](https://opentelemetry.io/docs/). Neither is fraud-specific; both remove ambiguity about what "logging the decision" concretely means.
+
 ## The advanced version
 
 Once the basic three-layer architecture is in place, three refinements matter.
 
 **Shadow scoring.** Run the model in parallel with the live decision without acting on its output, and log both. This lets you evaluate a new model or a new threshold against real traffic before it affects anyone. It also gives you the counterfactual data you need to answer "what would have happened if we had blocked at 0.8 instead of 0.9".
 
-**Feedback loops and label delay.** Fraud labels arrive late — a chargeback may land 60 to 120 days after the transaction. This means the model is always training on a partially-labeled past. The practical implication is that you need a strategy for the unlabeled recent window: either exclude it, or use a proxy label (manual review outcomes, customer complaints) with the understanding that it is biased. Teams that ignore label delay end up with a model that is excellent at detecting last quarter's fraud.
+**Feedback loops and label delay.** Fraud labels arrive late. Under the card network dispute rules, a chargeback can be raised weeks after the transaction and the representment cycle adds further delay, so the model is always training on a partially-labeled past. The practical implication is that you need a strategy for the unlabeled recent window: either exclude it, or use a proxy label (manual review outcomes, customer complaints) with the understanding that it is biased. Teams that ignore label delay end up with a model that is excellent at detecting last quarter's fraud.
 
 **Adversarial drift.** Fraudsters adapt to your rules. A rule that fires today may be neutralized tomorrow by a small change in behavior. This is an argument for keeping the rules gate small and monitoring rule hit rates. It is also an argument for not putting adaptive signals in the rules gate, where they are easy to observe and reverse-engineer.
 

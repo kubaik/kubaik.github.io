@@ -1,6 +1,6 @@
 # Claude Code after a year: daily wins
 
-Agentic coding assistants are most useful when they are scoped to a narrow, verifiable task. "Bump this dependency and prove the tests still pass" is exactly that kind of task: the success condition is mechanical, the blast radius is small, and a failing run costs nothing if the agent rolls back cleanly. This article walks through the design of a test-gated dependency patcher, the failure modes that show up in practice, and how to instrument it so you can tell whether it is actually working.
+Agentic coding assistants are most useful when they are scoped to a narrow, verifiable task. "Bump this dependency and prove the tests still pass" is exactly that kind of task: the success condition is mechanical, the blast radius is small, and a failing run costs nothing if the agent rolls back cleanly. This article walks through the design of a test-gated dependency patcher, the failure modes that show up in practice, and how to instrument it so a team can tell whether it is actually working.
 
 ## The problem with ungated automation
 
@@ -8,18 +8,20 @@ The common failure mode for dependency automation is not "the agent wrote bad co
 
 The design principle that follows is simple: **the agent may propose, but only a passing test suite may publish.** Everything below is in service of that.
 
-A second, subtler failure mode is environment drift. A patch validated on one architecture or base image can fail on another. If your CI runs on `arm64` and production runs on `x86_64`, a native module that builds fine in one place can crash in the other. The containerized test step is what catches this, provided the container image matches the target environment.
+A second, subtler failure mode is environment drift. A patch validated on one architecture or base image can fail on another. If CI runs on `arm64` and production runs on `x86_64`, a native module that builds fine in one place can crash in the other. The containerized test step is what catches this, provided the container image matches the target environment.
+
+A third is prompt scope. An agent told to "upgrade express" may decide that adjacent code is worth tidying. The prompt is a request, not an enforcement mechanism; the enforcement has to be a check on the resulting diff. That check appears in the failure-modes section below.
 
 ## Prerequisites
 
-The instructions below assume a Unix-like host (macOS or a recent Ubuntu LTS), Node.js 20 LTS, and Python 3.11. You will need:
+The instructions below assume a Unix-like host (macOS or a recent Ubuntu LTS), Node.js 20 LTS, and Python 3.11. Node 20 is an LTS release line, which makes it a reasonable default for a test image. You will need:
 
-- An agentic coding CLI that can read a repository and emit a unified diff.
-- Docker with BuildKit enabled, so test containers start quickly.
+- An agentic coding CLI that can read a repository and emit a unified diff. The examples below use a generic `claude` binary with an `execute` subcommand; substitute whatever invocation your vendor documents, and verify the flags against its reference before relying on them.
+- Docker with BuildKit enabled, so test containers start quickly. BuildKit is the default builder in current Docker Engine releases ([Docker docs](https://docs.docker.com/build/buildkit/)).
 - A GitHub repository with at least one service that runs tests in CI.
-- A GitHub token with `repo` scope (or a fine-grained token with contents and pull-request write access).
+- A GitHub token with `repo` scope (or a fine-grained token with contents and pull-request write access). Fine-grained tokens are the narrower option ([GitHub docs](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens)).
 
-The patcher is intentionally small. Its value is in the seams: where the agent's output meets your test suite, your container runtime, and your version control.
+The patcher is intentionally small. Its value is in the seams: where the agent's output meets the test suite, the container runtime, and version control.
 
 ## Step 1 — environment setup
 
@@ -62,7 +64,6 @@ Create a directory `.claude-agent` and add `patcher.py`.
 from pathlib import Path
 import asyncio
 import subprocess
-import json
 from typing import List
 
 import docker
@@ -162,7 +163,7 @@ if __name__ == "__main__":
     asyncio.run(claude_plan(alert))
 ```
 
-Two details in that script matter more than the rest. First, the branch is created **after** the tests pass, so a failed run never leaves a remote branch behind. Second, the rollback is `git reset --hard HEAD~1`, which discards the agent's commit entirely. If your repository uses a different default branch or a rebase workflow, adjust the reset target accordingly — `HEAD~1` assumes exactly one commit was made.
+Two details in that script matter more than the rest. First, the branch is created **after** the tests pass, so a failed run never leaves a remote branch behind. Second, the rollback is `git reset --hard HEAD~1`, which discards the agent's commit entirely. That assumes exactly one commit was made. If the repository's default branch is not the current branch, or a rebase workflow is in use, adjust the reset target — `git reset --hard` is documented as moving the current branch pointer and discarding working-tree changes ([git-reset docs](https://git-scm.com/docs/git-reset)).
 
 Run it once against a fixture repository to confirm the plumbing:
 
@@ -209,30 +210,30 @@ async def run_tests_with_retry(service_dir: str) -> bool:
 
 Note that only `APIError` is retried. A non-zero exit code from the test command is a real failure and should not be retried — retrying a deterministic failure just burns time.
 
-The GitHub API has documented rate limits, and a burst of Dependabot alerts can exhaust them. Handle the 403 response explicitly:
+The GitHub REST API documents primary rate limits and returns `403` or `429` with a `retry-after` header when they are exceeded ([GitHub docs](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api)). A burst of Dependabot alerts can exhaust them. Handle the response explicitly:
 
 ```python
+import os
+import asyncio
 from github import Github, GithubException
 
 g = Github(os.environ["GITHUB_TOKEN"])
 repo = g.get_repo("your-org/your-repo")
 
-try:
-    pr = repo.create_pull(
+def open_pr(branch: str, alert: Alert):
+    return repo.create_pull(
         title=f"Bump {alert.dependency} to {alert.new_version}",
         body="Auto-generated patch.",
         head=branch,
         base="main",
     )
+
+try:
+    pr = open_pr(branch, alert)
 except GithubException as e:
-    if e.status == 403 and "rate limit" in str(e).lower():
+    if e.status in (403, 429) and "rate limit" in str(e).lower():
         await asyncio.sleep(60)
-        pr = repo.create_pull(
-            title=f"Bump {alert.dependency} to {alert.new_version}",
-            body="Auto-generated patch.",
-            head=branch,
-            base="main",
-        )
+        pr = open_pr(branch, alert)
     else:
         raise
 ```
@@ -309,7 +310,6 @@ A test suite for the patcher itself should cover both branches:
 
 ```python
 import pytest
-from pathlib import Path
 from .patcher import Alert, claude_plan
 
 @pytest.mark.asyncio
@@ -353,14 +353,16 @@ Stubbing `run_tests` is deliberate. The unit test is verifying the control flow 
 
 ## Measuring whether it works
 
-Any claim about this design improving a workflow has to be measured on your own repository. The instrumentation above gives you the raw material. What to collect:
+Any claim about this design improving a workflow has to be measured on the repository it runs against. The instrumentation above gives the raw material. What to collect:
 
-- **Gate accuracy.** Count patches where the test suite passed but the change later broke something (a false negative), and patches where the suite failed but the change was fine (a false positive). The first is a coverage problem in your tests; the second is usually an environment mismatch.
+- **Gate accuracy.** Count patches where the test suite passed but the change later broke something (a false negative), and patches where the suite failed but the change was fine (a false positive). The first is a coverage problem in the tests; the second is usually an environment mismatch.
 - **Time to merge.** Compare the timestamp on the Dependabot alert to the merge timestamp on the resulting PR, before and after enabling the patcher.
-- **Cost per scan.** If you run the test container locally, cost is wall-clock time. If you run it in a cloud function, cost is `memory_GB × duration_seconds × the provider's GB-second rate`. Record the memory limit and the observed duration for each run; the arithmetic is then trivial and the rate is on the provider's pricing page.
-- **Rollback rate.** The fraction of runs that end in `git reset --hard`. A rising rollback rate is the earliest signal that your test suite or your container image has drifted.
+- **Cost per scan.** If the test container runs locally, cost is wall-clock time. If it runs in a cloud function, cost is `memory_GB × duration_seconds × the provider's GB-second rate`. Record the memory limit and the observed duration for each run; the arithmetic is then trivial and the rate is on the provider's pricing page.
+- **Rollback rate.** The fraction of runs that end in `git reset --hard`. A rising rollback rate is the earliest signal that the test suite or the container image has drifted.
 
-Compare two equal-length windows — for example, four weeks before and four weeks after — and report the deltas with the sample sizes. A change from 12 failed runs out of 100 to 1 out of 100 is meaningful; a change from 3 out of 25 to 2 out of 25 is noise.
+Compare two equal-length windows — for example, four weeks before and four weeks after — and report the deltas with the sample sizes. A change from 12 failed runs out of 100 to 1 out of 100 is meaningful; a change from 3 out of 25 to 2 out of 25 is noise. The tooling for this is unglamorous: a JSON record per run, a small query, and a table.
+
+*Illustrative example (numbers chosen for arithmetic, not measured):* suppose a repository averages 40 dependency alerts per month, the containerized suite takes 4 minutes per run, and 25% of patches fail the gate. That is 40 × 4 = 160 container-minutes per month, of which 40 failed runs account for 40 × 4 = 160 minutes of the total only if every alert is patched — so the gate itself costs 160 minutes and the failures cost 40 × 4 = 160 minutes of the same budget, not extra. The useful figure is human time: 40 PRs a month that a reviewer would otherwise have opened by hand, minus the 10 that fail and never reach review.
 
 ## Failure modes to expect
 
@@ -376,11 +378,11 @@ if len(changed) > 1:
     return PatchResult(success=False, log=["Patch touched multiple files."])
 ```
 
-**Architecture mismatch.** If your CI and production run on different CPU architectures or base images, a containerized test on the wrong image gives false confidence. Pin the test image to match production and assert the architecture at runtime.
+**Architecture mismatch.** If CI and production run on different CPU architectures or base images, a containerized test on the wrong image gives false confidence. Pin the test image to match production and assert the architecture at runtime.
 
-**Lockfile drift.** A dependency bump that updates `package.json` but not the lockfile will fail under `npm ci`. This is a *good* failure — it is the gate doing its job — but it means the agent's prompt should explicitly mention the lockfile, and the test command should be the same one CI runs.
+**Lockfile drift.** A dependency bump that updates `package.json` but not the lockfile will fail under `npm ci`. This is a *good* failure — it is the gate doing its job — but it means the agent's prompt should explicitly mention the lockfile, and the test command should be the same one CI runs. `npm ci` is documented as requiring the lockfile to be in sync with `package.json` ([npm docs](https://docs.npmjs.com/cli/v10/commands/npm-ci)).
 
-**Private registry authentication.** The test container does not inherit your host's `~/.npmrc`. Mount it:
+**Private registry authentication.** The test container does not inherit the host's `~/.npmrc`. Mount it:
 
 ```python
 volumes=[
@@ -392,6 +394,8 @@ volumes=[
 The `:ro` suffix matters; the container has no reason to write to your credentials file.
 
 **Credential expiry mid-run.** If the token used by the CLI is short-lived, a rotation failure will surface as an authentication error deep in the patch flow. Check token validity before starting work rather than after the diff has been applied.
+
+**Diff applies but does not build.** `git apply` succeeding only proves the patch is textually valid. If the test command does not include an install step, a broken manifest can pass. Run the install inside the container as part of the test command, not on the host.
 
 ## Choosing your gate
 
@@ -407,7 +411,7 @@ Most teams should start at the containerized test suite and add a smoke test onc
 ## FAQ
 
 **Can this run outside GitHub?**
-Yes. The publish step is the only GitHub-specific part. Substitute the equivalent CLI or API call for your host — for example, a merge-request creation call — and keep the branch-created-after-tests-pass ordering.
+Yes. The publish step is the only GitHub-specific part. Substitute the equivalent CLI or API call for the host — for example, a merge-request creation call — and keep the branch-created-after-tests-pass ordering.
 
 **What if the agent generates a patch that does not apply cleanly?**
 `git apply` will fail and raise. Catch that before committing, log the diff, and skip the alert. Do not fall back to `patch --fuzz`; a fuzzy apply is exactly the kind of silent change the gate exists to prevent.
@@ -420,28 +424,4 @@ Not automatically. The gate proves the tests pass; it does not prove the change 
 
 ## Do this next
 
-Pick one real Dependabot alert in a repository you own, set the `alert` object at the bottom of `patcher.py` to match it, and run the script once. Watch which step fails first — the diff apply, the container start, or the test command. That single run tells you more about your repository's readiness for agentic patching than any amount of reading, and it takes about thirty minutes including the container pull.
-
-## Related reading
-
-- [Claude Code after 365 days: what actually works](https://kubailabs.com/claude-code-after-a-year-daily-wins/)
-- [PR checklists are dead: AI agents do reviews now](https://kubailabs.com/pr-checklists-are-dead-ai-agents-do-reviews-now/)
-- [agent code review gap nobody admits](https://kubailabs.com/agent-code-review-gap-nobody-admits/)
-
-## Official documentation
-
-- [Docker documentation](https://docs.docker.com/)
-
----
-
-### About this article
-
-**Written by:** [Kubai Kevin](/about/), software developer based in Nairobi, Kenya.
-
-**How this article was produced:** This article was drafted by an automated LLM pipeline and passed automated checks (length, uniqueness, citation and claim filters). It has not been individually reviewed or edited line by line by a human before publication. Figures, benchmarks and scenarios are illustrative unless a source is linked; verify against official documentation before relying on them in production. See the [AI content policy](/ai-content-policy/).
-
-**Corrections:** Report errors via the [contact page](/contact/).
-
-**Last generated:** June 2026
-
-<!-- enhanced:v1 -->
+Pick one real Dependabot alert in a repository you own, set the `alert` object at the bottom of `patcher.py` to match it, and run the script once. Watch which step fails first — the diff apply, the container start, or the test command. That single run tells you more about the repository's readiness for agentic patching than any amount of reading, and it takes about thirty minutes including the container pull.
