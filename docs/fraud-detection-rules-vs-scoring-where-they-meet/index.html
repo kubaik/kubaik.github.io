@@ -4,17 +4,17 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Fraud detection: rules vs scoring, where they meet - Kubai Kevin</title>
-        <meta name="description" content="How to split fraud decisions between a deterministic rules gate and a calibrated scoring model, with a worked three-layer architecture and audit trail.">
+        <meta name="description" content="How to split fraud decisions between a deterministic rules gate and a calibrated scoring model, with code, failure modes and measurement guidance.">
         <meta name="keywords" content="FraudDetection, RulesEngine, Fraud, RiskScoringModel, Machinelearning">
         <meta name="author" content="Kubai Kevin">
         <meta name="base-path" content="">
         <meta property="article:author" content="Kubai Kevin">
         <meta property="article:published_time" content="2026-10-04T11:01:21.830716">
-        <meta property="article:modified_time" content="2026-10-04T11:04:49.717439+00:00">
+        <meta property="article:modified_time" content="2026-11-30T12:16:13.811094+00:00">
         <meta property="article:section" content="Technology">
         <meta property="og:type" content="article">
         <meta property="og:title" content="Fraud detection: rules vs scoring, where they meet">
-        <meta property="og:description" content="How to split fraud decisions between a deterministic rules gate and a calibrated scoring model, with a worked three-layer architecture and audit trail.">
+        <meta property="og:description" content="How to split fraud decisions between a deterministic rules gate and a calibrated scoring model, with code, failure modes and measurement guidance.">
         <meta property="og:url" content="https://kubailabs.com/fraud-detection-rules-vs-scoring-where-they-meet/">
         <meta property="og:site_name" content="Kubai Kevin">
         <meta property="og:locale" content="en_US">
@@ -24,17 +24,21 @@
         <meta property="og:image:height" content="630">
         <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:title" content="Fraud detection: rules vs scoring, where they meet">
-        <meta name="twitter:description" content="How to split fraud decisions between a deterministic rules gate and a calibrated scoring model, with a worked three-layer architecture and audit trail.">
+        <meta name="twitter:description" content="How to split fraud decisions between a deterministic rules gate and a calibrated scoring model, with code, failure modes and measurement guidance.">
         <meta name="twitter:image" content="https://kubailabs.com/static/og/fraud-detection-rules-vs-scoring-where-they-meet.png">
         <meta name="twitter:site" content="@KubaiKevin">
 
         <link rel="canonical" href="https://kubailabs.com/fraud-detection-rules-vs-scoring-where-they-meet/">
-        <meta name="robots" content="noindex, follow">
+        <meta name="robots" content="index, follow">
+
+        <link rel="preconnect" href="https://pagead2.googlesyndication.com">
         <link rel="preconnect" href="https://googleads.g.doubleclick.net">
         <link rel="preconnect" href="https://www.google-analytics.com">
 
         <script>window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}window.gtag=window.gtag||gtag;(function(){var EU_EEA_UK=['AT','BE','BG','CY','CZ','DE','DK','EE','ES','FI','FR','GB','GR','HR','HU','IE','IS','IT','LI','LT','LU','LV','MT','NL','NO','PL','PT','RO','SE','SI','SK'];var mm=document.cookie.match(/(?:^|;) *cookie_consent_v1=([^;]*)/);var g=mm&&decodeURIComponent(mm[1])==='accepted';var s=g?'granted':'denied';gtag('consent','default',{region:EU_EEA_UK,ad_storage:s,ad_user_data:s,ad_personalization:s,analytics_storage:s,functionality_storage:s,personalization_storage:s,wait_for_update:g?0:500});})();</script>
         <script src="/static/consent.js" defer></script>
+
+            <meta name="google-adsense-account" content="ca-pub-4477679588953789">
     <meta name="google-site-verification" content="GAh_7S5n0fb7zkvYaKlkw_YS1PUDwCpOYs4E7-cZ4VI">
     <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DST4PJYK6V"></script>
@@ -44,8 +48,11 @@
     gtag('js', new Date());
     gtag('config', 'G-DST4PJYK6V', {anonymize_ip: true});
     </script>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4477679588953789" crossorigin="anonymous"></script>
 
-        
+            <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
         <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -54,10 +61,10 @@
       "@type": "Article",
       "@id": "https://kubailabs.com/fraud-detection-rules-vs-scoring-where-they-meet/#article",
       "headline": "Fraud detection: rules vs scoring, where they meet",
-      "description": "How to split fraud decisions between a deterministic rules gate and a calibrated scoring model, with a worked three-layer architecture and audit trail.",
+      "description": "How to split fraud decisions between a deterministic rules gate and a calibrated scoring model, with code, failure modes and measurement guidance.",
       "datePublished": "2026-10-04T11:01:21+00:00",
-      "dateModified": "2026-10-04T11:04:49+00:00",
-      "wordCount": 3367,
+      "dateModified": "2026-11-30T12:16:13+00:00",
+      "wordCount": 3403,
       "timeRequired": "PT17M",
       "articleSection": "Technology",
       "inLanguage": "en-US",
@@ -205,7 +212,7 @@
             <header class="post-header">
                 <h1 itemprop="headline">Fraud detection: rules vs scoring, where they meet</h1>
                 
-                <p class="post-lead">How to split fraud decisions between a deterministic rules gate and a calibrated scoring model, with a worked three-layer architecture and audit trail.</p>
+                <p class="post-lead">How to split fraud decisions between a deterministic rules gate and a calibrated scoring model, with code, failure modes and measurement guidance.</p>
                 
                 
                 <div class="tags">
@@ -246,9 +253,9 @@
                     </p>
                     <p class="author-meta" style="margin:0.4rem 0 0;font-size:0.82rem;color:#888;">
                         17 min read
-                        &nbsp;·&nbsp; 3367 words
+                        &nbsp;·&nbsp; 3403 words
                         
-                        &nbsp;·&nbsp; Updated 2026-10-04
+                        &nbsp;·&nbsp; Updated 2026-11-30
                         
                         &nbsp;·&nbsp; <span title="Drafted by AI, topic-selected by the author — see the AI content policy">AI-assisted</span>
                     </p>
@@ -282,9 +289,9 @@
 <p>Assume a payments API handling card-not-present transactions. Latency budget for the fraud check is 150 ms p99 — this is an illustrative budget, not a measured one; substitute your own. The system has three inputs available synchronously: the transaction payload, a device fingerprint, and a customer history lookup from a fast store (for example, a key-value cache with single-digit-millisecond reads).</p>
 <p>Start with the rules gate. These are policy, not pattern. They are the conditions you would be uncomfortable explaining to a regulator if you did not have them:</p>
 <pre><code class="language-python"># rules_gate.py — pure functions, no I/O, deterministic
-# Each rule returns (fired: bool, reason_code: str)
+# Each rule returns a reason code; an empty list means &quot;no hard block&quot;
 
-def hard_block_rules(txn, device, history):
+def hard_block_rules(txn, device, history, now):
     reasons = []
 
     # Policy: sanctioned jurisdictions
@@ -296,12 +303,13 @@ def hard_block_rules(txn, device, history):
         reasons.append('DENYLISTED_DEVICE')
 
     # Policy: card reported stolen in the last 24h
-    if history.get('card_reported_stolen_at') and \
-       (now() - history['card_reported_stolen_at']) &lt; timedelta(hours=24):
+    reported = history.get('card_reported_stolen_at')
+    if reported is not None and (now - reported) &lt; timedelta(hours=24):
         reasons.append('CARD_REPORTED_STOLEN')
 
     return reasons
 </code></pre>
+<p>The <code>now</code> argument is passed in rather than read from the clock inside the function. That keeps the gate testable: a unit test can pin <code>now</code> and assert on the exact reason codes without freezing time. Pure functions with injected time are also easy to replay against historical traffic when a rule change is proposed.</p>
 <p>Note what these rules are <em>not</em>: they are not "amount &gt; $500", not "velocity &gt; 5/hour", not "country mismatch". Those are pattern signals. They belong in the model, or as features feeding the score, because the right threshold for them changes with the fraud landscape and with your customer base. A hard-coded <code>amount &gt; $500</code> block is a rule masquerading as policy, and it will be the rule that blocks a legitimate customer buying a laptop and generates a support ticket nobody can resolve.</p>
 <p>Now the scoring layer. The model takes features derived from the transaction, device, and history, and outputs a probability. The exact model is out of scope — logistic regression, gradient-boosted trees, and small neural nets are all used in production — but the interface matters:</p>
 <pre><code class="language-python"># scorer.py — wraps the model, returns a calibrated score
@@ -366,10 +374,11 @@ def decide(score, hard_block_reasons):
 <li><strong>Review outcomes as a proxy label.</strong> Manual review decisions arrive faster than chargebacks and are biased, but they are still the earliest signal that the score distribution has moved.</li>
 </ul>
 <p>None of these require a specific vendor or platform. They require that the decision path emits structured events, which is an argument for the three-file shape above: a pure gate, a model wrapper that returns its features, and a policy layer that stamps the final decision with its source.</p>
+<p>Two standards are worth reading before instrumenting anything. The <strong>Payment Card Industry Data Security Standard</strong> (PCI DSS) constrains what cardholder data you may store and where, which affects what you can log in those structured events; the current standard and supporting documents are published on the <a href="https://www.pcisecuritystandards.org/">PCI Security Standards Council site</a>. For the data model itself, the <strong>OpenTelemetry</strong> project defines a vendor-neutral way to emit the decision events described above as spans and attributes, documented in the <a href="https://opentelemetry.io/docs/">OpenTelemetry documentation</a>. Neither is fraud-specific; both remove ambiguity about what "logging the decision" concretely means.</p>
 <h2 id="the-advanced-version">The advanced version</h2>
 <p>Once the basic three-layer architecture is in place, three refinements matter.</p>
 <p><strong>Shadow scoring.</strong> Run the model in parallel with the live decision without acting on its output, and log both. This lets you evaluate a new model or a new threshold against real traffic before it affects anyone. It also gives you the counterfactual data you need to answer "what would have happened if we had blocked at 0.8 instead of 0.9".</p>
-<p><strong>Feedback loops and label delay.</strong> Fraud labels arrive late — a chargeback may land 60 to 120 days after the transaction. This means the model is always training on a partially-labeled past. The practical implication is that you need a strategy for the unlabeled recent window: either exclude it, or use a proxy label (manual review outcomes, customer complaints) with the understanding that it is biased. Teams that ignore label delay end up with a model that is excellent at detecting last quarter's fraud.</p>
+<p><strong>Feedback loops and label delay.</strong> Fraud labels arrive late. Under the card network dispute rules, a chargeback can be raised weeks after the transaction and the representment cycle adds further delay, so the model is always training on a partially-labeled past. The practical implication is that you need a strategy for the unlabeled recent window: either exclude it, or use a proxy label (manual review outcomes, customer complaints) with the understanding that it is biased. Teams that ignore label delay end up with a model that is excellent at detecting last quarter's fraud.</p>
 <p><strong>Adversarial drift.</strong> Fraudsters adapt to your rules. A rule that fires today may be neutralized tomorrow by a small change in behavior. This is an argument for keeping the rules gate small and monitoring rule hit rates. It is also an argument for not putting adaptive signals in the rules gate, where they are easy to observe and reverse-engineer.</p>
 <h2 id="quick-reference">Quick reference</h2>
 <table>
@@ -438,16 +447,6 @@ def decide(score, hard_block_reasons):
 <p>Begin with the gate and the policy layer, and log every decision with structured events. That logging becomes the training data for the first model, and shadow scoring lets you evaluate that model before it acts. The architecture does not depend on having a model on day one; it depends on having a place where the model will eventually go.</p>
 <h2 id="your-next-30-minutes">Your next 30 minutes</h2>
 <p>Open your fraud decision code and find the single place where a transaction becomes a block, a hold, or an allow. If that logic is spread across multiple files, handlers, or database triggers — if there is no single policy module — that is your gap. Write down every condition currently in that path and mark each one as "policy" or "pattern". The pattern ones are the candidates for a scoring layer, and the policy ones are your gate. You do not need to build the model today; you need to know where the boundary is.</p>
-<h2 id="related-reading">Related reading</h2>
-<ul>
-<li><a href="https://kubailabs.com/ai-model-poisoning-3-real-attacks-on-datasets/">AI model poisoning: 3 real attacks on datasets</a></li>
-<li><a href="https://kubailabs.com/why-do-production-agents-still-need-humans/">Why do production agents still need humans?</a></li>
-<li><a href="https://kubailabs.com/agent-platform-abstractions-a-case-study/">Agent platform abstractions: a case study</a></li>
-</ul>
-<h2 id="official-documentation">Official documentation</h2>
-<ul>
-<li><a href="https://sre.google/sre-book/monitoring-distributed-systems/">Google SRE Book: Monitoring Distributed Systems</a></li>
-</ul>
                 
                 
             </div>
@@ -461,8 +460,8 @@ def decide(score, hard_block_reasons):
                     <strong>How this article was made:</strong> Drafted with AI assistance
                     under <a href="/about/#editorial">Kubai Kevin's editorial rules</a>
                     and published by an automated pipeline without line-by-line human editing.
-                    It cites 1 primary-source
-                    domain; before publishing it passed
+                    It cites 2 primary-source
+                    domains; before publishing it passed
                     automated checks for topical scope, near-duplicate content, unsupported
                     claims and broken links. Verify figures against the linked sources before
                     relying on them.
@@ -476,10 +475,10 @@ def decide(score, hard_block_reasons):
                 <h2>Related Articles</h2>
                 <div class="related-grid">
                     
-                    <a class="related-card" href="/agent-drift-why-prod-breaks-without-human-checkpoints/">
-                        <h3>Agent drift: why prod breaks without human checkpoints</h3>
-                        <p>Why agents pass staging and drift in production, and how to add confidence thresholds, escalation queues and compliance guards that make drift visible.</p>
-                        <span class="related-meta">15 min read · 1 September 2026</span>
+                    <a class="related-card" href="/debug-ai-agent-failures-differently/">
+                        <h3>Debug AI agent failures differently</h3>
+                        <p>Structured logs catch infrastructure faults; behavior traces catch hallucinations and prompt drift. How to instrument both, measure detection time, and pick a stack.</p>
+                        <span class="related-meta">13 min read · 27 June 2026</span>
                     </a>
                     
                     <a class="related-card" href="/7-guardrails-for-safer-llm-apps/">
@@ -488,10 +487,10 @@ def decide(score, hard_block_reasons):
                         <span class="related-meta">18 min read · 25 October 2026</span>
                     </a>
                     
-                    <a class="related-card" href="/agent-drift-the-failure-mode-you-didnt-log/">
-                        <h3>Agent drift: the failure mode you didn&#39;t log</h3>
-                        <p>Agent drift is a distribution failure, not a model failure. How to detect it with categorical signatures and PSI, and contain it with state guards.</p>
-                        <span class="related-meta">15 min read · 18 September 2026</span>
+                    <a class="related-card" href="/agent-drift-why-prod-breaks-without-human-checkpoints/">
+                        <h3>Agent drift: why prod breaks without human checkpoints</h3>
+                        <p>Why agents pass staging and drift in production, and how to add confidence thresholds, escalation queues and compliance guards that make drift visible.</p>
+                        <span class="related-meta">15 min read · 1 September 2026</span>
                     </a>
                     
                 </div>

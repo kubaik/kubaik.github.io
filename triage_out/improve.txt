@@ -62,7 +62,7 @@ docs/commit-ownership-in-ai-pair-coding/	Tags absent from body: Containers, LLMs
 docs/contract-testing-is-not-optional/	Tags absent from body: API Design, AI Agents
 docs/core-web-vitals-what-actually-moves-the-needle/	Tags absent from body: Containers, LLMs
 docs/csrf-and-samesite-cookies-what-breaks/	Tags absent from body: Payments
-docs/currency-switch-fails-in-ghana-one-config-file-to-rule/	Tags absent from body: API Design, Payments
+docs/currency-switch-fails-in-ghana-one-config-file-to-rule/	Tags absent from body: API Design, Fintech, Payments
 docs/database-restore-drills-that-mean-something/	Tags absent from body: Databases, Reliability
 docs/debug-ai-agent-failures-differently/	Tags absent from body: LLMs, Reliability, Observability
 docs/debug-ai-agents-failures-arent-just-bugs/	Tags absent from body: LLMs, Reliability, Vector Search
@@ -78,7 +78,7 @@ docs/duckdb-in-production-when-it-replaces-a-warehouse/	Tags absent from body: D
 docs/event-sourcing-pay-the-complexity-tax-only-here/	Tags absent from body: Distributed Systems, Data Engineering
 docs/evolve-your-monolith-without-rewriting-in-2026/	Tags absent from body: Distributed Systems, Software Architecture
 docs/foreign-ai-models-vs-sovereign-fintech-stacks-2026-reality/	Tags absent from body: LLMs, Python
-docs/fraud-detection-rules-vs-scoring-where-they-meet/	Tags absent from body: Fintech, Observability
+docs/fraud-detection-rules-vs-scoring-where-they-meet/	Tags absent from body: Fintech, AI Agents, Observability
 docs/gateway-api-wont-fix-your-ingress-mess/	Tags absent from body: API Design, Platform Engineering, Identity & Access
 docs/global-state-is-the-wrong-tool-for-ai-features/	Tags absent from body: LLMs, TypeScript
 docs/golden-paths-become-load-bearing-walls/	Tags absent from body: LLMs, Reliability

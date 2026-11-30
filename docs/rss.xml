@@ -5,11 +5,11 @@
     <link>https://kubailabs.com</link>
     <description>Fintech and payments backends, Python and AWS, and production LLM integration — written from Nairobi.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 30 Nov 2026 12:07:05 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 12:26:53 +0000</lastBuildDate>
     <item>
       <title>Dependency confusion: npm vs PyPI defenses</title>
       <link>https://kubailabs.com/dependency-confusion-npm-vs-pypi-defenses/</link>
-      <description>Dependency confusion: npm scopes vs PyPI&apos;s flat namespace.</description>
+      <description>How npm scopes and PyPI&apos;s flat namespace change dependency confusion risk, with config examples and a lockfile audit script.</description>
       <pubDate>Sun, 29 Nov 2026 06:22:32 +0000</pubDate>
       <guid>https://kubailabs.com/dependency-confusion-npm-vs-pypi-defenses/</guid>
     </item>
@@ -107,7 +107,7 @@
     <item>
       <title>CSRF and SameSite cookies: what breaks</title>
       <link>https://kubailabs.com/csrf-and-samesite-cookies-what-breaks/</link>
-      <description>CSRF and SameSite cookies: why Lax still allows state-changing GETs, how to add a double-submit token, and the Secure flag mistake that silently drops…</description>
+      <description>How SameSite=Lax, Strict and None change CSRF exposure, which attacks survive the default, and how to verify cookie behavior in a real browser.</description>
       <pubDate>Thu, 19 Nov 2026 20:13:23 +0000</pubDate>
       <guid>https://kubailabs.com/csrf-and-samesite-cookies-what-breaks/</guid>
     </item>
@@ -135,7 +135,7 @@
     <item>
       <title>Human-in-the-loop: when agents need a human veto</title>
       <link>https://kubailabs.com/human-in-the-loop-when-agents-need-a-human-veto/</link>
-      <description>Design agent approval gates that live in the executor, not the prompt: signed single-use tokens, per-action scope, audit trails and anti-rubber-stamp checks.</description>
+      <description>Where to place a human veto for AI agents, how to enforce it in code with signed approval tokens, and how to detect rubber-stamping.</description>
       <pubDate>Mon, 16 Nov 2026 05:32:11 +0000</pubDate>
       <guid>https://kubailabs.com/human-in-the-loop-when-agents-need-a-human-veto/</guid>
     </item>

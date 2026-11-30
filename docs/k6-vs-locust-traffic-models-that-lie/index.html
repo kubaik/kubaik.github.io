@@ -3,38 +3,42 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>k6 vs Locust: traffic models that lie - Kubai Kevin</title>
-        <meta name="description" content="Why closed-loop load tests under-report latency, how to build open-loop traffic models in k6 and Locust, and how to read the results without fooling yourself.">
+        <title>k6 vs Locust: choosing an honest traffic model - Kubai Kevin</title>
+        <meta name="description" content="How closed-loop and open-loop traffic models change load test results, with runnable k6 and Locust examples and a method for reading achieved rate.">
         <meta name="keywords" content="K6LoadTesting, LocustLoadTesting, Load, Realistic">
         <meta name="author" content="Kubai Kevin">
         <meta name="base-path" content="">
         <meta property="article:author" content="Kubai Kevin">
         <meta property="article:published_time" content="2026-11-07T17:38:37.096334">
-        <meta property="article:modified_time" content="2026-11-07T17:41:20.001030+00:00">
+        <meta property="article:modified_time" content="2026-11-30T12:19:42.810548+00:00">
         <meta property="article:section" content="Technology">
         <meta property="og:type" content="article">
-        <meta property="og:title" content="k6 vs Locust: traffic models that lie">
-        <meta property="og:description" content="Why closed-loop load tests under-report latency, how to build open-loop traffic models in k6 and Locust, and how to read the results without fooling yourself.">
+        <meta property="og:title" content="k6 vs Locust: choosing an honest traffic model">
+        <meta property="og:description" content="How closed-loop and open-loop traffic models change load test results, with runnable k6 and Locust examples and a method for reading achieved rate.">
         <meta property="og:url" content="https://kubailabs.com/k6-vs-locust-traffic-models-that-lie/">
         <meta property="og:site_name" content="Kubai Kevin">
         <meta property="og:locale" content="en_US">
         <meta property="og:image" content="https://kubailabs.com/static/og/k6-vs-locust-traffic-models-that-lie.png">
-        <meta property="og:image:alt" content="k6 vs Locust: traffic models that lie">
+        <meta property="og:image:alt" content="k6 vs Locust: choosing an honest traffic model">
         <meta property="og:image:width" content="1200">
         <meta property="og:image:height" content="630">
         <meta name="twitter:card" content="summary_large_image">
-        <meta name="twitter:title" content="k6 vs Locust: traffic models that lie">
-        <meta name="twitter:description" content="Why closed-loop load tests under-report latency, how to build open-loop traffic models in k6 and Locust, and how to read the results without fooling yourself.">
+        <meta name="twitter:title" content="k6 vs Locust: choosing an honest traffic model">
+        <meta name="twitter:description" content="How closed-loop and open-loop traffic models change load test results, with runnable k6 and Locust examples and a method for reading achieved rate.">
         <meta name="twitter:image" content="https://kubailabs.com/static/og/k6-vs-locust-traffic-models-that-lie.png">
         <meta name="twitter:site" content="@KubaiKevin">
 
         <link rel="canonical" href="https://kubailabs.com/k6-vs-locust-traffic-models-that-lie/">
-        <meta name="robots" content="noindex, follow">
+        <meta name="robots" content="index, follow">
+
+        <link rel="preconnect" href="https://pagead2.googlesyndication.com">
         <link rel="preconnect" href="https://googleads.g.doubleclick.net">
         <link rel="preconnect" href="https://www.google-analytics.com">
 
         <script>window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}window.gtag=window.gtag||gtag;(function(){var EU_EEA_UK=['AT','BE','BG','CY','CZ','DE','DK','EE','ES','FI','FR','GB','GR','HR','HU','IE','IS','IT','LI','LT','LU','LV','MT','NL','NO','PL','PT','RO','SE','SI','SK'];var mm=document.cookie.match(/(?:^|;) *cookie_consent_v1=([^;]*)/);var g=mm&&decodeURIComponent(mm[1])==='accepted';var s=g?'granted':'denied';gtag('consent','default',{region:EU_EEA_UK,ad_storage:s,ad_user_data:s,ad_personalization:s,analytics_storage:s,functionality_storage:s,personalization_storage:s,wait_for_update:g?0:500});})();</script>
         <script src="/static/consent.js" defer></script>
+
+            <meta name="google-adsense-account" content="ca-pub-4477679588953789">
     <meta name="google-site-verification" content="GAh_7S5n0fb7zkvYaKlkw_YS1PUDwCpOYs4E7-cZ4VI">
     <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DST4PJYK6V"></script>
@@ -44,8 +48,11 @@
     gtag('js', new Date());
     gtag('config', 'G-DST4PJYK6V', {anonymize_ip: true});
     </script>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4477679588953789" crossorigin="anonymous"></script>
 
-        
+            <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
         <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -53,11 +60,11 @@
     {
       "@type": "Article",
       "@id": "https://kubailabs.com/k6-vs-locust-traffic-models-that-lie/#article",
-      "headline": "k6 vs Locust: traffic models that lie",
-      "description": "Why closed-loop load tests under-report latency, how to build open-loop traffic models in k6 and Locust, and how to read the results without fooling yourself.",
+      "headline": "k6 vs Locust: choosing an honest traffic model",
+      "description": "How closed-loop and open-loop traffic models change load test results, with runnable k6 and Locust examples and a method for reading achieved rate.",
       "datePublished": "2026-11-07T17:38:37+00:00",
-      "dateModified": "2026-11-07T17:41:20+00:00",
-      "wordCount": 2653,
+      "dateModified": "2026-11-30T12:19:42+00:00",
+      "wordCount": 2580,
       "timeRequired": "PT13M",
       "articleSection": "Technology",
       "inLanguage": "en-US",
@@ -112,7 +119,7 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "k6 vs Locust: traffic models that lie",
+          "name": "k6 vs Locust: choosing an honest traffic model",
           "item": "https://kubailabs.com/k6-vs-locust-traffic-models-that-lie/"
         }
       ]
@@ -199,13 +206,13 @@
         <nav class="breadcrumb" aria-label="Breadcrumb">
             <a href="/">Home</a>
             <span>›</span>
-            <span>k6 vs Locust: traffic models that lie</span>
+            <span>k6 vs Locust: choosing an honest traffic model</span>
         </nav>
         <article class="blog-post" itemscope itemtype="https://schema.org/Article">
             <header class="post-header">
-                <h1 itemprop="headline">k6 vs Locust: traffic models that lie</h1>
+                <h1 itemprop="headline">k6 vs Locust: choosing an honest traffic model</h1>
                 
-                <p class="post-lead">Why closed-loop load tests under-report latency, how to build open-loop traffic models in k6 and Locust, and how to read the results without fooling yourself.</p>
+                <p class="post-lead">How closed-loop and open-loop traffic models change load test results, with runnable k6 and Locust examples and a method for reading achieved rate.</p>
                 
                 
                 <div class="tags">
@@ -236,29 +243,29 @@
                     </p>
                     <p class="author-meta" style="margin:0.4rem 0 0;font-size:0.82rem;color:#888;">
                         13 min read
-                        &nbsp;·&nbsp; 2653 words
+                        &nbsp;·&nbsp; 2580 words
                         
-                        &nbsp;·&nbsp; Updated 2026-11-07
+                        &nbsp;·&nbsp; Updated 2026-11-30
                         
                         &nbsp;·&nbsp; <span title="Drafted by AI, topic-selected by the author — see the AI content policy">AI-assisted</span>
                     </p>
                 </div>
             </div>
             <div class="post-content" itemprop="articleBody">
-                <p>Load testing tools are easy to run and hard to trust. Two teams can point k6 and Locust at the same staging URL, get wildly different p95 numbers, and both be technically correct — because the traffic model, not the tool, determines whether the result means anything. If scripted virtual users (VUs) think in lockstep, the latency curve is a fiction. If the arrival rate is open-loop but think time is zero, the test measures queueing at the server, not user experience. The problem worth solving is how to design a traffic model that survives the gap between "the test passed" and "production fell over."</p>
+                <p>Load testing tools are easy to run and hard to trust. Two teams can point k6 and Locust at the same staging URL, get different p95 numbers, and both be technically correct — because the traffic model, not the tool, determines whether the result means anything. If virtual users (VUs) think in lockstep, the latency curve describes the generator's patience rather than the server's behaviour. If the arrival rate is open-loop but think time is zero, the test measures queueing at the server, not user experience. The problem worth solving is how to design a traffic model that survives the gap between "the test passed" and "production fell over."</p>
 <h2 id="the-gap-between-virtual-users-and-real-arrivals">The gap between virtual users and real arrivals</h2>
-<p>Most load tests start with a closed-loop model: N virtual users, each running a loop of requests with some think time between iterations. k6's default <code>vus</code> + <code>duration</code> execution is exactly this. Locust's default <code>User</code> class with <code>wait_time</code> is the same idea. The model is intuitive — "simulate 500 users" — but it hides a coupling that real traffic does not have: in a closed loop, a slow response makes the user wait, which reduces the request rate. The system self-throttles. In an open-loop model, requests arrive at a fixed rate regardless of how slow the server is, so a slow server builds a queue, and the queue is what the p99 actually measures.</p>
+<p>Most load tests start with a closed-loop model: N virtual users, each running a loop of requests with some think time between iterations. k6's default <code>vus</code> + <code>duration</code> execution is exactly this (<a href="https://grafana.com/docs/k6/latest/using-k6/scenarios/executors/">k6 executors documentation</a>). Locust's default <code>User</code> class with <code>wait_time</code> is the same idea (<a href="https://docs.locust.io/en/stable/writing-a-locustfile.html#wait-time-attribute">Locust wait_time documentation</a>). The model is intuitive — "simulate 500 users" — but it hides a coupling that real traffic does not have: in a closed loop, a slow response makes the user wait, which reduces the request rate. The system self-throttles. In an open-loop model, requests arrive at a fixed rate regardless of how slow the server is, so a slow server builds a queue, and the queue is what the p99 actually measures.</p>
 <p>This distinction is not academic. A closed-loop test against a service that starts queuing will show flat latency and declining throughput — fewer requests per second, which looks like saturation, but not the latency explosion a real user experiences when many mobile clients all retry at once. The closed-loop test is a lie of omission: it cannot represent a thundering herd because the herd is politely waiting its turn.</p>
-<p>Open-loop models are the correct default for any user-facing endpoint behind a CDN or mobile network, because real arrivals do not care whether the server is ready. k6 exposes this through the <code>constant-arrival-rate</code> and <code>ramping-arrival-rate</code> executors. Locust exposes it through <code>constant_throughput</code> and <code>constant_pacing</code> wait-time strategies, plus <code>--processes</code> and distributed modes for generating enough load. The trap is that both tools let you write a closed-loop script in five lines and an open-loop one in fifteen, so the five-line version wins by default — and that is the version that gets committed.</p>
+<p>Open-loop models are the correct default for any user-facing endpoint behind a CDN or mobile network, because real arrivals do not care whether the server is ready. k6 exposes this through the <code>constant-arrival-rate</code> and <code>ramping-arrival-rate</code> executors (<a href="https://grafana.com/docs/k6/latest/using-k6/scenarios/executors/constant-arrival-rate/">k6 arrival-rate executors</a>). Locust exposes it through <code>constant_throughput</code> and <code>constant_pacing</code> wait-time strategies, plus <code>--processes</code> and distributed modes for generating enough load (<a href="https://docs.locust.io/en/stable/running-distributed.html">Locust distributed load generation</a>). The trap is that both tools let you write a closed-loop script in five lines and an open-loop one in fifteen, so the five-line version wins by default — and that is the version that gets committed.</p>
 <h2 id="what-a-traffic-model-actually-contains">What a traffic model actually contains</h2>
 <p>A traffic model is four decisions, not one. Teams commonly collapse them into "how many users" and then wonder why the test does not predict production.</p>
 <ol>
-<li><strong>Arrival process.</strong> Poisson (memoryless, realistic for independent users), uniform (easier to reason about, harsher on queues), or bursty (diurnal peaks, retry storms, marketing blasts). k6's arrival-rate executors approximate a Poisson process by default when you set <code>rate</code> and <code>timeUnit</code>; Locust's <code>constant_throughput</code> gives you a fixed rate, not Poisson, unless you add jitter yourself.</li>
+<li><strong>Arrival process.</strong> Poisson (memoryless, realistic for independent users), uniform (easier to reason about, harsher on queues), or bursty (diurnal peaks, retry storms, marketing blasts). k6's arrival-rate executors start iterations at a constant rate; whether the inter-arrival spacing is exactly Poisson or evenly spaced depends on the executor and version, so read the executor documentation rather than assuming. Locust's <code>constant_throughput</code> gives you a fixed rate, not Poisson, unless you add jitter yourself.</li>
 <li><strong>Session shape.</strong> How many requests per user session, in what order, with what branching. A login-then-browse-then-checkout flow is not three independent endpoints; it is a state machine, and the state machine is where realistic tests diverge from <code>http.get('/')</code> in a loop.</li>
 <li><strong>Think time.</strong> The pause between requests. Zero think time is a stress test, not a user model. On mobile networks, think time is dominated by radio state transitions and screen reading, not by the server. A common planning assumption is 2–10 seconds between page views for a browsing session — labelled as an assumption, not a measurement.</li>
 <li><strong>Data distribution.</strong> Which product IDs, which user accounts, which payload sizes. If every virtual user hits the same cached object, the test exercises the cache, not the database. A realistic model samples from a distribution that matches access logs — and if there are no access logs, the distribution is a guess, which is fine as long as it is labelled as one.</li>
 </ol>
-<p>The tool choice (k6 vs Locust) matters far less than whether these four decisions are made explicitly. k6 is a Go binary with a JavaScript scripting API; Locust is Python with a gevent-based runner. The performance characteristics of the load generator itself differ, but at the request rates most teams test (hundreds to low thousands of RPS), both will saturate the target before they saturate themselves. The real difference is in how each tool expresses the arrival model.</p>
+<p>The tool choice (k6 vs Locust) matters far less than whether these four decisions are made explicitly. k6 is a Go binary with a JavaScript scripting API (<a href="https://grafana.com/docs/k6/latest/">k6 documentation</a>); Locust is Python with a gevent-based runner (<a href="https://docs.locust.io/en/stable/">Locust documentation</a>). The performance characteristics of the load generator itself differ, but at the request rates most teams test (hundreds to low thousands of RPS), both will saturate the target before they saturate themselves — provided the generator is sized correctly, which is a separate measurement. The real difference is in how each tool expresses the arrival model.</p>
 <table>
 <thead>
 <tr>
@@ -290,7 +297,7 @@
 </tr>
 <tr>
 <td>Thresholds as code</td>
-<td><code>thresholds</code> in options, exit code on breach</td>
+<td><code>thresholds</code> in options, non-zero exit code on breach</td>
 <td>Custom <code>@events.quitting</code> listener or external check</td>
 </tr>
 <tr>
@@ -386,16 +393,6 @@ class BrowseUser(HttpUser):
 <p>Yes, and some teams do: k6 for protocol-level arrival-rate tests that gate CI, Locust for scenario tests that reuse application code and model multi-step flows. The risk is divergence — two scripts that claim to model the same traffic but disagree on think time or data distribution. Keep a single written traffic model document and derive both scripts from it; the tool is an implementation detail.</p>
 <h2 id="the-one-thing-to-change-first">The one thing to change first</h2>
 <p>Open the existing load test script and find the line that sets concurrency — <code>vus</code> in k6, <code>-u</code> in Locust. Before changing it, add one line that records the achieved request rate over time (k6: <code>--out csv=results.csv</code> and inspect <code>http_reqs</code>; Locust: <code>--csv=results</code> and read <code>requests.csv</code>). Run the test for at least five minutes, discard the first minute as warm-up, and compare the achieved rate to the configured rate. If they diverge by more than a few percent, the model is closed-loop in disguise, and every latency number reported from it is optimistic. That single comparison is the highest-value 30 minutes available on load testing this week.</p>
-<h2 id="related-reading">Related reading</h2>
-<ul>
-<li><a href="https://kubailabs.com/tool-calls-why-retries-stampede/">Tool calls: why retries stampede</a></li>
-<li><a href="https://kubailabs.com/ai-agents-circuit-breakers-are-not-optional/">AI agents: circuit breakers are not optional</a></li>
-<li>Thundering Herd: The Hidden Scaling Trap</li>
-</ul>
-<h2 id="official-documentation">Official documentation</h2>
-<ul>
-<li><a href="https://docs.locust.io/">Locust documentation</a></li>
-</ul>
                 
                 
             </div>
@@ -409,8 +406,8 @@ class BrowseUser(HttpUser):
                     <strong>How this article was made:</strong> Drafted with AI assistance
                     under <a href="/about/#editorial">Kubai Kevin's editorial rules</a>
                     and published by an automated pipeline without line-by-line human editing.
-                    It cites 1 primary-source
-                    domain; before publishing it passed
+                    It cites 2 primary-source
+                    domains; before publishing it passed
                     automated checks for topical scope, near-duplicate content, unsupported
                     claims and broken links. Verify figures against the linked sources before
                     relying on them.
@@ -436,10 +433,10 @@ class BrowseUser(HttpUser):
                         <span class="related-meta">15 min read · 19 August 2026</span>
                     </a>
                     
-                    <a class="related-card" href="/tool-calls-why-retries-stampede/">
-                        <h3>Tool calls: why retries stampede</h3>
-                        <p>Why per-client backoff fails under fan-out tool use, and how shared token buckets, single-flight and one-layer retries fix it.</p>
-                        <span class="related-meta">12 min read · 22 September 2026</span>
+                    <a class="related-card" href="/unlock-python-313s-free-threaded-gil-for-web-apps/">
+                        <h3>Unlock Python 3.13&#39;s free-threaded GIL for web apps</h3>
+                        <p>Free-threaded Python removes the GIL, but C extensions, shared state and pools break. A practical checklist for migrating a web service safely.</p>
+                        <span class="related-meta">14 min read · 22 June 2026</span>
                     </a>
                     
                 </div>

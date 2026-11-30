@@ -4,17 +4,17 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Compare Kafka, Redpanda, NATS for event-driven systems - Kubai Kevin</title>
-        <meta name="description" content="Compare Kafka, Redpanda and NATS on durability, tail latency and cost, with config defaults, failure modes and a bake-off checklist you can run yourself.">
+        <meta name="description" content="Compare Kafka, Redpanda and NATS JetStream on durability, latency and cost, with failure modes, measurement commands and a decision checklist.">
         <meta name="keywords" content="EventDrivenArchitecture, KafkaTuningGuide, RedpandaTieredStorage, NatsJetstreamLatency, EventBrokerBenchmarks, Apachekafka, Rag">
         <meta name="author" content="Kubai Kevin">
         <meta name="base-path" content="">
         <meta property="article:author" content="Kubai Kevin">
         <meta property="article:published_time" content="2026-06-14T18:22:50.210273">
-        <meta property="article:modified_time" content="2026-10-04T09:56:25.655150+00:00">
+        <meta property="article:modified_time" content="2026-11-30T12:11:59.644298+00:00">
         <meta property="article:section" content="Technology">
         <meta property="og:type" content="article">
         <meta property="og:title" content="Compare Kafka, Redpanda, NATS for event-driven systems">
-        <meta property="og:description" content="Compare Kafka, Redpanda and NATS on durability, tail latency and cost, with config defaults, failure modes and a bake-off checklist you can run yourself.">
+        <meta property="og:description" content="Compare Kafka, Redpanda and NATS JetStream on durability, latency and cost, with failure modes, measurement commands and a decision checklist.">
         <meta property="og:url" content="https://kubailabs.com/compare-kafka-redpanda-nats-for-event-driven-systems/">
         <meta property="og:site_name" content="Kubai Kevin">
         <meta property="og:locale" content="en_US">
@@ -24,17 +24,21 @@
         <meta property="og:image:height" content="630">
         <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:title" content="Compare Kafka, Redpanda, NATS for event-driven systems">
-        <meta name="twitter:description" content="Compare Kafka, Redpanda and NATS on durability, tail latency and cost, with config defaults, failure modes and a bake-off checklist you can run yourself.">
+        <meta name="twitter:description" content="Compare Kafka, Redpanda and NATS JetStream on durability, latency and cost, with failure modes, measurement commands and a decision checklist.">
         <meta name="twitter:image" content="https://kubailabs.com/static/og/compare-kafka-redpanda-nats-for-event-driven-systems.png">
         <meta name="twitter:site" content="@KubaiKevin">
 
         <link rel="canonical" href="https://kubailabs.com/compare-kafka-redpanda-nats-for-event-driven-systems/">
-        <meta name="robots" content="noindex, follow">
+        <meta name="robots" content="index, follow">
+
+        <link rel="preconnect" href="https://pagead2.googlesyndication.com">
         <link rel="preconnect" href="https://googleads.g.doubleclick.net">
         <link rel="preconnect" href="https://www.google-analytics.com">
 
         <script>window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}window.gtag=window.gtag||gtag;(function(){var EU_EEA_UK=['AT','BE','BG','CY','CZ','DE','DK','EE','ES','FI','FR','GB','GR','HR','HU','IE','IS','IT','LI','LT','LU','LV','MT','NL','NO','PL','PT','RO','SE','SI','SK'];var mm=document.cookie.match(/(?:^|;) *cookie_consent_v1=([^;]*)/);var g=mm&&decodeURIComponent(mm[1])==='accepted';var s=g?'granted':'denied';gtag('consent','default',{region:EU_EEA_UK,ad_storage:s,ad_user_data:s,ad_personalization:s,analytics_storage:s,functionality_storage:s,personalization_storage:s,wait_for_update:g?0:500});})();</script>
         <script src="/static/consent.js" defer></script>
+
+            <meta name="google-adsense-account" content="ca-pub-4477679588953789">
     <meta name="google-site-verification" content="GAh_7S5n0fb7zkvYaKlkw_YS1PUDwCpOYs4E7-cZ4VI">
     <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DST4PJYK6V"></script>
@@ -44,8 +48,11 @@
     gtag('js', new Date());
     gtag('config', 'G-DST4PJYK6V', {anonymize_ip: true});
     </script>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4477679588953789" crossorigin="anonymous"></script>
 
-        
+            <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
         <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -54,11 +61,11 @@
       "@type": "Article",
       "@id": "https://kubailabs.com/compare-kafka-redpanda-nats-for-event-driven-systems/#article",
       "headline": "Compare Kafka, Redpanda, NATS for event-driven systems",
-      "description": "Compare Kafka, Redpanda and NATS on durability, tail latency and cost, with config defaults, failure modes and a bake-off checklist you can run yourself.",
+      "description": "Compare Kafka, Redpanda and NATS JetStream on durability, latency and cost, with failure modes, measurement commands and a decision checklist.",
       "datePublished": "2026-06-14T18:22:50+00:00",
-      "dateModified": "2026-10-04T09:56:25+00:00",
-      "wordCount": 2724,
-      "timeRequired": "PT14M",
+      "dateModified": "2026-11-30T12:11:59+00:00",
+      "wordCount": 2939,
+      "timeRequired": "PT15M",
       "articleSection": "Technology",
       "inLanguage": "en-US",
       "author": {
@@ -205,7 +212,7 @@
             <header class="post-header">
                 <h1 itemprop="headline">Compare Kafka, Redpanda, NATS for event-driven systems</h1>
                 
-                <p class="post-lead">Compare Kafka, Redpanda and NATS on durability, tail latency and cost, with config defaults, failure modes and a bake-off checklist you can run yourself.</p>
+                <p class="post-lead">Compare Kafka, Redpanda and NATS JetStream on durability, latency and cost, with failure modes, measurement commands and a decision checklist.</p>
                 
                 
                 <div class="tags">
@@ -240,10 +247,10 @@
                         <a href="/about/">More about the author →</a>
                     </p>
                     <p class="author-meta" style="margin:0.4rem 0 0;font-size:0.82rem;color:#888;">
-                        14 min read
-                        &nbsp;·&nbsp; 2724 words
+                        15 min read
+                        &nbsp;·&nbsp; 2939 words
                         
-                        &nbsp;·&nbsp; Updated 2026-10-04
+                        &nbsp;·&nbsp; Updated 2026-11-30
                         
                         &nbsp;·&nbsp; <span title="Drafted by AI, topic-selected by the author — see the AI content policy">AI-assisted</span>
                     </p>
@@ -251,18 +258,18 @@
             </div>
             <div class="post-content" itemprop="articleBody">
                 <h2 id="why-broker-comparisons-go-wrong">Why broker comparisons go wrong</h2>
-<p>Most broker comparisons list features. Feature lists are nearly identical across the three systems that dominate event-driven architecture discussions: producers, topics/streams, brokers, consumers, replay, retention. The differences that actually decide your architecture live in defaults, in what happens when a node restarts, and in what the system does when a consumer falls behind.</p>
-<p>A second failure mode is benchmarking the wrong thing. A cluster tested with 1 KB messages at 1,000 events/sec tells you almost nothing about a pipeline pushing 4 KB events at 20,000/sec with a 50 ms end-to-end budget. The broker that wins an idle benchmark is often not the broker that holds its p99 under load.</p>
+<p>Most broker comparisons list features. Feature lists are nearly identical across the three systems that dominate event-driven architecture discussions: producers, topics or streams, brokers, consumers, replay, retention. The differences that actually decide an architecture live in defaults, in what happens when a node restarts, and in what the system does when a consumer falls behind.</p>
+<p>A second failure mode is benchmarking the wrong thing. A cluster tested with 1 KB messages at 1,000 events/sec says little about a pipeline pushing 4 KB events at 20,000/sec with a 50 ms end-to-end budget. The broker that wins an idle benchmark is often not the broker that holds its p99 under load.</p>
 <p>This article covers three systems:</p>
 <ul>
-<li><strong>Apache Kafka</strong> — a partitioned commit log with replication, widely deployed for durable event streaming.</li>
-<li><strong>Redpanda</strong> — a Kafka-API-compatible broker written in C++, with a built-in tiered-storage feature that offloads older log segments to object storage.</li>
-<li><strong>NATS with JetStream</strong> — a lightweight messaging system where JetStream adds streams, consumers, and optional persistence on top of core NATS pub/sub.</li>
+<li><strong>Apache Kafka</strong> — a partitioned commit log with replication, widely deployed for durable event streaming. The design is documented in the project's <a href="https://kafka.apache.org/documentation/#design">design notes</a>.</li>
+<li><strong>Redpanda</strong> — a Kafka-API-compatible broker that implements its own storage and replication engine and offers a tiered-storage feature that offloads older log segments to object storage. See the <a href="https://docs.redpanda.com/">Redpanda documentation</a>.</li>
+<li><strong>NATS with JetStream</strong> — a lightweight messaging system where JetStream adds streams, consumers, and optional persistence on top of core NATS pub/sub. See the <a href="https://docs.nats.io/nats-concepts/jetstream">JetStream documentation</a>.</li>
 </ul>
-<p>The goal is not to crown a winner. It is to give you the vocabulary and the measurement plan to pick correctly for your workload, and to recognize the three most common misconfiguration patterns.</p>
+<p>The goal is not to crown a winner. It is to give you the vocabulary and the measurement plan to pick correctly for a workload, and to recognize the three most common misconfiguration patterns.</p>
 <h2 id="the-real-axis-of-comparison-durability-vs-latency-vs-cost">The real axis of comparison: durability vs latency vs cost</h2>
-<p>Every broker here makes the same fundamental trade. To acknowledge a write durably, you must wait for it to reach stable storage and, in replicated systems, for enough replicas to confirm. To acknowledge it quickly, you must acknowledge before that work completes. There is no configuration that gives you both maximum durability and minimum latency; there is only a dial.</p>
-<p>Kafka exposes this dial through <code>acks</code> and <code>min.insync.replicas</code>. Redpanda exposes it through the same Kafka producer settings plus its own tiered-storage and fsync behavior. NATS JetStream exposes it through whether you use memory or file storage and whether file writes are synced to disk.</p>
+<p>Every broker here makes the same fundamental trade. To acknowledge a write durably, you must wait for it to reach stable storage and, in replicated systems, for enough replicas to confirm. To acknowledge it quickly, you must acknowledge before that work completes. There is no configuration that gives both maximum durability and minimum latency; there is only a dial.</p>
+<p>Kafka exposes this dial through <code>acks</code> and <code>min.insync.replicas</code>, both documented in the <a href="https://kafka.apache.org/documentation/#producerconfigs">producer config reference</a> and <a href="https://kafka.apache.org/documentation/#topicconfigs">topic config reference</a>. Redpanda exposes it through the same Kafka producer settings plus its own tiered-storage and fsync behavior. NATS JetStream exposes it through whether a stream uses memory or file storage and whether file writes are synced to disk, as described in the <a href="https://docs.nats.io/running-a-nats-service/configuration#jetstream">JetStream persistence documentation</a>.</p>
 <p>Three consequences follow, and they explain most "the broker lost my messages" and "the broker is too slow" reports:</p>
 <ol>
 <li><strong>Acknowledgment semantics are a producer-side decision.</strong> If the producer uses <code>acks=1</code>, the broker can acknowledge before all replicas have the data. A leader failure at the wrong moment loses the write. This is not a broker bug.</li>
@@ -272,9 +279,9 @@
 <p>The rest of this article works through each consequence with a concrete failure mode and a fix.</p>
 <h2 id="failure-mode-1-kafka-producer-batching-that-violates-a-latency-slo">Failure mode 1: Kafka producer batching that violates a latency SLO</h2>
 <p><strong>Symptom.</strong> End-to-end latency sits well above the target, but broker CPU, disk, and network look healthy. Producer-side timeouts and retries appear intermittently.</p>
-<p><strong>Root cause.</strong> Kafka's producer buffers records to form batches. Two settings govern when a batch is sent: <code>batch.size</code> (bytes) and <code>linger.ms</code> (time). A batch is sent when either threshold is reached. If you publish small records at a moderate rate, the batch never fills, so every record waits out the full <code>linger.ms</code> before being sent. The documented default for <code>linger.ms</code> is <code>0</code>, which means "send as soon as possible" — but many production configurations raise it deliberately for throughput, and a raised value is then inherited by every topic on that producer. If someone set <code>linger.ms=30000</code> for a bulk ingestion job and the same producer config is reused for a real-time topic, every real-time event waits up to 30 seconds.</p>
+<p><strong>Root cause.</strong> Kafka's producer buffers records to form batches. Two settings govern when a batch is sent: <code>batch.size</code> (bytes) and <code>linger.ms</code> (time). A batch is sent when either threshold is reached. If you publish small records at a moderate rate, the batch never fills, so every record waits out the full <code>linger.ms</code> before being sent. The documented default for <code>linger.ms</code> is <code>0</code>, which means "send as soon as possible" — but production configurations commonly raise it deliberately for throughput, and a raised value is then inherited by every topic on that producer. If someone set <code>linger.ms=30000</code> for a bulk ingestion job and the same producer config is reused for a real-time topic, every real-time event waits up to 30 seconds.</p>
 <p><strong>A second, separate symptom</strong> is <code>RecordTooLargeException</code>. That exception means the batch (not the individual record) exceeded <code>max.request.size</code> or the broker's <code>message.max.bytes</code>. Raising <code>batch.size</code> without raising <code>max.request.size</code> produces exactly this error.</p>
-<p><strong>Fix.</strong> Set <code>linger.ms</code> to a value derived from your latency budget, not copied from a throughput-oriented template. A reasonable starting point is 5 ms, which still allows batching under load but bounds the added latency. Keep <code>batch.size</code> large enough to hold a useful batch, and raise <code>max.request.size</code> to match so you do not trigger size exceptions.</p>
+<p><strong>Fix.</strong> Set <code>linger.ms</code> to a value derived from your latency budget, not copied from a throughput-oriented template. A starting point of 5 ms still allows batching under load but bounds the added latency. Keep <code>batch.size</code> large enough to hold a useful batch, and raise <code>max.request.size</code> to match so size exceptions do not fire.</p>
 <pre><code class="language-java">Properties props = new Properties();
 props.put(&quot;bootstrap.servers&quot;, &quot;kafka1:9092&quot;);
 
@@ -304,12 +311,12 @@ Producer&lt;String, byte[]&gt; producer = new KafkaProducer&lt;&gt;(props);
   --producer-props bootstrap.servers=kafka1:9092 acks=all linger.ms=5 batch.size=262144 \
   --print-metrics
 </code></pre>
-<p>Compare the reported <code>99th percentile latency</code> against your SLO. Then re-run with <code>linger.ms=0</code> and with your previous value to see how much of your tail latency is producer buffering. If the p99 barely moves between <code>linger.ms=0</code> and <code>linger.ms=5</code>, your bottleneck is elsewhere — broker replication, consumer processing, or network — and tuning the producer further will not help.</p>
+<p>Compare the reported <code>99th percentile latency</code> against your SLO. Then re-run with <code>linger.ms=0</code> and with your previous value to see how much of your tail latency is producer buffering. If the p99 barely moves between <code>linger.ms=0</code> and <code>linger.ms=5</code>, the bottleneck is elsewhere — broker replication, consumer processing, or network — and tuning the producer further will not help.</p>
 <h2 id="failure-mode-2-tiered-storage-cold-reads">Failure mode 2: tiered storage cold reads</h2>
 <p><strong>Symptom.</strong> Read latency is stable and low most of the time, then spikes on a regular cadence. Metrics show elevated disk read operations and elevated object-storage fetch latency.</p>
 <p><strong>Root cause.</strong> This applies to brokers with tiered storage, where older log segments are uploaded to object storage and evicted from local disk. When a consumer requests data that is no longer local, the broker must fetch the segment back. The first read pays that fetch; subsequent reads hit the local cache. A workload that repeatedly reads a window of data that has just aged out of the local cache will see the spike on every cycle.</p>
-<p><strong>Fix.</strong> Two knobs matter. First, how long a fetched segment stays in the local cache. Second, how large the local cache is allowed to grow. If your consumers routinely read the last N minutes of data, the local cache must be large enough and the retention long enough to hold that window.</p>
-<p>The exact setting names and units differ between distributions and versions, so verify against your broker's documentation rather than copying a snippet. The categories to look for are:</p>
+<p><strong>Fix.</strong> Two knobs matter. First, how long a fetched segment stays in the local cache. Second, how large the local cache is allowed to grow. If consumers routinely read the last N minutes of data, the local cache must be large enough and the retention long enough to hold that window.</p>
+<p>The exact setting names and units differ between distributions and versions, so verify against your broker's documentation rather than copying a snippet. For Kafka, the relevant options are documented under <a href="https://kafka.apache.org/documentation/#tiered_storage">tiered storage</a> in the broker configuration. For Redpanda, see the <a href="https://docs.redpanda.com/current/manage/tiered-storage/">tiered storage documentation</a>. The categories to look for are:</p>
 <ul>
 <li>Local cache size limit (bytes or percentage of disk).</li>
 <li>Cache eviction or retention duration.</li>
@@ -326,7 +333,7 @@ Producer&lt;String, byte[]&gt; producer = new KafkaProducer&lt;&gt;(props);
 <h2 id="failure-mode-3-persistence-that-is-not-synced">Failure mode 3: persistence that is not synced</h2>
 <p><strong>Symptom.</strong> Messages disappear during a rolling restart or a hard node failure. Consumers report missing sequence numbers or gaps. No application error is logged at publish time.</p>
 <p><strong>Root cause.</strong> This is the classic write-back cache problem, and it applies to any broker that acknowledges a write before it is flushed to stable storage. In a memory-mapped or buffered file design, the operating system may hold written data in the page cache and flush it later. If the process or the machine restarts before the flush, the data is gone even though the producer received an acknowledgment.</p>
-<p>NATS JetStream is the most common place teams encounter this, because JetStream's persistence is optional and its default tuning favors throughput. If you configure memory storage, data is not durable at all. If you configure file storage without synchronous writes, durability depends on the OS flush schedule.</p>
+<p>NATS JetStream is the most common place teams encounter this, because JetStream's persistence is optional and its default tuning favors throughput. If you configure memory storage, data is not durable at all. If you configure file storage without synchronous writes, durability depends on the OS flush schedule. The <a href="https://docs.nats.io/nats-concepts/jetstream/streams">JetStream stream configuration reference</a> documents the storage and sync options.</p>
 <p><strong>Fix.</strong> For NATS JetStream, use file storage and enable synchronous writes. The trade-off is explicit: each write waits for the disk, adding latency.</p>
 <pre><code class="language-conf"># nats-server.conf
 jetstream {
@@ -347,7 +354,7 @@ jetstream {
 <p>The same test applies to Kafka and Redpanda: produce numbered records, kill the leader during the run, and verify the consumer sees a contiguous sequence. If it does not, your <code>acks</code> / <code>min.insync.replicas</code> combination permits loss, and that is a configuration choice you should make deliberately.</p>
 <h2 id="how-to-run-a-fair-bake-off">How to run a fair bake-off</h2>
 <p>Broker benchmarks are only useful if they resemble your workload. Most published comparisons use small messages, idle clusters, and short runs, which measures the wrong regime. A bake-off that actually informs a decision has four properties.</p>
-<p><strong>1. Use production-shaped traffic.</strong> Same message size distribution, same key cardinality, same producer and consumer counts, same retention. If your events are 4 KB and bursty, do not benchmark 1 KB at a constant rate.</p>
+<p><strong>1. Use production-shaped traffic.</strong> Same message size distribution, same key cardinality, same producer and consumer counts, same retention. If events are 4 KB and bursty, do not benchmark 1 KB at a constant rate.</p>
 <p><strong>2. Run long enough to hit steady state.</strong> Compaction, segment rolling, tiered-storage uploads, and page-cache eviction all happen on timescales of minutes to hours. A five-minute test will not show them. Run for at least several hours, ideally through a full retention cycle.</p>
 <p><strong>3. Measure tail latency and loss, not averages.</strong> Averages hide the spikes that break SLOs. Record p50, p95, p99, and p99.9 for produce and consume latency. Count lost messages by sequence number gaps, not by log inspection.</p>
 <p><strong>4. Test failure, not just steady state.</strong> Kill a broker. Restart a broker. Fill a disk. Make the object store slow or unreachable. The behavior under failure is usually the deciding factor and is almost never in the benchmark table.</p>
@@ -386,6 +393,17 @@ jetstream {
 </tr>
 </tbody>
 </table>
+<h3 id="a-worked-sizing-example">A worked sizing example</h3>
+<p>Sizing decisions are often made from throughput claims rather than arithmetic. Here is an illustrative calculation with assumptions stated explicitly, so you can substitute your own numbers.</p>
+<p>Assume a topic receives 20,000 events/sec at 4 KB per event, with 7-day retention and replication factor 3.</p>
+<ul>
+<li>Raw ingest: 20,000 × 4 KB = 80,000 KB/sec ≈ 80 MB/sec.</li>
+<li>Per day: 80 MB/sec × 86,400 sec ≈ 6.9 GB/day.</li>
+<li>Seven days, one replica: ≈ 48 GB.</li>
+<li>With replication factor 3: ≈ 145 GB of local disk before any headroom.</li>
+</ul>
+<p>Now add headroom for segment rolling, compaction if enabled, and the fact that disk should not run near full: a common planning rule is to provision roughly twice the calculated footprint, which gives ≈ 290 GB per broker if the partition set is spread across three brokers, or ≈ 145 GB per broker if each broker holds a full replica. The point is not the exact figure; it is that the arithmetic is simple and the assumptions dominate the answer. Change the event rate to 50,000/sec and the footprint roughly doubles; change retention to 30 days and it roughly quadruples.</p>
+<p>This is where tiered storage changes the cost equation. If most reads touch only the last 24 hours, keeping 24 hours locally and the rest in object storage reduces local disk by roughly a factor of seven while preserving replay. The tail-latency cost of cold reads is the price of that reduction, and the measurement in the previous section is how you decide whether the price is acceptable.</p>
 <h2 id="decision-checklist">Decision checklist</h2>
 <p>Work through these in order. The first question that fails usually eliminates a broker.</p>
 <ol>
@@ -393,11 +411,11 @@ jetstream {
 <li><strong>What is your p99 end-to-end latency budget?</strong> If it is under 10 ms, tiered storage and large batching are both off the table for the hot path. If it is 50–100 ms, you can batch and tier aggressively.</li>
 <li><strong>How much data do you retain, and how often is it read?</strong> High retention with rare reads favors tiered storage. High retention with frequent reads of recent data favors local disk with a large cache.</li>
 <li><strong>What is your operational capacity?</strong> A system with fewer moving parts is easier to run, but "fewer moving parts" is not the same as "no tuning." Every broker here has defaults that assume a different workload than yours.</li>
-<li><strong>What does your team already run?</strong> Operational familiarity has real value. A well-tuned system your team understands usually beats a theoretically better system nobody can debug at 3 a.m.</li>
+<li><strong>What does your team already run?</strong> Operational familiarity has real value. A well-tuned system a team understands usually beats a theoretically better system nobody can debug at 3 a.m.</li>
 </ol>
 <h2 id="faq">FAQ</h2>
 <p><strong>Is Redpanda a drop-in replacement for Kafka?</strong></p>
-<p>It exposes the Kafka API, so Kafka clients generally work without code changes. That does not mean behavior is identical. Replication, storage, and tiered-storage behavior are implemented independently, and defaults differ. Treat it as a compatible API with different operational characteristics, and validate with your own bake-off rather than assuming equivalence.</p>
+<p>It exposes the Kafka API, so Kafka clients generally work without code changes. That does not mean behavior is identical. Replication, storage, and tiered-storage behavior are implemented independently, and defaults differ. Treat it as a compatible API with different operational characteristics, and validate with your own bake-off rather than assuming equivalence. The <a href="https://kafka.apache.org/protocol">Kafka protocol documentation</a> is the reference for what the API guarantees.</p>
 <p><strong>Does NATS JetStream guarantee durability?</strong></p>
 <p>Only if you configure it to. Persistence is optional, storage type is per-stream, and synchronous writes are a configuration choice. With memory storage, there is no durability. With file storage and sync enabled across replicas, writes survive restarts. The default is not the durable configuration.</p>
 <p><strong>Why does Kafka batch messages at all?</strong></p>
@@ -409,16 +427,6 @@ jetstream {
 <h2 id="do-this-now">Do this now</h2>
 <p>Open your producer configuration and find the value of <code>linger.ms</code> (Kafka and Redpanda) or your stream's storage and sync settings (NATS JetStream). Then answer one question in writing: what is the maximum amount of data you are willing to lose on a node failure, expressed in seconds or messages?</p>
 <p>If <code>linger.ms</code> is greater than your end-to-end latency budget, lower it and re-run a load test with your real message size. If your NATS stream uses memory storage or a single replica, and you claimed you need durability, change it now. If you cannot state your loss tolerance, that is the first thing to fix — no broker choice is correct until you know what you are optimizing for.</p>
-<h2 id="related-reading">Related reading</h2>
-<ul>
-<li><a href="https://kubailabs.com/postgres-17-swallowed-redis-kafka-timescale/">Postgres 17 swallowed Redis, Kafka, Timescale</a></li>
-<li>Cutting cloud egress costs: architecture that works</li>
-<li>Designing Fintech Systems for African Data-Residency Rules</li>
-</ul>
-<h2 id="official-documentation">Official documentation</h2>
-<ul>
-<li><a href="https://kafka.apache.org/documentation/">Apache Kafka documentation</a></li>
-</ul>
                 
                 
             </div>
@@ -432,8 +440,8 @@ jetstream {
                     <strong>How this article was made:</strong> Drafted with AI assistance
                     under <a href="/about/#editorial">Kubai Kevin's editorial rules</a>
                     and published by an automated pipeline without line-by-line human editing.
-                    It cites 1 primary-source
-                    domain; before publishing it passed
+                    It cites 3 primary-source
+                    domains; before publishing it passed
                     automated checks for topical scope, near-duplicate content, unsupported
                     claims and broken links. Verify figures against the linked sources before
                     relying on them.
@@ -459,10 +467,10 @@ jetstream {
                         <span class="related-meta">16 min read · 13 June 2026</span>
                     </a>
                     
-                    <a class="related-card" href="/supervisor-vs-swarm-vs-debate-vs-pipeline/">
-                        <h3>Supervisor vs swarm vs debate vs pipeline</h3>
-                        <p>Compare four multi-agent orchestration patterns: supervisor, swarm, debate, and pipeline. Covers failure modes, backpressure, retries, and how to measure each.</p>
-                        <span class="related-meta">19 min read · 3 August 2026</span>
+                    <a class="related-card" href="/opentelemetry-collector-pipelines-sampling-batching/">
+                        <h3>OpenTelemetry collector pipelines: sampling, batching, routing</h3>
+                        <p>How receivers, processors, and exporters interact under load, with worked memory arithmetic, sampling trade-offs, routing isolation, and metrics to watch.</p>
+                        <span class="related-meta">13 min read · 30 October 2026</span>
                     </a>
                     
                 </div>

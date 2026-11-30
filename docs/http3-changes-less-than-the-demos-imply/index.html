@@ -4,17 +4,17 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>HTTP/3 changes less than the demos imply - Kubai Kevin</title>
-        <meta name="description" content="HTTP/3 usually terminates at the CDN, so origin behavior barely changes. Here is where QUIC matters, where it does not, and how to measure a rollout.">
+        <meta name="description" content="HTTP/3 terminates at the edge in most deployments. Here is what actually changes at the origin, where QUIC helps, and how to measure it.">
         <meta name="keywords" content="Http, Quic, HttpProduction, QuicBackendImpact, HttpFallbackHttp, Backend, Softwareengineering, Http3, Http3production">
         <meta name="author" content="Kubai Kevin">
         <meta name="base-path" content="">
         <meta property="article:author" content="Kubai Kevin">
         <meta property="article:published_time" content="2026-10-24T03:52:19.685380">
-        <meta property="article:modified_time" content="2026-10-24T03:53:01.608003+00:00">
+        <meta property="article:modified_time" content="2026-11-30T12:18:19.294783+00:00">
         <meta property="article:section" content="Technology">
         <meta property="og:type" content="article">
         <meta property="og:title" content="HTTP/3 changes less than the demos imply">
-        <meta property="og:description" content="HTTP/3 usually terminates at the CDN, so origin behavior barely changes. Here is where QUIC matters, where it does not, and how to measure a rollout.">
+        <meta property="og:description" content="HTTP/3 terminates at the edge in most deployments. Here is what actually changes at the origin, where QUIC helps, and how to measure it.">
         <meta property="og:url" content="https://kubailabs.com/http3-changes-less-than-the-demos-imply/">
         <meta property="og:site_name" content="Kubai Kevin">
         <meta property="og:locale" content="en_US">
@@ -24,17 +24,21 @@
         <meta property="og:image:height" content="630">
         <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:title" content="HTTP/3 changes less than the demos imply">
-        <meta name="twitter:description" content="HTTP/3 usually terminates at the CDN, so origin behavior barely changes. Here is where QUIC matters, where it does not, and how to measure a rollout.">
+        <meta name="twitter:description" content="HTTP/3 terminates at the edge in most deployments. Here is what actually changes at the origin, where QUIC helps, and how to measure it.">
         <meta name="twitter:image" content="https://kubailabs.com/static/og/http3-changes-less-than-the-demos-imply.png">
         <meta name="twitter:site" content="@KubaiKevin">
 
         <link rel="canonical" href="https://kubailabs.com/http3-changes-less-than-the-demos-imply/">
-        <meta name="robots" content="noindex, follow">
+        <meta name="robots" content="index, follow">
+
+        <link rel="preconnect" href="https://pagead2.googlesyndication.com">
         <link rel="preconnect" href="https://googleads.g.doubleclick.net">
         <link rel="preconnect" href="https://www.google-analytics.com">
 
         <script>window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}window.gtag=window.gtag||gtag;(function(){var EU_EEA_UK=['AT','BE','BG','CY','CZ','DE','DK','EE','ES','FI','FR','GB','GR','HR','HU','IE','IS','IT','LI','LT','LU','LV','MT','NL','NO','PL','PT','RO','SE','SI','SK'];var mm=document.cookie.match(/(?:^|;) *cookie_consent_v1=([^;]*)/);var g=mm&&decodeURIComponent(mm[1])==='accepted';var s=g?'granted':'denied';gtag('consent','default',{region:EU_EEA_UK,ad_storage:s,ad_user_data:s,ad_personalization:s,analytics_storage:s,functionality_storage:s,personalization_storage:s,wait_for_update:g?0:500});})();</script>
         <script src="/static/consent.js" defer></script>
+
+            <meta name="google-adsense-account" content="ca-pub-4477679588953789">
     <meta name="google-site-verification" content="GAh_7S5n0fb7zkvYaKlkw_YS1PUDwCpOYs4E7-cZ4VI">
     <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DST4PJYK6V"></script>
@@ -44,8 +48,11 @@
     gtag('js', new Date());
     gtag('config', 'G-DST4PJYK6V', {anonymize_ip: true});
     </script>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4477679588953789" crossorigin="anonymous"></script>
 
-        
+            <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
         <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -54,11 +61,11 @@
       "@type": "Article",
       "@id": "https://kubailabs.com/http3-changes-less-than-the-demos-imply/#article",
       "headline": "HTTP/3 changes less than the demos imply",
-      "description": "HTTP/3 usually terminates at the CDN, so origin behavior barely changes. Here is where QUIC matters, where it does not, and how to measure a rollout.",
+      "description": "HTTP/3 terminates at the edge in most deployments. Here is what actually changes at the origin, where QUIC helps, and how to measure it.",
       "datePublished": "2026-10-24T03:52:19+00:00",
-      "dateModified": "2026-10-24T03:53:01+00:00",
-      "wordCount": 2575,
-      "timeRequired": "PT13M",
+      "dateModified": "2026-11-30T12:18:19+00:00",
+      "wordCount": 2481,
+      "timeRequired": "PT12M",
       "articleSection": "Technology",
       "inLanguage": "en-US",
       "author": {
@@ -205,7 +212,7 @@
             <header class="post-header">
                 <h1 itemprop="headline">HTTP/3 changes less than the demos imply</h1>
                 
-                <p class="post-lead">HTTP/3 usually terminates at the CDN, so origin behavior barely changes. Here is where QUIC matters, where it does not, and how to measure a rollout.</p>
+                <p class="post-lead">HTTP/3 terminates at the edge in most deployments. Here is what actually changes at the origin, where QUIC helps, and how to measure it.</p>
                 
                 
                 <div class="tags">
@@ -230,10 +237,10 @@
                         <a href="/about/">More about the author →</a>
                     </p>
                     <p class="author-meta" style="margin:0.4rem 0 0;font-size:0.82rem;color:#888;">
-                        13 min read
-                        &nbsp;·&nbsp; 2575 words
+                        12 min read
+                        &nbsp;·&nbsp; 2481 words
                         
-                        &nbsp;·&nbsp; Updated 2026-10-24
+                        &nbsp;·&nbsp; Updated 2026-11-30
                         
                         &nbsp;·&nbsp; <span title="Drafted by AI, topic-selected by the author — see the AI content policy">AI-assisted</span>
                     </p>
@@ -244,11 +251,11 @@
 <p>The useful question is not "should we adopt HTTP/3" but "what is the gap between what the edge terminates and what the origin actually sees?" A common failure mode: a team enables HTTP/3 at the load balancer or CDN, watches the graph go green, and finds the application behaving exactly as before — same head-of-line blocking on the backend connection pool, same retry storms, same 502s when one slow request pins a worker. The transport changed; the failure modes did not.</p>
 <p>This article covers where HTTP/3 and QUIC genuinely change backend behavior, where they are purely an edge concern, and how to reason about the boundary without a dedicated network team.</p>
 <h2 id="the-mechanism-briefly-and-precisely">The mechanism, briefly and precisely</h2>
-<p>QUIC is a transport protocol built on UDP. It folds together what TCP, TLS 1.3, and part of HTTP/2 stream multiplexing used to do in separate layers. The parts that matter for backend work:</p>
+<p>QUIC is a transport protocol built on UDP, specified in <a href="https://www.rfc-editor.org/rfc/rfc9000">RFC 9000</a>. It folds together what TCP, TLS 1.3, and part of HTTP/2 stream multiplexing used to do in separate layers. The parts that matter for backend work:</p>
 <ul>
-<li><strong>Streams are independent at the transport layer.</strong> A lost packet on one stream does not block delivery on another, because QUIC tracks loss per stream rather than per connection. TCP has no concept of streams, so a lost segment stalls everything behind it at the kernel level — the head-of-line blocking HTTP/2 could not fix because it sat above TCP.</li>
+<li><strong>Streams are independent at the transport layer.</strong> A lost packet on one stream does not block delivery on another, because QUIC tracks loss per stream rather than per connection (<a href="https://www.rfc-editor.org/rfc/rfc9000#section-2">RFC 9000, Section 2</a>). TCP has no concept of streams, so a lost segment stalls everything behind it at the kernel level — the head-of-line blocking HTTP/2 could not fix because it sat above TCP.</li>
 <li><strong>Connection establishment is shorter.</strong> A first connection combines the transport handshake and the TLS 1.3 handshake, so it typically needs one round trip before application data. Repeat connections can use 0-RTT resumption. A TCP plus TLS 1.3 handshake needs more round trips before the first byte of application data.</li>
-<li><strong>Connection migration is built in.</strong> A QUIC connection is identified by a connection ID, not by the four-tuple of source IP, source port, destination IP, and destination port. A client switching from Wi-Fi to cellular can keep the connection alive. TCP cannot do this without help from a higher layer.</li>
+<li><strong>Connection migration is built in.</strong> A QUIC connection is identified by a connection ID, not by the four-tuple of source IP, source port, destination IP, and destination port (<a href="https://www.rfc-editor.org/rfc/rfc9000#section-5.1">RFC 9000, Section 5.1</a>). A client switching from Wi-Fi to cellular can keep the connection alive. TCP cannot do this without help from a higher layer.</li>
 <li><strong>Encryption is mandatory, not optional.</strong> There is no cleartext QUIC in the deployed web. Header protection means middleboxes cannot inspect or rewrite transport headers the way they can with TCP.</li>
 </ul>
 <p>That last point is the one that quietly breaks things. More on it below.</p>
@@ -299,12 +306,12 @@
 </table>
 <p>The CPU row is not a footnote. QUIC moves encryption and congestion control into userspace. On a busy edge, that is more CPU per byte than kernel TCP with hardware offload. Teams terminating QUIC on general-purpose VMs commonly see the CPU cost before any latency benefit.</p>
 <h2 id="where-the-demos-mislead">Where the demos mislead</h2>
-<p>The typical HTTP/3 demo shows a page load on a simulated lossy mobile connection, with HTTP/3 winning on time to first byte and full load time. That result is real and well documented. It is also not the workload most backend teams optimize.</p>
+<p>The typical HTTP/3 demo shows a page load on a simulated lossy mobile connection, with HTTP/3 winning on time to first byte and full load time. That result is real and documented in the protocol's own rationale (<a href="https://www.rfc-editor.org/rfc/rfc9000#section-1">RFC 9000, Section 1</a>). It is also not the workload most backend teams optimize.</p>
 <p>Three patterns where the demo does not transfer:</p>
 <p><strong>1. Server-to-server traffic on a stable network.</strong> Two services in the same region, on a low-loss path, gain little from QUIC's loss isolation. Handshake savings matter for cold connections; a pooled, long-lived connection amortizes the handshake to nothing. The CPU cost of userspace crypto is paid on every byte.</p>
 <p><strong>2. Workloads dominated by a single large response.</strong> Stream independence helps when many streams compete and one stalls. If a request is one big body on one stream, a lost packet stalls that stream regardless of transport. QUIC does not make a single stream faster than a single TCP connection on the same path.</p>
 <p><strong>3. Anything behind a middlebox that drops UDP.</strong> This failure mode produces the most confused incident reports. Corporate firewalls, some VPNs, and older network equipment block or rate-limit UDP/443. The client usually falls back to HTTP/2, but fallback is not guaranteed to be fast, and if HTTP/2 was disabled at the edge because "we're on HTTP/3 now," those users are broken outright.</p>
-<p>The third point is the one to internalize: <strong>HTTP/3 is additive, never a replacement at the edge.</strong> Keep HTTP/2 and HTTP/1.1 listeners. The <code>Alt-Svc</code> header is how a server advertises HTTP/3 availability so clients can attempt it and fall back cleanly.</p>
+<p>The third point is the one to internalize: <strong>HTTP/3 is additive, never a replacement at the edge.</strong> Keep HTTP/2 and HTTP/1.1 listeners. The <code>Alt-Svc</code> header is how a server advertises HTTP/3 availability so clients can attempt it and fall back cleanly (<a href="https://www.rfc-editor.org/rfc/rfc7838">RFC 7838</a>).</p>
 <h2 id="a-decision-framework">A decision framework</h2>
 <p>Work through these in order and stop at the first "no."</p>
 <ol>
@@ -320,13 +327,13 @@
 <p>The server advertises HTTP/3 with a response header like:</p>
 <pre><code class="language-http">Alt-Svc: h3=&quot;:443&quot;; ma=86400
 </code></pre>
-<p><code>ma</code> is the max-age in seconds the client may remember the advertisement. If the header is served and the UDP listener then breaks, clients keep trying HTTP/3 for up to <code>ma</code> seconds before falling back. A short <code>ma</code> during rollout is a cheap safety valve.</p>
+<p><code>ma</code> is the max-age in seconds the client may remember the advertisement, defined in <a href="https://www.rfc-editor.org/rfc/rfc7838#section-3">RFC 7838, Section 3</a>. If the header is served and the UDP listener then breaks, clients keep trying HTTP/3 for up to <code>ma</code> seconds before falling back. A short <code>ma</code> during rollout is a cheap safety valve.</p>
 <h3 id="health-checks-must-not-assume-udp">Health checks must not assume UDP</h3>
 <p>Most load balancer health checks are TCP or HTTP over TCP. If a QUIC listener is added, the health check still passes while UDP/443 is silently blocked upstream. A separate check is needed — or at minimum an alert on the ratio of HTTP/3 to HTTP/2 sessions dropping to zero. A QUIC listener that accepts nothing looks healthy to a TCP check.</p>
 <h3 id="timeouts-and-retries">Timeouts and retries</h3>
 <p>QUIC has its own idle timeout and its own loss detection. If the application layer also has aggressive timeouts, double-timeout behavior can result: the transport retransmits while the app has already given up, or the app retries a request the transport was still delivering. Keep application-level timeouts longer than the transport's, and make retries idempotent. This is not new advice, but HTTP/3 makes transport timing less visible because it is not in the kernel.</p>
 <h3 id="observability">Observability</h3>
-<p>QUIC exposes <code>qlog</code>, a structured JSON event log for connection-level events. It is the packet-capture equivalent at the protocol layer, and it is the tool to reach for when a connection behaves strangely. On the server side, make sure access logs record the negotiated protocol version per request — many default log formats do not, which makes it impossible to answer "did this user get HTTP/3 or fall back?" after the fact.</p>
+<p>QUIC exposes <code>qlog</code>, a structured JSON event log for connection-level events, specified in an <a href="https://datatracker.ietf.org/doc/draft-ietf-quic-qlog-main-schema/">IETF draft</a>. It is the packet-capture equivalent at the protocol layer, and it is the tool to reach for when a connection behaves strangely. On the server side, make sure access logs record the negotiated protocol version per request — many default log formats do not, which makes it impossible to answer "did this user get HTTP/3 or fall back?" after the fact.</p>
 <h3 id="the-middlebox-problem-in-reverse">The middlebox problem in reverse</h3>
 <p>Because QUIC encrypts transport headers, some enterprise networks treat it as unknown traffic and block it. If a meaningful share of users sits behind such networks, the HTTP/3 adoption rate will plateau, and the HTTP/2 fallback path must be as fast as it was before. Do not let the fallback path rot.</p>
 <h2 id="what-outcomes-to-expect-and-their-limits">What outcomes to expect, and their limits</h2>
@@ -352,7 +359,7 @@
 <li><strong>Health checks that pass while UDP is blocked.</strong> Add a protocol-aware check or an alert on session ratio.</li>
 <li><strong>Logging without protocol version.</strong> You cannot debug what you cannot see.</li>
 <li><strong>CPU surprises at the edge.</strong> Userspace crypto costs more per byte than kernel TCP with offload. Size accordingly.</li>
-<li><strong>Treating 0-RTT as free.</strong> 0-RTT resumption has replay considerations; do not use it for non-idempotent requests without understanding the tradeoff.</li>
+<li><strong>Treating 0-RTT as free.</strong> 0-RTT resumption has replay considerations; do not use it for non-idempotent requests without understanding the tradeoff (<a href="https://www.rfc-editor.org/rfc/rfc9000#section-9.2">RFC 9000, Section 9.2</a>).</li>
 </ul>
 <h2 id="the-broader-lesson">The broader lesson</h2>
 <p>Transport upgrades change the shape of latency, not the shape of the application. The failure modes that hurt backend teams — unbounded connection pools, retries without idempotency, timeouts that fight each other, health checks that test the wrong thing — live above the transport and survive every protocol migration. HTTP/3 is worth enabling where it is cheap and observable, and it is not worth restructuring an origin for without a measured reason. Treat it as one more edge setting with a fallback path, not as a platform migration.</p>
@@ -367,16 +374,6 @@ If the edge terminates QUIC and forwards HTTP/1.1 or HTTP/2 to the origin, no. I
 Generally yes, per byte, because encryption and congestion control move into userspace rather than the kernel TCP stack with hardware offload. The cost is real but manageable at typical edge volumes; it becomes a sizing problem on high-throughput termination points. Measure CPU per request before and after enabling it.</p>
 <h2 id="do-this-next">Do this next</h2>
 <p>In the next 30 minutes: open your edge or load balancer configuration and check two things. First, whether HTTP/3 is enabled with HTTP/2 still available as fallback — if HTTP/2 is disabled, re-enable it now. Second, whether access logs record the negotiated protocol version per request. If they do not, add that field to the log format before changing anything else. An HTTP/3 rollout cannot be evaluated without measurement, and the fallback path is the part that breaks silently.</p>
-<h2 id="related-reading">Related reading</h2>
-<ul>
-<li><a href="https://kubailabs.com/poolers-wont-save-your-serverless-db/">Poolers won’t save your serverless DB</a></li>
-<li>Ship to Nairobi users: Starlink latency guide 2026</li>
-<li>Build apps that still work on 500 ms latency</li>
-</ul>
-<h2 id="official-documentation">Official documentation</h2>
-<ul>
-<li><a href="https://docs.stripe.com/api/idempotent_requests">Stripe: idempotent requests</a></li>
-</ul>
                 
                 
             </div>
@@ -390,8 +387,8 @@ Generally yes, per byte, because encryption and congestion control move into use
                     <strong>How this article was made:</strong> Drafted with AI assistance
                     under <a href="/about/#editorial">Kubai Kevin's editorial rules</a>
                     and published by an automated pipeline without line-by-line human editing.
-                    It cites 1 primary-source
-                    domain; before publishing it passed
+                    It cites 2 primary-source
+                    domains; before publishing it passed
                     automated checks for topical scope, near-duplicate content, unsupported
                     claims and broken links. Verify figures against the linked sources before
                     relying on them.
@@ -411,16 +408,16 @@ Generally yes, per byte, because encryption and congestion control move into use
                         <span class="related-meta">14 min read · 19 July 2026</span>
                     </a>
                     
-                    <a class="related-card" href="/serve-4g-as-baseline-apps-in-2026/">
-                        <h3>Serve 4G-as-baseline apps in 2026</h3>
-                        <p>Design APIs for 300 ms RTT, packet loss and data caps: payload budgets, stale-while-revalidate caching, adaptive fetch and honest measurement.</p>
-                        <span class="related-meta">14 min read · 3 July 2026</span>
+                    <a class="related-card" href="/mobile-first-ai-fails-you-didnt-plan/">
+                        <h3>Mobile-first AI fails you didn’t plan for</h3>
+                        <p>Why mobile-first AI features fail on slow, metered networks, what to measure, and which fixes reduce latency and data cost.</p>
+                        <span class="related-meta">13 min read · 26 August 2026</span>
                     </a>
                     
-                    <a class="related-card" href="/zero-trust-ai-skip-the-latency-tax/">
-                        <h3>Zero-trust AI: skip the latency tax</h3>
-                        <p>How to keep per-request identity and least privilege in inference services while moving handshakes and policy evaluation off the hot path.</p>
-                        <span class="related-meta">14 min read · 15 September 2026</span>
+                    <a class="related-card" href="/latency-trade-offs-nairobi-teams-beat-global-ai-providers/">
+                        <h3>Latency trade-offs: Nairobi teams beat global AI providers</h3>
+                        <p>How to measure client-side latency, payload size and abandonment, then decide between hosted and regional AI inference on break-even arithmetic.</p>
+                        <span class="related-meta">13 min read · 26 July 2026</span>
                     </a>
                     
                 </div>

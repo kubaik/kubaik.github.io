@@ -537,7 +537,7 @@
     "reasons": [
       "Tags absent from body: CI/CD, Identity & Access"
     ],
-    "words": 1811
+    "words": 2067
   },
   "code-ai-wont-rewrite": {
     "verdict": "KEEP",
@@ -559,7 +559,7 @@
   "compare-kafka-redpanda-nats-for-event-driven-systems": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2623
+    "words": 2892
   },
   "context-windows-agents-that-run-for-days": {
     "verdict": "KEEP",
@@ -571,7 +571,7 @@
     "reasons": [
       "Tags absent from body: API Design, AI Agents"
     ],
-    "words": 3040
+    "words": 3115
   },
   "core-web-vitals-what-actually-moves-the-needle": {
     "verdict": "IMPROVE",
@@ -595,14 +595,14 @@
     "reasons": [
       "Tags absent from body: Payments"
     ],
-    "words": 2551
+    "words": 2528
   },
   "currency-switch-fails-in-ghana-one-config-file-to-rule": {
     "verdict": "IMPROVE",
     "reasons": [
-      "Tags absent from body: API Design, Payments"
+      "Tags absent from body: API Design, Fintech, Payments"
     ],
-    "words": 2092
+    "words": 2061
   },
   "database-restore-drills-that-mean-something": {
     "verdict": "IMPROVE",
@@ -642,7 +642,7 @@
     "reasons": [
       "Tags absent from body: Distributed Systems, Security, Containers"
     ],
-    "words": 2543
+    "words": 2296
   },
   "detect-lazy-agents-without-false-alarms": {
     "verdict": "IMPROVE",
@@ -689,7 +689,7 @@
     "reasons": [
       "Tags absent from body: Reliability, Distributed Systems"
     ],
-    "words": 3204
+    "words": 3170
   },
   "duckdb-in-production-when-it-replaces-a-warehouse": {
     "verdict": "IMPROVE",
@@ -757,9 +757,9 @@
   "fraud-detection-rules-vs-scoring-where-they-meet": {
     "verdict": "IMPROVE",
     "reasons": [
-      "Tags absent from body: Fintech, Observability"
+      "Tags absent from body: Fintech, AI Agents, Observability"
     ],
-    "words": 3240
+    "words": 3241
   },
   "frontend-to-backend-stop-learning-frameworks": {
     "verdict": "KEEP",
@@ -804,7 +804,7 @@
     "reasons": [
       "Tags absent from body: Reliability, LLMs"
     ],
-    "words": 2645
+    "words": 2530
   },
   "hallucination-detection-metrics-that-mislead": {
     "verdict": "IMPROVE",
@@ -825,14 +825,14 @@
     "reasons": [
       "Tags absent from body: Backend Engineering"
     ],
-    "words": 2645
+    "words": 2614
   },
   "human-in-the-loop-when-agents-need-a-human-veto": {
     "verdict": "IMPROVE",
     "reasons": [
       "Tags absent from body: LLMs, Distributed Systems, Payments"
     ],
-    "words": 2717
+    "words": 2795
   },
   "hybrid-cloud-routing-cost-speed-balance-for-sea": {
     "verdict": "KEEP",
@@ -878,7 +878,7 @@
   "k6-vs-locust-traffic-models-that-lie": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2509
+    "words": 2479
   },
   "kyc-integrations-the-data-you-shouldnt-store": {
     "verdict": "IMPROVE",
