@@ -4,17 +4,17 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Hallucination detection: metrics that mislead - Kubai Kevin</title>
-        <meta name="description" content="Hallucination detection metrics often mislead: class imbalance, annotation noise, and distribution shift can make a 95% accurate detector useless in…">
+        <meta name="description" content="Why detector accuracy hides failures under class imbalance, annotation noise and drift, and how to rebuild evaluation around precision, recall and cost.">
         <meta name="keywords" content="hallucination detection, evaluation metrics, class imbalance, annotation noise, distribution shift, precision recall tradeoff, how to evaluate hallucination detection, why does my detector fail in production">
         <meta name="author" content="Kubai Kevin">
         <meta name="base-path" content="">
         <meta property="article:author" content="Kubai Kevin">
         <meta property="article:published_time" content="2026-11-24T22:06:01.690173">
-        <meta property="article:modified_time" content="2026-11-24T22:06:01.690186">
+        <meta property="article:modified_time" content="2026-11-30T09:24:54.163410+00:00">
         <meta property="article:section" content="Technology">
         <meta property="og:type" content="article">
         <meta property="og:title" content="Hallucination detection: metrics that mislead">
-        <meta property="og:description" content="Hallucination detection metrics often mislead: class imbalance, annotation noise, and distribution shift can make a 95% accurate detector useless in…">
+        <meta property="og:description" content="Why detector accuracy hides failures under class imbalance, annotation noise and drift, and how to rebuild evaluation around precision, recall and cost.">
         <meta property="og:url" content="https://kubailabs.com/hallucination-detection-metrics-that-mislead/">
         <meta property="og:site_name" content="Kubai Kevin">
         <meta property="og:locale" content="en_US">
@@ -24,17 +24,21 @@
         <meta property="og:image:height" content="630">
         <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:title" content="Hallucination detection: metrics that mislead">
-        <meta name="twitter:description" content="Hallucination detection metrics often mislead: class imbalance, annotation noise, and distribution shift can make a 95% accurate detector useless in…">
+        <meta name="twitter:description" content="Why detector accuracy hides failures under class imbalance, annotation noise and drift, and how to rebuild evaluation around precision, recall and cost.">
         <meta name="twitter:image" content="https://kubailabs.com/static/og/hallucination-detection-metrics-that-mislead.png">
         <meta name="twitter:site" content="@KubaiKevin">
 
         <link rel="canonical" href="https://kubailabs.com/hallucination-detection-metrics-that-mislead/">
-        <meta name="robots" content="noindex, follow">
+        <meta name="robots" content="index, follow">
+
+        <link rel="preconnect" href="https://pagead2.googlesyndication.com">
         <link rel="preconnect" href="https://googleads.g.doubleclick.net">
         <link rel="preconnect" href="https://www.google-analytics.com">
 
         <script>window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}window.gtag=window.gtag||gtag;(function(){var EU_EEA_UK=['AT','BE','BG','CY','CZ','DE','DK','EE','ES','FI','FR','GB','GR','HR','HU','IE','IS','IT','LI','LT','LU','LV','MT','NL','NO','PL','PT','RO','SE','SI','SK'];var mm=document.cookie.match(/(?:^|;) *cookie_consent_v1=([^;]*)/);var g=mm&&decodeURIComponent(mm[1])==='accepted';var s=g?'granted':'denied';gtag('consent','default',{region:EU_EEA_UK,ad_storage:s,ad_user_data:s,ad_personalization:s,analytics_storage:s,functionality_storage:s,personalization_storage:s,wait_for_update:g?0:500});})();</script>
         <script src="/static/consent.js" defer></script>
+
+            <meta name="google-adsense-account" content="ca-pub-4477679588953789">
     <meta name="google-site-verification" content="GAh_7S5n0fb7zkvYaKlkw_YS1PUDwCpOYs4E7-cZ4VI">
     <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DST4PJYK6V"></script>
@@ -44,8 +48,11 @@
     gtag('js', new Date());
     gtag('config', 'G-DST4PJYK6V', {anonymize_ip: true});
     </script>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4477679588953789" crossorigin="anonymous"></script>
 
-        
+            <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
         <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -54,11 +61,11 @@
       "@type": "Article",
       "@id": "https://kubailabs.com/hallucination-detection-metrics-that-mislead/#article",
       "headline": "Hallucination detection: metrics that mislead",
-      "description": "Hallucination detection metrics often mislead: class imbalance, annotation noise, and distribution shift can make a 95% accurate detector useless in…",
+      "description": "Why detector accuracy hides failures under class imbalance, annotation noise and drift, and how to rebuild evaluation around precision, recall and cost.",
       "datePublished": "2026-11-24T22:06:01+00:00",
-      "dateModified": "2026-11-24T22:06:01+00:00",
-      "wordCount": 2598,
-      "timeRequired": "PT13M",
+      "dateModified": "2026-11-30T09:24:54+00:00",
+      "wordCount": 2424,
+      "timeRequired": "PT12M",
       "articleSection": "Technology",
       "inLanguage": "en-US",
       "author": {
@@ -205,7 +212,7 @@
             <header class="post-header">
                 <h1 itemprop="headline">Hallucination detection: metrics that mislead</h1>
                 
-                <p class="post-lead">Hallucination detection metrics often mislead: class imbalance, annotation noise, and distribution shift can make a 95% accurate detector useless in…</p>
+                <p class="post-lead">Why detector accuracy hides failures under class imbalance, annotation noise and drift, and how to rebuild evaluation around precision, recall and cost.</p>
                 
                 
                 <div class="tags">
@@ -230,72 +237,66 @@
                         <a href="/about/">More about the author →</a>
                     </p>
                     <p class="author-meta" style="margin:0.4rem 0 0;font-size:0.82rem;color:#888;">
-                        13 min read
-                        &nbsp;·&nbsp; 2598 words
+                        12 min read
+                        &nbsp;·&nbsp; 2424 words
                         
-                        &nbsp;·&nbsp; Updated 2026-11-24
+                        &nbsp;·&nbsp; Updated 2026-11-30
                         
                         &nbsp;·&nbsp; <span title="Drafted by AI, topic-selected by the author — see the AI content policy">AI-assisted</span>
                     </p>
                 </div>
             </div>
             <div class="post-content" itemprop="articleBody">
-                <h2 id="the-symptom-your-detector-says-95-accurate-but-the-model-still-lies">The symptom: your detector says 95% accurate, but the model still lies</h2>
-<p>A team ships a hallucination detector for their RAG pipeline. Offline evaluation shows a 95% accuracy score. Two weeks later, support tickets pile up: the model confidently states that a refund policy allows 90-day returns when the document says 30. The detector never flagged it. The accuracy number was real—but it was measuring the wrong thing. The detector was trained on a balanced dataset where half the examples were hallucinations, while production traffic has maybe 5% hallucinations. It learned to predict "not hallucination" for anything that looked fluent. The 95% was an artifact of class imbalance, not a measure of usefulness.</p>
-<p>This is the core problem with hallucination detection: the metrics that look good on a benchmark often collapse under production distributions. Evaluating detection approaches requires understanding what each method actually measures, where it fails, and how to construct an evaluation that reflects your deployment. This post walks through the common failure modes of detector evaluation, how to diagnose them, and how to build a test set that tells the truth.</p>
+                <h2 id="the-symptom-a-high-score-that-predicts-nothing">The symptom: a high score that predicts nothing</h2>
+<p>A common failure pattern in retrieval-augmented generation (RAG) pipelines: a hallucination detector scores well offline, is deployed, and then misses the exact errors users report. The detector never flags a confident claim that a refund policy allows 90-day returns when the retrieved document says 30.</p>
+<p>The score was real. It was measuring the wrong thing. If the evaluation set was balanced—half the examples hallucinations, half not—while production traffic contains few hallucinations, a detector can learn to predict "not hallucination" for anything fluent and still score high. The number reflects class balance, not usefulness.</p>
+<p>Hallucination detection metrics diverge from production behavior for structural reasons, not because the model is secretly broken. Understanding what each metric measures, where detection approaches fail, and how to build an evaluation that mirrors deployment is the difference between a detector that looks good and one that works.</p>
 <h2 id="why-detection-metrics-diverge-from-production-reality">Why detection metrics diverge from production reality</h2>
-<p>Most hallucination detection evaluations start with a labeled dataset—often built by human annotators or synthetic generation. Three structural issues cause the gap between offline scores and production behavior.</p>
-<p><strong>Class imbalance.</strong> In many real applications, hallucinations are rare. If only 2% of responses contain a hallucination, a detector that always predicts "no hallucination" achieves 98% accuracy. The metric looks excellent while the detector is useless. Precision, recall, and F1 are more informative, but even they can mislead if the evaluation set doesn't reflect the true prevalence.</p>
-<p><strong>Annotation ambiguity.</strong> What counts as a hallucination? A model that says "the Eiffel Tower is in Paris" when the retrieved document says "the Eiffel Tower is located in Paris" is not hallucinating—it's paraphrasing. But a strict string-matching annotator might label it as unsupported. Different annotators will disagree on borderline cases, and that noise propagates into the detector's training and evaluation. Without a clear definition and inter-annotator agreement measurement, the evaluation is measuring annotator whims, not detection quality.</p>
-<p><strong>Distribution shift.</strong> Detectors trained on one domain (e.g., Wikipedia-based QA) often fail on another (e.g., legal contracts). The linguistic patterns of hallucination differ: legal text hallucinations might involve misstated dates or clause numbers, while encyclopedic hallucinations involve invented entities. An evaluation on the wrong domain gives false confidence.</p>
-<p>A typical failure mode: a team uses a public benchmark like HaluEval or TruthfulQA to validate their detector, then deploys on customer support transcripts. The detector performs well on the benchmark because it learned surface cues (e.g., hedged language) that don't correlate with hallucination in the new domain.</p>
+<p>Most detector evaluations start with a labeled dataset built by human annotators or synthetic generation. Three structural issues drive the gap between offline scores and production behavior.</p>
+<p><strong>Class imbalance.</strong> In many applications hallucinations are rare. If 2% of responses contain a hallucination, a detector that always predicts "no hallucination" achieves 98% accuracy while being useless. Precision, recall and F1 are more informative, but they too mislead if the evaluation set's prevalence differs from production. A model's precision depends directly on the prevalence of the positive class in the data it is scored on.</p>
+<p><strong>Annotation ambiguity.</strong> What counts as a hallucination? A response saying "the Eiffel Tower is in Paris" when the retrieved document says "the Eiffel Tower is located in Paris" is paraphrasing, not hallucinating. A strict string-matching annotator might label it unsupported. Borderline cases—partially supported statements, reasonable inferences, outdated-but-once-true facts—produce disagreement, and that noise propagates into training and evaluation. Without an explicit definition and a measured inter-annotator agreement, the evaluation measures annotator interpretation, not detection quality.</p>
+<p><strong>Distribution shift.</strong> Detectors trained on one domain often fail on another. Hallucination in legal contracts tends to involve misstated dates or clause numbers; in encyclopedic QA it tends to involve invented entities. An evaluation on the wrong domain gives false confidence, and a detector can learn surface cues (hedged language, response length) that correlate with labels in one domain and not another.</p>
+<p>A typical failure mode: a team validates a detector on a public benchmark, deploys it on customer support transcripts, and finds it flagging the wrong things. The benchmark rewarded surface patterns that do not transfer.</p>
 <h2 id="the-likely-causes-in-order-of-probability">The likely causes, in order of probability</h2>
-<p>When a detector's production performance falls short of its evaluation, the causes usually stack in this order:</p>
+<p>When production performance falls short of evaluation, causes usually stack in this order:</p>
 <ol>
-<li><strong>Evaluation set doesn't match production distribution.</strong> The test set has different class balance, domain, or query types. This is the most common cause.</li>
-<li><strong>Metric choice hides failure.</strong> Accuracy or AUC-ROC on imbalanced data masks poor recall at the operating threshold.</li>
-<li><strong>Annotation guidelines are underspecified.</strong> Annotators label inconsistently, so the detector learns noise.</li>
-<li><strong>Detector overfits to superficial features.</strong> The model latches onto artifacts (e.g., response length, specific phrases) that correlate with labels in the training set but not in production.</li>
-<li><strong>Threshold miscalibration.</strong> The detector outputs a probability, but the threshold chosen on the evaluation set doesn't match the cost trade-off in production.</li>
+<li><strong>The evaluation set does not match production distribution</strong>—different class balance, domain or query types. This is the most common cause.</li>
+<li><strong>The metric hides failure</strong>—accuracy or ROC-AUC on imbalanced data masks poor recall at the operating threshold.</li>
+<li><strong>Annotation guidelines are underspecified</strong>—annotators label inconsistently, so the detector learns noise.</li>
+<li><strong>The detector overfits superficial features</strong>—it latches onto artifacts such as response length or specific phrases that correlate with labels in the training set but not in production.</li>
+<li><strong>The threshold is miscalibrated</strong>—the probability output is fine, but the chosen cutoff does not match the cost trade-off in production.</li>
 </ol>
 <h2 id="confirming-each-cause">Confirming each cause</h2>
 <h3 id="cause-1-distribution-mismatch">Cause 1: Distribution mismatch</h3>
-<p><strong>Symptom:</strong> Offline F1 is high, but production precision/recall (measured via spot checks or user feedback) is much lower. The detector flags different types of errors than expected.</p>
-<p><strong>Confirmation:</strong> Compare the distribution of your evaluation set to production logs. Look at:
-- Class prevalence: what percentage of responses are hallucinations in each?
-- Query length and type: are production queries longer, more conversational, or from a different domain?
-- Response length: does the detector rely on length as a proxy?</p>
-<p>A simple check: compute the detector's positive rate (fraction flagged) on both sets. If it's 50% on the eval set and 5% in production, the threshold is likely miscalibrated for the production prevalence.</p>
+<p><strong>Symptom:</strong> Offline F1 is high, but production precision and recall (measured via spot checks or user feedback) are much lower, and the detector flags different error types than expected.</p>
+<p><strong>Confirmation:</strong> Compare the evaluation set's distribution to production logs on class prevalence, query length and type, and response length. Compute the detector's positive rate (fraction flagged) on both sets. If it flags half the evaluation set and a small fraction of production traffic, the threshold is likely miscalibrated for production prevalence.</p>
 <h3 id="cause-2-misleading-metric">Cause 2: Misleading metric</h3>
-<p><strong>Symptom:</strong> The reported metric is accuracy, AUC, or a similar aggregate that doesn't reflect the operational goal. Stakeholders are satisfied, but the detector misses many hallucinations.</p>
-<p><strong>Confirmation:</strong> Recompute metrics that separate classes: precision, recall, F1, and the confusion matrix at the chosen threshold. Also compute precision-recall AUC (PR-AUC) instead of ROC-AUC; PR-AUC is more sensitive to class imbalance. If recall is low (e.g., below 0.5) while accuracy is above 0.9, the metric is hiding the problem.</p>
+<p><strong>Symptom:</strong> The headline metric is accuracy, ROC-AUC or another aggregate that does not reflect the operational goal.</p>
+<p><strong>Confirmation:</strong> Recompute precision, recall, F1 and the full confusion matrix at the chosen threshold. Compute average precision (the area under the precision-recall curve) instead of ROC-AUC; the precision-recall curve is more sensitive to class imbalance because precision is prevalence-dependent. If recall is low while accuracy is above 0.9, the metric is hiding the problem.</p>
 <h3 id="cause-3-annotation-noise">Cause 3: Annotation noise</h3>
-<p><strong>Symptom:</strong> The detector's errors seem random; human review of flagged examples shows many are not hallucinations, and missed hallucinations are often borderline. Inter-annotator agreement is low.</p>
-<p><strong>Confirmation:</strong> Have two annotators label a sample of 100 examples independently. Compute Cohen's kappa or percentage agreement. If agreement is below 0.7, the labels are too noisy for reliable evaluation. Also inspect the annotation guidelines for ambiguous cases (e.g., "partially supported" statements).</p>
+<p><strong>Symptom:</strong> The detector's errors look random; human review finds many flagged examples are not hallucinations, and missed hallucinations are borderline. Inter-annotator agreement is low.</p>
+<p><strong>Confirmation:</strong> Have two annotators label a sample of 100 examples independently and compute Cohen's kappa or percentage agreement. Low agreement means labels are too noisy for reliable evaluation. Inspect the guidelines for ambiguous categories such as "partially supported."</p>
 <h3 id="cause-4-overfitting-to-superficial-features">Cause 4: Overfitting to superficial features</h3>
-<p><strong>Symptom:</strong> The detector performs well on the evaluation set but fails on adversarial or out-of-distribution examples. It may be triggered by specific phrases (e.g., "according to") rather than factual consistency.</p>
-<p><strong>Confirmation:</strong> Run an ablation: remove or perturb superficial features (e.g., truncate responses, shuffle sentences) and see if detection performance drops. Also test on a small set of hand-crafted examples where the hallucination is subtle but the surface form is normal. If the detector misses those, it's overfit.</p>
+<p><strong>Symptom:</strong> Strong evaluation performance but failure on adversarial or out-of-distribution examples; the detector seems triggered by phrases like "according to" rather than factual consistency.</p>
+<p><strong>Confirmation:</strong> Run an ablation—truncate responses, shuffle sentences, strip formatting—and see whether detection performance drops. Test a small set of hand-crafted examples where the hallucination is subtle but the surface form is normal. If those are missed, the detector is overfit. A useful split: evaluate separately on numeric errors (wrong date, wrong amount) and entity swaps. A robust detector handles both; one that catches only one type is overfit.</p>
 <h3 id="cause-5-threshold-miscalibration">Cause 5: Threshold miscalibration</h3>
-<p><strong>Symptom:</strong> The detector's raw scores are informative (e.g., hallucinations have lower scores), but the chosen threshold yields too many false positives or false negatives in production.</p>
-<p><strong>Confirmation:</strong> Plot the score distribution for positive and negative classes on a production sample. Check where the threshold sits. If the distributions overlap heavily, no single threshold will work well; you may need a cost-sensitive threshold or a different detector.</p>
+<p><strong>Symptom:</strong> Raw scores are informative (hallucinations score lower), but the chosen threshold yields too many false positives or false negatives in production.</p>
+<p><strong>Confirmation:</strong> Plot score distributions for positive and negative classes on a production sample and check where the threshold sits. Heavy overlap means no single threshold works well; a cost-sensitive threshold or a different detector is needed.</p>
 <h2 id="fixes-for-each-cause">Fixes for each cause</h2>
 <h3 id="fix-1-align-evaluation-with-production">Fix 1: Align evaluation with production</h3>
-<p>Rebuild your evaluation set by sampling from production logs. If labels are unavailable, use a combination of weak supervision (e.g., user feedback, downstream task success) and targeted human annotation. Ensure the class prevalence matches production. If hallucinations are rare, use stratified sampling to include enough positives for stable estimates, but reweight metrics to reflect true prevalence.</p>
-<p>A practical approach: collect 500 recent production responses, label them (or use a reliable proxy), and compute metrics on that set. This is your new gold standard. Update it quarterly as traffic shifts.</p>
+<p>Rebuild the evaluation set by sampling from production logs. Where labels are unavailable, combine weak supervision (user feedback, downstream task success) with targeted human annotation. Match class prevalence to production. If hallucinations are rare, use stratified sampling to include enough positives for stable estimates, then reweight metrics to reflect true prevalence.</p>
+<p>A practical approach: collect a few hundred recent production responses, label them or use a reliable proxy, and treat that as the new gold standard. Refresh it periodically as traffic shifts.</p>
 <h3 id="fix-2-choose-metrics-that-reflect-costs">Fix 2: Choose metrics that reflect costs</h3>
-<p>Define the operational cost of false positives (flagging a correct answer as hallucination) and false negatives (missing a hallucination). Then select a threshold that minimizes expected cost. Report precision, recall, and F1 at that threshold, not just aggregate accuracy. For imbalanced settings, PR-AUC is more informative than ROC-AUC.</p>
-<p>If the detector outputs a probability, calibrate it using a held-out set (e.g., with isotonic regression or Platt scaling) so that the scores are interpretable as probabilities. Then you can set thresholds based on risk tolerance.</p>
+<p>Define the operational cost of a false positive (flagging a correct answer) and a false negative (missing a hallucination), then select the threshold that minimizes expected cost. Report precision, recall and F1 at that threshold, not aggregate accuracy. For imbalanced settings, average precision is more informative than ROC-AUC.</p>
+<p>If the detector outputs a probability, calibrate it on a held-out set—isotonic regression and Platt scaling are standard approaches—so scores are interpretable as probabilities and thresholds can be set from risk tolerance.</p>
 <h3 id="fix-3-improve-annotation-quality">Fix 3: Improve annotation quality</h3>
-<p>Write explicit guidelines with examples of borderline cases. Use multiple annotators and measure agreement. For ambiguous cases, consider a third annotator or a adjudication process. If agreement remains low, the task may be too subjective; consider reframing the detection target (e.g., "unsupported by retrieved evidence" instead of "hallucination").</p>
-<p>Also, ensure annotators have access to the same context the model had (e.g., retrieved documents). Labeling without context leads to inconsistent judgments.</p>
-<h3 id="fix-4-reduce-overfitting-with-diverse-training-data">Fix 4: Reduce overfitting with diverse training data</h3>
-<p>If you're training a detector, augment your data with paraphrases, adversarial examples, and domain shifts. Use cross-validation across domains. Evaluate on a held-out set that differs in style or topic. For LLM-based detectors (e.g., prompting a model to judge consistency), test with different prompt formulations to check robustness.</p>
-<p>A simple sanity check: evaluate the detector on examples where the hallucination is caused by a numeric error (e.g., wrong date) versus an entity swap. A robust detector should handle both; if it only catches one type, it's overfit.</p>
+<p>Write explicit guidelines with borderline examples. Use multiple annotators, measure agreement, and add adjudication for disagreements. If agreement stays low, the task may be too subjective; reframe the target from "hallucination" to "unsupported by retrieved evidence," which is checkable against a source. Ensure annotators see the same context the model had—labelling without the retrieved documents produces inconsistent judgments.</p>
+<h3 id="fix-4-reduce-overfitting-with-diverse-data">Fix 4: Reduce overfitting with diverse data</h3>
+<p>Augment training data with paraphrases, adversarial examples and domain shifts. Use cross-validation across domains and evaluate on a held-out set that differs in style or topic. For LLM-as-judge detectors, test with several prompt formulations; a judge whose verdict flips with phrasing is measuring the prompt, not the response.</p>
 <h3 id="fix-5-calibrate-thresholds-per-deployment">Fix 5: Calibrate thresholds per deployment</h3>
-<p>Instead of a single threshold, use a threshold that adapts to the expected prevalence and cost. For example, if the cost of a false negative is 10x the cost of a false positive, set the threshold lower to increase recall. You can compute the optimal threshold from the precision-recall curve given the cost ratio and prevalence.</p>
-<p>In production, monitor the flag rate. If it deviates significantly from the expected prevalence, investigate—it may indicate drift or a broken detector.</p>
-<h2 id="a-worked-example-computing-cost-sensitive-threshold">A worked example: computing cost-sensitive threshold</h2>
-<p>Assume a detector outputs a score between 0 and 1. On a validation set of 1000 examples with 50 hallucinations (5% prevalence), you compute the following counts at threshold 0.5:</p>
+<p>Instead of one global threshold, derive it from expected prevalence and cost. If a false negative costs ten times a false positive, lower the threshold to favour recall. Compute the optimal cutoff from the precision-recall curve given the cost ratio and prevalence. In production, monitor the flag rate; a large deviation from expected prevalence signals drift or a broken detector.</p>
+<h2 id="a-worked-example-cost-sensitive-threshold-selection">A worked example: cost-sensitive threshold selection</h2>
+<p><em>Illustrative example.</em> A detector outputs a score between 0 and 1. On a validation set of 1,000 examples with 50 hallucinations (5% prevalence), at threshold 0.5 the confusion matrix is:</p>
 <table>
 <thead>
 <tr>
@@ -317,24 +318,27 @@
 </tr>
 </tbody>
 </table>
-<p>Precision = 30 / (30+50) = 0.375, Recall = 30 / (30+20) = 0.6. If a false negative costs $100 (e.g., customer churn) and a false positive costs $10 (e.g., manual review), the expected cost per 1000 examples is 20<em>100 + 50</em>10 = $2500. If you lower the threshold to 0.3, suppose you get 45 TP, 5 FN, 150 FP, 800 TN. Expected cost = 5<em>100 + 150</em>10 = $2000. So the lower threshold is better despite more false positives. This illustrates why accuracy alone is misleading: at threshold 0.5, accuracy is (30+900)/1000 = 93%, but the cost is higher.</p>
-<h2 id="prevention-build-an-evaluation-harness-that-stays-honest">Prevention: build an evaluation harness that stays honest</h2>
-<p>To avoid these traps, treat detector evaluation as a continuous process, not a one-time benchmark.</p>
+<p>Precision = 30 / (30 + 50) = 0.375. Recall = 30 / (30 + 20) = 0.6. Accuracy = (30 + 900) / 1,000 = 0.93.</p>
+<p>Assume a false negative costs 100 units (customer churn, compliance exposure) and a false positive costs 10 units (manual review). Expected cost at threshold 0.5 = 20 × 100 + 50 × 10 = 2,500 units.</p>
+<p>Lower the threshold to 0.3 and suppose the counts become 45 TP, 5 FN, 150 FP, 800 TN. Expected cost = 5 × 100 + 150 × 10 = 2,000 units. The lower threshold is better despite 100 more false positives.</p>
+<p>This is why accuracy alone misleads: the higher-accuracy operating point is the more expensive one. The arithmetic depends entirely on the stated cost assumptions; substitute your own and recompute rather than importing these numbers.</p>
+<h2 id="prevention-an-evaluation-harness-that-stays-honest">Prevention: an evaluation harness that stays honest</h2>
+<p>Treat detector evaluation as a continuous process, not a one-time benchmark.</p>
 <ul>
-<li><strong>Maintain a production-representative test set.</strong> Sample regularly from live traffic, label a subset, and track metrics over time. Use a fixed holdout for comparability.</li>
-<li><strong>Report multiple metrics.</strong> Always include precision, recall, F1, and PR-AUC. Report the confusion matrix at the operating threshold.</li>
-<li><strong>Monitor drift.</strong> Track the distribution of detector scores and flag rates. A sudden change in flag rate often precedes a drop in precision.</li>
-<li><strong>Document annotation guidelines.</strong> Version them and measure inter-annotator agreement on a sample each time you update.</li>
-<li><strong>Test robustness.</strong> Evaluate on adversarial examples and out-of-domain samples to catch overfitting.</li>
+<li><strong>Maintain a production-representative test set.</strong> Sample regularly from live traffic, label a subset, and track metrics over time against a fixed holdout for comparability.</li>
+<li><strong>Report multiple metrics.</strong> Always include precision, recall, F1 and average precision, plus the confusion matrix at the operating threshold.</li>
+<li><strong>Monitor drift.</strong> Track score distributions and flag rates. A sudden change in flag rate often precedes a drop in precision.</li>
+<li><strong>Version annotation guidelines.</strong> Measure inter-annotator agreement on a sample each time the guidelines change.</li>
+<li><strong>Test robustness.</strong> Evaluate on adversarial and out-of-domain samples to catch overfitting.</li>
 </ul>
-<p>A lightweight code snippet to compute precision, recall, and F1 from a list of true labels and predicted scores, using scikit-learn:</p>
+<p>A lightweight snippet to compute the key metrics from true labels and scores, using scikit-learn:</p>
 <pre><code class="language-python">from sklearn.metrics import precision_recall_fscore_support, average_precision_score
 import numpy as np
 
 def evaluate_detector(y_true, y_scores, threshold=0.5):
     y_pred = (np.array(y_scores) &gt;= threshold).astype(int)
     precision, recall, f1, _ = precision_recall_fscore_support(
-        y_true, y_pred, average='binary'
+        y_true, y_pred, average='binary', zero_division=0
     )
     pr_auc = average_precision_score(y_true, y_scores)
     return {
@@ -349,9 +353,9 @@ def evaluate_detector(y_true, y_scores, threshold=0.5):
 # y_scores = [0.1, 0.8, 0.3, 0.9, ...]
 # print(evaluate_detector(y_true, y_scores, threshold=0.5))
 </code></pre>
-<p>This function returns the key metrics. Use it on your production-representative set, not just the original benchmark.</p>
+<p>Run this on the production-representative set, not just the original benchmark. The scikit-learn documentation covers the definitions and averaging options for these functions (<a href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.precision_recall_fscore_support.html">scikit-learn: precision, recall and F-measure</a>, <a href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.average_precision_score.html">average precision score</a>).</p>
 <h2 id="which-detection-approach-fits-which-failure-mode">Which detection approach fits which failure mode</h2>
-<p>Different detection methods have different strengths and weaknesses. The table below summarizes common approaches and where they tend to fail.</p>
+<p>Detection methods differ in what they can catch and where they break.</p>
 <table>
 <thead>
 <tr>
@@ -364,9 +368,9 @@ def evaluate_detector(y_true, y_scores, threshold=0.5):
 <tbody>
 <tr>
 <td>Retrieval-based consistency</td>
-<td>Checks if response is entailed by retrieved documents (e.g., using NLI model)</td>
+<td>Checks whether the response is entailed by retrieved documents, typically with an NLI model</td>
 <td>Directly targets factual grounding; interpretable</td>
-<td>Fails when retrieval is incomplete; struggles with paraphrasing</td>
+<td>Fails when retrieval is incomplete; struggles with paraphrase</td>
 </tr>
 <tr>
 <td>Self-consistency</td>
@@ -376,36 +380,37 @@ def evaluate_detector(y_true, y_scores, threshold=0.5):
 </tr>
 <tr>
 <td>LLM-as-judge</td>
-<td>Prompts a strong LLM to evaluate factual accuracy</td>
-<td>Flexible; can handle nuanced cases</td>
-<td>Costly; judge may have its own biases; prompt-sensitive</td>
+<td>Prompts a strong model to assess factual accuracy</td>
+<td>Flexible; handles nuanced cases</td>
+<td>Costly; judge has its own biases; prompt-sensitive</td>
 </tr>
 <tr>
 <td>Uncertainty-based</td>
-<td>Uses model's token probabilities or entropy</td>
+<td>Uses token probabilities or entropy</td>
 <td>Cheap; no extra model</td>
-<td>Poorly calibrated; hallucination can be confident</td>
+<td>Poorly calibrated; hallucinations can be confident</td>
 </tr>
 <tr>
 <td>Trained classifier</td>
-<td>Fine-tunes a model on labeled hallucination data</td>
-<td>Can be accurate if data is representative</td>
-<td>Needs labeled data; prone to overfitting and distribution shift</td>
+<td>Fine-tunes a model on labelled hallucination data</td>
+<td>Accurate if data is representative</td>
+<td>Needs labels; prone to overfitting and distribution shift</td>
 </tr>
 </tbody>
 </table>
-<p>No single approach dominates. In practice, combining a retrieval-based check with a trained classifier often yields better precision-recall trade-offs than either alone. But the evaluation must be designed to measure that trade-off correctly.</p>
+<p>No single approach dominates. Combining a retrieval-based check with a trained classifier often improves the precision-recall trade-off over either alone—but only if the evaluation is designed to measure that trade-off correctly.</p>
+<p>For retrieval-based checks, the underlying task is natural language inference, where the retrieved passage is the premise and the response is the hypothesis; the label "not entailed" is the detection signal. The task definitions and standard evaluation conventions are documented in the MultiNLI corpus description (<a href="https://cims.nyu.edu/~sbowman/multinli/">MultiNLI</a>) and in the original entailment-architecture paper (<a href="https://arxiv.org/abs/1509.06664">Bowman et al., 2015</a>). For benchmark-based sanity checks, note that the behaviour of these datasets is documented by their authors—TruthfulQA was designed to measure truthfulness and explicitly targets imitative falsehoods (<a href="https://arxiv.org/abs/2109.07958">Lin et al., 2021</a>)—so treating a benchmark score as a proxy for production performance is a category error, not a validation.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
-<p><strong>How many examples do I need to evaluate a hallucination detector reliably?</strong></p>
-<p>It depends on the prevalence and the desired confidence. For a rough estimate, if you expect 5% hallucinations, you need at least a few hundred positive examples to estimate recall with reasonable confidence. A common rule of thumb is to have at least 100 positives and 100 negatives in your test set. For precise estimates, use confidence intervals; for a proportion around 0.5, a sample of 400 gives a margin of error of about ±5% at 95% confidence. If hallucinations are rarer, you need more examples or stratified sampling.</p>
-<p><strong>Can I use an LLM to label my evaluation set?</strong></p>
-<p>LLM labeling can be a cheap way to scale, but it introduces its own errors. Use it only if you validate against a human-labeled subset and measure agreement. If the LLM judge agrees with humans on 90% of cases, that may be acceptable for rough monitoring, but not for final evaluation. Also, be aware that LLM judges may share biases with the model being evaluated, especially if they are the same family.</p>
-<p><strong>What's the difference between hallucination detection and factuality evaluation?</strong></p>
-<p>Hallucination detection typically focuses on whether a response contains unsupported or false information relative to a source or world knowledge. Factuality evaluation is broader: it assesses whether the response is true, which may involve external verification. In practice, detection often uses retrieval or NLI to check consistency with provided evidence, while factuality may require knowledge bases or web search. The metrics and challenges overlap, but detection is usually more constrained.</p>
-<p><strong>Why does my detector perform well on the test set but fail in production?</strong></p>
-<p>The most likely reason is distribution shift: the test set differs from production in class balance, domain, or query style. Other causes include annotation noise, overfitting to superficial features, or threshold miscalibration. To diagnose, compare the distributions and recompute metrics on a production sample. Also check for data leakage between training and test sets.</p>
-<h2 id="start-by-auditing-your-evaluation-set">Start by auditing your evaluation set</h2>
-<p>Before tuning another detector, take 30 minutes to audit the evaluation set you're using. Open your test data and compute the class prevalence, then compare it to a sample of 100 recent production responses. If the prevalence differs by more than a few percentage points, your metrics are likely misleading. Rebuild the test set from production samples, relabel a subset, and recompute precision, recall, and PR-AUC. That single step will reveal more about your detector's real performance than any new model architecture.</p>
+<p><strong>How many examples are needed to evaluate a detector reliably?</strong></p>
+<p>It depends on prevalence and desired confidence. If 5% of responses are hallucinations, a few hundred positive examples are needed to estimate recall with reasonable confidence. A common rule of thumb is at least 100 positives and 100 negatives. For a proportion near 0.5, a sample of 400 gives a margin of error of roughly ±5 percentage points at 95% confidence; rarer events need more examples or stratified sampling. The exact interval depends on the estimator; the standard reference for binomial proportion intervals is the NIST/SEMATECH e-Handbook (<a href="https://www.itl.nist.gov/div898/handbook/">NIST/SEMATECH e-Handbook of Statistical Methods</a>).</p>
+<p><strong>Can an LLM label the evaluation set?</strong></p>
+<p>LLM labelling scales cheaply but introduces its own errors. Use it only after validating against a human-labelled subset and measuring agreement. Agreement in the high 80s or 90s may be acceptable for rough monitoring, not for final evaluation. LLM judges may also share biases with the model being evaluated, especially within the same model family.</p>
+<p><strong>What is the difference between hallucination detection and factuality evaluation?</strong></p>
+<p>Hallucination detection usually asks whether a response is unsupported or false relative to a provided source or world knowledge. Factuality evaluation is broader: it asks whether the response is true, which may require external verification. Detection is typically constrained to retrieved evidence and checked with entailment or similarity; factuality may require knowledge bases or search. The metrics overlap, but the tasks differ in what counts as a valid label.</p>
+<p><strong>Why does a detector perform well on the test set but fail in production?</strong></p>
+<p>Most often distribution shift: the test set differs from production in class balance, domain or query style. Other causes are annotation noise, overfitting to superficial features, threshold miscalibration, or leakage between training and test sets. Compare distributions and recompute metrics on a production sample before retraining.</p>
+<h2 id="audit-the-evaluation-set-first">Audit the evaluation set first</h2>
+<p>Before tuning another detector, audit the evaluation set. Compute its class prevalence and compare it to a sample of 100 recent production responses. If prevalence differs by more than a few percentage points, the metrics are likely misleading. Rebuild the test set from production samples, relabel a subset against explicit guidelines, and recompute precision, recall and average precision at the operating threshold. That single step reveals more about real detector performance than any new model architecture.</p>
                 
                 
             </div>
@@ -419,7 +424,7 @@ def evaluate_detector(y_true, y_scores, threshold=0.5):
                     <strong>How this article was made:</strong> Drafted with AI assistance
                     under <a href="/about/#editorial">Kubai Kevin's editorial rules</a>
                     and published by an automated pipeline without line-by-line human editing.
-                    It cites 0 primary-source
+                    It cites 4 primary-source
                     domains; before publishing it passed
                     automated checks for topical scope, near-duplicate content, unsupported
                     claims and broken links. Verify figures against the linked sources before
@@ -444,6 +449,12 @@ def evaluate_detector(y_true, y_scores, threshold=0.5):
                         <h3>APM is blind to your AI agents</h3>
                         <p>Traditional APM monitors transport, not semantics. See how to instrument retrieval quality, token cost, and answer correctness in AI agent pipelines.</p>
                         <span class="related-meta">12 min read · 25 September 2026</span>
+                    </a>
+                    
+                    <a class="related-card" href="/big-model-api-vs-fine-tune-the-2026-math/">
+                        <h3>Big model API vs fine-tune: the 2026 math</h3>
+                        <p>A decision framework for hosted large-model APIs versus fine-tuning small models, with instrumentation recipes, cost arithmetic and failure modes to plan for.</p>
+                        <span class="related-meta">15 min read · 3 July 2026</span>
                     </a>
                     
                 </div>

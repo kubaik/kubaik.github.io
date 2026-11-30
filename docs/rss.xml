@@ -5,7 +5,7 @@
     <link>https://kubailabs.com</link>
     <description>Fintech and payments backends, Python and AWS, and production LLM integration — written from Nairobi.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 30 Nov 2026 09:12:38 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 09:43:32 +0000</lastBuildDate>
     <item>
       <title>Dependency confusion: npm vs PyPI defenses</title>
       <link>https://kubailabs.com/dependency-confusion-npm-vs-pypi-defenses/</link>
@@ -58,14 +58,14 @@
     <item>
       <title>Codebase due diligence: read the tests first</title>
       <link>https://kubailabs.com/codebase-due-diligence-read-the-tests-first/</link>
-      <description>Evaluate a codebase before joining by reading tests, CI config, and commit history. Spot red flags like ignored dependency updates and broken builds.</description>
+      <description>How to read tests, CI config, dependency manifests and git history to judge a codebase&apos;s health before accepting a job offer.</description>
       <pubDate>Wed, 25 Nov 2026 07:40:42 +0000</pubDate>
       <guid>https://kubailabs.com/codebase-due-diligence-read-the-tests-first/</guid>
     </item>
     <item>
       <title>Hallucination detection: metrics that mislead</title>
       <link>https://kubailabs.com/hallucination-detection-metrics-that-mislead/</link>
-      <description>Hallucination detection metrics often mislead: class imbalance, annotation noise, and distribution shift can make a 95% accurate detector useless in…</description>
+      <description>Why detector accuracy hides failures under class imbalance, annotation noise and drift, and how to rebuild evaluation around precision, recall and cost.</description>
       <pubDate>Tue, 24 Nov 2026 22:06:01 +0000</pubDate>
       <guid>https://kubailabs.com/hallucination-detection-metrics-that-mislead/</guid>
     </item>

@@ -546,14 +546,14 @@
   "codebase-due-diligence-read-the-tests-first": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2360
+    "words": 2528
   },
   "commit-ownership-in-ai-pair-coding": {
     "verdict": "IMPROVE",
     "reasons": [
       "Tags absent from body: Containers, LLMs, AI Agents, Africa Tech"
     ],
-    "words": 2620
+    "words": 2624
   },
   "compare-kafka-redpanda-nats-for-event-driven-systems": {
     "verdict": "KEEP",
@@ -587,7 +587,7 @@
   "cross-border-fintech-why-your-kyc-fails-in-dakar": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2491
+    "words": 2920
   },
   "csrf-and-samesite-cookies-what-breaks": {
     "verdict": "IMPROVE",
@@ -627,14 +627,14 @@
     "reasons": [
       "Tags absent from body: LLMs, Reliability, Vector Search"
     ],
-    "words": 1949
+    "words": 2074
   },
   "debugging-techniques-that-outlast-any-framework": {
     "verdict": "IMPROVE",
     "reasons": [
       "Tags absent from body: Backend Engineering"
     ],
-    "words": 2229
+    "words": 2650
   },
   "dependency-confusion-npm-vs-pypi-defenses": {
     "verdict": "IMPROVE",
@@ -674,7 +674,7 @@
     "reasons": [
       "Tags absent from body: Engineering Management, Reliability, CI/CD, Identity & Access"
     ],
-    "words": 2926
+    "words": 2998
   },
   "double-entry-ledger-concurrent-write-errors": {
     "verdict": "IMPROVE",
@@ -720,7 +720,7 @@
   "evaluate-agents-with-spark-vs-custom-harness": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2265
+    "words": 2286
   },
   "event-sourcing-pay-the-complexity-tax-only-here": {
     "verdict": "IMPROVE",
@@ -744,7 +744,7 @@
   "flaky-tests-reliability-bug-not-test-noise": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2977
+    "words": 3003
   },
   "foreign-ai-models-vs-sovereign-fintech-stacks-2026-reality": {
     "verdict": "IMPROVE",
@@ -777,14 +777,14 @@
     "reasons": [
       "Tags absent from body: LLMs, TypeScript"
     ],
-    "words": 2094
+    "words": 2287
   },
   "golden-paths-become-load-bearing-walls": {
     "verdict": "IMPROVE",
     "reasons": [
       "Tags absent from body: LLMs, Reliability"
     ],
-    "words": 2503
+    "words": 2799
   },
   "golden-paths-that-dont-handcuff": {
     "verdict": "IMPROVE",
@@ -810,7 +810,7 @@
     "reasons": [
       "Tags absent from body: LLMs"
     ],
-    "words": 2555
+    "words": 2403
   },
   "hpa-vs-keda-vs-karpenter-autoscaling-traps": {
     "verdict": "IMPROVE",
@@ -872,7 +872,7 @@
   "jwt-sessions-revocation-rotation-storage": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2527
+    "words": 2944
   },
   "k6-vs-locust-traffic-models-that-lie": {
     "verdict": "KEEP",
@@ -889,9 +889,9 @@
   "latency-trade-offs-nairobi-teams-beat-global-ai-providers": {
     "verdict": "IMPROVE",
     "reasons": [
-      "Tags absent from body: Africa Tech, LLMs"
+      "Tags absent from body: Africa Tech, LLMs, Performance"
     ],
-    "words": 2523
+    "words": 2347
   },
   "least-privilege-for-agents-the-config-line-nobody-writes": {
     "verdict": "KEEP",

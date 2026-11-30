@@ -4,17 +4,17 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Evaluate agents with Spark vs custom harness: what fails first - Kubai Kevin</title>
-        <meta name="description" content="A practical comparison of Spark-based and custom Python agent evaluation harnesses, with failure modes, cost arithmetic, and a decision checklist.">
+        <meta name="description" content="Compare dataframe-oriented and custom Python agent evaluation harnesses on observability, replay and framework overhead, with a measurement procedure.">
         <meta name="keywords" content="PytestAgentHarness, SparkUdfAgent, Softwareengineering, Coding, Multiagent">
         <meta name="author" content="Kubai Kevin">
         <meta name="base-path" content="">
         <meta property="article:author" content="Kubai Kevin">
         <meta property="article:published_time" content="2026-07-03T21:12:00.143657">
-        <meta property="article:modified_time" content="2026-10-03T15:57:55.499432+00:00">
+        <meta property="article:modified_time" content="2026-11-30T09:23:26.185971+00:00">
         <meta property="article:section" content="Technology">
         <meta property="og:type" content="article">
         <meta property="og:title" content="Evaluate agents with Spark vs custom harness: what fails first">
-        <meta property="og:description" content="A practical comparison of Spark-based and custom Python agent evaluation harnesses, with failure modes, cost arithmetic, and a decision checklist.">
+        <meta property="og:description" content="Compare dataframe-oriented and custom Python agent evaluation harnesses on observability, replay and framework overhead, with a measurement procedure.">
         <meta property="og:url" content="https://kubailabs.com/evaluate-agents-with-spark-vs-custom-harness/">
         <meta property="og:site_name" content="Kubai Kevin">
         <meta property="og:locale" content="en_US">
@@ -24,17 +24,21 @@
         <meta property="og:image:height" content="630">
         <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:title" content="Evaluate agents with Spark vs custom harness: what fails first">
-        <meta name="twitter:description" content="A practical comparison of Spark-based and custom Python agent evaluation harnesses, with failure modes, cost arithmetic, and a decision checklist.">
+        <meta name="twitter:description" content="Compare dataframe-oriented and custom Python agent evaluation harnesses on observability, replay and framework overhead, with a measurement procedure.">
         <meta name="twitter:image" content="https://kubailabs.com/static/og/evaluate-agents-with-spark-vs-custom-harness.png">
         <meta name="twitter:site" content="@KubaiKevin">
 
         <link rel="canonical" href="https://kubailabs.com/evaluate-agents-with-spark-vs-custom-harness/">
-        <meta name="robots" content="noindex, follow">
+        <meta name="robots" content="index, follow">
+
+        <link rel="preconnect" href="https://pagead2.googlesyndication.com">
         <link rel="preconnect" href="https://googleads.g.doubleclick.net">
         <link rel="preconnect" href="https://www.google-analytics.com">
 
         <script>window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}window.gtag=window.gtag||gtag;(function(){var EU_EEA_UK=['AT','BE','BG','CY','CZ','DE','DK','EE','ES','FI','FR','GB','GR','HR','HU','IE','IS','IT','LI','LT','LU','LV','MT','NL','NO','PL','PT','RO','SE','SI','SK'];var mm=document.cookie.match(/(?:^|;) *cookie_consent_v1=([^;]*)/);var g=mm&&decodeURIComponent(mm[1])==='accepted';var s=g?'granted':'denied';gtag('consent','default',{region:EU_EEA_UK,ad_storage:s,ad_user_data:s,ad_personalization:s,analytics_storage:s,functionality_storage:s,personalization_storage:s,wait_for_update:g?0:500});})();</script>
         <script src="/static/consent.js" defer></script>
+
+            <meta name="google-adsense-account" content="ca-pub-4477679588953789">
     <meta name="google-site-verification" content="GAh_7S5n0fb7zkvYaKlkw_YS1PUDwCpOYs4E7-cZ4VI">
     <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DST4PJYK6V"></script>
@@ -44,8 +48,11 @@
     gtag('js', new Date());
     gtag('config', 'G-DST4PJYK6V', {anonymize_ip: true});
     </script>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4477679588953789" crossorigin="anonymous"></script>
 
-        
+            <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
         <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -54,10 +61,10 @@
       "@type": "Article",
       "@id": "https://kubailabs.com/evaluate-agents-with-spark-vs-custom-harness/#article",
       "headline": "Evaluate agents with Spark vs custom harness: what fails first",
-      "description": "A practical comparison of Spark-based and custom Python agent evaluation harnesses, with failure modes, cost arithmetic, and a decision checklist.",
+      "description": "Compare dataframe-oriented and custom Python agent evaluation harnesses on observability, replay and framework overhead, with a measurement procedure.",
       "datePublished": "2026-07-03T21:12:00+00:00",
-      "dateModified": "2026-10-03T15:57:55+00:00",
-      "wordCount": 2430,
+      "dateModified": "2026-11-30T09:23:26+00:00",
+      "wordCount": 2410,
       "timeRequired": "PT12M",
       "articleSection": "Technology",
       "inLanguage": "en-US",
@@ -205,7 +212,7 @@
             <header class="post-header">
                 <h1 itemprop="headline">Evaluate agents with Spark vs custom harness: what fails first</h1>
                 
-                <p class="post-lead">A practical comparison of Spark-based and custom Python agent evaluation harnesses, with failure modes, cost arithmetic, and a decision checklist.</p>
+                <p class="post-lead">Compare dataframe-oriented and custom Python agent evaluation harnesses on observability, replay and framework overhead, with a measurement procedure.</p>
                 
                 
                 <div class="tags">
@@ -246,9 +253,9 @@
                     </p>
                     <p class="author-meta" style="margin:0.4rem 0 0;font-size:0.82rem;color:#888;">
                         12 min read
-                        &nbsp;·&nbsp; 2430 words
+                        &nbsp;·&nbsp; 2410 words
                         
-                        &nbsp;·&nbsp; Updated 2026-10-03
+                        &nbsp;·&nbsp; Updated 2026-11-30
                         
                         &nbsp;·&nbsp; <span title="Drafted by AI, topic-selected by the author — see the AI content policy">AI-assisted</span>
                     </p>
@@ -256,23 +263,23 @@
             </div>
             <div class="post-content" itemprop="articleBody">
                 <h2 id="the-evaluation-harness-is-part-of-the-system-under-test">The evaluation harness is part of the system under test</h2>
-<p>A common failure mode in multi-agent projects is treating the evaluation harness as neutral infrastructure. The harness shapes what you can observe, what you can replay, and how quickly you can tell whether a failure came from the agent or from the test rig. When the harness itself is a distributed system, debugging becomes a distributed-systems problem.</p>
+<p>A common failure mode in multi-agent projects is treating the evaluation harness as neutral infrastructure. The harness shapes what can be observed, what can be replayed, and how quickly a failure can be attributed to the agent rather than to the test rig. When the harness itself is a distributed system, debugging becomes a distributed-systems problem.</p>
 <p>Two broad approaches dominate practice:</p>
 <ul>
-<li><strong>Dataframe-oriented harnesses</strong> built on a distributed batch/stream engine (Apache Spark is the common choice). Agent interactions are modelled as rows in a table, and each agent is a transformation over those rows.</li>
+<li><strong>Dataframe-oriented harnesses</strong> built on a distributed batch engine such as Apache Spark. Agent interactions are modelled as rows in a table, and each agent is a transformation over those rows.</li>
 <li><strong>Custom harnesses</strong> written as ordinary application code — typically Python with <code>pytest</code> and <code>asyncio</code> — where each agent is a function or class and the orchestration is explicit.</li>
 </ul>
-<p>Both can work. They fail in different ways, and they impose different costs. This article covers how each works, where each breaks, how to measure the difference on your own workload, and how to choose.</p>
+<p>Both can work. They fail in different ways, and they impose different costs. This article covers how each works, where each breaks, how to measure the difference on a specific workload, and how to choose.</p>
 <h2 id="what-a-harness-actually-has-to-do">What a harness actually has to do</h2>
 <p>Before comparing implementations, separate the responsibilities. A harness that only runs the happy path is a demo, not an evaluation system. A useful harness does at least five things:</p>
 <ol>
 <li><strong>Drives the agent chain</strong> with a controlled input, including tool responses that are stubbed or recorded.</li>
-<li><strong>Records every intermediate artifact</strong> — prompts, tool calls, tool results, retries, and final output — in a form you can diff between runs.</li>
+<li><strong>Records every intermediate artifact</strong> — prompts, tool calls, tool results, retries, and final output — in a form that can be diffed between runs.</li>
 <li><strong>Asserts on outcomes</strong> that matter: task success, schema validity, latency budget, token spend, and safety constraints.</li>
 <li><strong>Replays</strong> a stored conversation against a changed prompt, model, or tool implementation.</li>
 <li><strong>Reports failures</strong> with enough context that the failing step is identifiable without re-running.</li>
 </ol>
-<p>Any harness that skips (2) or (5) will cost you more in debugging than it saves in automation. This is the axis on which the two approaches actually differ.</p>
+<p>A harness that skips (2) or (5) costs more in debugging than it saves in automation. This is the axis on which the two approaches actually differ.</p>
 <h2 id="option-a-dataframe-oriented-harnesses">Option A: dataframe-oriented harnesses</h2>
 <p>In this model, each interaction is a row. Columns typically include an input, an agent identifier, a serialized tool-call payload, and an intermediate state blob. Agents are user-defined functions (UDFs) applied to those rows, and the conversation history is materialized into a table.</p>
 <p>A simplified chain looks like this:</p>
@@ -298,19 +305,20 @@ chain_result = (
     .save(&quot;/checkpoints/interactions&quot;)
 )
 </code></pre>
-<p>Note the format: plain Parquet, not a specific table format. If you want snapshot isolation or time travel, that comes from whichever table format your platform provides — evaluate it separately, because it changes the operational story.</p>
+<p>The format here is plain Parquet, not a specific table format. Snapshot isolation or time travel, if needed, comes from whichever table format the platform provides, and should be evaluated separately because it changes the operational story.</p>
 <p><strong>Where this model earns its keep:</strong></p>
 <ul>
-<li><strong>Bulk replay.</strong> Re-running a fixed corpus of conversations against a new prompt version is a batch job, and batch engines are good at batch jobs. Partitioning by conversation ID lets the engine skip work whose inputs have not changed, if you structure the job that way.</li>
-<li><strong>Existing operational tooling.</strong> If your organization already runs a Spark cluster, the harness inherits its scheduler, its metrics, and its on-call rotation. That is a real cost saving, not a hypothetical one.</li>
-<li><strong>Schema enforcement.</strong> Serializing intermediate state into typed columns forces you to define what an agent actually produces. That discipline catches drift early.</li>
+<li><strong>Bulk replay.</strong> Re-running a fixed corpus of conversations against a new prompt version is a batch job, and batch engines are built for batch jobs. Partitioning by conversation ID lets the engine skip work whose inputs have not changed, provided the job is structured that way.</li>
+<li><strong>Existing operational tooling.</strong> If the organization already runs a Spark cluster, the harness inherits its scheduler, its metrics, and its on-call rotation. That is a real saving in operational attention.</li>
+<li><strong>Schema enforcement.</strong> Serializing intermediate state into typed columns forces an explicit definition of what an agent produces. That discipline catches drift early.</li>
 </ul>
 <p><strong>Where it breaks:</strong></p>
 <ul>
-<li><strong>Serialization tax on every tool call.</strong> Each UDF invocation crosses a process or language boundary. For agents that call a fast external service, that overhead can dominate the actual work. It is measurable: instrument wall-clock time inside the UDF versus total task time, and the difference is your serialization and scheduling cost.</li>
-<li><strong>Statelessness assumptions.</strong> UDFs are expected to be pure functions of their inputs. Agents that hold state across turns — a scratchpad, a growing plan, a session-scoped cache — do not fit that model without awkward checkpointing that reintroduces the problem you were trying to solve.</li>
-<li><strong>Error attribution.</strong> A stage graph tells you which task failed. It does not tell you why the model produced a bad tool call. You still need the raw prompt and response, which means the harness must log them somewhere queryable, which means you have built a second system.</li>
+<li><strong>Serialization tax on every tool call.</strong> Each UDF invocation crosses a process or language boundary. For agents that call a fast external service, that overhead can dominate the actual work. It is measurable: instrument wall-clock time inside the UDF versus total task time, and the difference is the serialization and scheduling cost.</li>
+<li><strong>Statelessness assumptions.</strong> UDFs are expected to be pure functions of their inputs. Agents that hold state across turns — a scratchpad, a growing plan, a session-scoped cache — do not fit that model without awkward checkpointing that reintroduces the problem the harness was meant to solve.</li>
+<li><strong>Error attribution.</strong> A stage graph identifies which task failed. It does not explain why the model produced a bad tool call. The raw prompt and response are still needed, which means the harness must log them somewhere queryable, which means a second system has been built.</li>
 </ul>
+<p>The Spark programming guide documents the UDF boundary and its serialization behavior in more detail than is useful here; the relevant point is that the boundary exists and is not free (<a href="https://spark.apache.org/docs/latest/sql-ref-functions-udf-scalar.html">Spark SQL built-in functions and UDFs</a>).</p>
 <h2 id="option-b-custom-python-harnesses">Option B: custom Python harnesses</h2>
 <p>The custom approach treats agents as ordinary async functions and the harness as ordinary test code.</p>
 <pre><code class="language-python">from dataclasses import dataclass
@@ -344,14 +352,15 @@ async def run_chain(initial: str, agents: list[Agent]) -&gt; str:
 <li><strong>Non-JSON tools.</strong> Legacy SQL engines, gRPC services, and paginated APIs are awkward as dataframe columns but trivial as function calls.</li>
 <li><strong>Testability.</strong> <code>pytest</code> fixtures can substitute a fake agent, assert on the exact prompt sent, and run deterministically. Coverage tooling works without modification.</li>
 </ul>
+<p>The <code>pytest</code> documentation covers fixture-based dependency substitution and its scoping rules directly (<a href="https://docs.pytest.org/en/stable/how-to/fixtures.html">pytest fixtures</a>).</p>
 <p><strong>Where it breaks:</strong></p>
 <ul>
 <li><strong>Orchestration sprawl.</strong> Every new agent adds mocks, fixtures, and retry configuration. Without discipline, the harness grows faster than the system it tests.</li>
-<li><strong>Weak default observability.</strong> A bare <code>httpx.ReadTimeout</code> tells you nothing about which step in a five-agent chain timed out, or what the preceding four steps produced. This is a design failure, not an inherent limitation — but it is the default, and defaults win.</li>
-<li><strong>No built-in replay.</strong> Replaying a recorded conversation requires you to have stored it. If the harness only logs on failure, you cannot reproduce successes that later become failures.</li>
+<li><strong>Weak default observability.</strong> A bare <code>httpx.ReadTimeout</code> says nothing about which step in a five-agent chain timed out, or what the preceding four steps produced. This is a design failure rather than an inherent limitation, but it is the default, and defaults win.</li>
+<li><strong>No built-in replay.</strong> Replaying a recorded conversation requires that it was stored. If the harness only logs on failure, successes that later become failures cannot be reproduced.</li>
 </ul>
 <h2 id="the-comparison-that-matters-observability-not-throughput">The comparison that matters: observability, not throughput</h2>
-<p>Latency and throughput numbers from someone else's workload tell you almost nothing about yours, because both are dominated by your tool latency, your model latency, and your concurrency pattern. What transfers between teams is the shape of the failure.</p>
+<p>Latency and throughput numbers from another team's workload transfer poorly, because both are dominated by tool latency, model latency, and concurrency pattern. What does transfer between teams is the shape of the failure.</p>
 <table>
 <thead>
 <tr>
@@ -364,7 +373,7 @@ async def run_chain(initial: str, agents: list[Agent]) -&gt; str:
 <tr>
 <td>Bulk replay of a fixed corpus</td>
 <td>Natural fit; engine handles partitioning</td>
-<td>Requires you to build the runner</td>
+<td>Runner must be built</td>
 </tr>
 <tr>
 <td>Per-step latency overhead</td>
@@ -383,8 +392,8 @@ async def run_chain(initial: str, agents: list[Agent]) -&gt; str:
 </tr>
 <tr>
 <td>Failure attribution</td>
-<td>Stage/task graph plus whatever you logged</td>
-<td>Whatever you logged</td>
+<td>Stage/task graph plus whatever was logged</td>
+<td>Whatever was logged</td>
 </tr>
 <tr>
 <td>Onboarding cost</td>
@@ -394,13 +403,13 @@ async def run_chain(initial: str, agents: list[Agent]) -&gt; str:
 <tr>
 <td>Operational surface</td>
 <td>The cluster, its scheduler, its upgrades</td>
-<td>Your process, your deployment target</td>
+<td>The process, its deployment target</td>
 </tr>
 </tbody>
 </table>
 <p>The two rows that decide most projects are <strong>failure attribution</strong> and <strong>operational surface</strong>. Teams rarely regret the framework's raw speed. They regret spending a week unable to tell whether an agent was wrong or the harness was.</p>
-<h2 id="how-to-measure-this-on-your-own-workload">How to measure this on your own workload</h2>
-<p>Do not adopt either approach on the strength of a table. Measure. The procedure below takes an afternoon and produces numbers that are actually yours.</p>
+<h2 id="how-to-measure-this-on-a-specific-workload">How to measure this on a specific workload</h2>
+<p>Do not adopt either approach on the strength of a table. Measure. The procedure below takes an afternoon and produces numbers that belong to the workload under test.</p>
 <p><strong>Step 1 — Build a fixed corpus.</strong> Capture 200–500 real or realistic conversations, including at least twenty known-hard cases. Store each as a record containing the initial input and the recorded tool responses. This corpus is the only thing both harnesses must consume identically.</p>
 <p><strong>Step 2 — Instrument three timings per step.</strong> For every agent invocation, record:</p>
 <ul>
@@ -408,41 +417,43 @@ async def run_chain(initial: str, agents: list[Agent]) -&gt; str:
 <li><code>t_work</code> — wall clock spent inside the model or tool call.</li>
 <li><code>t_framework</code> — <code>t_total - t_work</code>. This is the harness's own cost.</li>
 </ul>
-<p>Report the median and the 95th percentile of <code>t_framework</code>. This is the single most useful number in the comparison, and it is the one that external benchmarks never give you.</p>
-<p><strong>Step 3 — Count failures by class.</strong> Run the corpus and classify every failure as: model error, tool error, harness error, or timeout. A harness that produces many "harness error" classifications is telling you something about itself.</p>
-<p><strong>Step 4 — Measure time-to-root-cause.</strong> Pick five failures at random. Time how long it takes, using only the harness's artifacts, to state the failing step and the reason. This is subjective but it is the metric that predicts your maintenance burden.</p>
-<p><strong>Step 5 — Measure replay cost.</strong> Change one prompt. Re-run the corpus. Record wall-clock time and compute cost. Compare against the time to run the full corpus from scratch. If replay is not meaningfully cheaper, the replayability argument for the heavier harness does not apply to you.</p>
-<p><strong>Step 6 — Project cost with explicit assumptions.</strong> Cloud cost arithmetic is simple once the assumptions are stated. For a serverless function billed per GB-second, the monthly cost is:</p>
+<p>Report the median and the 95th percentile of <code>t_framework</code>. This is the single most useful number in the comparison, and it is the one that external benchmarks never provide.</p>
+<p><strong>Step 3 — Count failures by class.</strong> Run the corpus and classify every failure as: model error, tool error, harness error, or timeout. A harness that produces many "harness error" classifications is reporting on itself.</p>
+<p><strong>Step 4 — Measure time-to-root-cause.</strong> Pick five failures at random. Time how long it takes, using only the harness's artifacts, to state the failing step and the reason. This is subjective, but it is the metric that predicts maintenance burden.</p>
+<p><strong>Step 5 — Measure replay cost.</strong> Change one prompt. Re-run the corpus. Record wall-clock time and compute cost. Compare against the time to run the full corpus from scratch. If replay is not meaningfully cheaper, the replayability argument for the heavier harness does not apply.</p>
+<p><strong>Step 6 — Project cost with explicit assumptions.</strong> Cloud cost arithmetic is simple once the assumptions are stated. For a serverless function billed per GB-second:</p>
 <pre><code>cost = invocations × duration_seconds × memory_GB × price_per_GB_second
 </code></pre>
 <p>For a provisioned cluster billed per vCPU-hour:</p>
 <pre><code>cost = vCPUs × hours_per_month × price_per_vCPU_hour × utilization_factor
 </code></pre>
-<p>State every input. If you cannot state the utilization factor, you do not yet know your cluster cost — you know its ceiling. Treat any comparison that omits the utilization factor as illustrative rather than measured.</p>
+<p>State every input. If the utilization factor cannot be stated, the cluster cost is not yet known — only its ceiling is. Treat any comparison that omits the utilization factor as an estimate rather than a measurement.</p>
 <h2 id="failure-modes-worth-designing-against">Failure modes worth designing against</h2>
-<p><strong>Text normalization silently destroying signal.</strong> Any harness that normalizes text before an agent sees it — stripping non-ASCII, lowercasing, trimming whitespace — can mask prompt-injection payloads and encoding-based attacks. The failure is invisible because the normalization is intentional. Mitigation: log both the raw and normalized input, and assert that they differ only in ways you intended.</p>
-<p><strong>Retry budgets set to zero.</strong> A retry decorator with <code>stop_after_attempt(1)</code>, or a cluster configured to fail fast, turns a transient network blip into a test failure. Teams then spend hours investigating agent logic. Mitigation: assert on retry counts as part of the test, not just on final output.</p>
+<p><strong>Text normalization silently destroying signal.</strong> Any harness that normalizes text before an agent sees it — stripping non-ASCII, lowercasing, trimming whitespace — can mask prompt-injection payloads and encoding-based attacks. The failure is invisible because the normalization is intentional. Mitigation: log both the raw and normalized input, and assert that they differ only in ways that were intended.</p>
+<p><strong>Retry budgets set to zero.</strong> A retry decorator with <code>stop_after_attempt(1)</code>, or a cluster configured to fail fast, turns a transient network blip into a test failure. Hours then go into investigating agent logic. Mitigation: assert on retry counts as part of the test, not just on final output.</p>
 <p><strong>Unbounded agent loops.</strong> Multi-agent chains that terminate on model output rather than a step limit can run for dozens of rounds. Mitigation: enforce a hard step cap in the harness and fail the test when it is hit. The cap belongs in the harness, not in each agent.</p>
 <p><strong>Non-determinism mistaken for regression.</strong> Sampling temperature, tool-side caching, and clock-dependent prompts all produce run-to-run variation. Mitigation: pin the seed where the API allows it, and run the corpus three times before declaring a regression.</p>
 <p><strong>Harness drift.</strong> The harness and the production orchestrator diverge until the harness tests a system that no longer exists. Mitigation: have the harness import the production orchestration code rather than reimplementing it.</p>
 <h2 id="a-decision-checklist">A decision checklist</h2>
 <p>Work through these in order. The first one that applies usually settles it.</p>
 <ol>
-<li><strong>Do your agents hold state across turns?</strong> If yes, a stateless-transform harness will fight you. Prefer the custom harness, or budget explicitly for external checkpointing.</li>
-<li><strong>Do your agents call non-JSON tools?</strong> If yes, prefer the custom harness.</li>
-<li><strong>Does your team already operate a distributed batch engine?</strong> If no, the operational cost of adopting one is usually larger than the engineering cost of writing the harness. Prefer custom.</li>
+<li><strong>Do the agents hold state across turns?</strong> If yes, a stateless-transform harness will fight the implementation. Prefer the custom harness, or budget explicitly for external checkpointing.</li>
+<li><strong>Do the agents call non-JSON tools?</strong> If yes, prefer the custom harness.</li>
+<li><strong>Does the team already operate a distributed batch engine?</strong> If no, the operational cost of adopting one is usually larger than the engineering cost of writing the harness. Prefer custom.</li>
 <li><strong>Is bulk replay of a large fixed corpus a core workflow?</strong> If yes, and the answer to (3) is also yes, the dataframe harness is a reasonable default.</li>
-<li><strong>Is your p99 latency budget tight relative to your tool latency?</strong> Measure <code>t_framework</code> first. If it is a meaningful fraction of the budget, that decides it.</li>
-<li><strong>Do you need to hand artifacts to an auditor?</strong> Both approaches can produce them, but the custom harness requires you to design the export. Budget for that work rather than assuming it is free.</li>
+<li><strong>Is the p99 latency budget tight relative to tool latency?</strong> Measure <code>t_framework</code> first. If it is a meaningful fraction of the budget, that decides it.</li>
+<li><strong>Do artifacts need to be handed to an auditor?</strong> Both approaches can produce them, but the custom harness requires the export to be designed. Budget for that work rather than assuming it is free.</li>
 </ol>
 <p>If none of these apply — a single-agent prototype with one model call and no tools — use neither. A handful of <code>pytest</code> tests around the one function is sufficient, and adding infrastructure at that stage is pure cost.</p>
 <h2 id="a-worked-example-of-the-reasoning">A worked example of the reasoning</h2>
-<p>Suppose a team runs a three-agent chain: classify, retrieve, summarize. The retrieval step calls an internal service with a documented p99 of 80 ms. The summarization step calls a model with a p99 of 900 ms. The chain's latency budget is 1.5 seconds at p99.</p>
+<p><em>Illustrative example, with invented but explicitly stated numbers.</em></p>
+<p>Suppose a three-agent chain: classify, retrieve, summarize. The retrieval step calls an internal service with a p99 of 80 ms. The summarization step calls a model with a p99 of 900 ms. The chain's latency budget is 1.5 seconds at p99.</p>
 <p>The dominant term is the model call at 900 ms. Framework overhead of 60 ms per step across three steps is 180 ms — about 12% of the budget. That is not free, but it is not the deciding factor either. The deciding factor is what happens when the summarizer times out: with a stateless-transform harness, the failure surfaces as a failed task in a stage graph, and the prompt that caused it must be retrieved separately. With a custom harness, the exception can carry the prompt directly if the code is written that way.</p>
-<p>So the recommendation for this team is: choose based on failure attribution, not latency. If they already run a batch engine and their logging is good, either works. If their logging is poor, the heavier harness will not save them, because the harness is not where the logging lives.</p>
-<p>That reasoning — identify the dominant term, then ask whether the framework's overhead is material relative to it — generalizes. Run it with your own numbers before adopting anyone's default.</p>
+<p>The recommendation for this scenario is therefore to choose on failure attribution rather than latency. If the team already runs a batch engine and its logging is good, either works. If its logging is poor, the heavier harness will not save it, because the harness is not where the logging lives.</p>
+<p>That reasoning — identify the dominant term, then ask whether the framework's overhead is material relative to it — generalizes. Run it with the workload's own numbers before adopting anyone's default.</p>
 <h2 id="what-to-do-in-the-next-30-minutes">What to do in the next 30 minutes</h2>
-<p>Open your current harness and add one instrumentation point: wrap each agent invocation so it records <code>t_total</code> and <code>t_work</code>, and appends <code>t_framework</code> to a list. Run your existing test suite. Print the median and 95th percentile of <code>t_framework</code>. If that number is under 5% of your per-step latency budget, framework overhead is not your problem and you should choose on observability grounds instead. If it is over 20%, you have found your constraint — and you found it with your own data rather than someone else's benchmark.</p>
+<p>Open the current harness and add one instrumentation point: wrap each agent invocation so it records <code>t_total</code> and <code>t_work</code>, and appends <code>t_framework</code> to a list. Run the existing test suite. Print the median and 95th percentile of <code>t_framework</code>. If that number is under 5% of the per-step latency budget, framework overhead is not the problem and the choice should be made on observability grounds instead. If it is over 20%, the constraint has been found — with the workload's own data rather than someone else's benchmark.</p>
+<p>For reference on the timeout and retry semantics that dominate <code>t_work</code> in most chains, the <code>httpx</code> client documentation describes the timeout configuration used above (<a href="https://www.python-httpx.org/advanced/timeouts/">httpx timeouts</a>), and the retry library's documentation describes the attempt and backoff parameters (<a href="https://tenacity.readthedocs.io/en/latest/api.html">tenacity API reference</a>).</p>
                 
                 
             </div>
@@ -456,7 +467,7 @@ async def run_chain(initial: str, agents: list[Agent]) -&gt; str:
                     <strong>How this article was made:</strong> Drafted with AI assistance
                     under <a href="/about/#editorial">Kubai Kevin's editorial rules</a>
                     and published by an automated pipeline without line-by-line human editing.
-                    It cites 0 primary-source
+                    It cites 4 primary-source
                     domains; before publishing it passed
                     automated checks for topical scope, near-duplicate content, unsupported
                     claims and broken links. Verify figures against the linked sources before
@@ -477,16 +488,16 @@ async def run_chain(initial: str, agents: list[Agent]) -&gt; str:
                         <span class="related-meta">13 min read · 10 August 2026</span>
                     </a>
                     
-                    <a class="related-card" href="/llm-evals-langsmith-vs-promptfoo-in-prod/">
-                        <h3>LLM evals: LangSmith vs Promptfoo in prod</h3>
-                        <p>How to choose between hosted trace-based eval platforms and local CLI eval runners, with latency, cost, CI and data-residency tradeoffs.</p>
-                        <span class="related-meta">15 min read · 3 October 2026</span>
-                    </a>
-                    
                     <a class="related-card" href="/debug-ai-agent-failures-differently/">
                         <h3>Debug AI agent failures differently</h3>
                         <p>Structured logs catch infrastructure faults; behavior traces catch hallucinations and prompt drift. How to instrument both, measure detection time, and pick a stack.</p>
                         <span class="related-meta">13 min read · 27 June 2026</span>
+                    </a>
+                    
+                    <a class="related-card" href="/supervisor-vs-swarm-vs-debate-vs-pipeline/">
+                        <h3>Supervisor vs swarm vs debate vs pipeline</h3>
+                        <p>Compare four multi-agent orchestration patterns: supervisor, swarm, debate, and pipeline. Covers failure modes, backpressure, retries, and how to measure each.</p>
+                        <span class="related-meta">19 min read · 3 August 2026</span>
                     </a>
                     
                 </div>

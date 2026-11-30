@@ -4,17 +4,17 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Debug AI agents: failures aren&#39;t just bugs - Kubai Kevin</title>
-        <meta name="description" content="AI agent postmortems need different questions than service incidents. Compare structured failure narratives with LLM-assisted causal graphs, and when each wins.">
+        <meta name="description" content="Compare structured failure narratives and LLM-assisted root cause graphs for agent postmortems, with a decision checklist and measurement plan.">
         <meta name="keywords" content="AiAgentPostmortem, LlmIncidentResponse, AiAgentObservability, Embedding, Langgraph, Ai, Llm">
         <meta name="author" content="Kubai Kevin">
         <meta name="base-path" content="">
         <meta property="article:author" content="Kubai Kevin">
         <meta property="article:published_time" content="2026-07-01T12:23:14.341291">
-        <meta property="article:modified_time" content="2026-10-03T11:25:30.022272+00:00">
+        <meta property="article:modified_time" content="2026-11-30T09:20:52.811887+00:00">
         <meta property="article:section" content="Technology">
         <meta property="og:type" content="article">
         <meta property="og:title" content="Debug AI agents: failures aren&#39;t just bugs">
-        <meta property="og:description" content="AI agent postmortems need different questions than service incidents. Compare structured failure narratives with LLM-assisted causal graphs, and when each wins.">
+        <meta property="og:description" content="Compare structured failure narratives and LLM-assisted root cause graphs for agent postmortems, with a decision checklist and measurement plan.">
         <meta property="og:url" content="https://kubailabs.com/debug-ai-agents-failures-arent-just-bugs/">
         <meta property="og:site_name" content="Kubai Kevin">
         <meta property="og:locale" content="en_US">
@@ -24,17 +24,21 @@
         <meta property="og:image:height" content="630">
         <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:title" content="Debug AI agents: failures aren&#39;t just bugs">
-        <meta name="twitter:description" content="AI agent postmortems need different questions than service incidents. Compare structured failure narratives with LLM-assisted causal graphs, and when each wins.">
+        <meta name="twitter:description" content="Compare structured failure narratives and LLM-assisted root cause graphs for agent postmortems, with a decision checklist and measurement plan.">
         <meta name="twitter:image" content="https://kubailabs.com/static/og/debug-ai-agents-failures-arent-just-bugs.png">
         <meta name="twitter:site" content="@KubaiKevin">
 
         <link rel="canonical" href="https://kubailabs.com/debug-ai-agents-failures-arent-just-bugs/">
-        <meta name="robots" content="noindex, follow">
+        <meta name="robots" content="index, follow">
+
+        <link rel="preconnect" href="https://pagead2.googlesyndication.com">
         <link rel="preconnect" href="https://googleads.g.doubleclick.net">
         <link rel="preconnect" href="https://www.google-analytics.com">
 
         <script>window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}window.gtag=window.gtag||gtag;(function(){var EU_EEA_UK=['AT','BE','BG','CY','CZ','DE','DK','EE','ES','FI','FR','GB','GR','HR','HU','IE','IS','IT','LI','LT','LU','LV','MT','NL','NO','PL','PT','RO','SE','SI','SK'];var mm=document.cookie.match(/(?:^|;) *cookie_consent_v1=([^;]*)/);var g=mm&&decodeURIComponent(mm[1])==='accepted';var s=g?'granted':'denied';gtag('consent','default',{region:EU_EEA_UK,ad_storage:s,ad_user_data:s,ad_personalization:s,analytics_storage:s,functionality_storage:s,personalization_storage:s,wait_for_update:g?0:500});})();</script>
         <script src="/static/consent.js" defer></script>
+
+            <meta name="google-adsense-account" content="ca-pub-4477679588953789">
     <meta name="google-site-verification" content="GAh_7S5n0fb7zkvYaKlkw_YS1PUDwCpOYs4E7-cZ4VI">
     <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DST4PJYK6V"></script>
@@ -44,8 +48,11 @@
     gtag('js', new Date());
     gtag('config', 'G-DST4PJYK6V', {anonymize_ip: true});
     </script>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4477679588953789" crossorigin="anonymous"></script>
 
-        
+            <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
         <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -54,10 +61,10 @@
       "@type": "Article",
       "@id": "https://kubailabs.com/debug-ai-agents-failures-arent-just-bugs/#article",
       "headline": "Debug AI agents: failures aren't just bugs",
-      "description": "AI agent postmortems need different questions than service incidents. Compare structured failure narratives with LLM-assisted causal graphs, and when each wins.",
+      "description": "Compare structured failure narratives and LLM-assisted root cause graphs for agent postmortems, with a decision checklist and measurement plan.",
       "datePublished": "2026-07-01T12:23:14+00:00",
-      "dateModified": "2026-10-03T11:25:30+00:00",
-      "wordCount": 2167,
+      "dateModified": "2026-11-30T09:20:52+00:00",
+      "wordCount": 2267,
       "timeRequired": "PT11M",
       "articleSection": "Technology",
       "inLanguage": "en-US",
@@ -205,7 +212,7 @@
             <header class="post-header">
                 <h1 itemprop="headline">Debug AI agents: failures aren&#39;t just bugs</h1>
                 
-                <p class="post-lead">AI agent postmortems need different questions than service incidents. Compare structured failure narratives with LLM-assisted causal graphs, and when each wins.</p>
+                <p class="post-lead">Compare structured failure narratives and LLM-assisted root cause graphs for agent postmortems, with a decision checklist and measurement plan.</p>
                 
                 
                 <div class="tags">
@@ -246,9 +253,9 @@
                     </p>
                     <p class="author-meta" style="margin:0.4rem 0 0;font-size:0.82rem;color:#888;">
                         11 min read
-                        &nbsp;·&nbsp; 2167 words
+                        &nbsp;·&nbsp; 2267 words
                         
-                        &nbsp;·&nbsp; Updated 2026-10-03
+                        &nbsp;·&nbsp; Updated 2026-11-30
                         
                         &nbsp;·&nbsp; <span title="Drafted by AI, topic-selected by the author — see the AI content policy">AI-assisted</span>
                     </p>
@@ -256,7 +263,7 @@
             </div>
             <div class="post-content" itemprop="articleBody">
                 <h2 id="why-agent-postmortems-need-different-questions">Why agent postmortems need different questions</h2>
-<p>AI agents are stateful, stochastic, and often opaque. Those three traits break the standard incident response playbook. A CPU spike or memory leak in an ordinary service is usually traceable to a single commit or config change. An agent failure can present with the same symptoms — elevated latency, a burst of errors — while the root cause sits somewhere else entirely: prompt drift, tool-use misalignment, retrieval threshold changes, or a hallucination cascade that only appears in a narrow slice of conversation contexts.</p>
+<p>AI agents are stateful, stochastic, and often opaque. Those three traits strain the standard incident response playbook. A CPU spike or memory leak in an ordinary service is usually traceable to a single commit or config change. An agent failure can present with the same symptoms — elevated latency, a burst of errors — while the root cause sits somewhere else entirely: prompt drift, tool-use misalignment, retrieval threshold changes, or a hallucination cascade that only appears in a narrow slice of conversation contexts.</p>
 <p>A representative failure mode: an agent's vector store is upgraded to a new embedding model overnight. Latency moves by a couple of hundred milliseconds per turn, which nobody pages on. Meanwhile the semantic distance between user intent and the retrieval threshold has shifted, so the agent starts surfacing documents it previously would have filtered out. Users get answers that are confidently wrong, and the dashboards stay green.</p>
 <p>Standard runbooks ask about availability, latency, and correctness. Agent postmortems need three additional questions:</p>
 <ul>
@@ -397,6 +404,7 @@ lessons:
 </table>
 <p>Both approaches share a blind spot: tool-use side effects outside the instrumentation boundary. If an agent calls an endpoint that returns HTTP 200 without performing the requested action — a refund that never issues, for instance — neither a narrative nor a graph will surface it unless the endpoint itself is instrumented or the tool response is validated against an expected schema.</p>
 <p>The practical fix for that blind spot is not a postmortem technique at all. It is middleware: validate tool outputs against declared schemas before the agent consumes them, enforce idempotency keys on every side-effecting call, and alert on schema violations. That converts an invisible failure into a visible one, which is a precondition for either method working.</p>
+<p>The idempotency requirement is not a matter of taste. The HTTP specification defines idempotent methods as those whose repeated application has the same effect as a single application (<a href="https://www.rfc-editor.org/rfc/rfc9110#name-idempotent-methods">RFC 9110, Section 9.2.2</a>), which is why retry logic is only safe when the server honors that contract. For side-effecting agent tools, the client-side equivalent is an idempotency key that the downstream service deduplicates on.</p>
 <h2 id="how-to-measure-which-one-fits">How to measure which one fits</h2>
 <p>The comparison above is a shape, not a benchmark. To get real numbers for a specific team, instrument the following and compare over a fixed window of incidents — twenty is a reasonable starting sample.</p>
 <p><strong>Time to first hypothesis.</strong> Record the wall-clock time from incident declaration to the first written causal claim, whether in a narrative or a graph. This is a timestamp, not an estimate.</p>
@@ -405,7 +413,8 @@ lessons:
 <p><strong>Edge precision.</strong> For graphs, sample the proposed edges and label each as confirmed or rejected. The ratio of confirmed to total is the precision. For narratives, the equivalent is the fraction of stated root causes that survive review.</p>
 <p><strong>Reproducibility.</strong> Re-run the investigation a few weeks later with the same artifacts and check whether the output converges. Narratives tend to reproduce exactly because they are static; graphs reproduce only if the model version and prompt are pinned.</p>
 <p><strong>Instrumentation coverage.</strong> Count the fraction of tool calls that emit a trace with input and output. This number predicts how well either method will work far more reliably than any tooling choice.</p>
-<p>One arithmetic note, shown so the assumption is explicit: if a team handles two incidents per month and each incident consumes six engineer-hours under one method and three under another, the difference is six engineer-hours per month, or seventy-two per year. Whether that is worth the instrumentation cost depends entirely on the loaded hourly rate and on how much of the instrumentation is reusable for other purposes — which, for tracing, is usually most of it.</p>
+<p>Concretely, the tracing data has to come from somewhere. In OpenTelemetry, a span is the unit of work and spans are linked into traces by a trace ID propagated through context (<a href="https://opentelemetry.io/docs/concepts/signals/traces/">OpenTelemetry traces specification</a>). The practical check is whether the trace ID from the user's conversation turn appears on the span for every tool call the agent makes; if it does not, the graph approach has nothing to correlate against.</p>
+<p><strong>Illustrative example.</strong> Suppose a team handles two incidents per month and each incident consumes six engineer-hours under one method and three under another. The difference is three hours per incident, six hours per month, or seventy-two per year. Whether that is worth the instrumentation cost depends entirely on the loaded hourly rate and on how much of the instrumentation is reusable for other purposes — which, for tracing, is usually most of it. The numbers here are assumptions, not measurements; substitute your own.</p>
 <h2 id="a-decision-checklist">A decision checklist</h2>
 <p>Work through these in order. The first question usually settles it.</p>
 <ol>
@@ -428,17 +437,12 @@ lessons:
 <h2 id="failure-modes-to-watch-for">Failure modes to watch for</h2>
 <p><strong>Coincidental causality in graphs.</strong> A model will happily connect two events that share a timestamp. Maintain a golden timeline of deploys, config changes, and model swaps, and reject any proposed edge that contradicts it.</p>
 <p><strong>Narrative theater.</strong> A narrative that is written to look complete but omits unverified claims is worse than no narrative, because it creates false confidence. Every root cause should carry its evidence inline.</p>
-<p><strong>Silent success on side effects.</strong> A 200 response is not proof that the action happened. Instrument the endpoint, or validate the response body against an expected schema.</p>
+<p><strong>Silent success on side effects.</strong> A 200 response is not proof that the action happened. Instrument the endpoint, or validate the response body against an expected schema. The response status code classes are defined in <a href="https://www.rfc-editor.org/rfc/rfc9110#name-status-codes">RFC 9110, Section 15</a>; a 2xx means the request was received and understood, not that the business operation completed.</p>
 <p><strong>Unpinned models and prompts.</strong> If the embedding model, the generation model, or the analysis prompt can change without a recorded version, neither method reproduces. Pin all three.</p>
 <p><strong>Postmortems that never become tests.</strong> A root cause that does not turn into a regression test will recur. The output of any postmortem should include at least one automated check.</p>
+<p><strong>Retries that duplicate side effects.</strong> When an agent retries a failed tool call, a non-idempotent endpoint can execute the operation twice — two refunds, two inventory decrements. This is a design defect surfaced by an incident, not a postmortem finding, and it needs an idempotency key or a deduplication layer on the server.</p>
 <h2 id="what-to-do-in-the-next-30-minutes">What to do in the next 30 minutes</h2>
 <p>Open your agent's trace data and pick the most recent incident. Check three things: whether <code>tool_call</code>-style spans carry both input and output, whether a trace ID propagates from the conversation turn into every tool call, and whether any side-effecting call has its response body validated against a schema. Write down which of the three is missing. That gap, not the choice between narratives and graphs, is what determines whether the next postmortem finds the root cause.</p>
-<h2 id="related-reading">Related reading</h2>
-<ul>
-<li>AI agent postmortems: the three surprises</li>
-<li>AI agent postmortems: trace vs logs vs code</li>
-<li><a href="https://kubailabs.com/debug-ai-agent-failures-differently/">Debug AI agent failures differently</a></li>
-</ul>
                 
                 
             </div>
@@ -452,7 +456,7 @@ lessons:
                     <strong>How this article was made:</strong> Drafted with AI assistance
                     under <a href="/about/#editorial">Kubai Kevin's editorial rules</a>
                     and published by an automated pipeline without line-by-line human editing.
-                    It cites 0 primary-source
+                    It cites 2 primary-source
                     domains; before publishing it passed
                     automated checks for topical scope, near-duplicate content, unsupported
                     claims and broken links. Verify figures against the linked sources before

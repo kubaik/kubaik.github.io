@@ -91,7 +91,7 @@ docs/idempotency-keys-what-they-fix-what-they-dont/	Tags absent from body: Distr
 docs/iso-20022-where-payment-rails-actually-break/	Tags absent from body: Mobile Money
 docs/istio-and-cilium-what-really-breaks-in-production/	Tags absent from body: Identity & Access, CI/CD
 docs/kyc-integrations-the-data-you-shouldnt-store/	Tags absent from body: Messaging
-docs/latency-trade-offs-nairobi-teams-beat-global-ai-providers/	Tags absent from body: Africa Tech, LLMs
+docs/latency-trade-offs-nairobi-teams-beat-global-ai-providers/	Tags absent from body: Africa Tech, LLMs, Performance
 docs/llm-agents-why-monoliths-win/	Tags absent from body: LLMs, Containers
 docs/llm-drift-the-silent-quality-drop-metrics-miss/	Tags absent from body: LLMs, Vector Search, Reliability
 docs/llm-eval-drift-that-users-notice-first/	Tags absent from body: LLMs, AI Agents

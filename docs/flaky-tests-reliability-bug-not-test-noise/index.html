@@ -4,17 +4,17 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Flaky tests: reliability bug, not test noise - Kubai Kevin</title>
-        <meta name="description" content="Flaky tests usually point to real non-determinism in production code. Learn to classify the four families, triage by blast radius, and fix the source.">
+        <meta name="description" content="Flaky tests often reveal real non-determinism in production code. Learn to classify, triage, and measure flakes instead of retrying them away.">
         <meta name="keywords" content="FlakyTests, TestReliability, FlakyTestCauses, TestNonDeterminism">
         <meta name="author" content="Kubai Kevin">
         <meta name="base-path" content="">
         <meta property="article:author" content="Kubai Kevin">
         <meta property="article:published_time" content="2026-10-14T16:49:03.461978">
-        <meta property="article:modified_time" content="2026-10-14T16:49:47.270669+00:00">
+        <meta property="article:modified_time" content="2026-11-30T09:23:46.283315+00:00">
         <meta property="article:section" content="Technology">
         <meta property="og:type" content="article">
         <meta property="og:title" content="Flaky tests: reliability bug, not test noise">
-        <meta property="og:description" content="Flaky tests usually point to real non-determinism in production code. Learn to classify the four families, triage by blast radius, and fix the source.">
+        <meta property="og:description" content="Flaky tests often reveal real non-determinism in production code. Learn to classify, triage, and measure flakes instead of retrying them away.">
         <meta property="og:url" content="https://kubailabs.com/flaky-tests-reliability-bug-not-test-noise/">
         <meta property="og:site_name" content="Kubai Kevin">
         <meta property="og:locale" content="en_US">
@@ -24,17 +24,21 @@
         <meta property="og:image:height" content="630">
         <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:title" content="Flaky tests: reliability bug, not test noise">
-        <meta name="twitter:description" content="Flaky tests usually point to real non-determinism in production code. Learn to classify the four families, triage by blast radius, and fix the source.">
+        <meta name="twitter:description" content="Flaky tests often reveal real non-determinism in production code. Learn to classify, triage, and measure flakes instead of retrying them away.">
         <meta name="twitter:image" content="https://kubailabs.com/static/og/flaky-tests-reliability-bug-not-test-noise.png">
         <meta name="twitter:site" content="@KubaiKevin">
 
         <link rel="canonical" href="https://kubailabs.com/flaky-tests-reliability-bug-not-test-noise/">
-        <meta name="robots" content="noindex, follow">
+        <meta name="robots" content="index, follow">
+
+        <link rel="preconnect" href="https://pagead2.googlesyndication.com">
         <link rel="preconnect" href="https://googleads.g.doubleclick.net">
         <link rel="preconnect" href="https://www.google-analytics.com">
 
         <script>window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}window.gtag=window.gtag||gtag;(function(){var EU_EEA_UK=['AT','BE','BG','CY','CZ','DE','DK','EE','ES','FI','FR','GB','GR','HR','HU','IE','IS','IT','LI','LT','LU','LV','MT','NL','NO','PL','PT','RO','SE','SI','SK'];var mm=document.cookie.match(/(?:^|;) *cookie_consent_v1=([^;]*)/);var g=mm&&decodeURIComponent(mm[1])==='accepted';var s=g?'granted':'denied';gtag('consent','default',{region:EU_EEA_UK,ad_storage:s,ad_user_data:s,ad_personalization:s,analytics_storage:s,functionality_storage:s,personalization_storage:s,wait_for_update:g?0:500});})();</script>
         <script src="/static/consent.js" defer></script>
+
+            <meta name="google-adsense-account" content="ca-pub-4477679588953789">
     <meta name="google-site-verification" content="GAh_7S5n0fb7zkvYaKlkw_YS1PUDwCpOYs4E7-cZ4VI">
     <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DST4PJYK6V"></script>
@@ -44,8 +48,11 @@
     gtag('js', new Date());
     gtag('config', 'G-DST4PJYK6V', {anonymize_ip: true});
     </script>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4477679588953789" crossorigin="anonymous"></script>
 
-        
+            <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
         <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -54,10 +61,10 @@
       "@type": "Article",
       "@id": "https://kubailabs.com/flaky-tests-reliability-bug-not-test-noise/#article",
       "headline": "Flaky tests: reliability bug, not test noise",
-      "description": "Flaky tests usually point to real non-determinism in production code. Learn to classify the four families, triage by blast radius, and fix the source.",
+      "description": "Flaky tests often reveal real non-determinism in production code. Learn to classify, triage, and measure flakes instead of retrying them away.",
       "datePublished": "2026-10-14T16:49:03+00:00",
-      "dateModified": "2026-10-14T16:49:47+00:00",
-      "wordCount": 3189,
+      "dateModified": "2026-11-30T09:23:46+00:00",
+      "wordCount": 3190,
       "timeRequired": "PT16M",
       "articleSection": "Technology",
       "inLanguage": "en-US",
@@ -205,7 +212,7 @@
             <header class="post-header">
                 <h1 itemprop="headline">Flaky tests: reliability bug, not test noise</h1>
                 
-                <p class="post-lead">Flaky tests usually point to real non-determinism in production code. Learn to classify the four families, triage by blast radius, and fix the source.</p>
+                <p class="post-lead">Flaky tests often reveal real non-determinism in production code. Learn to classify, triage, and measure flakes instead of retrying them away.</p>
                 
                 
                 <div class="tags">
@@ -241,9 +248,9 @@
                     </p>
                     <p class="author-meta" style="margin:0.4rem 0 0;font-size:0.82rem;color:#888;">
                         16 min read
-                        &nbsp;·&nbsp; 3189 words
+                        &nbsp;·&nbsp; 3190 words
                         
-                        &nbsp;·&nbsp; Updated 2026-10-14
+                        &nbsp;·&nbsp; Updated 2026-11-30
                         
                         &nbsp;·&nbsp; <span title="Drafted by AI, topic-selected by the author — see the AI content policy">AI-assisted</span>
                     </p>
@@ -394,11 +401,11 @@ class Worker:
     assert db.get(1) is not None
 </code></pre>
 <p>Notice what changed. The test is now deterministic. More importantly, the production code now has a way to report completion, which means callers can wait for a job instead of polling or sleeping. The flaky test was pointing at a missing capability in the production API. Fixing the test properly fixed the production code.</p>
-<p>This is the pattern to internalize: a flaky test is often an interface that has not been designed yet. The test is trying to synchronize with something the production code does not expose.</p>
+<p>This is the pattern to internalize: a flaky test is often an interface that has not been designed yet. The test is trying to synchronize with something the production code does not expose. The Python standard library's <a href="https://docs.python.org/3/library/threading.html"><code>threading.Event</code></a> and <a href="https://docs.python.org/3/library/queue.html"><code>queue.Queue</code></a> provide the primitives used above; neither guarantees ordering beyond what the synchronization code enforces, which is why the explicit event is required.</p>
 <h3 id="measuring-whether-the-fix-worked">Measuring whether the fix worked</h3>
 <p>A fix is only credible if it is measured. The instrumentation is straightforward and does not require a special framework:</p>
 <ol>
-<li>Record, per test, the outcome of every run, keyed by test ID and commit SHA. Most CI systems already store this; if not, a small script that parses the JUnit XML or equivalent report and appends rows to a table is enough.</li>
+<li>Record, per test, the outcome of every run, keyed by test ID and commit SHA. Most CI systems already store this; if not, a small script that parses the JUnit XML report and appends rows to a table is enough. The JUnit XML schema is widely implemented; pytest, for example, documents its <code>--junitxml</code> output format in its <a href="https://docs.pytest.org/en/stable/how-to/usage.html">usage documentation</a>.</li>
 <li>Compute flake rate per test as <code>(failed runs) / (total runs)</code> over a rolling window, for example 30 days or the last 500 runs, whichever comes first.</li>
 <li>Compare the window before and after the fix. A concurrency fix should drive the rate to zero across a window large enough to have contained at least a few prior failures. If the test failed roughly once per 200 runs before, a 500-run window with zero failures is weak evidence; a 2000-run window with zero failures is stronger.</li>
 <li>Track the aggregate: number of distinct flaky tests per week, and total retries per week. Both should trend down if triage is working.</li>
@@ -413,13 +420,14 @@ class Worker:
 <p><strong>"Retries make flaky tests fine."</strong> Retries make the <em>suite</em> green. They do not make the <em>code</em> deterministic. A retry is a bet that the flake is environmental, and that bet is wrong often enough that it should be a deliberate decision, not a default. If you do add retries, log every retry with the test name and the failure reason, and treat a rising retry rate as a production risk indicator.</p>
 <p><strong>"Flaky tests are a test-suite problem."</strong> They are a test-suite <em>symptom</em>. The problem lives in the code under test until you prove otherwise.</p>
 <p><strong>"We'll fix it later."</strong> Later is when the test is deleted by someone under deadline pressure who has no context. If a flake is not triaged within a sprint, the default outcome is deletion, not repair.</p>
-<p><strong>"It only fails rarely, so it's low priority."</strong> The flake rate of the test and the failure rate of the production path are not the same number. As an illustrative example: a test that fails once per 1000 runs, covering a code path executed 10 million times per day, corresponds to roughly 10,000 production executions per day hitting the same non-determinism — assuming the test's execution conditions resemble production's. They usually do not resemble them exactly, which means the production number can be higher or lower; the point is that it is not bounded by the test's flake rate.</p>
+<p><strong>"It only fails rarely, so it's low priority."</strong> The flake rate of the test and the failure rate of the production path are not the same number.</p>
+<p><em>Illustrative example.</em> A test fails once per 1,000 runs and covers a code path executed 10,000,000 times per day. If the test's execution conditions matched production exactly, the same non-determinism would be hit about 10,000,000 / 1,000 = 10,000 times per day. They rarely match exactly — tests tend to have fewer concurrent requests and cleaner state — so the real figure can be higher or lower. The point is that it is not bounded by the test's flake rate, and a low flake rate is not evidence of low production exposure.</p>
 <h2 id="triage-framework">Triage framework</h2>
 <p>Once flaky tests are accepted as reliability signals, the question becomes how to triage them systematically. A workable framework has three axes: blast radius, reproducibility, and family.</p>
 <p><strong>Blast radius</strong> asks what production code the test exercises. A flake in a test of a pure function is low blast radius. A flake in a test of a payment state machine is high blast radius. Prioritize by blast radius, not by flake frequency.</p>
 <p><strong>Reproducibility</strong> asks whether the flake can be made deterministic. The best tool here is not more test runs — it is a deterministic scheduler or a fault-injection harness. Some languages and runtimes offer deterministic concurrency testing tools; if yours does not, orderings can still be forced by injecting synchronization points into the code under test behind a test-only flag. The goal is to turn a rare flake into a reliable reproduction.</p>
 <p><strong>Family</strong> tells you the fix. Clock flakes get a clock injection. Shared-state flakes get isolation. Concurrency flakes get the race fixed. External-dependency flakes get fakes and production timeouts.</p>
-<p>A practical triage policy that teams have found workable:</p>
+<p>A practical triage policy that teams commonly find workable:</p>
 <ul>
 <li>Every flaky test gets an owner and an issue within one working day. No anonymous flakes.</li>
 <li>Quarantine is allowed only with a linked issue, an owner, and an expiry date. Quarantine without an expiry is deletion with extra steps.</li>
@@ -444,6 +452,8 @@ CI machines are usually more loaded, have different core counts, and run tests i
 Only after triage has shown the test is genuinely test-side and the cost of fixing it exceeds the value of keeping it. Deleting before triage is the failure mode this whole article is about. If a test must be removed, link the issue that explains why, so the decision is reviewable later.</p>
 <p><strong>What is the single best first step for a team with many flaky tests?</strong>
 Stop allowing silent retries. Make every retry log the test name and failure reason, and make the retry rate visible. That one change converts an invisible problem into a measurable one, and measurement is the precondition for every other fix.</p>
+<p><strong>Does a passing retry mean the flake is harmless?</strong>
+No. A passing retry means the non-determinism did not manifest on that attempt. The code path is still non-deterministic, and the conditions that triggered the first failure are still present. Treat the first failure as the real result and the retry as additional data, not as an acquittal.</p>
 <h2 id="quick-reference">Quick reference</h2>
 <ul>
 <li>A flaky test is a non-determinism detector, not a test bug.</li>
@@ -458,12 +468,6 @@ Stop allowing silent retries. Make every retry log the test name and failure rea
 </ul>
 <h2 id="do-this-in-the-next-30-minutes">Do this in the next 30 minutes</h2>
 <p>Open your CI configuration and find where test retries are configured. If retries are on and silent, turn on logging for them, or turn them off entirely for one pipeline run. Then look at the last week of CI history and list every test that failed and passed on rerun. That list is a reliability backlog, not a test backlog. Pick the top item by blast radius and open an issue with an owner today.</p>
-<h2 id="related-reading">Related reading</h2>
-<ul>
-<li>AI interviews now ask for this</li>
-<li><a href="https://kubailabs.com/test-ai-code-without-testing-the-ai/">Test AI code without testing the AI</a></li>
-<li>Choosing a JavaScript Test Stack: Playwright and Vitest</li>
-</ul>
                 
                 
             </div>
@@ -477,7 +481,7 @@ Stop allowing silent retries. Make every retry log the test name and failure rea
                     <strong>How this article was made:</strong> Drafted with AI assistance
                     under <a href="/about/#editorial">Kubai Kevin's editorial rules</a>
                     and published by an automated pipeline without line-by-line human editing.
-                    It cites 0 primary-source
+                    It cites 2 primary-source
                     domains; before publishing it passed
                     automated checks for topical scope, near-duplicate content, unsupported
                     claims and broken links. Verify figures against the linked sources before
@@ -496,6 +500,18 @@ Stop allowing silent retries. Make every retry log the test name and failure rea
                         <h3>AI codebases: two onboarding paths that actually work</h3>
                         <p>Two governance models for AI-generated code: treat it as an opaque dependency or a versioned artifact. How to choose and measure.</p>
                         <span class="related-meta">13 min read · 15 June 2026</span>
+                    </a>
+                    
+                    <a class="related-card" href="/docs-that-survive-the-bus-factor-fix/">
+                        <h3>Docs that survive: the bus factor fix</h3>
+                        <p>How to write runbooks, READMEs, and decision records that a new reader can execute without asking the author anything.</p>
+                        <span class="related-meta">16 min read · 21 October 2026</span>
+                    </a>
+                    
+                    <a class="related-card" href="/debugging-techniques-that-outlast-any-framework/">
+                        <h3>Debugging techniques that outlast any framework</h3>
+                        <p>Durable debugging methods for state, time, concurrency and data boundaries, with instrumentation steps and a worked example.</p>
+                        <span class="related-meta">13 min read · 6 October 2026</span>
                     </a>
                     
                 </div>

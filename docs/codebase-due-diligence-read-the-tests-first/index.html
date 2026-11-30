@@ -4,17 +4,17 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Codebase due diligence: read the tests first - Kubai Kevin</title>
-        <meta name="description" content="Evaluate a codebase before joining by reading tests, CI config, and commit history. Spot red flags like ignored dependency updates and broken builds.">
+        <meta name="description" content="How to read tests, CI config, dependency manifests and git history to judge a codebase&#39;s health before accepting a job offer.">
         <meta name="keywords" content="codebase evaluation, software due diligence, test suite analysis, CI configuration, dependency management, commit history, how to evaluate a codebase before joining, what to look for in a codebase before accepting a job">
         <meta name="author" content="Kubai Kevin">
         <meta name="base-path" content="">
         <meta property="article:author" content="Kubai Kevin">
         <meta property="article:published_time" content="2026-11-25T07:40:42.471516">
-        <meta property="article:modified_time" content="2026-11-25T07:40:42.471532">
+        <meta property="article:modified_time" content="2026-11-30T09:19:01.978211+00:00">
         <meta property="article:section" content="Technology">
         <meta property="og:type" content="article">
         <meta property="og:title" content="Codebase due diligence: read the tests first">
-        <meta property="og:description" content="Evaluate a codebase before joining by reading tests, CI config, and commit history. Spot red flags like ignored dependency updates and broken builds.">
+        <meta property="og:description" content="How to read tests, CI config, dependency manifests and git history to judge a codebase&#39;s health before accepting a job offer.">
         <meta property="og:url" content="https://kubailabs.com/codebase-due-diligence-read-the-tests-first/">
         <meta property="og:site_name" content="Kubai Kevin">
         <meta property="og:locale" content="en_US">
@@ -24,17 +24,21 @@
         <meta property="og:image:height" content="630">
         <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:title" content="Codebase due diligence: read the tests first">
-        <meta name="twitter:description" content="Evaluate a codebase before joining by reading tests, CI config, and commit history. Spot red flags like ignored dependency updates and broken builds.">
+        <meta name="twitter:description" content="How to read tests, CI config, dependency manifests and git history to judge a codebase&#39;s health before accepting a job offer.">
         <meta name="twitter:image" content="https://kubailabs.com/static/og/codebase-due-diligence-read-the-tests-first.png">
         <meta name="twitter:site" content="@KubaiKevin">
 
         <link rel="canonical" href="https://kubailabs.com/codebase-due-diligence-read-the-tests-first/">
-        <meta name="robots" content="noindex, follow">
+        <meta name="robots" content="index, follow">
+
+        <link rel="preconnect" href="https://pagead2.googlesyndication.com">
         <link rel="preconnect" href="https://googleads.g.doubleclick.net">
         <link rel="preconnect" href="https://www.google-analytics.com">
 
         <script>window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}window.gtag=window.gtag||gtag;(function(){var EU_EEA_UK=['AT','BE','BG','CY','CZ','DE','DK','EE','ES','FI','FR','GB','GR','HR','HU','IE','IS','IT','LI','LT','LU','LV','MT','NL','NO','PL','PT','RO','SE','SI','SK'];var mm=document.cookie.match(/(?:^|;) *cookie_consent_v1=([^;]*)/);var g=mm&&decodeURIComponent(mm[1])==='accepted';var s=g?'granted':'denied';gtag('consent','default',{region:EU_EEA_UK,ad_storage:s,ad_user_data:s,ad_personalization:s,analytics_storage:s,functionality_storage:s,personalization_storage:s,wait_for_update:g?0:500});})();</script>
         <script src="/static/consent.js" defer></script>
+
+            <meta name="google-adsense-account" content="ca-pub-4477679588953789">
     <meta name="google-site-verification" content="GAh_7S5n0fb7zkvYaKlkw_YS1PUDwCpOYs4E7-cZ4VI">
     <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DST4PJYK6V"></script>
@@ -44,8 +48,11 @@
     gtag('js', new Date());
     gtag('config', 'G-DST4PJYK6V', {anonymize_ip: true});
     </script>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4477679588953789" crossorigin="anonymous"></script>
 
-        
+            <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
         <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -54,11 +61,11 @@
       "@type": "Article",
       "@id": "https://kubailabs.com/codebase-due-diligence-read-the-tests-first/#article",
       "headline": "Codebase due diligence: read the tests first",
-      "description": "Evaluate a codebase before joining by reading tests, CI config, and commit history. Spot red flags like ignored dependency updates and broken builds.",
+      "description": "How to read tests, CI config, dependency manifests and git history to judge a codebase's health before accepting a job offer.",
       "datePublished": "2026-11-25T07:40:42+00:00",
-      "dateModified": "2026-11-25T07:40:42+00:00",
-      "wordCount": 2485,
-      "timeRequired": "PT12M",
+      "dateModified": "2026-11-30T09:19:01+00:00",
+      "wordCount": 2653,
+      "timeRequired": "PT13M",
       "articleSection": "Technology",
       "inLanguage": "en-US",
       "author": {
@@ -205,7 +212,7 @@
             <header class="post-header">
                 <h1 itemprop="headline">Codebase due diligence: read the tests first</h1>
                 
-                <p class="post-lead">Evaluate a codebase before joining by reading tests, CI config, and commit history. Spot red flags like ignored dependency updates and broken builds.</p>
+                <p class="post-lead">How to read tests, CI config, dependency manifests and git history to judge a codebase&#39;s health before accepting a job offer.</p>
                 
                 
                 <div class="tags">
@@ -240,46 +247,47 @@
                         <a href="/about/">More about the author →</a>
                     </p>
                     <p class="author-meta" style="margin:0.4rem 0 0;font-size:0.82rem;color:#888;">
-                        12 min read
-                        &nbsp;·&nbsp; 2485 words
+                        13 min read
+                        &nbsp;·&nbsp; 2653 words
                         
-                        &nbsp;·&nbsp; Updated 2026-11-25
+                        &nbsp;·&nbsp; Updated 2026-11-30
                         
                         &nbsp;·&nbsp; <span title="Drafted by AI, topic-selected by the author — see the AI content policy">AI-assisted</span>
                     </p>
                 </div>
             </div>
             <div class="post-content" itemprop="articleBody">
-                <p>Interview loops optimize for the wrong signal. You spend hours on algorithm puzzles and system design whiteboard sketches, then accept an offer based on a vibe from four people who have all rehearsed the same pitch. The codebase you will actually maintain for the next two years gets maybe fifteen minutes of your attention — usually a glance at the README and a quick scroll through the repo tree.</p>
-<p>The problem is that a codebase's health is not visible from the README. It is visible in the tests, the CI configuration, the dependency graph, and the commit history. Those are the artifacts that tell you whether you are joining a team that ships or a team that spends its Fridays firefighting. This post gives you a repeatable way to read those artifacts before you sign, so you can ask better questions and make a decision based on evidence rather than the interviewer's enthusiasm.</p>
-<h2 id="the-readme-lies-the-test-suite-doesnt">The README lies, the test suite doesn't</h2>
-<p>Every README says the project is well-tested and easy to set up. That is not a lie exactly — it is aspirational documentation written by someone who believed it at the time. The test suite, on the other hand, is a fossil record of what the team actually cares about. It shows you which modules get attention, which edge cases are considered real, and whether tests are treated as a first-class deliverable or an afterthought bolted on before a release.</p>
-<p>Start with the test directory structure. If tests mirror the source tree (<code>src/auth/</code> has a corresponding <code>test/auth/</code>), that is a good sign — it suggests tests are written alongside features. If there is a single <code>tests/</code> folder with a handful of files covering only the happy path of the most recent feature, you are looking at a team that tests reactively, usually after a production incident.</p>
-<p>Look at the ratio of test files to source files, but do not treat it as a score. A codebase with 80% test coverage of trivial getters is worse than one with 40% coverage concentrated on the payment reconciliation logic. The question is not "how many tests" but "what do these tests protect?" Find the most business-critical module — payments, auth, data ingestion — and check whether it has tests that exercise failure paths, not just success paths. A test suite that only asserts the happy path is documentation of intent, not a safety net.</p>
-<p>One more signal: do the tests use mocks for everything? Heavy mocking of internal modules often means the code is tightly coupled and hard to test in isolation. Tests that hit a real database (even a containerized one) or use fixtures are usually a sign the team has invested in test infrastructure. Neither approach is universally right, but a team that mocks every dependency is often a team that has given up on integration testing.</p>
+                <p>Interview loops tend to optimize for signals that are easy to produce under time pressure: algorithm puzzles, whiteboard sketches, and the impressions of a few interviewers. The codebase a new hire will actually maintain often gets far less scrutiny — frequently just a README and a scroll through the repository tree. That gap matters, because a codebase's health is not visible from the README. It shows up in the tests, the CI configuration, the dependency graph, and the commit history.</p>
+<p>This article describes a repeatable way to read those artifacts before signing, so that questions and decisions rest on evidence rather than on an interviewer's enthusiasm. It assumes read access to the repository, which many employers grant at the offer or final-interview stage; where access is not granted, the same questions can be asked verbally, and the concreteness of the answers is itself informative.</p>
+<h2 id="the-readme-is-aspirational-the-test-suite-is-a-record">The README is aspirational; the test suite is a record</h2>
+<p>Every README tends to claim the project is well-tested and easy to set up. That is less a lie than aspirational documentation, written by someone who believed it at the time. The test suite, by contrast, is a fossil record of what the team actually cares about. It shows which modules get attention, which edge cases are treated as real, and whether tests are a first-class deliverable or an afterthought bolted on before a release.</p>
+<p>Start with the test directory structure. If tests mirror the source tree — <code>src/auth/</code> has a corresponding <code>test/auth/</code> — that suggests tests are written alongside features. If there is a single <code>tests/</code> folder with a handful of files covering only the happy path of the most recent feature, the team is likely testing reactively, often after a production incident.</p>
+<p>Look at the ratio of test files to source files, but do not treat it as a score. A codebase with high line coverage of trivial getters is worse than one with lower coverage concentrated on payment reconciliation. The question is not "how many tests" but "what do these tests protect?" Find the most business-critical module — payments, auth, data ingestion — and check whether it has tests that exercise failure paths, not just success paths. A suite that only asserts the happy path is documentation of intent, not a safety net.</p>
+<p>Coverage tooling can help, but read it carefully. Tools such as <a href="https://istanbul.js.org/">Istanbul/nyc</a> and <a href="https://coverage.readthedocs.io/">Coverage.py</a> report line and branch coverage, and both document that coverage measures which code ran, not whether assertions are meaningful. A file at 100% coverage can still have no assertion that would fail on a bug.</p>
+<p>One more signal: do the tests mock everything? Heavy mocking of internal modules often means the code is tightly coupled and hard to test in isolation. Tests that hit a real database (even a containerized one) or use fixtures usually indicate the team has invested in test infrastructure. Neither approach is universally right, but a team that mocks every internal dependency has often given up on integration testing.</p>
 <h2 id="the-dependency-graph-is-a-liability-ledger">The dependency graph is a liability ledger</h2>
-<p>Open <code>package.json</code>, <code>go.mod</code>, <code>requirements.txt</code>, or whatever manifest the project uses. Count the direct dependencies. Now count the transitive ones — most lockfiles will tell you. That number is not inherently bad, but it is a proxy for how much surface area you are trusting to strangers.</p>
-<p>A project with 40 direct dependencies and 600 transitive ones is not automatically worse than one with 5 direct dependencies. The question is whether the team knows why each dependency is there. Look for dependencies that duplicate functionality: two HTTP clients, three date libraries, two testing frameworks. That pattern suggests dependencies were added ad hoc by different contributors without a review process. It also means you will inherit the maintenance burden of upgrading all of them.</p>
-<p>Check the age of the lockfile. If the last lockfile update was six months ago and the project is actively developed, dependencies are drifting. That is not always a crisis — some teams deliberately pin versions — but it means security patches are not flowing. Look at whether there is a bot (Dependabot, Renovate) configured to open upgrade PRs. If there is, check whether those PRs are actually merged or whether they pile up ignored. An ignored Dependabot queue is a strong signal that maintenance work is deprioritized.</p>
-<p>The counterintuitive part is that a very small dependency graph can also be a warning. If the team has hand-rolled its own HTTP client, ORM, and date parser to avoid dependencies, you are inheriting a lot of bespoke code that nobody outside the team understands. The right question is not "how many dependencies" but "is there a coherent policy, and is it followed?"</p>
+<p>Open the manifest the project uses — <code>package.json</code>, <code>go.mod</code>, <code>requirements.txt</code>, <code>Cargo.toml</code>, or similar. Count the direct dependencies. Then count the transitive ones; most lockfiles will tell you. That number is not inherently bad, but it is a proxy for how much surface area is trusted to strangers.</p>
+<p>A project with 40 direct dependencies and 600 transitive ones is not automatically worse than one with 5 direct dependencies. The question is whether the team knows why each dependency is there. Look for dependencies that duplicate functionality: two HTTP clients, three date libraries, two testing frameworks. That pattern suggests dependencies were added ad hoc by different contributors without a review process, and it means inheriting the maintenance burden of upgrading all of them.</p>
+<p>Check the age of the lockfile. If the last lockfile update was six months ago and the project is actively developed, dependencies are drifting. That is not always a crisis — some teams deliberately pin versions — but it means security patches are not flowing. Look at whether an update bot is configured to open upgrade pull requests; GitHub's <a href="https://docs.github.com/en/code-security/dependabot">Dependabot documentation</a> describes how automated version updates and security updates are configured. If a bot is present, check whether its pull requests are merged or pile up ignored. An ignored upgrade queue is a strong signal that maintenance work is deprioritized.</p>
+<p>The counterintuitive part is that a very small dependency graph can also be a warning. If the team has hand-rolled its own HTTP client, ORM, and date parser to avoid dependencies, a new hire inherits a lot of bespoke code that nobody outside the team understands. The right question is not "how many dependencies" but "is there a coherent policy, and is it followed?"</p>
 <h2 id="reading-ci-is-reading-the-teams-priorities">Reading CI is reading the team's priorities</h2>
-<p>Continuous integration configuration is the most honest document in any repository. It shows what the team considers a merge blocker. If CI runs only a linter and a build, tests are optional. If it runs tests but not on every branch, the team is comfortable merging untested code. If it runs a full matrix of tests, security scans, and deployment previews, you are looking at a team that has invested in guardrails.</p>
-<p>Open the CI config file (<code>.github/workflows/</code>, <code>.gitlab-ci.yml</code>, <code>Jenkinsfile</code>, etc.) and answer these questions:</p>
+<p>Continuous integration configuration is among the most honest documents in any repository. It shows what the team considers a merge blocker. If CI runs only a linter and a build, tests are optional. If it runs tests but not on every branch, the team is comfortable merging untested code. If it runs a full matrix of tests, security scans, and deployment previews, the team has invested in guardrails.</p>
+<p>Open the CI config file — <code>.github/workflows/</code>, <code>.gitlab-ci.yml</code>, <code>Jenkinsfile</code>, and so on — and answer these questions:</p>
 <ul>
 <li>What triggers a run? Every push, or only pull requests to main?</li>
 <li>What steps are required to pass? Are tests required, or can they be skipped?</li>
 <li>Is there a deploy step? If so, is it automated or manual?</li>
-<li>How long does a typical run take? (You can infer from timeout settings or caching configuration.)</li>
+<li>How long does a typical run take? Timeout settings and caching configuration give hints.</li>
 </ul>
-<p>A CI pipeline that takes 45 minutes to run is a pipeline people will bypass. Look for signs of caching (dependency caches, build caches) and parallelism. A team that has optimized CI has done so because they feel the pain of slow feedback — that is a good sign.</p>
-<p>Also check the failure history. If you have access to the repository, look at recent CI runs. A high failure rate on the main branch is a red flag: it means the team is comfortable with a broken build, which erodes trust in the pipeline. If every run is green, that is either a very healthy team or a pipeline that does not actually test anything meaningful.</p>
+<p>A CI pipeline that takes 45 minutes to run is a pipeline people will bypass. Look for signs of caching (dependency caches, build caches) and parallelism. A team that has optimized CI has done so because it feels the pain of slow feedback, which is a good sign. GitHub's <a href="https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax">workflow syntax documentation</a> covers triggers, jobs, caching, and matrix builds, so the configuration is readable even if the team uses a different CI system.</p>
+<p>Also check the failure history. If repository access allows it, look at recent CI runs. A high failure rate on the main branch is a red flag: it means the team tolerates a broken build, which erodes trust in the pipeline. If every run is green, that is either a very healthy team or a pipeline that does not test anything meaningful. Distinguishing the two requires looking at what the pipeline actually runs.</p>
 <h2 id="the-commit-history-tells-you-how-work-actually-happens">The commit history tells you how work actually happens</h2>
-<p>Git history is a narrative of the team's development process. You can read it like a log file. Start with <code>git log --oneline -50</code> and look at commit message quality. Messages like "fix", "update", "wip" suggest a team that does not value traceability. Messages that reference ticket numbers and describe the change ("fix: handle null user in payment webhook (#1234)") suggest a team that has a review process and cares about future maintainers.</p>
-<p>Next, look at commit size. Large commits that touch dozens of files are harder to review and harder to revert. A healthy codebase tends to have smaller, focused commits. You can approximate this with <code>git log --stat</code> and scanning the summary lines. If most commits touch 20+ files, the team is probably batching work, which often means reviews are superficial.</p>
+<p>Git history is a narrative of the team's development process and can be read like a log file. Start with <code>git log --oneline -50</code> and look at commit message quality. Messages like "fix", "update", "wip" suggest a team that does not value traceability. Messages that reference ticket numbers and describe the change ("fix: handle null user in payment webhook (#1234)") suggest a review process and care for future maintainers.</p>
+<p>Next, look at commit size. Large commits that touch dozens of files are harder to review and harder to revert. A healthy codebase tends to have smaller, focused commits. Approximate this with <code>git log --stat</code> and scanning the summary lines. If most commits touch 20+ files, the team is probably batching work, which often means reviews are superficial.</p>
 <p>Branching strategy matters too. A long-lived <code>develop</code> branch with many feature branches suggests a GitFlow-style process that can lead to integration pain. A trunk-based approach with short-lived branches and frequent merges suggests a team that prioritizes continuous integration. Neither is universally better, but the former often correlates with release trains and merge conflicts, while the latter correlates with feature flags and faster feedback.</p>
-<p>Finally, look at the ratio of commits to merges. If the history is full of merge commits from pull requests, the team uses PRs. If it is a linear history of direct pushes, the team may not have a review process at all. You can check with <code>git log --merges --oneline | wc -l</code> and compare to total commits. A team that never merges PRs is a team where code review is optional.</p>
+<p>Finally, look at the ratio of commits to merges. If the history is full of merge commits from pull requests, the team uses pull requests. If it is a linear history of direct pushes, the team may not have a review process at all. Check with <code>git log --merges --oneline | wc -l</code> and compare to total commits. A team that never merges pull requests is a team where code review is optional. For the mechanics of the commands themselves, the <a href="https://git-scm.com/docs">Git reference documentation</a> covers <code>log</code>, <code>shortlog</code>, <code>--stat</code>, and <code>--merges</code>.</p>
 <h2 id="a-worked-example-reading-a-repository-in-20-minutes">A worked example: reading a repository in 20 minutes</h2>
-<p>Assume you have been given read access to a repository before your final interview. Here is a sequence you can run in a terminal, with reasoning for each step. The commands are illustrative; adapt to the project's language and tooling.</p>
+<p>Assume read access to a repository before a final interview. The sequence below can be run in a terminal, with reasoning for each step. The commands are illustrative; adapt them to the project's language and tooling.</p>
 <pre><code class="language-bash"># 1. Clone and enter the repo
 git clone &lt;repo-url&gt; &amp;&amp; cd &lt;repo&gt;
 
@@ -304,25 +312,79 @@ git log --oneline -20
 # 7. See how often tests are updated alongside source
 git log --name-only --pretty=format: -- '*test*' | sort | uniq -c | sort -rn | head
 </code></pre>
-<p>After running these, you should have a rough picture. For example, if you see 2,000 commits, 15 contributors, a <code>.github/workflows/test.yml</code> that runs on every push, a <code>package.json</code> with 30 direct dependencies and a lockfile updated last week, and commit messages that reference issue numbers, that is a team with process. If you see 200 commits, 2 contributors, no CI directory, and commit messages like "stuff", that is a different story.</p>
-<p>The goal is not to judge the team harshly — early-stage projects often lack process. The goal is to calibrate your expectations and generate specific questions. "I noticed the CI only runs on main; how do you handle testing feature branches?" is a better question than "Do you have tests?"</p>
+<p>After running these, a rough picture should emerge. For example, if you see 2,000 commits, 15 contributors, a <code>.github/workflows/test.yml</code> that runs on every push, a <code>package.json</code> with 30 direct dependencies and a lockfile updated last week, and commit messages that reference issue numbers, that is a team with process. If you see 200 commits, 2 contributors, no CI directory, and commit messages like "stuff", that is a different story. These figures are illustrative, not benchmarks.</p>
+<p>The goal is not to judge the team harshly — early-stage projects often lack process. The goal is to calibrate expectations and generate specific questions. "I noticed the CI only runs on main; how do you handle testing feature branches?" is a better question than "Do you have tests?"</p>
+<h2 id="how-to-measure-the-signals-yourself">How to measure the signals yourself</h2>
+<p>Rather than relying on any single number, instrument the repository and compare it against its own history. The table below lists what to measure and how.</p>
+<table>
+<thead>
+<tr>
+<th>Signal</th>
+<th>Command or artifact</th>
+<th>What to compare</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Test-to-source layout</td>
+<td><code>find . -name "*test*" -type d</code></td>
+<td>Mirror of source tree vs. single folder</td>
+</tr>
+<tr>
+<td>Coverage configuration</td>
+<td><code>.coveragerc</code>, <code>.nycrc</code>, <code>lcov.info</code></td>
+<td>Whether critical modules are excluded</td>
+</tr>
+<tr>
+<td>Dependency churn</td>
+<td>Lockfile mtime; update-bot PRs</td>
+<td>Open vs. merged upgrade PRs</td>
+</tr>
+<tr>
+<td>CI triggers</td>
+<td>Workflow config</td>
+<td>Push vs. pull-request-only, required checks</td>
+</tr>
+<tr>
+<td>CI duration</td>
+<td>Recent run times, cache config</td>
+<td>Minutes per run vs. team's tolerance</td>
+</tr>
+<tr>
+<td>Commit focus</td>
+<td><code>git log --stat</code></td>
+<td>Files touched per commit</td>
+</tr>
+<tr>
+<td>Review usage</td>
+<td><code>git log --merges --oneline \| wc -l</code></td>
+<td>Merge commits vs. total commits</td>
+</tr>
+<tr>
+<td>Bus factor</td>
+<td><code>git shortlog -sn --all</code></td>
+<td>Share of commits by top contributor</td>
+</tr>
+</tbody>
+</table>
+<p>For each row, the useful comparison is against the project's own past, not against an industry average. A lockfile that has not changed in six months in an otherwise active repository is a different signal from a lockfile that has not changed in six months in a repository that has also not changed.</p>
 <h2 id="failure-modes-when-a-clean-repo-hides-a-messy-reality">Failure modes: when a clean repo hides a messy reality</h2>
 <p>A polished repository can be misleading. Some failure modes to watch for:</p>
 <ul>
-<li><strong>The abandoned monorepo.</strong> A large repository with many packages, but the last commit to most of them is years old. The active code is a small corner. You will be expected to maintain the rest.</li>
-<li><strong>The test suite that always passes.</strong> Tests exist, but they are so heavily mocked or so shallow that they cannot fail. Look for assertions that only check for non-null or that mock the function under test. A test suite with 100% pass rate over hundreds of commits is suspicious.</li>
-<li><strong>The documentation drift.</strong> The README describes a setup process that no longer works. This suggests the team does not onboard new members often, or does not value reproducibility. You will spend your first week fighting the environment.</li>
-<li><strong>The single maintainer.</strong> One contributor accounts for 80% of commits. That person is a bus factor of one. If they leave, the project stalls. Check <code>git shortlog -sn</code> to see distribution.</li>
-<li><strong>The force-push culture.</strong> If the main branch history is frequently rewritten, it means the team prioritizes a clean history over traceability. That can be fine, but it also means you cannot rely on git bisect or historical context.</li>
+<li><strong>The abandoned monorepo.</strong> A large repository with many packages, but the last commit to most of them is years old. The active code is a small corner, and the rest is maintenance you may inherit.</li>
+<li><strong>The test suite that always passes.</strong> Tests exist but are so heavily mocked or so shallow that they cannot fail. Look for assertions that only check for non-null or that mock the function under test. A long run of passes over hundreds of commits is suspicious.</li>
+<li><strong>The documentation drift.</strong> The README describes a setup process that no longer works. That suggests the team does not onboard new members often, or does not value reproducibility, and the first week may be spent fighting the environment.</li>
+<li><strong>The single maintainer.</strong> One contributor accounts for most commits. That is a bus factor of one: if they leave, the project stalls. <code>git shortlog -sn</code> shows the distribution.</li>
+<li><strong>The force-push culture.</strong> If the main branch history is frequently rewritten, the team prioritizes a clean history over traceability. That can be fine, but it means <code>git bisect</code> and historical context are less reliable.</li>
 </ul>
-<p>None of these are automatic disqualifiers. They are conversation starters. The point is to go into your final interview with specific observations, not generic enthusiasm.</p>
+<p>None of these are automatic disqualifiers. They are conversation starters, and the point is to enter a final interview with specific observations rather than generic enthusiasm.</p>
 <h2 id="when-this-approach-is-the-wrong-choice">When this approach is the wrong choice</h2>
-<p>Reading a codebase before joining is not always possible or useful. If you are joining a team that is about to start a greenfield project, the existing repository may be irrelevant. If the company is under strict confidentiality before signing, you may not get access at all. And if you are joining as a manager or designer, the codebase may be less important than the team dynamics.</p>
-<p>Also, beware of over-indexing on code quality. A slightly messy codebase with a healthy team and a clear product direction is often a better bet than a pristine codebase maintained by a burned-out team. The code is a means, not an end. Use it as one input among many, and weight it according to your role. If you will be writing code daily, it matters a lot. If you will be managing, it matters less.</p>
-<p>Finally, remember that codebases change. A team that has poor practices today may be actively improving. Look for signs of investment: recent refactoring commits, new CI steps, documentation updates. A trajectory matters more than a snapshot.</p>
+<p>Reading a codebase before joining is not always possible or useful. If you are joining a team about to start a greenfield project, the existing repository may be irrelevant. If the company is under strict confidentiality before signing, access may not be granted at all. And if you are joining as a manager or designer, team dynamics may matter more than code quality.</p>
+<p>Also, beware of over-indexing on code quality. A slightly messy codebase with a healthy team and a clear product direction is often a better bet than a pristine codebase maintained by a burned-out team. The code is a means, not an end. Use it as one input among many, weighted according to your role: if you will be writing code daily, it matters a lot; if you will be managing, it matters less.</p>
+<p>Finally, codebases change. A team with poor practices today may be actively improving. Look for signs of investment: recent refactoring commits, new CI steps, documentation updates. Trajectory matters more than a snapshot.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
 <p><strong>How do I evaluate a codebase if I can't see it before accepting an offer?</strong></p>
-<p>Ask for a code walkthrough during the interview process. Many companies will let you pair with an engineer on a small task or review a pull request. If they refuse, that itself is a signal. You can also ask specific questions about their testing and deployment process and listen for whether the answers are concrete or vague.</p>
+<p>Ask for a code walkthrough during the interview process. Many companies will let a candidate pair with an engineer on a small task or review a pull request. If they refuse, that itself is a signal. You can also ask specific questions about their testing and deployment process and listen for whether the answers are concrete or vague.</p>
 <p><strong>What is the most important file to check in a new codebase?</strong></p>
 <p>The CI configuration. It reveals what the team considers non-negotiable. A close second is the test directory structure, because it shows where the team invests in safety.</p>
 <p><strong>How can I tell if a codebase is well-maintained?</strong></p>
@@ -344,7 +406,7 @@ git log --name-only --pretty=format: -- '*test*' | sort | uniq -c | sort -rn | h
                     <strong>How this article was made:</strong> Drafted with AI assistance
                     under <a href="/about/#editorial">Kubai Kevin's editorial rules</a>
                     and published by an automated pipeline without line-by-line human editing.
-                    It cites 0 primary-source
+                    It cites 4 primary-source
                     domains; before publishing it passed
                     automated checks for topical scope, near-duplicate content, unsupported
                     claims and broken links. Verify figures against the linked sources before
@@ -359,22 +421,22 @@ git log --name-only --pretty=format: -- '*test*' | sort | uniq -c | sort -rn | h
                 <h2>Related Articles</h2>
                 <div class="related-grid">
                     
-                    <a class="related-card" href="/ai-codebases-two-onboarding-paths-that-actually-work/">
-                        <h3>AI codebases: two onboarding paths that actually work</h3>
-                        <p>Two governance models for AI-generated code: treat it as an opaque dependency or a versioned artifact. How to choose and measure.</p>
-                        <span class="related-meta">13 min read · 15 June 2026</span>
-                    </a>
-                    
                     <a class="related-card" href="/ai-tools-wont-help-if-everyone-writes-the-same-code/">
                         <h3>AI tools won’t help if everyone writes the same code</h3>
                         <p>How to measure whether AI coding assistants improve or degrade team outcomes, using incident attribution, private per-author views, and public aggregates.</p>
                         <span class="related-meta">16 min read · 29 July 2026</span>
                     </a>
                     
-                    <a class="related-card" href="/ai-revives-unloved-legacy-codebases/">
-                        <h3>AI revives unloved legacy codebases</h3>
-                        <p>A practical pipeline for static analysis, characterization tests and comment extraction on neglected codebases, with containment and measurement guidance.</p>
-                        <span class="related-meta">16 min read · 29 June 2026</span>
+                    <a class="related-card" href="/commit-ownership-in-ai-pair-coding/">
+                        <h3>Commit ownership in AI pair coding</h3>
+                        <p>How to gate AI-generated diffs with prompt hashes, pinned test containers and review tagging so a human stays accountable for every commit.</p>
+                        <span class="related-meta">14 min read · 31 August 2026</span>
+                    </a>
+                    
+                    <a class="related-card" href="/ai-codebases-two-onboarding-paths-that-actually-work/">
+                        <h3>AI codebases: two onboarding paths that actually work</h3>
+                        <p>Two governance models for AI-generated code: treat it as an opaque dependency or a versioned artifact. How to choose and measure.</p>
+                        <span class="related-meta">13 min read · 15 June 2026</span>
                     </a>
                     
                 </div>
