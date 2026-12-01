@@ -267,9 +267,9 @@
   "ai-experimentation-guardrails-not-gates": {
     "verdict": "IMPROVE",
     "reasons": [
-      "Tags absent from body: LLMs, Platform Engineering, AWS"
+      "Tags absent from body: LLMs, Platform Engineering"
     ],
-    "words": 2133
+    "words": 2444
   },
   "ai-features-as-tech-debt-or-golden-paths": {
     "verdict": "IMPROVE",
@@ -449,7 +449,7 @@
   "aws-local-zones-vs-localstack-ai-microservices-in": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2525
+    "words": 2501
   },
   "background-jobs-why-restarts-lose-work": {
     "verdict": "IMPROVE",
@@ -1581,7 +1581,7 @@
       "Unverifiable first-person experience claims x2 (not human_reviewed)",
       "Tags absent from body: Reliability, Engineering Careers"
     ],
-    "words": 2627
+    "words": 2593
   },
   "when-your-agent-goes-silent-degrade-gracefully": {
     "verdict": "IMPROVE",

@@ -28,7 +28,7 @@ docs/ai-chats-hidden-wcag-fails/	Tags absent from body: LLMs
 docs/ai-code-in-prod-postmortems-still-work/	Tags absent from body: LLMs, AI Agents
 docs/ai-codebases-two-onboarding-paths-that-actually-work/	Tags absent from body: LLMs, Reliability, CI/CD, Testing
 docs/ai-errors-hide-in-plain-latency/	Tags absent from body: LLMs, Performance, Vector Search
-docs/ai-experimentation-guardrails-not-gates/	Tags absent from body: LLMs, Platform Engineering, AWS
+docs/ai-experimentation-guardrails-not-gates/	Tags absent from body: LLMs, Platform Engineering
 docs/ai-features-as-tech-debt-or-golden-paths/	Tags absent from body: Reliability, LLMs, Platform Engineering
 docs/ai-glue-code-3-ways-to-avoid-duct-taping-models/	Tags absent from body: LLMs, CI/CD, Engineering Careers, Observability
 docs/ai-in-slow-networks-why-models-flop-where-data-costs-rise/	Tags absent from body: Vector Search, Mobile Money

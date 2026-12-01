@@ -27,6 +27,7 @@ agent-permissions-the-mistake-that-breaks-production,90,3399,Agent permissions: 
 agents-create-incidents-at-2am,90,2383,Agents create incidents at 2am,2026-08-06T08:07:50.591032,2,no markdown table | no FAQ section
 ai-agents-eat-your-budget-3-ways,90,2541,AI agents eat your budget 3 ways,2026-06-11T09:20:50.996759,2,no FAQ section | E-E-A-T footer missing
 ai-codebases-two-onboarding-paths-that-actually-work,90,2633,AI codebases: two onboarding paths that actually work,2026-06-15T01:50:39.202489,2,no FAQ section | E-E-A-T footer missing
+ai-experimentation-guardrails-not-gates,90,2679,"AI Experimentation: Guardrails, Not Gates",2026-09-07T03:38:29.295280,2,no FAQ section | E-E-A-T footer missing
 ai-observability-isnt-monitoring-heres-why,90,2830,AI observability isn’t monitoring — here’s why,2026-06-25T21:25:57.740240,2,no markdown table | no FAQ section
 ai-payments-break-in-m-pesa-first,90,2871,AI payments break in M-Pesa first,2026-08-23T01:36:53.754567,2,no markdown table | E-E-A-T footer missing
 ai-revives-unloved-legacy-codebases,90,3103,AI revives unloved legacy codebases,2026-06-29T19:46:50.080007,2,no FAQ section | E-E-A-T footer missing
@@ -83,7 +84,6 @@ agentic-workflows-surviving-network-partitions,95,3501,Agentic workflows: surviv
 ai-answers-first-judgment-later,95,3091,"AI answers first, judgment later",2026-10-29T04:59:26.931035,1,E-E-A-T footer missing
 ai-code-in-prod-postmortems-still-work,95,2617,AI code in prod? Postmortems still work,2026-07-21T14:01:05.993241,1,E-E-A-T footer missing
 ai-cost-attribution-without-the-spreadsheet-hell,95,3023,AI cost attribution without the spreadsheet hell,2026-08-07T13:11:54.801112,1,E-E-A-T footer missing
-ai-experimentation-guardrails-not-gates,95,2429,"AI Experimentation: Guardrails, Not Gates",2026-09-07T03:38:29.295280,1,no FAQ section
 ai-features-rot-faster-than-you-build-them,95,2901,AI features rot faster than you build them,2026-08-27T22:00:41.355509,1,no FAQ section
 ai-glue-code-3-ways-to-avoid-duct-taping-models,95,2786,AI glue code: 3 ways to avoid duct-taping models,2026-06-20T21:00:17.105335,1,E-E-A-T footer missing
 ai-model-poisoning-3-real-attacks-on-datasets,95,2717,AI model poisoning: 3 real attacks on datasets,2026-07-04T03:21:11.093312,1,E-E-A-T footer missing
@@ -96,6 +96,7 @@ alerts-2026-ai-turns-false-alarms-to-silence,95,2925,Alerts 2026: AI turns false
 always-on-agents-cost-more-than-you-think,95,2905,Always-on agents cost more than you think,2026-08-30T12:51:34.041921,1,no FAQ section
 audit-logs-that-scale-skip-the-3am-fire-drills,95,3435,Audit logs that scale: skip the 3AM fire drills,2026-08-17T12:51:36.917045,1,E-E-A-T footer missing
 aws-cloudwatch-synthetics-for-ai-pipelines,95,2527,AWS CloudWatch Synthetics for AI pipelines,2026-08-10T13:16:49.252829,1,no FAQ section
+aws-local-zones-vs-localstack-ai-microservices-in,95,2743,AWS Local Zones vs LocalStack: AI microservices in,2026-06-28T12:14:45.547940,1,E-E-A-T footer missing
 backpressure-in-streaming-pipelines-the-silent-killer,95,3176,Backpressure in Streaming Pipelines: Design and Failure Modes,2026-11-22T05:46:56.592134,1,E-E-A-T footer missing
 build-a-search-system-in-2026-semantic-keyword,95,2668,"Build a search system in 2026: semantic, keyword",2026-06-10T21:36:55.121317,1,no FAQ section
 build-agent-workflows-that-survive-restarts,95,2350,Build agent workflows that survive restarts,2026-07-06T07:57:25.796672,1,no FAQ section
@@ -189,6 +190,7 @@ virtual-threads-what-actually-changes,95,2822,Virtual threads: what changes and 
 waf-and-bot-management-what-they-miss,95,3075,WAF and bot management: what they miss,2026-11-09T22:06:13.878976,1,E-E-A-T footer missing
 webhooks-done-right-retries-that-dont-explode-in-2026,95,2082,Webhooks done right: retries that don’t explode in 2026,2026-06-25T22:56:03.752249,1,no FAQ section
 when-flags-become-experiments,95,2895,When flags become experiments,2026-06-28T21:10:57.957002,1,E-E-A-T footer missing
+when-velocity-is-hard-to-measure-evaluating-engineering,95,2725,When velocity is hard to measure: evaluating engineering…,2026-10-25T03:50:07.713142,1,E-E-A-T footer missing
 which-agent-stack-survives-3g,95,2569,Which agent stack survives 3G?,2026-09-16T11:26:58.836815,1,E-E-A-T footer missing
 why-leader-election-fails-on-cloud-networks,95,2535,Why leader election fails on cloud networks,2026-10-17T03:37:16.451764,1,E-E-A-T footer missing
 why-progressive-web-apps-fail-on-2g-and-how-to-fix,95,2493,Why progressive web apps fail on 2G and how to fix…,2026-07-17T13:26:20.915553,1,E-E-A-T footer missing
@@ -217,7 +219,6 @@ ai-stole-system-design,100,2185,AI stole system design,2026-06-21T15:10:03.05659
 apm-is-blind-to-your-ai-agents,100,2413,APM is blind to your AI agents,2026-09-25T04:05:33.922296,0,
 audit-logs-ship-them-fast-keep-them-forever,100,2793,"Audit logs: ship them fast, keep them forever",2026-07-06T08:45:31.208931,0,
 audit-trails-for-ai-agents-what-breaks-first,100,3080,Audit trails for AI agents: what breaks first,2026-11-05T05:48:30.926263,0,
-aws-local-zones-vs-localstack-ai-microservices-in,100,2819,AWS Local Zones vs LocalStack: AI microservices in,2026-06-28T12:14:45.547940,0,
 background-jobs-why-restarts-lose-work,100,2637,Background jobs: why restarts lose work,2026-11-26T21:09:36.153166,0,
 chaos-engineering-without-an-sre-team,100,2713,Chaos engineering without an SRE team,2026-09-30T04:44:20.807784,0,
 context-windows-agents-that-run-for-days,100,3443,Context windows: agents that run for days,2026-09-19T08:48:07.286152,0,
@@ -261,7 +262,6 @@ use-feature-flags-to-deploy-ai-models-safely,100,2946,Use feature flags to deplo
 ussdsms-fallback-the-session-trap,100,3223,USSD/SMS fallback: the session trap,2026-11-06T19:03:57.266043,0,
 wasm-servers-beat-containers-here,100,2421,WASM servers beat containers here,2026-08-05T13:49:01.207694,0,
 webhook-delivery-that-survives-outages,100,2698,Webhook delivery that survives outages,2026-10-02T17:40:12.720490,0,
-when-velocity-is-hard-to-measure-evaluating-engineering,100,2741,When velocity is hard to measure: evaluating engineering…,2026-10-25T03:50:07.713142,0,
 when-your-agent-goes-silent-degrade-gracefully,100,2504,When your agent goes silent: degrade gracefully,2026-09-21T11:42:38.476648,0,
 why-your-routing-layer-will-collapse-at-scale,100,2499,Why your routing layer will collapse at scale,2026-09-04T03:38:05.904453,0,
 zero-trust-ai-skip-the-latency-tax,100,2878,Zero-trust AI: skip the latency tax,2026-09-15T16:35:21.581708,0,
