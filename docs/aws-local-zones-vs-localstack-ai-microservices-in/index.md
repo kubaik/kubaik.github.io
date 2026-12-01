@@ -2,23 +2,23 @@
 
 ## What this comparison is actually about
 
-Two tools get confused constantly: AWS Local Zones and LocalStack. They are not competitors. One is production edge infrastructure; the other is a local emulator for AWS APIs. Teams that treat them as interchangeable either ship an emulator to production or waste weeks trying to emulate edge routing that cannot be emulated.
+Two things get confused constantly: AWS Local Zones and LocalStack. They are not competitors. One is production edge infrastructure; the other is a local emulator for AWS APIs. Teams that treat them as interchangeable either try to run an emulator in production or waste weeks trying to emulate edge network behavior that an emulator cannot reproduce.
 
 This article separates the two, explains where each genuinely helps, and gives a decision framework plus a measurement plan. It is aimed at teams running latency-sensitive AI microservices — fraud scoring, triage, classification, sentiment — for users far from the nearest full AWS region.
 
 Three claim types appear below, and they are labelled:
 
-- **Documented behavior**: things AWS or the emulator project states in its own docs.
+- **Documented behavior**: things AWS or the emulator project states in its own documentation.
 - **Arithmetic**: figures derived step by step from stated assumptions.
-- **Illustrative**: numbers invented purely to show a method. Never treat them as measurements.
+- **Illustrative**: numbers chosen purely to show a method. Never treat them as measurements.
 
-There are no benchmark results here, because a benchmark run on one laptop against one region tells you nothing about your workload. Instead, each performance claim is paired with how to measure it yourself.
+There are no benchmark results here, because a benchmark run on one machine against one region says little about another workload. Instead, each performance claim is paired with how to measure it.
 
 ## The mental model: edge compute vs. cloud emulation
 
-A **Local Zone** is a managed AWS extension of a parent region into a metro area. It offers a subset of services — typically EC2, some load balancing, and selected managed services — with lower network distance to end users in that metro. It is real infrastructure, billed like the parent region plus an edge surcharge, and it participates in normal AWS networking, IAM, and monitoring.
+A **Local Zone** is a managed AWS extension of a parent region into a metro area. It offers a subset of services with lower network distance to end users in that metro. It is real infrastructure, billed like the parent region plus an edge surcharge, and it participates in normal AWS networking, IAM, and monitoring. AWS documents the placement model and the parent-region relationship in its [Local Zones documentation](https://docs.aws.amazon.com/local-zones/latest/ug/what-is-aws-local-zones.html).
 
-**LocalStack** is a program that emulates AWS service APIs on a machine you control, usually inside a container. It speaks enough of the AWS API surface that application code using the AWS SDK can run without touching real AWS. It has no network path to your users, no notion of a region's physical location, and no production SLA.
+**LocalStack** is a program that emulates AWS service APIs on a machine you control, usually inside a container. It speaks enough of the AWS API surface that application code using the AWS SDK can run without touching real AWS. It has no network path to your users, no notion of a region's physical location, and no production SLA. The project describes its scope and supported services in its [own documentation](https://docs.localstack.cloud/).
 
 The distinction matters because the two tools answer different questions:
 
@@ -36,13 +36,13 @@ If a team is choosing "one or the other" for production, the framing is already 
 
 ### How they work
 
-A Local Zone is addressed through its parent region. For example, a zone in a metro area has a zone identifier and a parent region, and resources you create there are managed through that parent region's API endpoints. DNS, VPC attachment, and IAM work the same way they do in the parent region; what changes is physical placement and service availability.
+A Local Zone is addressed through its parent region. Resources created there are managed through that parent region's API endpoints. DNS, VPC attachment, and IAM work the same way they do in the parent region; what changes is physical placement and service availability. The [AWS Regions and Zones documentation](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html) describes how zones relate to regions.
 
 Practical consequences:
 
 - **Service subset.** Not every AWS service is available in every Local Zone. Compute and some networking and caching services are common; managed databases and serverless compute are frequently parent-region-only. Always check the current per-zone service list before designing around a Local Zone.
 - **Capacity is smaller.** Local Zones have less capacity than a full region. Instance families and sizes are limited. Auto Scaling works, but headroom is thinner.
-- **Pricing is parent-region pricing plus a surcharge.** The surcharge is documented per service; it is not a flat percentage across everything.
+- **Pricing is parent-region pricing plus a surcharge.** The surcharge is documented per service; it is not a flat percentage across everything. AWS publishes the details in its [Local Zones pricing page](https://aws.amazon.com/about-aws/global-infrastructure/localzones/pricing/).
 
 ### What a deployment looks like
 
@@ -72,7 +72,7 @@ def predict(text: str):
     return {"prediction": result, "source": "model"}
 ```
 
-Two corrections worth noting relative to common drafts of this pattern:
+Two points worth noting relative to common drafts of this pattern:
 
 - Load the model at startup (module import or a lifespan handler), not inside the request handler. Loading a model per request dominates latency and defeats the purpose of running at the edge.
 - Never hardcode a cache hostname. Local Zone endpoints differ per zone and per account; read them from configuration or environment.
@@ -93,7 +93,7 @@ Two corrections worth noting relative to common drafts of this pattern:
 
 ### How it works
 
-LocalStack runs AWS service emulations as a local process, commonly in Docker. You point your AWS SDK at a local endpoint, and API calls are handled by the emulator instead of AWS.
+LocalStack runs AWS service emulations as a local process, commonly in Docker. You point your AWS SDK at a local endpoint, and API calls are handled by the emulator instead of AWS. The project documents the endpoint model and service coverage in its [documentation](https://docs.localstack.cloud/).
 
 ```bash
 # Start LocalStack with the services this example needs.
@@ -161,7 +161,7 @@ A measurement plan:
 4. **Compare configurations.** Run the same service in the parent region and in the Local Zone, and compare p99 from the same client. This is the number that justifies the surcharge, or does not.
 5. **Account for model load.** If the model is loaded per request, latency will be dominated by model load, not by geography. Fix that before comparing anything.
 
-A synthetic canary is the simplest way to keep measuring after launch. The following CloudFormation resource creates one; replace the URL, bucket, and role with your own.
+A synthetic canary is the simplest way to keep measuring after launch. AWS documents the canary resource type in the [CloudWatch Synthetics reference](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-synthetics-canary.html). The following template creates one; replace the URL, bucket, and role with your own.
 
 ```yaml
 AWSTemplateFormatVersion: '2010-09-09'
@@ -189,20 +189,20 @@ Resources:
       StartCanaryAfterCreation: true
 ```
 
-Run it for a day, then read the p99 from the canary's metrics. If p99 is not better than the parent-region baseline, the Local Zone is not buying you what you hoped.
+Run it for a day, then read the p99 from the canary's metrics. If p99 is not better than the parent-region baseline, the Local Zone is not buying what was hoped for.
 
 ## Worked example: does the surcharge pay for itself?
 
-This is arithmetic, not a benchmark. Assume the following, purely to show the method:
+This is arithmetic, not a benchmark, and the inputs are illustrative. Assume the following, purely to show the method:
 
 - A Local Zone instance costs 12% more than the same instance in the parent region.
 - The parent-region instance costs $0.30/hour, so the Local Zone instance costs $0.336/hour.
 - Two instances run continuously: 2 × $0.336 × 730 hours = **$490.56/month** in the Local Zone, versus 2 × $0.30 × 730 = **$438.00/month** in the parent region.
 - The difference is **$52.56/month**, or about **$631/year**, for this service.
 
-Now the other side. Suppose the service handles 1,000,000 requests/month and the measured p99 improvement from moving to the Local Zone is 120 ms. Whether that is worth $631/year depends entirely on your conversion sensitivity to latency, which you can only estimate from your own data — an A/B test on a latency-sensitive endpoint, or a funnel analysis before and after the move.
+Now the other side. Suppose the service handles 1,000,000 requests/month and the measured p99 improvement from moving to the Local Zone is 120 ms. Whether that is worth $631/year depends entirely on conversion sensitivity to latency, which can only be estimated from your own data — an A/B test on a latency-sensitive endpoint, or a funnel analysis before and after the move.
 
-The point is not the numbers. The point is that the surcharge is small relative to most teams' engineering time, and the question is whether the latency improvement is real and measurable. If you cannot measure it, do not pay for it.
+The point is not the numbers. The point is that the surcharge is small relative to most teams' engineering time, and the question is whether the latency improvement is real and measurable. If it cannot be measured, do not pay for it.
 
 ## Developer experience comparison
 
