@@ -32,13 +32,6 @@
     ],
     "words": 2874
   },
-  "7-code-review-traps-when-ai-writes-half-your-code": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: LLMs, Engineering Management, Platform Engineering, Identity & Access"
-    ],
-    "words": 2519
-  },
   "7-guardrails-for-safer-llm-apps": {
     "verdict": "IMPROVE",
     "reasons": [
@@ -52,11 +45,6 @@
       "Tags absent from body: Data Engineering, Messaging, Engineering Careers"
     ],
     "words": 3156
-  },
-  "7-ways-to-measure-prompt-platform-roi-in-2026": {
-    "verdict": "KEEP",
-    "reasons": [],
-    "words": 2839
   },
   "9-vibe-coding-traps-that-break-production-code": {
     "verdict": "KEEP",
@@ -184,7 +172,7 @@
     "reasons": [
       "Tags absent from body: LLMs, Observability"
     ],
-    "words": 2945
+    "words": 2933
   },
   "agentic-systems-architecture-principles-that-hold": {
     "verdict": "IMPROVE",
@@ -231,13 +219,6 @@
     ],
     "words": 2993
   },
-  "ai-chats-hidden-wcag-fails": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: LLMs"
-    ],
-    "words": 2341
-  },
   "ai-code-in-prod-postmortems-still-work": {
     "verdict": "IMPROVE",
     "reasons": [
@@ -257,13 +238,6 @@
     "reasons": [],
     "words": 2942
   },
-  "ai-errors-hide-in-plain-latency": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: LLMs, Performance, Vector Search"
-    ],
-    "words": 2040
-  },
   "ai-experimentation-guardrails-not-gates": {
     "verdict": "IMPROVE",
     "reasons": [
@@ -282,11 +256,6 @@
     "verdict": "KEEP",
     "reasons": [],
     "words": 2654
-  },
-  "ai-fixes-legacy-code-nobody-owns": {
-    "verdict": "KEEP",
-    "reasons": [],
-    "words": 3398
   },
   "ai-glue-code-3-ways-to-avoid-duct-taping-models": {
     "verdict": "IMPROVE",
@@ -401,7 +370,7 @@
     "reasons": [
       "Tags absent from body: API Design, Messaging"
     ],
-    "words": 1897
+    "words": 1884
   },
   "alerts-2026-ai-turns-false-alarms-to-silence": {
     "verdict": "IMPROVE",
@@ -418,12 +387,7 @@
   "apm-is-blind-to-your-ai-agents": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2345
-  },
-  "audit-logs-ship-them-fast-keep-them-forever": {
-    "verdict": "KEEP",
-    "reasons": [],
-    "words": 2438
+    "words": 2336
   },
   "audit-logs-that-scale-skip-the-3am-fire-drills": {
     "verdict": "IMPROVE",
@@ -472,13 +436,6 @@
     ],
     "words": 2829
   },
-  "boring-aws-lambda-layers-that-dont-lock": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: TypeScript, Distributed Systems"
-    ],
-    "words": 2040
-  },
   "build-a-search-system-in-2026-semantic-keyword": {
     "verdict": "KEEP",
     "reasons": [],
@@ -492,7 +449,7 @@
   "built-a-multi-agent-system-without-langgraph": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 1977
+    "words": 1968
   },
   "buy-vs-build-ai-3-hard-rules-for-2026": {
     "verdict": "IMPROVE",
@@ -604,13 +561,6 @@
     ],
     "words": 2061
   },
-  "database-restore-drills-that-mean-something": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: Databases, Reliability"
-    ],
-    "words": 2807
-  },
   "dead-letter-queues-stop-poison-messages": {
     "verdict": "KEEP",
     "reasons": [],
@@ -644,13 +594,6 @@
     ],
     "words": 2296
   },
-  "detect-lazy-agents-without-false-alarms": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: LLMs, Serverless"
-    ],
-    "words": 2888
-  },
   "detecting-silent-agent-failures": {
     "verdict": "IMPROVE",
     "reasons": [
@@ -663,7 +606,7 @@
     "reasons": [
       "Tags absent from body: Distributed Systems, AWS"
     ],
-    "words": 3233
+    "words": 3226
   },
   "distroless-images-smaller-attack-surface": {
     "verdict": "KEEP",
@@ -696,7 +639,7 @@
     "reasons": [
       "Tags absent from body: Data Engineering, AWS, Distributed Systems"
     ],
-    "words": 2452
+    "words": 2443
   },
   "ebpf-observability-in-2026-what-actually-works": {
     "verdict": "KEEP",
@@ -728,7 +671,7 @@
     "reasons": [
       "Tags absent from body: Distributed Systems, Data Engineering"
     ],
-    "words": 1809
+    "words": 1800
   },
   "evolve-your-monolith-without-rewriting-in-2026": {
     "verdict": "IMPROVE",
@@ -837,7 +780,7 @@
   "hybrid-cloud-routing-cost-speed-balance-for-sea": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2374
+    "words": 2363
   },
   "idempotency-keys-what-they-fix-what-they-dont": {
     "verdict": "IMPROVE",
@@ -953,11 +896,6 @@
     ],
     "words": 3189
   },
-  "log-audit-costs-without-breaking-compliance": {
-    "verdict": "KEEP",
-    "reasons": [],
-    "words": 2300
-  },
   "m-pesa-daraja-20-your-2026-migration-checklist": {
     "verdict": "IMPROVE",
     "reasons": [
@@ -969,11 +907,6 @@
     "verdict": "KEEP",
     "reasons": [],
     "words": 2263
-  },
-  "mcp-hidden-cost-traps": {
-    "verdict": "KEEP",
-    "reasons": [],
-    "words": 2395
   },
   "mcp-servers-the-3-hidden-costs-nobody-quotes": {
     "verdict": "KEEP",
@@ -1016,24 +949,10 @@
     ],
     "words": 2865
   },
-  "model-router-keep-it-simple-keep-it-local": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: LLMs"
-    ],
-    "words": 2219
-  },
   "monolith-to-services-without-a-rewrite": {
     "verdict": "KEEP",
     "reasons": [],
     "words": 2656
-  },
-  "most-llm-cost-dashboards-lie": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: LLMs, AI Agents"
-    ],
-    "words": 2437
   },
   "multi-agent-systems-why-failures-hide": {
     "verdict": "KEEP",
@@ -1108,13 +1027,6 @@
     "reasons": [],
     "words": 2612
   },
-  "orchestration-tax-kills-multi-agent-systems": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: Distributed Systems, Serverless"
-    ],
-    "words": 2330
-  },
   "pagination-for-large-datasets-offset-vs-cursor": {
     "verdict": "KEEP",
     "reasons": [],
@@ -1129,11 +1041,6 @@
     "verdict": "KEEP",
     "reasons": [],
     "words": 2395
-  },
-  "pick-one-stripe-lemon-squeezy-paddle-in-2026": {
-    "verdict": "KEEP",
-    "reasons": [],
-    "words": 2754
   },
   "platform-engineering-roi-metrics-that-fund-teams": {
     "verdict": "KEEP",
@@ -1179,7 +1086,7 @@
   "prompt-injection-what-breaks-first-in-prod": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2545
+    "words": 2536
   },
   "prompts-are-code-how-to-measure-their-value": {
     "verdict": "IMPROVE",
@@ -1187,13 +1094,6 @@
       "Tags absent from body: LLMs, AI Agents, CI/CD"
     ],
     "words": 3720
-  },
-  "property-based-testing-vs-example-tests-the-bug-gap": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: Payments, Distributed Systems"
-    ],
-    "words": 3614
   },
   "purpose-built-beats-general-ai-tools": {
     "verdict": "IMPROVE",
@@ -1326,13 +1226,6 @@
     ],
     "words": 3035
   },
-  "sandboxed-computer-use-agents-with-gvisor": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: LLMs, Containers"
-    ],
-    "words": 2760
-  },
   "sbom-attestation-that-gets-used": {
     "verdict": "IMPROVE",
     "reasons": [
@@ -1343,7 +1236,7 @@
   "scope-agent-permissions-per-task": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 3787
+    "words": 3778
   },
   "secure-file-uploads-where-pipelines-break": {
     "verdict": "KEEP",
@@ -1385,13 +1278,6 @@
       "Tags absent from body: LLMs, Observability, Distributed Systems"
     ],
     "words": 2607
-  },
-  "soft-deletes-fail-what-breaks-first": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: Databases, Performance"
-    ],
-    "words": 2220
   },
   "spot-ais-hidden-cost-spike-in-your-stack": {
     "verdict": "IMPROVE",
@@ -1467,7 +1353,7 @@
   "supervisor-vs-swarm-vs-debate-vs-pipeline": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 3186
+    "words": 3177
   },
   "tech-debt-when-half-your-stack-is-unfamiliar": {
     "verdict": "KEEP",
@@ -1514,13 +1400,6 @@
       "Tags absent from body: CI/CD, Containers"
     ],
     "words": 2186
-  },
-  "ussdsms-fallback-the-session-trap": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: AI Agents, Distributed Systems"
-    ],
-    "words": 2970
   },
   "vibe-code-works-great-fails-forever": {
     "verdict": "IMPROVE",
@@ -1643,7 +1522,7 @@
     "reasons": [
       "Tags absent from body: Identity & Access, Performance"
     ],
-    "words": 2805
+    "words": 2794
   },
   "zig-vs-rust-vs-go-compile-errors-compared": {
     "verdict": "KEEP",

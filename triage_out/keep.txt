@@ -1,5 +1,4 @@
 docs/3-llm-context-techniques-when-each-fails/	-
-docs/7-ways-to-measure-prompt-platform-roi-in-2026/	-
 docs/9-vibe-coding-traps-that-break-production-code/	-
 docs/african-fintech-agents-the-compliance-cliff-most-miss/	-
 docs/agent-auth-where-the-docs-ended-up-lying/	-
@@ -10,12 +9,10 @@ docs/ai-agents-circuit-breakers-are-not-optional/	-
 docs/ai-agents-eat-your-budget-3-ways/	-
 docs/ai-cost-attribution-without-the-spreadsheet-hell/	-
 docs/ai-features-rot-faster-than-you-build-them/	-
-docs/ai-fixes-legacy-code-nobody-owns/	-
 docs/ai-ops-pagerduty-vs-opsgenie-which-burns-your-team/	-
 docs/ai-unit-costs-the-metric-both-teams-fight-over/	-
 docs/always-on-agents-cost-more-than-you-think/	-
 docs/apm-is-blind-to-your-ai-agents/	-
-docs/audit-logs-ship-them-fast-keep-them-forever/	-
 docs/aws-local-zones-vs-localstack-ai-microservices-in/	-
 docs/build-a-search-system-in-2026-semantic-keyword/	-
 docs/build-agent-workflows-that-survive-restarts/	-
@@ -46,9 +43,7 @@ docs/jwt-sessions-revocation-rotation-storage/	-
 docs/k6-vs-locust-traffic-models-that-lie/	-
 docs/least-privilege-for-agents-the-config-line-nobody-writes/	-
 docs/llm-evals-langsmith-vs-promptfoo-in-prod/	-
-docs/log-audit-costs-without-breaking-compliance/	-
 docs/map-legacy-code-with-ai-before-it-breaks/	-
-docs/mcp-hidden-cost-traps/	-
 docs/mcp-servers-the-3-hidden-costs-nobody-quotes/	-
 docs/memory-systems-for-production-agents/	-
 docs/merge-three-payment-apis-into-one-system/	-
@@ -66,7 +61,6 @@ docs/opentelemetry-collector-pipelines-sampling-batching/	-
 docs/pagination-for-large-datasets-offset-vs-cursor/	-
 docs/pci-dss-architecture-12-requirements-that-matter/	-
 docs/personal-ai-assistants-avoid-vendor-lock-in-traps/	-
-docs/pick-one-stripe-lemon-squeezy-paddle-in-2026/	-
 docs/platform-engineering-roi-metrics-that-fund-teams/	-
 docs/platform-teams-agentic-world-struggle/	-
 docs/platform-teams-in-2026-docs-vs-production-reality/	-

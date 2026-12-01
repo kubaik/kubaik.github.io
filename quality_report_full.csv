@@ -1,9 +1,7 @@
 slug,score,word_count,title,created_at,issue_count,issues
 llm-metrics-that-stop-wasting-time,65,2831,LLM metrics that stop wasting time,2026-06-14T00:02:18.806821,4,"first-person incident: '>\n> For one request with hallucination_rate = 0.25, latency 620 ms, cost $0.008 ' | no markdown table | no FAQ section | E-E-A-T footer missing"
-7-ways-to-measure-prompt-platform-roi-in-2026,70,2861,7 ways to measure prompt platform ROI in 2026,2026-07-08T11:53:30.438407,3,"first-person incident: 'Assume, for illustration only, that the average prompt is 1,000 tokens and the a' | no markdown table | no FAQ section"
 ai-ops-pagerduty-vs-opsgenie-which-burns-your-team,70,2572,AI ops: PagerDuty vs Opsgenie — which burns your team,2026-06-29T20:08:01.814298,3,first-person incident: 'If the simpler platform saved 12 hours of training compared to the more complex ' | no FAQ section | E-E-A-T footer missing
 regulations-forced-better-apis-the-2026-fintech,70,2638,Regulations forced better APIs: the 2026 fintech,2026-06-20T08:41:19.621334,3,first-person incident: '## Related reading\n\n- [Mobile money agents: when M-Pesa API fails](https://kubai' | no markdown table | no FAQ section
-ai-fixes-legacy-code-nobody-owns,75,3722,AI fixes legacy code nobody owns,2026-06-27T09:58:08.588128,1,"fabricated citation: ""AI's analysis"""
 purpose-built-beats-general-ai-tools,75,2841,Purpose-built beats general AI tools,2026-07-19T13:25:45.088612,2,first-person incident: 'The remaining 700 requests cost $1.33 per day.' | E-E-A-T footer missing
 agentic-ai-cost-control-7-tools-one-backfire,80,2985,"Agentic AI cost control: 7 tools, one backfire",2026-09-19T11:35:45.274397,1,first-person incident: '**Strength:** You can see the exact trace that cost $0.40 and why.'
 m-pesa-daraja-20-your-2026-migration-checklist,80,2900,M-Pesa Daraja 2.0: your 2026 migration checklist,2026-07-02T16:41:45.048601,1,first-person incident: '## Related reading\n\n- Skip M-Pesa: build one API for 3 African markets\n- M-Pesa '
@@ -32,7 +30,6 @@ ai-observability-isnt-monitoring-heres-why,90,2830,AI observability isn’t moni
 ai-payments-break-in-m-pesa-first,90,2871,AI payments break in M-Pesa first,2026-08-23T01:36:53.754567,2,no markdown table | E-E-A-T footer missing
 ai-revives-unloved-legacy-codebases,90,3103,AI revives unloved legacy codebases,2026-06-29T19:46:50.080007,2,no FAQ section | E-E-A-T footer missing
 ai-unit-costs-the-metric-both-teams-fight-over,90,2773,AI unit costs: tying spend to a useful outcome,2026-08-18T01:26:01.037680,2,no FAQ section | E-E-A-T footer missing
-boring-aws-lambda-layers-that-dont-lock,90,2422,Boring AWS Lambda layers that don’t lock…,2026-07-31T14:15:41.572692,2,no markdown table | no FAQ section
 canary-rollbacks-automate-the-decision-not-the-deploy,90,2568,"Canary rollbacks: automate the decision, not the deploy",2026-11-11T05:19:28.435654,2,no FAQ section | E-E-A-T footer missing
 cicd-for-ai-code-test-secure-rollback-fast,90,2457,"CI/CD for AI code: test, secure, rollback fast",2026-06-23T22:57:31.055816,2,no FAQ section | E-E-A-T footer missing
 code-ai-wont-rewrite,90,2305,Code AI won’t rewrite,2026-06-18T17:53:30.210099,2,no FAQ section | E-E-A-T footer missing
@@ -51,7 +48,6 @@ llm-risks-underestimated-in-owasp-top-10,90,2420,LLM risks underestimated in OWA
 local-llm-agents-vllm-vs-ollama-for-fintech,90,3237,Local LLM agents: vLLM vs Ollama for fintech,2026-09-18T12:42:41.960286,2,no markdown table | E-E-A-T footer missing
 map-legacy-code-with-ai-before-it-breaks,90,2588,Map legacy code with AI before it breaks,2026-06-23T21:25:55.506108,2,no FAQ section | E-E-A-T footer missing
 mobile-money-agents-when-m-pesa-api-fails,90,2840,Mobile money agents: when M-Pesa API fails,2026-09-18T16:47:51.592278,2,no markdown table | no FAQ section
-model-router-keep-it-simple-keep-it-local,90,2795,"Model router: keep it simple, keep it local",2026-07-24T13:52:51.134298,2,no markdown table | no FAQ section
 offline-agents-local-first-sync-patterns,90,2436,Offline Agents: Local-First Sync Patterns,2026-09-07T08:09:01.750326,2,no markdown table | no FAQ section
 pci-dss-architecture-12-requirements-that-matter,90,2933,PCI DSS architecture: 12 requirements that matter,2026-10-19T03:52:49.796652,2,no markdown table | E-E-A-T footer missing
 platform-teams-agentic-world-struggle,90,2566,Platform Teams: Agentic World Struggle,2026-09-12T15:17:48.160046,2,no markdown table | no FAQ section
@@ -71,7 +67,6 @@ why-do-production-agents-still-need-humans,90,2549,Why do production agents stil
 ai-features-as-tech-debt-or-golden-paths,92,2397,AI features as tech debt or golden paths,2026-07-17T02:53:25.164323,1,no fenced code block
 3-llm-context-techniques-when-each-fails,95,3064,3 LLM context techniques: when each fails,2026-11-01T17:48:05.092232,1,E-E-A-T footer missing
 7-adr-traps-that-cause-stale-decisions,95,2854,Architecture decision records: seven failure modes and fixes,2026-11-12T06:24:11.818109,1,E-E-A-T footer missing
-7-code-review-traps-when-ai-writes-half-your-code,95,2597,Reviewing AI-generated code: seven recurring failure modes,2026-06-11T05:25:07.580197,1,E-E-A-T footer missing
 african-devs-ai-tools-that-work-now-2026,95,2339,African devs: AI tools that work now (2026),2026-06-15T18:02:33.361894,1,E-E-A-T footer missing
 agent-access-for-non-ai-engineers,95,2974,Agent access for non-AI engineers,2026-09-17T16:33:46.471776,1,E-E-A-T footer missing
 agent-code-review-7-traps-that-slip-through,95,3560,Seven recurring defects in AI-generated code,2026-10-23T03:59:36.221011,1,E-E-A-T footer missing
@@ -113,7 +108,6 @@ currency-switch-fails-in-ghana-one-config-file-to-rule,95,2524,Currency switch f
 dead-letter-queues-stop-poison-messages,95,2982,Dead-letter queues: stop poison messages,2026-09-21T04:01:53.975376,1,no FAQ section
 debug-ai-agent-failures-differently,95,2689,Debug AI agent failures differently,2026-06-27T15:03:09.620372,1,no FAQ section
 debugging-techniques-that-outlast-any-framework,95,2693,Debugging techniques that outlast any framework,2026-10-06T18:07:18.600534,1,E-E-A-T footer missing
-detect-lazy-agents-without-false-alarms,95,2887,Detect lazy agents without false alarms,2026-07-04T14:45:28.353414,1,no markdown table
 detecting-silent-agent-failures,95,3150,Detecting silent agent failures,2026-10-13T06:03:55.281045,1,E-E-A-T footer missing
 distributed-locks-safe-only-with-fencing,95,3386,Distributed locks: safe only with fencing,2026-11-13T18:26:53.122295,1,no FAQ section
 docs-that-survive-the-bus-factor-fix,95,3174,Docs that survive: the bus factor fix,2026-10-21T03:54:11.003570,1,E-E-A-T footer missing
@@ -158,7 +152,6 @@ offline-first-money-apps-with-dynamodb-streams,95,3000,Offline-first money apps 
 opentelemetry-collector-pipelines-sampling-batching,95,2669,"OpenTelemetry collector pipelines: sampling, batching…",2026-10-30T04:57:12.725295,1,no markdown table
 pagination-for-large-datasets-offset-vs-cursor,95,2947,Pagination for large datasets: offset vs cursor,2026-11-08T05:08:16.242950,1,E-E-A-T footer missing
 personal-ai-assistants-avoid-vendor-lock-in-traps,95,2769,Designing a personal AI assistant to avoid vendor lock-in,2026-06-11T09:44:01.921304,1,E-E-A-T footer missing
-pick-one-stripe-lemon-squeezy-paddle-in-2026,95,2733,"Pick one: Stripe, Lemon Squeezy, Paddle in 2026",2026-06-25T13:28:15.693054,1,no markdown table
 platform-engineering-roi-metrics-that-fund-teams,95,2624,Platform engineering ROI: metrics that fund teams,2026-09-19T09:13:36.427120,1,E-E-A-T footer missing
 postgres-17-swallowed-redis-kafka-timescale,95,2880,"Postgres 17 swallowed Redis, Kafka, Timescale",2026-07-02T17:01:10.771305,1,no markdown table
 postgres-vector-search-what-breaks-first,95,2688,Postgres vector search: what breaks first,2026-07-24T02:54:40.429968,1,no markdown table
@@ -178,7 +171,6 @@ self-service-ai-tooling-where-it-breaks-first,95,2914,Self-service AI tooling: w
 self-service-is-broken-without-ai-ops,95,2710,Self-service is broken without AI ops,2026-08-24T12:59:05.104603,1,E-E-A-T footer missing
 serve-4g-as-baseline-apps-in-2026,95,2772,Serve 4G-as-baseline apps in 2026,2026-07-03T09:17:25.464667,1,no FAQ section
 settlement-vs-clearing-backend-engineers-guide,95,2845,Settlement vs clearing: backend engineer's guide,2026-09-28T04:25:56.078134,1,E-E-A-T footer missing
-soft-deletes-fail-what-breaks-first,95,2575,Soft deletes fail: what breaks first,2026-06-09T23:03:28.443649,1,no markdown table
 stop-the-writes-zero-downtime-db-migrations,95,2518,Stop the writes — zero-downtime DB migrations,2026-07-02T18:33:14.783703,1,no markdown table
 tech-debt-when-half-your-stack-is-unfamiliar,95,2918,Tech debt: when half your stack is unfamiliar,2026-09-26T16:04:10.400734,1,E-E-A-T footer missing
 test-ai-code-without-testing-the-ai,95,3406,Test AI code without testing the AI,2026-07-01T18:05:47.823221,1,E-E-A-T footer missing
@@ -209,20 +201,16 @@ agent-platform-abstractions-a-case-study,100,2158,Agent platform abstractions: a
 agent-slos-measure-what-agents-actually-do,100,2591,Agent SLOs: measure what agents actually do,2026-08-11T11:04:33.328499,0,
 agents-keep-breaking-prod-3-boundary-rules-you-still-need,100,2843,Agents keep breaking prod: 3 boundary rules you still need,2026-07-17T13:47:16.525594,0,
 ai-agents-circuit-breakers-are-not-optional,100,2616,AI agents: circuit breakers are not optional,2026-07-03T20:22:23.667451,0,
-ai-chats-hidden-wcag-fails,100,2763,AI chat's hidden WCAG fails,2026-07-02T12:40:53.455722,0,
-ai-errors-hide-in-plain-latency,100,2096,AI errors hide in plain latency,2026-08-21T16:58:29.625499,0,
 ai-in-slow-networks-why-models-flop-where-data-costs-rise,100,2827,AI in slow networks: why models flop where data costs rise,2026-07-05T11:34:19.789035,0,
 ai-made-self-service-platforms-trivial-in-2026,100,1962,AI made self-service platforms trivial in 2026,2026-07-03T23:08:55.907087,0,
 ai-memory-systems-context-that-survives-sessions,100,2491,AI memory systems: context that survives sessions,2026-07-02T17:15:04.501281,0,
 ai-ops-vs-human-ops-the-incidents-that-broke-them,100,2458,AI-First vs Human-First Incident Response,2026-06-23T01:31:13.503099,0,
 ai-stole-system-design,100,2185,AI stole system design,2026-06-21T15:10:03.056592,0,
 apm-is-blind-to-your-ai-agents,100,2413,APM is blind to your AI agents,2026-09-25T04:05:33.922296,0,
-audit-logs-ship-them-fast-keep-them-forever,100,2793,"Audit logs: ship them fast, keep them forever",2026-07-06T08:45:31.208931,0,
 audit-trails-for-ai-agents-what-breaks-first,100,3080,Audit trails for AI agents: what breaks first,2026-11-05T05:48:30.926263,0,
 background-jobs-why-restarts-lose-work,100,2637,Background jobs: why restarts lose work,2026-11-26T21:09:36.153166,0,
 chaos-engineering-without-an-sre-team,100,2713,Chaos engineering without an SRE team,2026-09-30T04:44:20.807784,0,
 context-windows-agents-that-run-for-days,100,3443,Context windows: agents that run for days,2026-09-19T08:48:07.286152,0,
-database-restore-drills-that-mean-something,100,3089,Database restore drills that mean something,2026-10-28T18:06:31.553898,0,
 distroless-images-smaller-attack-surface,100,2522,Distroless images: smaller attack surface,2026-11-02T05:05:03.074731,0,
 double-entry-ledger-concurrent-write-errors,100,2922,Double-entry ledger: concurrent write errors,2026-10-01T18:15:25.356366,0,
 encryption-at-rest-vs-in-transit-the-gap,100,2269,Encryption at rest vs in transit: the gap,2026-11-23T23:36:41.740745,0,
@@ -230,23 +218,17 @@ endpoint-you-forgot-to-threat-model,100,2320,endpoint you forgot to threat model
 event-sourcing-pay-the-complexity-tax-only-here,100,2091,Event sourcing: pay the complexity tax only here,2026-06-09T09:48:26.237900,0,
 evolve-your-monolith-without-rewriting-in-2026,100,3035,Evolve your monolith without rewriting in 2026,2026-08-19T06:58:57.859019,0,
 llm-evals-langsmith-vs-promptfoo-in-prod,100,3011,LLM evals: LangSmith vs Promptfoo in prod,2026-10-03T04:27:57.976269,0,
-log-audit-costs-without-breaking-compliance,100,2564,Log audit costs without breaking compliance,2026-06-22T19:05:41.885040,0,
-mcp-hidden-cost-traps,100,2570,MCP hidden cost traps,2026-09-12T13:48:03.599862,0,
 monolith-to-services-without-a-rewrite,100,2878,Monolith to services without a rewrite,2026-06-27T20:07:07.246730,0,
-most-llm-cost-dashboards-lie,100,2611,Most LLM cost dashboards lie…,2026-09-19T08:31:18.982202,0,
 normalize-vs-denormalize-the-readwrite-split,100,2355,Normalize vs Denormalize: The Read/Write Split,2026-11-28T19:45:03.900308,0,
 offline-first-agents-for-field-teams,100,2705,Offline-first agents for field teams,2026-07-16T02:51:18.981017,0,
 on-call-without-derailing-projects,100,2635,On-call without derailing projects,2026-11-19T06:34:43.475595,0,
 only-boring-stacks-survive-ai-services,100,3147,Only boring stacks survive AI services,2026-08-31T18:58:51.693019,0,
-orchestration-tax-kills-multi-agent-systems,100,2643,Orchestration tax kills multi-agent systems,2026-08-11T10:02:06.598760,0,
 platform-teams-in-2026-docs-vs-production-reality,100,3593,Platform teams in 2026: Docs vs. production reality,2026-06-27T12:07:28.402718,0,
-property-based-testing-vs-example-tests-the-bug-gap,100,3687,Property-based testing vs example tests: the bug gap,2026-10-20T04:03:30.469740,0,
 python-deps-uv-vs-poetry-vs-pip-tools,100,2329,Python deps: uv vs Poetry vs pip-tools,2026-11-15T05:32:25.930711,0,
 rag-is-not-enough-hybrid-search-reranking-in-2026,100,2314,RAG is not enough: hybrid search + reranking in 2026,2026-06-27T09:26:41.755095,0,
 reconciling-mobile-money-edge-cases-banks-ignore,100,3444,Reconciling mobile money: edge cases banks ignore,2026-06-12T02:44:27.130558,0,
 replace-env-with-these-in-2026,100,3061,Replace .env with these in 2026,2026-06-18T22:18:17.148223,0,
 retire-api-versions-before-they-pile-up,100,2467,Retire API versions before they pile up,2026-10-12T21:04:53.973131,0,
-sandboxed-computer-use-agents-with-gvisor,100,2898,Sandboxed computer-use agents with gVisor,2026-09-21T18:02:36.068591,0,
 scope-agent-permissions-per-task,100,3910,Scope agent permissions per task,2026-09-19T09:21:55.925855,0,
 secure-file-uploads-where-pipelines-break,100,2697,Secure file uploads: where pipelines break,2026-11-22T19:14:11.020297,0,
 self-healing-pipelines-argo-vs-crossplane-in-2026,100,2592,Self-healing pipelines: Argo vs Crossplane in 2026,2026-06-25T13:16:29.832770,0,
@@ -259,7 +241,6 @@ supervisor-vs-swarm-vs-debate-vs-pipeline,100,3877,Supervisor vs swarm vs debate
 tool-calls-why-retries-stampede,100,2499,Tool calls: why retries stampede,2026-09-22T16:35:21.833379,0,
 track-ai-agent-costs-in-fractal-workflows,100,2481,Track AI agent costs in fractal workflows,2026-07-27T03:28:57.383047,0,
 use-feature-flags-to-deploy-ai-models-safely,100,2946,Use feature flags to deploy AI models safely,2026-06-20T20:49:06.113698,0,
-ussdsms-fallback-the-session-trap,100,3223,USSD/SMS fallback: the session trap,2026-11-06T19:03:57.266043,0,
 wasm-servers-beat-containers-here,100,2421,WASM servers beat containers here,2026-08-05T13:49:01.207694,0,
 webhook-delivery-that-survives-outages,100,2698,Webhook delivery that survives outages,2026-10-02T17:40:12.720490,0,
 when-your-agent-goes-silent-degrade-gracefully,100,2504,When your agent goes silent: degrade gracefully,2026-09-21T11:42:38.476648,0,
