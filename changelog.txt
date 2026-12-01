@@ -168,3 +168,14 @@ Regression fix (2026-11-30)
   every rewrite failed with NameError. Restored from c614eb97af; the 15 attempts
   the crash recorded in probation_attempts.json were reverted.
 * tests/test_improve_posts.py (import + prompt smoke test) now runs in CI.
+
+Deletion bookkeeping (2026-12-01)
+---------------------------------
+* adsense_recovery_triage.py --apply now writes dedup_survivors.json as the
+  intersection with posts still on disk, and drops probation_attempts.json
+  entries for deleted posts (both used to keep deleted slugs forever).
+* Simulated the 18-post deletion on a copy: dirs, OG images and in-body links
+  (11 repaired) all gone; posts.json/sitemap/rss clean after build. Intentional
+  ledgers keep the slugs: docs/_removed_posts.json (tombstones),
+  blocked_topics.json (no regeneration), published_slugs.json, .preflight_index.
+  process_regeneration_queue marks missing posts resolved (never recreates).

@@ -250,11 +250,23 @@ def main():
                "--backup-dir", ".triage_backups", "--confirm"]
         rc = subprocess.call(cmd)
         if rc == 0:
+            # Only slugs that still exist: deleted posts must not linger as
+            # "survivors" or keep probation-attempt entries.
+            live = {p.parent.name for p in docs.glob("*/post.json")}
             keep = {f["slug"] for f in feats if f["verdict"] == "IMPROVE"}
+            new_survivors = sorted((survivors | keep) & live)
             survivors_path.parent.mkdir(parents=True, exist_ok=True)
-            survivors_path.write_text(
-                json.dumps(sorted(survivors | keep), indent=1) + "\n", "utf-8")
-            print(f"dedup survivors recorded: {len(survivors | keep)} -> {survivors_path}")
+            survivors_path.write_text(json.dumps(new_survivors, indent=1) + "\n", "utf-8")
+            print(f"dedup survivors recorded: {len(new_survivors)} -> {survivors_path}")
+            attempts = load_probation_attempts()
+            stale = [s for s in attempts if s not in live]
+            if stale:
+                from adsense_fixes.editorial_policy import PROBATION_ATTEMPTS_FILE
+                for slug in stale:
+                    attempts.pop(slug)
+                PROBATION_ATTEMPTS_FILE.write_text(
+                    json.dumps(dict(sorted(attempts.items())), indent=1) + "\n", "utf-8")
+                print(f"probation attempts: dropped {len(stale)} deleted post(s)")
         sys.exit(rc)
 
 
