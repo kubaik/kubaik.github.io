@@ -1,99 +1,27 @@
 {
-  "improved": [
-    {
-      "slug": "aws-local-zones-vs-localstack-ai-microservices-in",
-      "attempts": 1,
-      "retitled": false
-    },
-    {
-      "slug": "when-velocity-is-hard-to-measure-evaluating-engineering",
-      "attempts": 2,
-      "retitled": false
-    }
-  ],
+  "improved": [],
   "failed": [
     {
-      "slug": "detect-lazy-agents-without-false-alarms",
+      "slug": "mcp-hidden-cost-traps",
       "errors": [
-        "too many 'illustrative' scenarios (max 2)",
-        "dead/unverifiable links: https://www.fda.gov/drugs/laws-acts-and-rules/plr-requirements-and-structured-product-labeling-resources"
+        "clickbait title"
       ]
     },
     {
-      "slug": "model-router-keep-it-simple-keep-it-local",
+      "slug": "sandboxed-computer-use-agents-with-gvisor",
       "errors": [
-        "dead/unverifiable links: https://www.uvicorn.org/deployment/"
+        "only 0 primary-source domain(s); need 2"
       ]
     },
     {
-      "slug": "pick-one-stripe-lemon-squeezy-paddle-in-2026",
+      "slug": "most-llm-cost-dashboards-lie",
       "errors": [
         "too many 'illustrative' scenarios (max 2)"
       ]
     },
     {
-      "slug": "property-based-testing-vs-example-tests-the-bug-gap",
+      "slug": "ai-fixes-legacy-code-nobody-owns",
       "errors": [
-        "dead/unverifiable links: https://hypothesis.readthedocs.io/en/stable/, https://hypothesis.readthedocs.io/en/stable/reference/api.html"
-      ]
-    },
-    {
-      "slug": "soft-deletes-fail-what-breaks-first",
-      "errors": [
-        "only 1 primary-source domain(s); need 2",
-        "dead/unverifiable links: https://www.postgresql.org/docs/current/planner-statistics.html"
-      ]
-    },
-    {
-      "slug": "audit-logs-ship-them-fast-keep-them-forever",
-      "errors": [
-        "too many 'illustrative' scenarios (max 2)"
-      ]
-    },
-    {
-      "slug": "boring-aws-lambda-layers-that-dont-lock",
-      "errors": [
-        "only 1 primary-source domain(s); need 2"
-      ]
-    },
-    {
-      "slug": "database-restore-drills-that-mean-something",
-      "errors": [
-        "dead/unverifiable links: https://www.postgresql.org/docs/current/app-pg-restore.html",
-        "title length out of range"
-      ]
-    },
-    {
-      "slug": "ussdsms-fallback-the-session-trap",
-      "errors": [
-        "only 0 primary-source domain(s); need 2",
-        "too many 'illustrative' scenarios (max 2)"
-      ]
-    },
-    {
-      "slug": "ai-chats-hidden-wcag-fails",
-      "errors": [
-        "only 0 primary-source domain(s); need 2",
-        "too many 'illustrative' scenarios (max 2)"
-      ]
-    },
-    {
-      "slug": "orchestration-tax-kills-multi-agent-systems",
-      "errors": [
-        "too many 'illustrative' scenarios (max 2)"
-      ]
-    },
-    {
-      "slug": "7-ways-to-measure-prompt-platform-roi-in-2026",
-      "errors": [
-        "only 0 primary-source domain(s); need 2",
-        "too many 'illustrative' scenarios (max 2)"
-      ]
-    },
-    {
-      "slug": "log-audit-costs-without-breaking-compliance",
-      "errors": [
-        "only 0 primary-source domain(s); need 2",
         "too many 'illustrative' scenarios (max 2)"
       ]
     }
