@@ -200,3 +200,18 @@ Verified on a copy with save_post(): no-source, invented-URL, career and
 repetitive drafts rejected; a draft with 2 real sources saved. 27 tests pass.
 Sanity: 235/247 current posts would pass as new drafts; the 12 that would not
 hit stricter new-post rules (duplicate intent, incident title).
+
+Hidden-post leak via regeneration queue (2026-12-01)
+----------------------------------------------------
+* Search Console read 175 URLs, not ~254: 79 live posts were noindexed by
+  queue_noindex_guard because regeneration_queue.json had unresolved entries.
+  73 were "missing_eeat_footer" from adsense_compliance_audit --improve: the
+  probation rewrites drop the in-body footer, but the page template renders the
+  provenance note + AI-policy link on every post, so the check was obsolete.
+* adsense_compliance_audit.py: footer check removed.
+* queue_noindex_guard.py: entries whose reasons are all cosmetic (footer, meta,
+  below_target_length, no_code) no longer quarantine; fabrication/unsourced
+  entries still do. Test added.
+* velocity_controller: "Hidden (noindex)" now counts probation + quarantine
+  (the probation-only ratio showed 0% while 79 posts were hidden).
+* Build on a copy: 0 quarantined live posts, sitemap 254 URLs, hygiene 0 errors.

@@ -51,6 +51,23 @@ _UNRESOLVED_STATUSES = {None, "needs_review"}
 # index again (either cleaned, or determined elsewhere not to need it).
 _RESOLVED_STATUSES = {"stripped", "resolved_elsewhere"}
 
+# Reasons that are cosmetic / template-level, not content integrity. A queue
+# entry made ONLY of these must not hide a post: on 2026-12-01, 73 sourced,
+# rewritten posts were noindexed because adsense_compliance_audit flagged
+# "missing_eeat_footer" (the footer is rendered by the page template, not the
+# body). Fabrication / unsourced-claim entries still quarantine as before.
+_COSMETIC_REASONS = (
+    "missing_eeat_footer",
+    "generic_or_missing_meta_description",
+    "below_target_length",
+    "no_code_in_technical_post",
+)
+
+
+def _is_cosmetic(entry: Dict) -> bool:
+    reasons = [r.strip() for r in str(entry.get("reason") or "").split(";") if r.strip()]
+    return bool(reasons) and all(r.startswith(_COSMETIC_REASONS) for r in reasons)
+
 
 def get_quarantined_slugs(queue_path: Path) -> Set[str]:
     """
@@ -71,7 +88,7 @@ def get_quarantined_slugs(queue_path: Path) -> Set[str]:
         status = entry.get("status")
         if not slug:
             continue
-        if status in _UNRESOLVED_STATUSES:
+        if status in _UNRESOLVED_STATUSES and not _is_cosmetic(entry):
             quarantined.add(slug)
     return quarantined
 

@@ -83,3 +83,17 @@ def test_repetitive_draft_rejected(tmp_path):
     srcs = "[a](https://docs.python.org/3/) [b](https://www.postgresql.org/docs/)"
     loop = " ".join(["Consumer groups track delivery per consumer in a stream."] * 50)
     assert "repetitive" in ep.publish_problem("Redis streams consumer groups", "r", loop + " " + srcs, tmp_path)
+
+
+def test_cosmetic_queue_entries_do_not_quarantine(tmp_path):
+    from adsense_fixes.queue_noindex_guard import get_quarantined_slugs
+
+    q = tmp_path / "q.json"
+    q.write_text(json.dumps([
+        {"slug": "a", "reason": "missing_eeat_footer", "source": "adsense_audit"},
+        {"slug": "b", "reason": "below_target_length: 1909"},
+        {"slug": "c", "reason": "retroactive_fabrication_audit: 2 unverifiable first-person claims"},
+        {"slug": "d", "reason": "missing_eeat_footer; unsourced_named_citation: 'X'"},
+        {"slug": "e", "reason": "missing_eeat_footer", "status": "needs_review"},
+    ]))
+    assert get_quarantined_slugs(q) == {"c", "d"}

@@ -78,7 +78,7 @@ class VelocityController:
             return "publishing_hold is on (AdSense remediation / review)"
         ratio = self.probation_ratio()
         if ratio is not None and ratio > self.max_probation_ratio():
-            return (f"{ratio:.0%} of posts are in noindex probation "
+            return (f"{ratio:.0%} of posts are hidden (probation/quarantine) "
                     f"(> {self.max_probation_ratio():.0%}); improve existing posts first")
         if self.week_count() >= self.weekly_limit():
             return f"weekly cap reached ({self.week_count()}/{self.weekly_limit()} in 7 days)"
@@ -122,15 +122,25 @@ class VelocityController:
         return float((self._config.get("publishing") or {}).get(
             "max_probation_ratio", MAX_PROBATION_RATIO))
 
-    def probation_ratio(self) -> Optional[float]:
+    def hidden_slugs(self) -> set:
+        """Every live post that builds as noindex: editorial probation plus the
+        regeneration-queue quarantine. Counting only probation reported 0% while
+        79 posts were hidden by the queue (2026-12-01)."""
         try:
             from adsense_fixes.editorial_policy import probation_slugs
+            from adsense_fixes.queue_noindex_guard import get_quarantined_slugs
         except Exception:
-            return None
+            return set()
+        live = {pj.parent.name for pj in self._iter_posts()}
+        hidden = probation_slugs(self._docs_dir) | get_quarantined_slugs(
+            self._docs_dir.parent / "regeneration_queue.json")
+        return hidden & live
+
+    def probation_ratio(self) -> Optional[float]:
         total = self._post_count()
         if not total:
             return None
-        return len(probation_slugs(self._docs_dir)) / total
+        return len(self.hidden_slugs()) / total
 
     def domain_age_summary(self) -> str:
         age = self._domain_age_days()
@@ -139,7 +149,7 @@ class VelocityController:
         return (
             f"Domain age      : {age if age is not None else 'unknown'} days\n"
             f"Hold            : {'ON' if self.on_hold() else 'off'}\n"
-            f"Probation ratio : {'n/a' if ratio is None else f'{ratio:.0%}'}"
+            f"Hidden (noindex): {'n/a' if ratio is None else f'{ratio:.0%}'}"
             f" (max {self.max_probation_ratio():.0%})\n"
             f"Last 7 days     : {self.week_count()}/{self.weekly_limit()}\n"
             f"Today           : {self.today_count()}/{self.effective_limit()}\n"

@@ -345,9 +345,11 @@ def build_report(min_words: int):
             if TECH_TAGS & set(d["tags"]) and not d["has_code"]:
                 reasons.append("no_code_in_technical_post")
                 verdict = "improve"
-            if "### About this article" not in c and "AI content policy" not in c:
-                reasons.append("missing_eeat_footer")
-                verdict = "improve"
+            # "missing_eeat_footer" check removed (2026-12-01): the provenance
+            # note + AI-content-policy link is rendered for EVERY post by the
+            # page template (static_site_generator content-policy-footer), so
+            # the body never needs one. The check queued every rewritten post
+            # and the queue noindexed them (73 posts).
         report[verdict].append(
             {
                 "slug": slug,
