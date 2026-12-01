@@ -1,62 +1,8 @@
 path,fixes,reasons,words,title
 docs/7-patterns-for-systems-that-wont-die-when-networks/,restructure_outline,template_clone_ending x7,3573,7 patterns for systems that won’t die when networks
-docs/agent-drift-why-prod-breaks-without-human-checkpoints/,restructure_outline,template_clone_ending x6,2949,Agent drift: why prod breaks without human checkpoints
-docs/agent-permissions-the-mistake-that-breaks-production/,add_sources,no_primary_sources,3405,Agent permissions: the mistake that breaks production
 docs/ai-agents-circuit-breakers-are-not-optional/,restructure_outline,template_clone_ending x7,2616,AI agents: circuit breakers are not optional
-docs/ai-errors-hide-in-plain-latency/,add_sources,no_primary_sources,2096,AI errors hide in plain latency
-docs/ai-experimentation-guardrails-not-gates/,add_sources,no_primary_sources,2429,"AI Experimentation: Guardrails, Not Gates"
-docs/ai-native-apps-forget-the-old-stack/,restructure_outline,template_clone_ending x7,2028,AI-native apps: forget the old stack
-docs/ai-ops-vs-human-ops-the-incidents-that-broke-them/,restructure_outline,template_clone_ending x6,2458,AI-First vs Human-First Incident Response
-docs/audit-logs-that-scale-skip-the-3am-fire-drills/,add_sources,no_primary_sources,3151,Audit logs that scale: skip the 3AM fire drills
-docs/aws-local-zones-vs-localstack-ai-microservices-in/,add_sources,no_primary_sources,2819,AWS Local Zones vs LocalStack: AI microservices in
-docs/big-model-api-vs-fine-tune-the-2026-math/,add_sources,no_primary_sources,3077,Big model API vs fine-tune: the 2026 math
-docs/boring-aws-lambda-layers-that-dont-lock/,restructure_outline,template_clone_ending x6,2422,Boring AWS Lambda layers that don’t lock…
-docs/buy-vs-build-ai-3-hard-rules-for-2026/,add_sources,no_primary_sources,3070,Buy vs build AI: 3 hard rules for 2026
-docs/code-ai-wont-rewrite/,add_sources,no_primary_sources,2339,Code AI won’t rewrite
-docs/codebase-due-diligence-read-the-tests-first/,add_sources,no_primary_sources,2485,Codebase due diligence: read the tests first
-docs/commit-ownership-in-ai-pair-coding/,add_sources|restructure_outline,template_clone_ending x7; no_primary_sources,2851,Commit ownership in AI pair coding
-docs/cross-border-fintech-why-your-kyc-fails-in-dakar/,add_sources,no_primary_sources,2653,Cross-border fintech: why your KYC fails in Dakar
-docs/debug-ai-agents-failures-arent-just-bugs/,add_sources,no_primary_sources,2167,Debug AI agents: failures aren't just bugs
-docs/debugging-techniques-that-outlast-any-framework/,add_sources,no_primary_sources,2286,Debugging techniques that outlast any framework
-docs/detect-lazy-agents-without-false-alarms/,add_sources,no_primary_sources,2887,Detect lazy agents without false alarms
-docs/docs-that-survive-the-bus-factor-fix/,add_sources,no_primary_sources,3089,Docs that survive: the bus factor fix
-docs/evaluate-agents-with-spark-vs-custom-harness/,add_sources,no_primary_sources,2430,Evaluate agents with Spark vs custom harness
-docs/flaky-tests-reliability-bug-not-test-noise/,add_sources,no_primary_sources,3189,"Flaky tests: reliability bug, not test noise"
-docs/global-state-is-the-wrong-tool-for-ai-features/,add_sources,no_primary_sources,2357,Global state is the wrong tool for AI features
-docs/golden-paths-become-load-bearing-walls/,add_sources,no_primary_sources,2601,Golden paths become load-bearing walls
-docs/hallucination-detection-metrics-that-mislead/,add_sources,no_primary_sources,2598,Hallucination detection: metrics that mislead
-docs/hybrid-cloud-routing-cost-speed-balance-for-sea/,restructure_outline,template_clone_ending x6,2605,Hybrid Cloud Routing: Cost-Speed Balance for SEA
-docs/iso-20022-where-payment-rails-actually-break/,add_sources,no_primary_sources,3389,ISO 20022: where payment rails actually break
-docs/jwt-sessions-revocation-rotation-storage/,add_sources,no_primary_sources,2756,"JWT sessions: revocation, rotation, storage"
-docs/latency-trade-offs-nairobi-teams-beat-global-ai-providers/,add_sources,no_primary_sources,2844,Latency trade-offs: Nairobi teams beat global AI providers
-docs/llm-agents-why-monoliths-win/,add_sources,no_primary_sources,2239,LLM agents: why monoliths win
-docs/llm-metrics-that-stop-wasting-time/,add_sources,no_primary_sources,2611,LLM metrics that stop wasting time
-docs/llmops-2026-evaluation-stack-that-replaced-rag-dashboards/,add_sources,no_primary_sources,2601,LLMOps 2026: evaluation stack that replaced RAG dashboards
-docs/mobile-first-ai-fails-you-didnt-plan/,add_sources,no_primary_sources,2502,Mobile-first AI fails you didn’t plan…
-docs/model-evals-the-gaps-that-let-drift-slip-through/,add_sources,no_primary_sources,2956,Model evals: the gaps that let drift slip through
-docs/model-router-keep-it-simple-keep-it-local/,add_sources,no_primary_sources,2795,"Model router: keep it simple, keep it local"
-docs/pci-dss-architecture-12-requirements-that-matter/,add_sources,no_primary_sources,2724,PCI DSS architecture: 12 requirements that matter
-docs/pick-one-stripe-lemon-squeezy-paddle-in-2026/,add_sources,no_primary_sources,2733,"Pick one: Stripe, Lemon Squeezy, Paddle in 2026"
-docs/platform-engineering-roi-metrics-that-fund-teams/,add_sources,no_primary_sources,2549,Platform engineering ROI: metrics that fund teams
+docs/ai-native-apps-forget-the-old-stack/,byline|restructure_outline,template_clone_ending x7,2503,AI-native apps: forget the old stack
+docs/commit-ownership-in-ai-pair-coding/,byline|restructure_outline,template_clone_ending x7,2822,Commit ownership in AI pair coding
 docs/platform-teams-agentic-world-struggle/,restructure_outline,template_clone_ending x7,2566,Platform Teams: Agentic World Struggle
-docs/poolers-wont-save-your-serverless-db/,add_sources,no_primary_sources,2791,Poolers won’t save your serverless DB
-docs/postgres-vector-search-what-breaks-first/,restructure_outline,template_clone_ending x6,2688,Postgres vector search: what breaks first
-docs/prompts-are-code-how-to-measure-their-value/,add_sources,no_primary_sources,3794,Prompts are code: how to measure their value
-docs/property-based-testing-vs-example-tests-the-bug-gap/,add_sources,no_primary_sources,3687,Property-based testing vs example tests: the bug gap
-docs/queueing-theory-for-backend-capacity/,add_sources,no_primary_sources,2857,Queueing theory for backend capacity
-docs/rag-rots-if-you-dont-refresh-indexes/,add_sources,no_primary_sources,2945,RAG rots if you don’t refresh indexes
-docs/rbac-vs-abac-pick-by-blast-radius/,add_sources,no_primary_sources,2320,RBAC vs ABAC: pick by blast radius
-docs/red-teaming-agents-without-killing-velocity/,add_sources,no_primary_sources,2249,Red-teaming agents without killing velocity
-docs/rogue-agent-api-calls-stop-the-bleeding/,add_sources,no_primary_sources,2098,Rogue Agent API Calls: Stop the Bleeding
-docs/saga-pattern-orchestration-vs-choreography-in-payments/,add_sources,no_primary_sources,3116,Saga pattern: orchestration vs choreography in payments
-docs/soft-deletes-fail-what-breaks-first/,add_sources,no_primary_sources,2575,Soft deletes fail: what breaks first
-docs/staging-wont-catch-prod-bugs-make/,add_sources,no_primary_sources,2613,Staging won't catch prod bugs. Make…
-docs/stop-trusting-agents-for-core-logic/,add_sources,no_primary_sources,2260,Stop trusting agents for core logic
 docs/store-data-once-serve-everywhere-cheaper/,restructure_outline,template_clone_ending x7,2397,"Store data once, serve everywhere: cheaper"
-docs/test-ai-code-without-testing-the-ai/,add_sources,no_primary_sources,3174,Test AI code without testing the AI
-docs/vibe-coding-mvp-gem-prod-albatross/,add_sources,no_primary_sources,3053,"Vibe coding: MVP gem, prod albatross"
-docs/when-velocity-is-hard-to-measure-evaluating-engineering/,add_sources,no_primary_sources,2741,When velocity is hard to measure: evaluating engineering…
-docs/which-agent-stack-survives-3g/,restructure_outline,template_clone_ending x6,2532,Which agent stack survives 3G?
-docs/why-do-production-agents-still-need-humans/,add_sources,no_primary_sources,2396,Why do production agents still need humans?
-docs/why-leader-election-fails-on-cloud-networks/,add_sources,no_primary_sources,2644,Why leader election fails on cloud networks
 docs/zero-trust-ai-skip-the-latency-tax/,restructure_outline,template_clone_ending x7,2878,Zero-trust AI: skip the latency tax

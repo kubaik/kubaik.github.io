@@ -2,7 +2,6 @@ docs/2026-ai-stack-solo-saas-cost-showdown/index.md
 docs/3-llm-context-techniques-when-each-fails/index.md
 docs/5-ways-to-find-hidden-latency-before-production/index.md
 docs/7-adr-traps-that-cause-stale-decisions/index.md
-docs/7-code-review-traps-when-ai-writes-half-your-code/index.md
 docs/9-vibe-coding-traps-that-break-production-code/index.md
 docs/african-devs-ai-tools-that-work-now-2026/index.md
 docs/african-fintech-agents-the-compliance-cliff-most-miss/index.md

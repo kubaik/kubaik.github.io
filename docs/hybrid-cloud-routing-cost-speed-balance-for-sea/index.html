@@ -446,7 +446,7 @@ app.listen(port, () =&gt; {
 <p>Pick your single highest-volume, read-heavy API route. Add per-route timing instrumentation that logs p50, p95, and p99 upstream latency, tagged by client region, then run a short load test from a machine in your most important user country and record the numbers. That baseline is the only honest input to any decision about local routing.</p>
 <h2 id="related-reading">Related reading</h2>
 <ul>
-<li><a href="https://kubailabs.com/model-router-keep-it-simple-keep-it-local/">Model router: keep it simple, keep it local</a></li>
+<li>Model router: keep it simple, keep it local</li>
 <li><a href="https://kubailabs.com/aws-local-zones-vs-localstack-ai-microservices-in/">AWS Local Zones vs LocalStack: AI microservices in</a></li>
 <li><a href="https://kubailabs.com/edge-agents-vs-cloud-round-trips-in-2026/">Edge agents vs cloud round-trips in 2026</a></li>
 </ul>
@@ -483,12 +483,6 @@ app.listen(port, () =&gt; {
                 <h2>Related Articles</h2>
                 <div class="related-grid">
                     
-                    <a class="related-card" href="/multi-region-active-active-the-hidden-costs/">
-                        <h3>Designing multi-region active-active systems: costs and trade-offs</h3>
-                        <p>A technical guide to the real costs of multi-region active-active: data conflicts, replication lag, failover measurement, and a decision checklist.</p>
-                        <span class="related-meta">17 min read · 15 November 2026</span>
-                    </a>
-                    
                     <a class="related-card" href="/store-data-once-serve-everywhere-cheaper/">
                         <h3>Store data once, serve everywhere: cheaper</h3>
                         <p>How to serve reads from regional caches instead of replicating your database everywhere, with worked cost math, invalidation code, and failure modes.</p>
@@ -499,6 +493,12 @@ app.listen(port, () =&gt; {
                         <h3>AWS Local Zones vs LocalStack: AI microservices in</h3>
                         <p>Local Zones and LocalStack solve different problems. Compare edge production compute with local AWS emulation, and learn how to measure latency honestly.</p>
                         <span class="related-meta">14 min read · 28 June 2026</span>
+                    </a>
+                    
+                    <a class="related-card" href="/supervisor-vs-swarm-vs-debate-vs-pipeline/">
+                        <h3>Supervisor vs swarm vs debate vs pipeline</h3>
+                        <p>Compare four multi-agent orchestration patterns: supervisor, swarm, debate, and pipeline. Covers failure modes, backpressure, retries, and how to measure each.</p>
+                        <span class="related-meta">19 min read · 3 August 2026</span>
                     </a>
                     
                 </div>

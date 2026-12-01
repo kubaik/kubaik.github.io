@@ -1848,5 +1848,100 @@
     "removed_at": "2026-11-30T08:33:46.299097+00:00",
     "reason": "Off-expertise YMYL/career advice with invented figures",
     "source": "delete_posts.py"
+  },
+  "pick-one-stripe-lemon-squeezy-paddle-in-2026": {
+    "removed_at": "2026-12-01T08:55:21.187941+00:00",
+    "reason": "Could not be sourced after 3 automated rewrites",
+    "source": "delete_posts.py"
+  },
+  "detect-lazy-agents-without-false-alarms": {
+    "removed_at": "2026-12-01T08:55:21.189887+00:00",
+    "reason": "Could not be sourced after 3 automated rewrites",
+    "source": "delete_posts.py"
+  },
+  "ai-errors-hide-in-plain-latency": {
+    "removed_at": "2026-12-01T08:55:21.191812+00:00",
+    "reason": "Could not be sourced after 3 automated rewrites",
+    "source": "delete_posts.py"
+  },
+  "7-code-review-traps-when-ai-writes-half-your-code": {
+    "removed_at": "2026-12-01T08:55:21.193395+00:00",
+    "reason": "Unsourced opinion: no primary sources, no code",
+    "source": "delete_posts.py"
+  },
+  "audit-logs-ship-them-fast-keep-them-forever": {
+    "removed_at": "2026-12-01T08:55:21.194718+00:00",
+    "reason": "Could not be sourced after 3 automated rewrites",
+    "source": "delete_posts.py"
+  },
+  "property-based-testing-vs-example-tests-the-bug-gap": {
+    "removed_at": "2026-12-01T08:55:21.196249+00:00",
+    "reason": "Could not be sourced after 3 automated rewrites",
+    "source": "delete_posts.py"
+  },
+  "model-router-keep-it-simple-keep-it-local": {
+    "removed_at": "2026-12-01T08:55:21.197821+00:00",
+    "reason": "Could not be sourced after 3 automated rewrites",
+    "source": "delete_posts.py"
+  },
+  "database-restore-drills-that-mean-something": {
+    "removed_at": "2026-12-01T08:55:21.199314+00:00",
+    "reason": "Could not be sourced after 3 automated rewrites",
+    "source": "delete_posts.py"
+  },
+  "ussdsms-fallback-the-session-trap": {
+    "removed_at": "2026-12-01T08:55:21.200810+00:00",
+    "reason": "Could not be sourced after 3 automated rewrites",
+    "source": "delete_posts.py"
+  },
+  "orchestration-tax-kills-multi-agent-systems": {
+    "removed_at": "2026-12-01T08:55:21.202258+00:00",
+    "reason": "Could not be sourced after 3 automated rewrites",
+    "source": "delete_posts.py"
+  },
+  "soft-deletes-fail-what-breaks-first": {
+    "removed_at": "2026-12-01T08:55:21.203742+00:00",
+    "reason": "Could not be sourced after 3 automated rewrites",
+    "source": "delete_posts.py"
+  },
+  "7-ways-to-measure-prompt-platform-roi-in-2026": {
+    "removed_at": "2026-12-01T08:55:21.205212+00:00",
+    "reason": "Could not be sourced after 3 automated rewrites",
+    "source": "delete_posts.py"
+  },
+  "log-audit-costs-without-breaking-compliance": {
+    "removed_at": "2026-12-01T08:55:21.206741+00:00",
+    "reason": "Could not be sourced after 3 automated rewrites",
+    "source": "delete_posts.py"
+  },
+  "sandboxed-computer-use-agents-with-gvisor": {
+    "removed_at": "2026-12-01T08:55:21.208255+00:00",
+    "reason": "Could not be sourced after 3 automated rewrites",
+    "source": "delete_posts.py"
+  },
+  "mcp-hidden-cost-traps": {
+    "removed_at": "2026-12-01T08:55:21.209763+00:00",
+    "reason": "Could not be sourced after 3 automated rewrites",
+    "source": "delete_posts.py"
+  },
+  "most-llm-cost-dashboards-lie": {
+    "removed_at": "2026-12-01T08:55:21.211184+00:00",
+    "reason": "Could not be sourced after 3 automated rewrites",
+    "source": "delete_posts.py"
+  },
+  "boring-aws-lambda-layers-that-dont-lock": {
+    "removed_at": "2026-12-01T08:55:21.212607+00:00",
+    "reason": "Could not be sourced after 3 automated rewrites",
+    "source": "delete_posts.py"
+  },
+  "ai-chats-hidden-wcag-fails": {
+    "removed_at": "2026-12-01T08:55:21.214153+00:00",
+    "reason": "Could not be sourced after 3 automated rewrites",
+    "source": "delete_posts.py"
+  },
+  "ai-fixes-legacy-code-nobody-owns": {
+    "removed_at": "2026-12-01T08:55:21.215600+00:00",
+    "reason": "Could not be sourced after 3 automated rewrites",
+    "source": "delete_posts.py"
   }
 }

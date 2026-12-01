@@ -44,7 +44,7 @@
       <a href="/tag/">Topics</a> <span aria-hidden="true">›</span>
       <span aria-current="page">Llms</span>
     </nav>
-    <h2>95 articles tagged <em>Llms</em></h2>
+    <h2>86 articles tagged <em>Llms</em></h2>
     <div class="post-grid">
 
       <a class="post-card" href="/hallucination-detection-metrics-that-mislead/">
@@ -147,11 +147,6 @@
         <p class="post-excerpt">Why pre-execution policy alone misses most agent compliance failures, and how to design a decision trace that reconstructs them.</p>
         <p class="post-reading-time">16 min read · 22 September 2026</p>
       </a>
-      <a class="post-card" href="/sandboxed-computer-use-agents-with-gvisor/">
-        <h3>Sandboxed computer-use agents with gVisor</h3>
-        <p class="post-excerpt">How to contain computer-use agents using gVisor, egress allowlists, and short-lived credentials, with code, failure modes, and planning figures.</p>
-        <p class="post-reading-time">14 min read · 21 September 2026</p>
-      </a>
       <a class="post-card" href="/when-your-agent-goes-silent-degrade-gracefully/">
         <h3>When your agent goes silent: degrade gracefully</h3>
         <p class="post-excerpt">How to keep agent-backed features useful when a model is slow or confidently wrong: deadlines, fallbacks, circuit breakers, validation, and how to measure each.</p>
@@ -176,11 +171,6 @@
         <h3>Context windows: agents that run for days</h3>
         <p class="post-excerpt">Long-running agents fail when context is treated as a log. Keep constraints verbatim, checkpoint durable state, and cap the working set per cycle.</p>
         <p class="post-reading-time">17 min read · 19 September 2026</p>
-      </a>
-      <a class="post-card" href="/most-llm-cost-dashboards-lie/">
-        <h3>Most LLM cost dashboards lie…</h3>
-        <p class="post-excerpt">Per-request token attribution, prompt caching, model routing and retry caps: how to instrument LLM spend so the numbers match the invoice.</p>
-        <p class="post-reading-time">13 min read · 19 September 2026</p>
       </a>
       <a class="post-card" href="/local-llm-agents-vllm-vs-ollama-for-fintech/">
         <h3>Local LLM agents: vLLM vs Ollama for fintech</h3>
@@ -287,11 +277,6 @@
         <p class="post-excerpt">Why permissions alone fail self-service platforms, how pre-flight, mid-flight and post-flight guardrails differ, and how to measure whether they help.</p>
         <p class="post-reading-time">14 min read · 24 August 2026</p>
       </a>
-      <a class="post-card" href="/ai-errors-hide-in-plain-latency/">
-        <h3>AI errors hide in plain latency</h3>
-        <p class="post-excerpt">Why token counts and GPU utilization miss user-visible AI degradation, and how to instrument end-to-end p95/p99 latency and error rate instead.</p>
-        <p class="post-reading-time">10 min read · 21 August 2026</p>
-      </a>
       <a class="post-card" href="/rust-sdk-vs-fastapi-for-llm-ops-trust-in-2026/">
         <h3>Rust SDK vs FastAPI for LLM ops: trust in 2026</h3>
         <p class="post-excerpt">Compare compiled Rust-on-Wasm and Python ASGI stacks for LLM serving on cold start, cache stampede, memory, and ops cost, with measurement steps.</p>
@@ -332,11 +317,6 @@
         <p class="post-excerpt">How to measure client-side latency, payload size and abandonment, then decide between hosted and regional AI inference on break-even arithmetic.</p>
         <p class="post-reading-time">13 min read · 26 July 2026</p>
       </a>
-      <a class="post-card" href="/model-router-keep-it-simple-keep-it-local/">
-        <h3>Model router: keep it simple, keep it local</h3>
-        <p class="post-excerpt">Design a local-plus-cloud model router that stays small: rule-based selection, real health checks, pre-warming, and the failure modes that actually bite.</p>
-        <p class="post-reading-time">14 min read · 24 July 2026</p>
-      </a>
       <a class="post-card" href="/edge-agents-vs-cloud-round-trips-in-2026/">
         <h3>Edge agents vs cloud round-trips in 2026</h3>
         <p class="post-excerpt">A practical guide to building on-device agents with ONNX Runtime, Redis caching, confidence-based cloud fallback, and honest ways to measure latency and memory.</p>
@@ -367,11 +347,6 @@
         <p class="post-excerpt">Why wrapper-plus-cache AI features fail under network drops and model drift, and how to design state-machine fallbacks you can actually measure.</p>
         <p class="post-reading-time">12 min read · 17 July 2026</p>
       </a>
-      <a class="post-card" href="/7-ways-to-measure-prompt-platform-roi-in-2026/">
-        <h3>7 ways to measure prompt platform ROI in 2026</h3>
-        <p class="post-excerpt">How to attribute token cost, latency and developer time to prompt and agent platforms, with instrumentation recipes, failure modes and a decision checklist.</p>
-        <p class="post-reading-time">14 min read · 8 July 2026</p>
-      </a>
       <a class="post-card" href="/llmops-2026-evaluation-stack-that-replaced-rag-dashboards/">
         <h3>LLMOps 2026: evaluation stack that replaced RAG dashboards</h3>
         <p class="post-excerpt">Replace retrieval dashboards with task-resolution evaluation: rotating golden sets, versioned prompts, CI gates and drift checks.</p>
@@ -381,11 +356,6 @@
         <h3>LLM drift: the silent quality drop metrics miss</h3>
         <p class="post-excerpt">Log prompt templates, tokenizer fingerprints and context occupancy, then alert on distribution shifts rather than single outliers.</p>
         <p class="post-reading-time">11 min read · 4 July 2026</p>
-      </a>
-      <a class="post-card" href="/detect-lazy-agents-without-false-alarms/">
-        <h3>Detect lazy agents without false alarms</h3>
-        <p class="post-excerpt">Success/fail gates miss agents that keep running while producing harmful output. Measure outcomes instead, with a worked predictor design and decision rules.</p>
-        <p class="post-reading-time">14 min read · 4 July 2026</p>
       </a>
       <a class="post-card" href="/ai-model-poisoning-3-real-attacks-on-datasets/">
         <h3>AI model poisoning: 3 real attacks on datasets</h3>
@@ -411,11 +381,6 @@
         <h3>AI scanners overlook real vulns</h3>
         <p class="post-excerpt">AI scanners catch patterns and known CVEs but miss logic flaws and races. Combine them with deterministic rules, fuzzing, and runtime checks.</p>
         <p class="post-reading-time">13 min read · 2 July 2026</p>
-      </a>
-      <a class="post-card" href="/ai-chats-hidden-wcag-fails/">
-        <h3>AI chat&#x27;s hidden WCAG fails</h3>
-        <p class="post-excerpt">Why AI chat UIs break screen readers: dynamic ARIA roles, focus hijacking, and contrast failures, plus how to test and prevent them.</p>
-        <p class="post-reading-time">14 min read · 2 July 2026</p>
       </a>
       <a class="post-card" href="/test-ai-code-without-testing-the-ai/">
         <h3>Test AI code without testing the AI</h3>
@@ -451,11 +416,6 @@
         <h3>Debug AI agent failures differently</h3>
         <p class="post-excerpt">Structured logs catch infrastructure faults; behavior traces catch hallucinations and prompt drift. How to instrument both, measure detection time, and pick a stack.</p>
         <p class="post-reading-time">13 min read · 27 June 2026</p>
-      </a>
-      <a class="post-card" href="/ai-fixes-legacy-code-nobody-owns/">
-        <h3>AI fixes legacy code nobody owns</h3>
-        <p class="post-excerpt">How to combine static analysis, runtime traces, and LLM contextualization to make unowned legacy systems legible, with code and failure modes.</p>
-        <p class="post-reading-time">19 min read · 27 June 2026</p>
       </a>
       <a class="post-card" href="/rag-is-not-enough-hybrid-search-reranking-in-2026/">
         <h3>RAG is not enough: hybrid search + reranking in 2026</h3>
@@ -510,11 +470,6 @@
       <a class="post-card" href="/ai-agents-eat-your-budget-3-ways/">
         <h3>AI agents eat your budget 3 ways</h3>
         <p class="post-excerpt">How retries, timeouts and long-running processes inflate LLM agent costs, with instrumentation, arithmetic and code to measure and cap each vector.</p>
-        <p class="post-reading-time">13 min read · 11 June 2026</p>
-      </a>
-      <a class="post-card" href="/7-code-review-traps-when-ai-writes-half-your-code/">
-        <h3>Reviewing AI-generated code: seven recurring failure modes</h3>
-        <p class="post-excerpt">AI coding assistants fail in predictable ways that standard review misses. Seven traps, detection commands, a worked example, and a PR checklist.</p>
         <p class="post-reading-time">13 min read · 11 June 2026</p>
       </a>
       <a class="post-card" href="/graphql-vs-rest-vs-trpc-2026s-api-fight/">

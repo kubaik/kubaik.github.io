@@ -1816,5 +1816,119 @@
     "title": "Senior role projects: 3 real paths",
     "reason": "Off-expertise YMYL/career advice with invented figures",
     "deleted_at": "2026-11-30T08:33:46.299097+00:00"
+  },
+  {
+    "slug": "pick-one-stripe-lemon-squeezy-paddle-in-2026",
+    "title": "Pick one: Stripe, Lemon Squeezy, Paddle in 2026",
+    "reason": "Could not be sourced after 3 automated rewrites",
+    "deleted_at": "2026-12-01T08:55:21.187941+00:00"
+  },
+  {
+    "slug": "detect-lazy-agents-without-false-alarms",
+    "title": "Detect lazy agents without false alarms",
+    "reason": "Could not be sourced after 3 automated rewrites",
+    "deleted_at": "2026-12-01T08:55:21.189887+00:00"
+  },
+  {
+    "slug": "ai-errors-hide-in-plain-latency",
+    "title": "AI errors hide in plain latency",
+    "reason": "Could not be sourced after 3 automated rewrites",
+    "deleted_at": "2026-12-01T08:55:21.191812+00:00"
+  },
+  {
+    "slug": "7-code-review-traps-when-ai-writes-half-your-code",
+    "title": "Reviewing AI-generated code: seven recurring failure modes",
+    "reason": "Unsourced opinion: no primary sources, no code",
+    "deleted_at": "2026-12-01T08:55:21.193395+00:00"
+  },
+  {
+    "slug": "audit-logs-ship-them-fast-keep-them-forever",
+    "title": "Audit logs: ship them fast, keep them forever",
+    "reason": "Could not be sourced after 3 automated rewrites",
+    "deleted_at": "2026-12-01T08:55:21.194718+00:00"
+  },
+  {
+    "slug": "property-based-testing-vs-example-tests-the-bug-gap",
+    "title": "Property-based testing vs example tests: the bug gap",
+    "reason": "Could not be sourced after 3 automated rewrites",
+    "deleted_at": "2026-12-01T08:55:21.196249+00:00"
+  },
+  {
+    "slug": "model-router-keep-it-simple-keep-it-local",
+    "title": "Model router: keep it simple, keep it local",
+    "reason": "Could not be sourced after 3 automated rewrites",
+    "deleted_at": "2026-12-01T08:55:21.197821+00:00"
+  },
+  {
+    "slug": "database-restore-drills-that-mean-something",
+    "title": "Database restore drills that mean something",
+    "reason": "Could not be sourced after 3 automated rewrites",
+    "deleted_at": "2026-12-01T08:55:21.199314+00:00"
+  },
+  {
+    "slug": "ussdsms-fallback-the-session-trap",
+    "title": "USSD/SMS fallback: the session trap",
+    "reason": "Could not be sourced after 3 automated rewrites",
+    "deleted_at": "2026-12-01T08:55:21.200810+00:00"
+  },
+  {
+    "slug": "orchestration-tax-kills-multi-agent-systems",
+    "title": "Orchestration tax kills multi-agent systems",
+    "reason": "Could not be sourced after 3 automated rewrites",
+    "deleted_at": "2026-12-01T08:55:21.202258+00:00"
+  },
+  {
+    "slug": "soft-deletes-fail-what-breaks-first",
+    "title": "Soft deletes fail: what breaks first",
+    "reason": "Could not be sourced after 3 automated rewrites",
+    "deleted_at": "2026-12-01T08:55:21.203742+00:00"
+  },
+  {
+    "slug": "7-ways-to-measure-prompt-platform-roi-in-2026",
+    "title": "7 ways to measure prompt platform ROI in 2026",
+    "reason": "Could not be sourced after 3 automated rewrites",
+    "deleted_at": "2026-12-01T08:55:21.205212+00:00"
+  },
+  {
+    "slug": "log-audit-costs-without-breaking-compliance",
+    "title": "Log audit costs without breaking compliance",
+    "reason": "Could not be sourced after 3 automated rewrites",
+    "deleted_at": "2026-12-01T08:55:21.206741+00:00"
+  },
+  {
+    "slug": "sandboxed-computer-use-agents-with-gvisor",
+    "title": "Sandboxed computer-use agents with gVisor",
+    "reason": "Could not be sourced after 3 automated rewrites",
+    "deleted_at": "2026-12-01T08:55:21.208255+00:00"
+  },
+  {
+    "slug": "mcp-hidden-cost-traps",
+    "title": "MCP hidden cost traps",
+    "reason": "Could not be sourced after 3 automated rewrites",
+    "deleted_at": "2026-12-01T08:55:21.209763+00:00"
+  },
+  {
+    "slug": "most-llm-cost-dashboards-lie",
+    "title": "Most LLM cost dashboards lie…",
+    "reason": "Could not be sourced after 3 automated rewrites",
+    "deleted_at": "2026-12-01T08:55:21.211184+00:00"
+  },
+  {
+    "slug": "boring-aws-lambda-layers-that-dont-lock",
+    "title": "Boring AWS Lambda layers that don’t lock…",
+    "reason": "Could not be sourced after 3 automated rewrites",
+    "deleted_at": "2026-12-01T08:55:21.212607+00:00"
+  },
+  {
+    "slug": "ai-chats-hidden-wcag-fails",
+    "title": "AI chat's hidden WCAG fails",
+    "reason": "Could not be sourced after 3 automated rewrites",
+    "deleted_at": "2026-12-01T08:55:21.214153+00:00"
+  },
+  {
+    "slug": "ai-fixes-legacy-code-nobody-owns",
+    "title": "AI fixes legacy code nobody owns",
+    "reason": "Could not be sourced after 3 automated rewrites",
+    "deleted_at": "2026-12-01T08:55:21.215600+00:00"
   }
 ]

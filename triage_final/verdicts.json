@@ -1,21 +1,12 @@
 {
- "log-audit-costs-without-breaking-compliance": {
+ "stop-trusting-agents-for-core-logic": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
-  "title": "Log audit costs without breaking compliance",
-  "words": 2564
- },
- "stop-trusting-agents-for-core-logic": {
-  "verdict": "IMPROVE",
-  "reasons": [
-   "no_primary_sources"
-  ],
   "fixes": [
-   "add_sources"
+   "byline"
   ],
   "title": "Stop trusting agents for core logic",
-  "words": 2260
+  "words": 2600
  },
  "multi-agent-systems-why-failures-hide": {
   "verdict": "KEEP",
@@ -38,23 +29,14 @@
   "title": "Audit trails for AI agents: what breaks first",
   "words": 3080
  },
- "model-router-keep-it-simple-keep-it-local": {
-  "verdict": "IMPROVE",
-  "reasons": [
-   "no_primary_sources"
-  ],
-  "fixes": [
-   "add_sources"
-  ],
-  "title": "Model router: keep it simple, keep it local",
-  "words": 2795
- },
  "ai-unit-costs-the-metric-both-teams-fight-over": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
-  "title": "AI unit costs: the metric both teams fight over",
-  "words": 2700
+  "fixes": [
+   "byline"
+  ],
+  "title": "AI unit costs: tying spend to a useful outcome",
+  "words": 2773
  },
  "built-a-multi-agent-system-without-langgraph": {
   "verdict": "KEEP",
@@ -64,13 +46,9 @@
   "words": 2684
  },
  "hybrid-cloud-routing-cost-speed-balance-for-sea": {
-  "verdict": "IMPROVE",
-  "reasons": [
-   "template_clone_ending x6"
-  ],
-  "fixes": [
-   "restructure_outline"
-  ],
+  "verdict": "KEEP",
+  "reasons": [],
+  "fixes": [],
   "title": "Hybrid Cloud Routing: Cost-Speed Balance for SEA",
   "words": 2605
  },
@@ -82,62 +60,47 @@
   "words": 2843
  },
  "ai-ops-vs-human-ops-the-incidents-that-broke-them": {
-  "verdict": "IMPROVE",
-  "reasons": [
-   "template_clone_ending x6"
-  ],
-  "fixes": [
-   "restructure_outline"
-  ],
+  "verdict": "KEEP",
+  "reasons": [],
+  "fixes": [],
   "title": "AI-First vs Human-First Incident Response",
   "words": 2458
  },
  "hallucination-detection-metrics-that-mislead": {
-  "verdict": "IMPROVE",
-  "reasons": [
-   "no_primary_sources"
-  ],
+  "verdict": "KEEP",
+  "reasons": [],
   "fixes": [
-   "add_sources"
+   "byline"
   ],
   "title": "Hallucination detection: metrics that mislead",
-  "words": 2598
+  "words": 2424
  },
  "codebase-due-diligence-read-the-tests-first": {
-  "verdict": "IMPROVE",
-  "reasons": [
-   "no_primary_sources"
-  ],
+  "verdict": "KEEP",
+  "reasons": [],
   "fixes": [
-   "add_sources"
+   "byline"
   ],
   "title": "Codebase due diligence: read the tests first",
-  "words": 2485
+  "words": 2653
  },
  "hpa-vs-keda-vs-karpenter-autoscaling-traps": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
-  "title": "HPA vs KEDA vs Karpenter: autoscaling traps",
-  "words": 3432
+  "fixes": [
+   "byline"
+  ],
+  "title": "Choosing HPA, KEDA, and Karpenter for Kubernetes scaling",
+  "words": 3468
  },
  "virtual-threads-what-actually-changes": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
-  "title": "Virtual threads: what actually changes",
-  "words": 2920
- },
- "boring-aws-lambda-layers-that-dont-lock": {
-  "verdict": "IMPROVE",
-  "reasons": [
-   "template_clone_ending x6"
-  ],
   "fixes": [
-   "restructure_outline"
+   "byline"
   ],
-  "title": "Boring AWS Lambda layers that don\u2019t lock\u2026",
-  "words": 2422
+  "title": "Virtual threads: what changes and what doesn't",
+  "words": 2822
  },
  "agentic-ai-cost-control-7-tools-one-backfire": {
   "verdict": "KEEP",
@@ -177,30 +140,38 @@
  "9-vibe-coding-traps-that-break-production-code": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
-  "title": "9 Vibe coding traps that break production code",
-  "words": 2205
+  "fixes": [
+   "byline"
+  ],
+  "title": "Common failure modes when AI-generated code reaches production",
+  "words": 2275
  },
  "core-web-vitals-what-actually-moves-the-needle": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
-  "title": "Core Web Vitals: what actually moves the needle",
-  "words": 3127
+  "fixes": [
+   "byline"
+  ],
+  "title": "Diagnosing Core Web Vitals failures with field data",
+  "words": 3062
  },
  "purpose-built-beats-general-ai-tools": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "Purpose-built beats general AI tools",
-  "words": 3110
+  "words": 2841
  },
  "rust-sdk-vs-fastapi-for-llm-ops-trust-in-2026": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "Rust SDK vs FastAPI for LLM ops: trust in 2026",
-  "words": 2061
+  "words": 2123
  },
  "opentelemetry-collector-pipelines-sampling-batching": {
   "verdict": "KEEP",
@@ -228,34 +199,38 @@
  "agent-tracing-when-logs-lie-and-metrics-mislead": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
-  "title": "Agent tracing: when logs lie and metrics mislead",
-  "words": 1909
+  "fixes": [
+   "byline"
+  ],
+  "title": "Tracing background agents without misleading spans",
+  "words": 1822
  },
  "big-model-api-vs-fine-tune-the-2026-math": {
-  "verdict": "IMPROVE",
-  "reasons": [
-   "no_primary_sources"
-  ],
+  "verdict": "KEEP",
+  "reasons": [],
   "fixes": [
-   "add_sources"
+   "byline"
   ],
   "title": "Big model API vs fine-tune: the 2026 math",
-  "words": 3077
+  "words": 3071
  },
  "canary-rollbacks-automate-the-decision-not-the-deploy": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "Canary rollbacks: automate the decision, not the deploy",
-  "words": 2565
+  "words": 2568
  },
  "personal-ai-assistants-avoid-vendor-lock-in-traps": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
-  "title": "Personal AI assistants: avoid vendor lock-in traps",
-  "words": 3070
+  "fixes": [
+   "byline"
+  ],
+  "title": "Designing a personal AI assistant to avoid vendor lock-in",
+  "words": 2769
  },
  "endpoint-you-forgot-to-threat-model": {
   "verdict": "KEEP",
@@ -274,9 +249,11 @@
  "foreign-ai-models-vs-sovereign-fintech-stacks-2026-reality": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "Foreign AI models vs sovereign fintech stacks: 2026 reality",
-  "words": 2333
+  "words": 2471
  },
  "regulations-forced-better-apis-the-2026-fintech": {
   "verdict": "KEEP",
@@ -288,20 +265,20 @@
  "k6-vs-locust-traffic-models-that-lie": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
-  "title": "k6 vs Locust: traffic models that lie",
-  "words": 2653
+  "fixes": [
+   "byline"
+  ],
+  "title": "k6 vs Locust: choosing an honest traffic model",
+  "words": 2580
  },
  "debugging-techniques-that-outlast-any-framework": {
-  "verdict": "IMPROVE",
-  "reasons": [
-   "no_primary_sources"
-  ],
+  "verdict": "KEEP",
+  "reasons": [],
   "fixes": [
-   "add_sources"
+   "byline"
   ],
   "title": "Debugging techniques that outlast any framework",
-  "words": 2286
+  "words": 2693
  },
  "tool-calling-stateless-beats-stateful-under-load": {
   "verdict": "KEEP",
@@ -318,15 +295,13 @@
   "words": 3147
  },
  "cross-border-fintech-why-your-kyc-fails-in-dakar": {
-  "verdict": "IMPROVE",
-  "reasons": [
-   "no_primary_sources"
-  ],
+  "verdict": "KEEP",
+  "reasons": [],
   "fixes": [
-   "add_sources"
+   "byline"
   ],
   "title": "Cross-border fintech: why your KYC fails in Dakar",
-  "words": 2653
+  "words": 3031
  },
  "agent-platform-abstractions-a-case-study": {
   "verdict": "KEEP",
@@ -338,9 +313,11 @@
  "agent-code-review-7-traps-that-slip-through": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
-  "title": "Agent code review: 7 traps that slip through",
-  "words": 3466
+  "fixes": [
+   "byline"
+  ],
+  "title": "Seven recurring defects in AI-generated code",
+  "words": 3560
  },
  "ai-agents-circuit-breakers-are-not-optional": {
   "verdict": "IMPROVE",
@@ -354,28 +331,25 @@
   "words": 2616
  },
  "rogue-agent-api-calls-stop-the-bleeding": {
-  "verdict": "IMPROVE",
-  "reasons": [
-   "no_primary_sources"
-  ],
+  "verdict": "KEEP",
+  "reasons": [],
   "fixes": [
-   "add_sources"
+   "byline"
   ],
   "title": "Rogue Agent API Calls: Stop the Bleeding",
-  "words": 2098
+  "words": 2376
  },
  "commit-ownership-in-ai-pair-coding": {
   "verdict": "IMPROVE",
   "reasons": [
-   "template_clone_ending x7",
-   "no_primary_sources"
+   "template_clone_ending x7"
   ],
   "fixes": [
-   "add_sources",
+   "byline",
    "restructure_outline"
   ],
   "title": "Commit ownership in AI pair coding",
-  "words": 2851
+  "words": 2822
  },
  "evolve-your-monolith-without-rewriting-in-2026": {
   "verdict": "KEEP",
@@ -387,45 +361,47 @@
  "dependency-confusion-npm-vs-pypi-defenses": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "Dependency confusion: npm vs PyPI defenses",
-  "words": 2618
+  "words": 2413
  },
  "when-flags-become-experiments": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "When flags become experiments",
-  "words": 3017
+  "words": 2895
  },
  "model-evals-the-gaps-that-let-drift-slip-through": {
-  "verdict": "IMPROVE",
-  "reasons": [
-   "no_primary_sources"
-  ],
+  "verdict": "KEEP",
+  "reasons": [],
   "fixes": [
-   "add_sources"
+   "byline"
   ],
   "title": "Model evals: the gaps that let drift slip through",
-  "words": 2956
+  "words": 2935
  },
  "global-state-is-the-wrong-tool-for-ai-features": {
-  "verdict": "IMPROVE",
-  "reasons": [
-   "no_primary_sources"
-  ],
+  "verdict": "KEEP",
+  "reasons": [],
   "fixes": [
-   "add_sources"
+   "byline"
   ],
   "title": "Global state is the wrong tool for AI features",
-  "words": 2357
+  "words": 2484
  },
  "ai-glue-code-3-ways-to-avoid-duct-taping-models": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "AI glue code: 3 ways to avoid duct-taping models",
-  "words": 2777
+  "words": 2786
  },
  "double-entry-ledger-concurrent-write-errors": {
   "verdict": "KEEP",
@@ -458,20 +434,20 @@
  "graceful-shutdown-sigkill-is-not-the-enemy": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "Graceful shutdown: SIGKILL is not the enemy",
-  "words": 2737
+  "words": 2775
  },
  "aws-local-zones-vs-localstack-ai-microservices-in": {
-  "verdict": "IMPROVE",
-  "reasons": [
-   "no_primary_sources"
-  ],
+  "verdict": "KEEP",
+  "reasons": [],
   "fixes": [
-   "add_sources"
+   "byline"
   ],
   "title": "AWS Local Zones vs LocalStack: AI microservices in",
-  "words": 2819
+  "words": 2743
  },
  "stop-assuming-payment-apis-never-fail": {
   "verdict": "KEEP",
@@ -495,26 +471,22 @@
   "words": 3000
  },
  "staging-wont-catch-prod-bugs-make": {
-  "verdict": "IMPROVE",
-  "reasons": [
-   "no_primary_sources"
-  ],
+  "verdict": "KEEP",
+  "reasons": [],
   "fixes": [
-   "add_sources"
+   "byline"
   ],
   "title": "Staging won't catch prod bugs. Make\u2026",
-  "words": 2613
+  "words": 2106
  },
  "when-velocity-is-hard-to-measure-evaluating-engineering": {
-  "verdict": "IMPROVE",
-  "reasons": [
-   "no_primary_sources"
-  ],
+  "verdict": "KEEP",
+  "reasons": [],
   "fixes": [
-   "add_sources"
+   "byline"
   ],
   "title": "When velocity is hard to measure: evaluating engineering\u2026",
-  "words": 2741
+  "words": 2725
  },
  "ai-revives-unloved-legacy-codebases": {
   "verdict": "KEEP",
@@ -528,9 +500,11 @@
  "ai-code-in-prod-postmortems-still-work": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "AI code in prod? Postmortems still work",
-  "words": 2262
+  "words": 2617
  },
  "track-ai-agent-costs-in-fractal-workflows": {
   "verdict": "KEEP",
@@ -539,19 +513,14 @@
   "title": "Track AI agent costs in fractal workflows",
   "words": 2481
  },
- "sandboxed-computer-use-agents-with-gvisor": {
-  "verdict": "KEEP",
-  "reasons": [],
-  "fixes": [],
-  "title": "Sandboxed computer-use agents with gVisor",
-  "words": 2898
- },
  "llm-eval-drift-that-users-notice-first": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "LLM eval drift that users notice first",
-  "words": 3176
+  "words": 3153
  },
  "python-deps-uv-vs-poetry-vs-pip-tools": {
   "verdict": "KEEP",
@@ -561,15 +530,13 @@
   "words": 2329
  },
  "debug-ai-agents-failures-arent-just-bugs": {
-  "verdict": "IMPROVE",
-  "reasons": [
-   "no_primary_sources"
-  ],
+  "verdict": "KEEP",
+  "reasons": [],
   "fixes": [
-   "add_sources"
+   "byline"
   ],
   "title": "Debug AI agents: failures aren't just bugs",
-  "words": 2167
+  "words": 2267
  },
  "tool-calls-under-load-async-batch-vs-fire-and-forget": {
   "verdict": "KEEP",
@@ -577,13 +544,6 @@
   "fixes": [],
   "title": "Tool calls under load: async batch vs fire-and-forget",
   "words": 3101
- },
- "most-llm-cost-dashboards-lie": {
-  "verdict": "KEEP",
-  "reasons": [],
-  "fixes": [],
-  "title": "Most LLM cost dashboards lie\u2026",
-  "words": 2611
  },
  "ai-stole-system-design": {
   "verdict": "KEEP",
@@ -605,10 +565,11 @@
    "template_clone_ending x7"
   ],
   "fixes": [
+   "byline",
    "restructure_outline"
   ],
   "title": "AI-native apps: forget the old stack",
-  "words": 2028
+  "words": 2503
  },
  "self-healing-pipelines-argo-vs-crossplane-in-2026": {
   "verdict": "KEEP",
@@ -617,34 +578,23 @@
   "title": "Self-healing pipelines: Argo vs Crossplane in 2026",
   "words": 2592
  },
- "pick-one-stripe-lemon-squeezy-paddle-in-2026": {
-  "verdict": "IMPROVE",
-  "reasons": [
-   "no_primary_sources"
-  ],
-  "fixes": [
-   "add_sources"
-  ],
-  "title": "Pick one: Stripe, Lemon Squeezy, Paddle in 2026",
-  "words": 2733
- },
  "local-llm-agents-vllm-vs-ollama-for-fintech": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "Local LLM agents: vLLM vs Ollama for fintech",
-  "words": 3190
+  "words": 3237
  },
  "flaky-tests-reliability-bug-not-test-noise": {
-  "verdict": "IMPROVE",
-  "reasons": [
-   "no_primary_sources"
-  ],
+  "verdict": "KEEP",
+  "reasons": [],
   "fixes": [
-   "add_sources"
+   "byline"
   ],
   "title": "Flaky tests: reliability bug, not test noise",
-  "words": 3189
+  "words": 3190
  },
  "zero-trust-ai-skip-the-latency-tax": {
   "verdict": "IMPROVE",
@@ -669,34 +619,38 @@
  "waf-and-bot-management-what-they-miss": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "WAF and bot management: what they miss",
-  "words": 3168
+  "words": 3075
  },
  "structured-logging-searchable-at-scale": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "Structured logging: searchable at scale",
-  "words": 3934
+  "words": 3965
  },
  "llm-agents-why-monoliths-win": {
-  "verdict": "IMPROVE",
-  "reasons": [
-   "no_primary_sources"
-  ],
+  "verdict": "KEEP",
+  "reasons": [],
   "fixes": [
-   "add_sources"
+   "byline"
   ],
   "title": "LLM agents: why monoliths win",
-  "words": 2239
+  "words": 2282
  },
  "sbom-attestation-that-gets-used": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "SBOM + attestation that gets used",
-  "words": 3399
+  "words": 3362
  },
  "llm-evals-langsmith-vs-promptfoo-in-prod": {
   "verdict": "KEEP",
@@ -715,13 +669,6 @@
   ],
   "title": "Platform Teams: Agentic World Struggle",
   "words": 2566
- },
- "ai-fixes-legacy-code-nobody-owns": {
-  "verdict": "KEEP",
-  "reasons": [],
-  "fixes": [],
-  "title": "AI fixes legacy code nobody owns",
-  "words": 3722
  },
  "african-devs-ai-tools-that-work-now-2026": {
   "verdict": "KEEP",
@@ -749,34 +696,38 @@
  "currency-switch-fails-in-ghana-one-config-file-to-rule": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "Currency switch fails in Ghana: one config file to rule\u2026",
-  "words": 2579
+  "words": 2524
  },
  "why-your-multi-agent-system-degraded-slowly": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "Why your multi-agent system degraded slowly",
-  "words": 2869
+  "words": 2396
  },
  "backpressure-in-streaming-pipelines-the-silent-killer": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
-  "title": "Backpressure in Streaming Pipelines: The Silent Killer",
-  "words": 3236
+  "fixes": [
+   "byline"
+  ],
+  "title": "Backpressure in Streaming Pipelines: Design and Failure Modes",
+  "words": 3176
  },
  "ai-experimentation-guardrails-not-gates": {
-  "verdict": "IMPROVE",
-  "reasons": [
-   "no_primary_sources"
-  ],
+  "verdict": "KEEP",
+  "reasons": [],
   "fixes": [
-   "add_sources"
+   "byline"
   ],
   "title": "AI Experimentation: Guardrails, Not Gates",
-  "words": 2429
+  "words": 2679
  },
  "agent-slos-measure-what-agents-actually-do": {
   "verdict": "KEEP",
@@ -785,30 +736,23 @@
   "title": "Agent SLOs: measure what agents actually do",
   "words": 2591
  },
- "mcp-hidden-cost-traps": {
-  "verdict": "KEEP",
-  "reasons": [],
-  "fixes": [],
-  "title": "MCP hidden cost traps",
-  "words": 2570
- },
  "self-service-is-broken-without-ai-ops": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "Self-service is broken without AI ops",
-  "words": 2486
+  "words": 2710
  },
  "platform-engineering-roi-metrics-that-fund-teams": {
-  "verdict": "IMPROVE",
-  "reasons": [
-   "no_primary_sources"
-  ],
+  "verdict": "KEEP",
+  "reasons": [],
   "fixes": [
-   "add_sources"
+   "byline"
   ],
   "title": "Platform engineering ROI: metrics that fund teams",
-  "words": 2549
+  "words": 2624
  },
  "background-jobs-why-restarts-lose-work": {
   "verdict": "KEEP",
@@ -820,9 +764,11 @@
  "mobile-money-agent-fees-why-your-bot-keeps-failing": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "Mobile money agent fees: why your bot keeps failing",
-  "words": 2654
+  "words": 2704
  },
  "replace-env-with-these-in-2026": {
   "verdict": "KEEP",
@@ -846,36 +792,40 @@
   "words": 3577
  },
  "mobile-first-ai-fails-you-didnt-plan": {
-  "verdict": "IMPROVE",
-  "reasons": [
-   "no_primary_sources"
-  ],
+  "verdict": "KEEP",
+  "reasons": [],
   "fixes": [
-   "add_sources"
+   "byline"
   ],
   "title": "Mobile-first AI fails you didn\u2019t plan\u2026",
-  "words": 2502
+  "words": 2587
  },
  "agentic-systems-architecture-principles-that-hold": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "Agentic systems: architecture principles that hold",
-  "words": 2979
+  "words": 3065
  },
  "claude-code-after-a-year-daily-wins": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "Claude Code after a year: daily wins",
-  "words": 2524
+  "words": 2734
  },
  "tech-debt-when-half-your-stack-is-unfamiliar": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "Tech debt: when half your stack is unfamiliar",
-  "words": 2800
+  "words": 2918
  },
  "always-on-agents-cost-more-than-you-think": {
   "verdict": "KEEP",
@@ -896,20 +846,20 @@
  "ebpf-observability-in-2026-what-actually-works": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
-  "title": "eBPF observability in 2026: what actually works",
-  "words": 2772
+  "fixes": [
+   "byline"
+  ],
+  "title": "Writing eBPF Programs That Pass the Verifier",
+  "words": 2650
  },
  "buy-vs-build-ai-3-hard-rules-for-2026": {
-  "verdict": "IMPROVE",
-  "reasons": [
-   "no_primary_sources"
-  ],
+  "verdict": "KEEP",
+  "reasons": [],
   "fixes": [
-   "add_sources"
+   "byline"
   ],
   "title": "Buy vs build AI: 3 hard rules for 2026",
-  "words": 3070
+  "words": 3082
  },
  "ai-made-self-service-platforms-trivial-in-2026": {
   "verdict": "KEEP",
@@ -928,41 +878,47 @@
  "csrf-and-samesite-cookies-what-breaks": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "CSRF and SameSite cookies: what breaks",
-  "words": 2677
+  "words": 2588
  },
  "cost-tools-fail-when-agents-scale-autonomously": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "Cost tools fail when agents scale autonomously",
-  "words": 2230
+  "words": 2259
  },
  "ai-scanners-overlook-real-vulns": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "AI scanners overlook real vulns",
-  "words": 2437
+  "words": 2597
  },
  "red-teaming-agents-without-killing-velocity": {
-  "verdict": "IMPROVE",
-  "reasons": [
-   "no_primary_sources"
-  ],
+  "verdict": "KEEP",
+  "reasons": [],
   "fixes": [
-   "add_sources"
+   "byline"
   ],
   "title": "Red-teaming agents without killing velocity",
-  "words": 2249
+  "words": 2816
  },
  "http3-changes-less-than-the-demos-imply": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "HTTP/3 changes less than the demos imply",
-  "words": 2575
+  "words": 2481
  },
  "ai-model-poisoning-3-real-attacks-on-datasets": {
   "verdict": "KEEP",
@@ -981,48 +937,38 @@
   "words": 2383
  },
  "llmops-2026-evaluation-stack-that-replaced-rag-dashboards": {
-  "verdict": "IMPROVE",
-  "reasons": [
-   "no_primary_sources"
-  ],
+  "verdict": "KEEP",
+  "reasons": [],
   "fixes": [
-   "add_sources"
+   "byline"
   ],
   "title": "LLMOps 2026: evaluation stack that replaced RAG dashboards",
-  "words": 2601
+  "words": 2715
  },
  "postgres-vector-search-what-breaks-first": {
-  "verdict": "IMPROVE",
-  "reasons": [
-   "template_clone_ending x6"
-  ],
-  "fixes": [
-   "restructure_outline"
-  ],
+  "verdict": "KEEP",
+  "reasons": [],
+  "fixes": [],
   "title": "Postgres vector search: what breaks first",
   "words": 2688
  },
  "audit-logs-that-scale-skip-the-3am-fire-drills": {
-  "verdict": "IMPROVE",
-  "reasons": [
-   "no_primary_sources"
-  ],
+  "verdict": "KEEP",
+  "reasons": [],
   "fixes": [
-   "add_sources"
+   "byline"
   ],
   "title": "Audit logs that scale: skip the 3AM fire drills",
-  "words": 3151
+  "words": 3435
  },
  "evaluate-agents-with-spark-vs-custom-harness": {
-  "verdict": "IMPROVE",
-  "reasons": [
-   "no_primary_sources"
-  ],
+  "verdict": "KEEP",
+  "reasons": [],
   "fixes": [
-   "add_sources"
+   "byline"
   ],
   "title": "Evaluate agents with Spark vs custom harness",
-  "words": 2430
+  "words": 2410
  },
  "retire-api-versions-before-they-pile-up": {
   "verdict": "KEEP",
@@ -1034,9 +980,11 @@
  "fastapi-vs-django-vs-flask-api-picks-for-2026": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "FastAPI vs Django vs Flask: API picks for 2026",
-  "words": 2904
+  "words": 2801
  },
  "ai-features-as-tech-debt-or-golden-paths": {
   "verdict": "KEEP",
@@ -1058,17 +1006,6 @@
   "fixes": [],
   "title": "Internal tools: why devs ignore them",
   "words": 2502
- },
- "soft-deletes-fail-what-breaks-first": {
-  "verdict": "IMPROVE",
-  "reasons": [
-   "no_primary_sources"
-  ],
-  "fixes": [
-   "add_sources"
-  ],
-  "title": "Soft deletes fail: what breaks first",
-  "words": 2575
  },
  "7-patterns-for-systems-that-wont-die-when-networks": {
   "verdict": "IMPROVE",
@@ -1093,45 +1030,47 @@
  "contract-testing-is-not-optional": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "Contract testing is not optional",
-  "words": 3072
+  "words": 3116
  },
  "vibe-coding-mvp-gem-prod-albatross": {
-  "verdict": "IMPROVE",
-  "reasons": [
-   "no_primary_sources"
-  ],
+  "verdict": "KEEP",
+  "reasons": [],
   "fixes": [
-   "add_sources"
+   "byline"
   ],
   "title": "Vibe coding: MVP gem, prod albatross",
-  "words": 3053
+  "words": 3217
  },
  "graphql-vs-rest-vs-trpc-2026s-api-fight": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
-  "title": "GraphQL vs REST vs tRPC: 2026\u2019s API fight",
-  "words": 2644
+  "fixes": [
+   "byline"
+  ],
+  "title": "Choosing Between GraphQL, REST, and tRPC",
+  "words": 2534
  },
  "iso-20022-where-payment-rails-actually-break": {
-  "verdict": "IMPROVE",
-  "reasons": [
-   "no_primary_sources"
-  ],
+  "verdict": "KEEP",
+  "reasons": [],
   "fixes": [
-   "add_sources"
+   "byline"
   ],
   "title": "ISO 20022: where payment rails actually break",
-  "words": 3389
+  "words": 3166
  },
  "agentic-workflows-surviving-network-partitions": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "Agentic workflows: surviving network partitions",
-  "words": 3589
+  "words": 3501
  },
  "3-llm-context-techniques-when-each-fails": {
   "verdict": "KEEP",
@@ -1143,22 +1082,13 @@
   "words": 3064
  },
  "saga-pattern-orchestration-vs-choreography-in-payments": {
-  "verdict": "IMPROVE",
-  "reasons": [
-   "no_primary_sources"
-  ],
-  "fixes": [
-   "add_sources"
-  ],
-  "title": "Saga pattern: orchestration vs choreography in payments",
-  "words": 3116
- },
- "audit-logs-ship-them-fast-keep-them-forever": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
-  "title": "Audit logs: ship them fast, keep them forever",
-  "words": 2793
+  "fixes": [
+   "byline"
+  ],
+  "title": "Saga pattern: orchestration vs choreography in payments",
+  "words": 3184
  },
  "ai-observability-isnt-monitoring-heres-why": {
   "verdict": "KEEP",
@@ -1170,9 +1100,11 @@
  "drift-detection-the-plan-that-lies": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
-  "title": "Drift detection: the plan that lies",
-  "words": 3215
+  "fixes": [
+   "byline"
+  ],
+  "title": "Terraform Drift Detection: Separating Observation from Remediation",
+  "words": 3162
  },
  "rag-is-not-enough-hybrid-search-reranking-in-2026": {
   "verdict": "KEEP",
@@ -1191,9 +1123,11 @@
  "llm-drift-the-silent-quality-drop-metrics-miss": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "LLM drift: the silent quality drop metrics miss",
-  "words": 2121
+  "words": 2178
  },
  "stop-putting-llm-keys-in-env": {
   "verdict": "KEEP",
@@ -1205,9 +1139,11 @@
  "multi-region-active-active-the-hidden-costs": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
-  "title": "Multi-region active-active: the hidden costs",
-  "words": 3397
+  "fixes": [
+   "byline"
+  ],
+  "title": "Designing multi-region active-active systems: costs and trade-offs",
+  "words": 3349
  },
  "7-guardrails-for-safer-llm-apps": {
   "verdict": "KEEP",
@@ -1219,25 +1155,20 @@
  "fraud-detection-rules-vs-scoring-where-they-meet": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "Fraud detection: rules vs scoring, where they meet",
-  "words": 3367
+  "words": 3403
  },
  "agent-auth-where-the-docs-ended-up-lying": {
-  "verdict": "KEEP",
-  "reasons": [],
-  "fixes": [],
-  "title": "Agent auth: where the docs ended up lying",
-  "words": 2748
- },
- "7-code-review-traps-when-ai-writes-half-your-code": {
   "verdict": "KEEP",
   "reasons": [],
   "fixes": [
    "byline"
   ],
-  "title": "Reviewing AI-generated code: seven recurring failure modes",
-  "words": 2597
+  "title": "Agent auth: where the docs ended up lying",
+  "words": 2736
  },
  "supervisor-vs-swarm-vs-debate-vs-pipeline": {
   "verdict": "KEEP",
@@ -1254,22 +1185,13 @@
   "words": 2887
  },
  "docs-that-survive-the-bus-factor-fix": {
-  "verdict": "IMPROVE",
-  "reasons": [
-   "no_primary_sources"
-  ],
-  "fixes": [
-   "add_sources"
-  ],
-  "title": "Docs that survive: the bus factor fix",
-  "words": 3089
- },
- "ai-chats-hidden-wcag-fails": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
-  "title": "AI chat's hidden WCAG fails",
-  "words": 2763
+  "fixes": [
+   "byline"
+  ],
+  "title": "Docs that survive: the bus factor fix",
+  "words": 3174
  },
  "agent-frameworks-stop-rewriting-the-same-glue-code": {
   "verdict": "KEEP",
@@ -1279,15 +1201,13 @@
   "words": 2629
  },
  "which-agent-stack-survives-3g": {
-  "verdict": "IMPROVE",
-  "reasons": [
-   "template_clone_ending x6"
-  ],
+  "verdict": "KEEP",
+  "reasons": [],
   "fixes": [
-   "restructure_outline"
+   "byline"
   ],
   "title": "Which agent stack survives 3G?",
-  "words": 2532
+  "words": 2569
  },
  "cache-stampedes-the-patterns-that-scale-and-the-ones": {
   "verdict": "KEEP",
@@ -1299,16 +1219,20 @@
  "redis-vs-valkey-vs-dragonfly-which-in-memory-store": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "Redis vs Valkey vs Dragonfly: which in-memory store?",
-  "words": 3496
+  "words": 3399
  },
  "sqlalchemy-vs-asyncpg-pooling-in-async-services": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "SQLAlchemy vs asyncpg: pooling in async services",
-  "words": 2578
+  "words": 2546
  },
  "platform-teams-in-2026-docs-vs-production-reality": {
   "verdict": "KEEP",
@@ -1320,9 +1244,11 @@
  "rate-limiters-burst-vs-abuse-two-designs": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "Rate limiters: burst vs abuse, two designs",
-  "words": 3063
+  "words": 2967
  },
  "agent-context-short-term-vs-long-term-memory": {
   "verdict": "KEEP",
@@ -1334,27 +1260,29 @@
  "kyc-integrations-the-data-you-shouldnt-store": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "KYC integrations: the data you shouldn't store",
-  "words": 3205
+  "words": 3668
  },
  "cicd-for-ai-code-test-secure-rollback-fast": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "CI/CD for AI code: test, secure, rollback fast",
-  "words": 2508
+  "words": 2457
  },
  "llm-metrics-that-stop-wasting-time": {
-  "verdict": "IMPROVE",
-  "reasons": [
-   "no_primary_sources"
-  ],
+  "verdict": "KEEP",
+  "reasons": [],
   "fixes": [
-   "add_sources"
+   "byline"
   ],
   "title": "LLM metrics that stop wasting time",
-  "words": 2611
+  "words": 2831
  },
  "ai-wrote-the-docs-humans-wrote-the-gaps": {
   "verdict": "KEEP",
@@ -1371,22 +1299,22 @@
   "words": 2091
  },
  "rbac-vs-abac-pick-by-blast-radius": {
-  "verdict": "IMPROVE",
-  "reasons": [
-   "no_primary_sources"
-  ],
+  "verdict": "KEEP",
+  "reasons": [],
   "fixes": [
-   "add_sources"
+   "byline"
   ],
   "title": "RBAC vs ABAC: pick by blast radius",
-  "words": 2320
+  "words": 2762
  },
  "detecting-silent-agent-failures": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "Detecting silent agent failures",
-  "words": 3026
+  "words": 3150
  },
  "build-a-search-system-in-2026-semantic-keyword": {
   "verdict": "KEEP",
@@ -1398,27 +1326,29 @@
  "pagination-for-large-datasets-offset-vs-cursor": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "Pagination for large datasets: offset vs cursor",
-  "words": 2996
+  "words": 2947
  },
  "agent-followed-instructions-too-literally-the-cron-job-trap": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
-  "title": "Agent followed instructions too literally: the cron job trap",
-  "words": 2494
+  "fixes": [
+   "byline"
+  ],
+  "title": "Bounding agent jobs: timeouts, retries, and silent hangs",
+  "words": 2498
  },
  "agent-permissions-the-mistake-that-breaks-production": {
-  "verdict": "IMPROVE",
-  "reasons": [
-   "no_primary_sources"
-  ],
+  "verdict": "KEEP",
+  "reasons": [],
   "fixes": [
-   "add_sources"
+   "byline"
   ],
   "title": "Agent permissions: the mistake that breaks production",
-  "words": 3405
+  "words": 3399
  },
  "structured-outputs-schema-vs-reality": {
   "verdict": "KEEP",
@@ -1434,13 +1364,6 @@
   "title": "Idempotency keys: what they fix, what they don't",
   "words": 2797
  },
- "7-ways-to-measure-prompt-platform-roi-in-2026": {
-  "verdict": "KEEP",
-  "reasons": [],
-  "fixes": [],
-  "title": "7 ways to measure prompt platform ROI in 2026",
-  "words": 2861
- },
  "chaos-engineering-without-an-sre-team": {
   "verdict": "KEEP",
   "reasons": [],
@@ -1451,23 +1374,29 @@
  "gateway-api-wont-fix-your-ingress-mess": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "Gateway API won't fix your Ingress mess",
-  "words": 2669
+  "words": 2549
  },
  "ai-ui-tools-promise-vs-production": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "AI UI tools: promise vs. production",
-  "words": 2181
+  "words": 2210
  },
  "rag-in-prod-what-tutorials-wont-tell-you": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "RAG in prod: what tutorials won\u2019t tell you",
-  "words": 2854
+  "words": 2797
  },
  "webhooks-done-right-retries-that-dont-explode-in-2026": {
   "verdict": "KEEP",
@@ -1486,15 +1415,13 @@
   "words": 2752
  },
  "poolers-wont-save-your-serverless-db": {
-  "verdict": "IMPROVE",
-  "reasons": [
-   "no_primary_sources"
-  ],
+  "verdict": "KEEP",
+  "reasons": [],
   "fixes": [
-   "add_sources"
+   "byline"
   ],
   "title": "Poolers won\u2019t save your serverless DB",
-  "words": 2791
+  "words": 2778
  },
  "on-call-without-derailing-projects": {
   "verdict": "KEEP",
@@ -1506,44 +1433,56 @@
  "why-progressive-web-apps-fail-on-2g-and-how-to-fix": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "Why progressive web apps fail on 2G and how to fix\u2026",
-  "words": 2402
+  "words": 2493
  },
  "nextjs-15-vs-remix-vs-sveltekit-2026-choices": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "Next.js 15 vs Remix vs SvelteKit: 2026 choices",
-  "words": 2652
+  "words": 2640
  },
  "ai-answers-first-judgment-later": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "AI answers first, judgment later",
-  "words": 2751
+  "words": 3091
  },
  "spot-ais-hidden-cost-spike-in-your-stack": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
-  "title": "Spot AI\u2019s hidden cost spike in your stack",
-  "words": 2735
+  "fixes": [
+   "byline"
+  ],
+  "title": "Diagnosing cloud cost spikes after AI-assisted refactors",
+  "words": 2659
  },
  "object-storage-lifecycle-policies-explained": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "Object storage lifecycle policies explained",
-  "words": 2811
+  "words": 2521
  },
  "observability-2026-ditch-the-three-pillars": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "Observability 2026: ditch the three pillars",
-  "words": 2814
+  "words": 2751
  },
  "read-replicas-the-bug-factory-you-built": {
   "verdict": "KEEP",
@@ -1566,37 +1505,32 @@
   "title": "Unlock Python 3.13's free-threaded GIL for web apps",
   "words": 2761
  },
- "ussdsms-fallback-the-session-trap": {
-  "verdict": "KEEP",
-  "reasons": [],
-  "fixes": [],
-  "title": "USSD/SMS fallback: the session trap",
-  "words": 3223
- },
  "cicd-pipelines-stall-with-gpu-pods-2026-benchmarks": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "CI/CD pipelines stall with GPU pods: 2026 benchmarks",
-  "words": 2646
+  "words": 2585
  },
  "pci-dss-architecture-12-requirements-that-matter": {
-  "verdict": "IMPROVE",
-  "reasons": [
-   "no_primary_sources"
-  ],
+  "verdict": "KEEP",
+  "reasons": [],
   "fixes": [
-   "add_sources"
+   "byline"
   ],
   "title": "PCI DSS architecture: 12 requirements that matter",
-  "words": 2724
+  "words": 2933
  },
  "map-legacy-code-with-ai-before-it-breaks": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "Map legacy code with AI before it breaks",
-  "words": 2544
+  "words": 2588
  },
  "store-data-once-serve-everywhere-cheaper": {
   "verdict": "IMPROVE",
@@ -1610,15 +1544,13 @@
   "words": 2397
  },
  "test-ai-code-without-testing-the-ai": {
-  "verdict": "IMPROVE",
-  "reasons": [
-   "no_primary_sources"
-  ],
+  "verdict": "KEEP",
+  "reasons": [],
   "fixes": [
-   "add_sources"
+   "byline"
   ],
   "title": "Test AI code without testing the AI",
-  "words": 3174
+  "words": 3406
  },
  "agent-architecture-the-new-model-trap": {
   "verdict": "KEEP",
@@ -1632,9 +1564,11 @@
  "websockets-vs-server-sent-events-latency-over-3g": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "WebSockets vs Server-Sent Events: latency over 3G",
-  "words": 2793
+  "words": 2933
  },
  "distroless-images-smaller-attack-surface": {
   "verdict": "KEEP",
@@ -1653,9 +1587,11 @@
  "settlement-vs-clearing-backend-engineers-guide": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "Settlement vs clearing: backend engineer's guide",
-  "words": 2929
+  "words": 2845
  },
  "ai-features-rot-faster-than-you-build-them": {
   "verdict": "KEEP",
@@ -1665,15 +1601,13 @@
   "words": 2901
  },
  "jwt-sessions-revocation-rotation-storage": {
-  "verdict": "IMPROVE",
-  "reasons": [
-   "no_primary_sources"
-  ],
+  "verdict": "KEEP",
+  "reasons": [],
   "fixes": [
-   "add_sources"
+   "byline"
   ],
   "title": "JWT sessions: revocation, rotation, storage",
-  "words": 2756
+  "words": 3129
  },
  "encryption-at-rest-vs-in-transit-the-gap": {
   "verdict": "KEEP",
@@ -1690,33 +1624,22 @@
   "words": 2421
  },
  "rag-rots-if-you-dont-refresh-indexes": {
-  "verdict": "IMPROVE",
-  "reasons": [
-   "no_primary_sources"
-  ],
-  "fixes": [
-   "add_sources"
-  ],
-  "title": "RAG rots if you don\u2019t refresh indexes",
-  "words": 2945
- },
- "why-do-production-agents-still-need-humans": {
-  "verdict": "IMPROVE",
-  "reasons": [
-   "no_primary_sources"
-  ],
-  "fixes": [
-   "add_sources"
-  ],
-  "title": "Why do production agents still need humans?",
-  "words": 2396
- },
- "database-restore-drills-that-mean-something": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
-  "title": "Database restore drills that mean something",
-  "words": 3089
+  "fixes": [
+   "byline"
+  ],
+  "title": "RAG rots if you don\u2019t refresh indexes",
+  "words": 3141
+ },
+ "why-do-production-agents-still-need-humans": {
+  "verdict": "KEEP",
+  "reasons": [],
+  "fixes": [
+   "byline"
+  ],
+  "title": "Why do production agents still need humans?",
+  "words": 2549
  },
  "vibe-code-works-great-fails-forever": {
   "verdict": "KEEP",
@@ -1732,34 +1655,12 @@
   "title": "Scope agent permissions per task",
   "words": 3910
  },
- "ai-errors-hide-in-plain-latency": {
-  "verdict": "IMPROVE",
-  "reasons": [
-   "no_primary_sources"
-  ],
-  "fixes": [
-   "add_sources"
-  ],
-  "title": "AI errors hide in plain latency",
-  "words": 2096
- },
  "stop-the-writes-zero-downtime-db-migrations": {
   "verdict": "KEEP",
   "reasons": [],
   "fixes": [],
   "title": "Stop the writes \u2014 zero-downtime DB migrations",
   "words": 2518
- },
- "property-based-testing-vs-example-tests-the-bug-gap": {
-  "verdict": "IMPROVE",
-  "reasons": [
-   "no_primary_sources"
-  ],
-  "fixes": [
-   "add_sources"
-  ],
-  "title": "Property-based testing vs example tests: the bug gap",
-  "words": 3687
  },
  "when-your-agent-goes-silent-degrade-gracefully": {
   "verdict": "KEEP",
@@ -1769,37 +1670,22 @@
   "words": 2504
  },
  "queueing-theory-for-backend-capacity": {
-  "verdict": "IMPROVE",
-  "reasons": [
-   "no_primary_sources"
-  ],
+  "verdict": "KEEP",
+  "reasons": [],
   "fixes": [
-   "add_sources"
+   "byline"
   ],
   "title": "Queueing theory for backend capacity",
-  "words": 2857
+  "words": 3248
  },
  "prompts-are-code-how-to-measure-their-value": {
-  "verdict": "IMPROVE",
-  "reasons": [
-   "no_primary_sources"
-  ],
+  "verdict": "KEEP",
+  "reasons": [],
   "fixes": [
-   "add_sources"
+   "byline"
   ],
   "title": "Prompts are code: how to measure their value",
-  "words": 3794
- },
- "detect-lazy-agents-without-false-alarms": {
-  "verdict": "IMPROVE",
-  "reasons": [
-   "no_primary_sources"
-  ],
-  "fixes": [
-   "add_sources"
-  ],
-  "title": "Detect lazy agents without false alarms",
-  "words": 2887
+  "words": 3830
  },
  "alerts-2026-ai-turns-false-alarms-to-silence": {
   "verdict": "KEEP",
@@ -1809,22 +1695,22 @@
   "words": 2925
  },
  "golden-paths-become-load-bearing-walls": {
-  "verdict": "IMPROVE",
-  "reasons": [
-   "no_primary_sources"
-  ],
+  "verdict": "KEEP",
+  "reasons": [],
   "fixes": [
-   "add_sources"
+   "byline"
   ],
   "title": "Golden paths become load-bearing walls",
-  "words": 2601
+  "words": 2895
  },
  "zig-vs-rust-vs-go-compile-errors-compared": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "Zig vs Rust vs Go: compile errors compared",
-  "words": 2606
+  "words": 2981
  },
  "why-your-routing-layer-will-collapse-at-scale": {
   "verdict": "KEEP",
@@ -1836,25 +1722,25 @@
  "oauth-21-migration-what-breaks-in-existing-integrations": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "OAuth 2.1 migration: what breaks in existing integrations",
-  "words": 3560
+  "words": 3442
  },
  "rust-rewrites-where-they-pay-off-where-they-dont": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "Rust rewrites: where they pay off, where they don't",
-  "words": 2341
+  "words": 2393
  },
  "agent-drift-why-prod-breaks-without-human-checkpoints": {
-  "verdict": "IMPROVE",
-  "reasons": [
-   "template_clone_ending x6"
-  ],
-  "fixes": [
-   "restructure_outline"
-  ],
+  "verdict": "KEEP",
+  "reasons": [],
+  "fixes": [],
   "title": "Agent drift: why prod breaks without human checkpoints",
   "words": 2949
  },
@@ -1866,22 +1752,22 @@
   "words": 2413
  },
  "code-ai-wont-rewrite": {
-  "verdict": "IMPROVE",
-  "reasons": [
-   "no_primary_sources"
-  ],
+  "verdict": "KEEP",
+  "reasons": [],
   "fixes": [
-   "add_sources"
+   "byline"
   ],
   "title": "Code AI won\u2019t rewrite",
-  "words": 2339
+  "words": 2305
  },
  "ai-payments-break-in-m-pesa-first": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "AI payments break in M-Pesa first",
-  "words": 2895
+  "words": 2871
  },
  "ai-tools-wont-help-if-everyone-writes-the-same-code": {
   "verdict": "KEEP",
@@ -1899,30 +1785,23 @@
   "title": "Reconciling mobile money: edge cases banks ignore",
   "words": 3444
  },
- "orchestration-tax-kills-multi-agent-systems": {
-  "verdict": "KEEP",
-  "reasons": [],
-  "fixes": [],
-  "title": "Orchestration tax kills multi-agent systems",
-  "words": 2643
- },
  "agent-access-for-non-ai-engineers": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "Agent access for non-AI engineers",
-  "words": 3147
+  "words": 2974
  },
  "why-leader-election-fails-on-cloud-networks": {
-  "verdict": "IMPROVE",
-  "reasons": [
-   "no_primary_sources"
-  ],
+  "verdict": "KEEP",
+  "reasons": [],
   "fixes": [
-   "add_sources"
+   "byline"
   ],
   "title": "Why leader election fails on cloud networks",
-  "words": 2644
+  "words": 2535
  },
  "your-health-check-is-lying": {
   "verdict": "KEEP",
@@ -1950,16 +1829,20 @@
  "mcp-servers-the-3-hidden-costs-nobody-quotes": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
-  "title": "MCP servers: the 3 hidden costs nobody quotes",
-  "words": 3284
+  "fixes": [
+   "byline"
+  ],
+  "title": "Operating MCP Servers in Production: Four Cost Drivers",
+  "words": 3310
  },
  "7-adr-traps-that-cause-stale-decisions": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
-  "title": "7 ADR traps that cause stale decisions",
-  "words": 2932
+  "fixes": [
+   "byline"
+  ],
+  "title": "Architecture decision records: seven failure modes and fixes",
+  "words": 2854
  },
  "mobile-money-agents-when-m-pesa-api-fails": {
   "verdict": "KEEP",
@@ -1985,16 +1868,20 @@
  "llm-risks-underestimated-in-owasp-top-10": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "LLM risks underestimated in OWASP Top 10",
-  "words": 1866
+  "words": 2420
  },
  "ai-agents-eat-your-budget-3-ways": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "AI agents eat your budget 3 ways",
-  "words": 2483
+  "words": 2541
  },
  "edge-agents-vs-cloud-round-trips-in-2026": {
   "verdict": "KEEP",
@@ -2020,9 +1907,11 @@
  "ai-ops-pagerduty-vs-opsgenie-which-burns-your-team": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "AI ops: PagerDuty vs Opsgenie \u2014 which burns your team",
-  "words": 2655
+  "words": 2572
  },
  "ship-evals-before-your-agent-ships": {
   "verdict": "KEEP",
@@ -2055,27 +1944,29 @@
  "human-in-the-loop-when-agents-need-a-human-veto": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "Human-in-the-loop: when agents need a human veto",
-  "words": 2824
+  "words": 2886
  },
  "compare-kafka-redpanda-nats-for-event-driven-systems": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "Compare Kafka, Redpanda, NATS for event-driven systems",
-  "words": 2724
+  "words": 2939
  },
  "latency-trade-offs-nairobi-teams-beat-global-ai-providers": {
-  "verdict": "IMPROVE",
-  "reasons": [
-   "no_primary_sources"
-  ],
+  "verdict": "KEEP",
+  "reasons": [],
   "fixes": [
-   "add_sources"
+   "byline"
   ],
   "title": "Latency trade-offs: Nairobi teams beat global AI providers",
-  "words": 2844
+  "words": 2665
  },
  "aws-cloudwatch-synthetics-for-ai-pipelines": {
   "verdict": "KEEP",
@@ -2087,9 +1978,11 @@
  "least-privilege-for-agents-the-config-line-nobody-writes": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
-  "title": "Least privilege for agents: the config line nobody writes",
-  "words": 2765
+  "fixes": [
+   "byline"
+  ],
+  "title": "Least privilege for AI agents: runtime policy, not manifests",
+  "words": 2721
  },
  "debug-ai-agent-failures-differently": {
   "verdict": "KEEP",
@@ -2108,9 +2001,11 @@
  "self-service-ai-tooling-where-it-breaks-first": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "Self-service AI tooling: where it breaks first",
-  "words": 2986
+  "words": 2914
  },
  "spot-evictions-the-retry-logic-that-holds-up": {
   "verdict": "KEEP",
@@ -2131,8 +2026,10 @@
  "run-apis-in-50-spots-what-breaks-first": {
   "verdict": "KEEP",
   "reasons": [],
-  "fixes": [],
+  "fixes": [
+   "byline"
+  ],
   "title": "Run APIs in 50 spots: what breaks first",
-  "words": 2344
+  "words": 2410
  }
 }

@@ -29,9 +29,9 @@
       "duplicate_of": null
     },
     {
-      "slug": "7-code-review-traps-when-ai-writes-half-your-code",
+      "slug": "7-adr-traps-that-cause-stale-decisions",
       "source": "post.json",
-      "word_count": 2597,
+      "word_count": 2854,
       "reasons": [
         "missing_eeat_footer"
       ],
@@ -40,9 +40,10 @@
     {
       "slug": "9-vibe-coding-traps-that-break-production-code",
       "source": "post.json",
-      "word_count": 2205,
+      "word_count": 2275,
       "reasons": [
-        "no_code_in_technical_post"
+        "no_code_in_technical_post",
+        "missing_eeat_footer"
       ],
       "duplicate_of": null
     },
@@ -59,6 +60,15 @@
       "slug": "african-fintech-agents-the-compliance-cliff-most-miss",
       "source": "post.json",
       "word_count": 2136,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "agent-access-for-non-ai-engineers",
+      "source": "post.json",
+      "word_count": 2974,
       "reasons": [
         "missing_eeat_footer"
       ],
@@ -83,9 +93,99 @@
       "duplicate_of": null
     },
     {
+      "slug": "agent-auth-where-the-docs-ended-up-lying",
+      "source": "post.json",
+      "word_count": 2736,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "agent-code-review-7-traps-that-slip-through",
+      "source": "post.json",
+      "word_count": 3560,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
       "slug": "agent-compliance-the-layer-you-build-after-failure",
       "source": "post.json",
       "word_count": 3163,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "agent-followed-instructions-too-literally-the-cron-job-trap",
+      "source": "post.json",
+      "word_count": 2498,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "agent-permissions-the-mistake-that-breaks-production",
+      "source": "post.json",
+      "word_count": 3399,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "agent-tracing-when-logs-lie-and-metrics-mislead",
+      "source": "post.json",
+      "word_count": 1822,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "agentic-systems-architecture-principles-that-hold",
+      "source": "post.json",
+      "word_count": 3065,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "agentic-workflows-surviving-network-partitions",
+      "source": "post.json",
+      "word_count": 3501,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "ai-agents-eat-your-budget-3-ways",
+      "source": "post.json",
+      "word_count": 2541,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "ai-answers-first-judgment-later",
+      "source": "post.json",
+      "word_count": 3091,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "ai-code-in-prod-postmortems-still-work",
+      "source": "post.json",
+      "word_count": 2617,
       "reasons": [
         "missing_eeat_footer"
       ],
@@ -110,9 +210,54 @@
       "duplicate_of": null
     },
     {
+      "slug": "ai-experimentation-guardrails-not-gates",
+      "source": "post.json",
+      "word_count": 2679,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "ai-glue-code-3-ways-to-avoid-duct-taping-models",
+      "source": "post.json",
+      "word_count": 2786,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
       "slug": "ai-model-poisoning-3-real-attacks-on-datasets",
       "source": "post.json",
       "word_count": 2717,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "ai-native-apps-forget-the-old-stack",
+      "source": "post.json",
+      "word_count": 2503,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "ai-ops-pagerduty-vs-opsgenie-which-burns-your-team",
+      "source": "post.json",
+      "word_count": 2572,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "ai-payments-break-in-m-pesa-first",
+      "source": "post.json",
+      "word_count": 2871,
       "reasons": [
         "missing_eeat_footer"
       ],
@@ -128,6 +273,15 @@
       "duplicate_of": null
     },
     {
+      "slug": "ai-scanners-overlook-real-vulns",
+      "source": "post.json",
+      "word_count": 2597,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
       "slug": "ai-tools-wont-help-if-everyone-writes-the-same-code",
       "source": "post.json",
       "word_count": 3157,
@@ -137,9 +291,45 @@
       "duplicate_of": null
     },
     {
+      "slug": "ai-ui-tools-promise-vs-production",
+      "source": "post.json",
+      "word_count": 2210,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "ai-unit-costs-the-metric-both-teams-fight-over",
+      "source": "post.json",
+      "word_count": 2773,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
       "slug": "audit-logs-that-scale-skip-the-3am-fire-drills",
       "source": "post.json",
       "word_count": 3435,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "aws-local-zones-vs-localstack-ai-microservices-in",
+      "source": "post.json",
+      "word_count": 2743,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "backpressure-in-streaming-pipelines-the-silent-killer",
+      "source": "post.json",
+      "word_count": 3176,
       "reasons": [
         "missing_eeat_footer"
       ],
@@ -164,6 +354,42 @@
       "duplicate_of": null
     },
     {
+      "slug": "canary-rollbacks-automate-the-decision-not-the-deploy",
+      "source": "post.json",
+      "word_count": 2568,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "cicd-for-ai-code-test-secure-rollback-fast",
+      "source": "post.json",
+      "word_count": 2457,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "cicd-pipelines-stall-with-gpu-pods-2026-benchmarks",
+      "source": "post.json",
+      "word_count": 2585,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "claude-code-after-a-year-daily-wins",
+      "source": "post.json",
+      "word_count": 2734,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
       "slug": "code-ai-wont-rewrite",
       "source": "post.json",
       "word_count": 2305,
@@ -173,11 +399,848 @@
       "duplicate_of": null
     },
     {
+      "slug": "codebase-due-diligence-read-the-tests-first",
+      "source": "post.json",
+      "word_count": 2653,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "commit-ownership-in-ai-pair-coding",
+      "source": "post.json",
+      "word_count": 2822,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "compare-kafka-redpanda-nats-for-event-driven-systems",
+      "source": "post.json",
+      "word_count": 2939,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "contract-testing-is-not-optional",
+      "source": "post.json",
+      "word_count": 3116,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "core-web-vitals-what-actually-moves-the-needle",
+      "source": "post.json",
+      "word_count": 3062,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "cost-tools-fail-when-agents-scale-autonomously",
+      "source": "post.json",
+      "word_count": 2259,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "cross-border-fintech-why-your-kyc-fails-in-dakar",
+      "source": "post.json",
+      "word_count": 3031,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "csrf-and-samesite-cookies-what-breaks",
+      "source": "post.json",
+      "word_count": 2588,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "currency-switch-fails-in-ghana-one-config-file-to-rule",
+      "source": "post.json",
+      "word_count": 2524,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "debug-ai-agents-failures-arent-just-bugs",
+      "source": "post.json",
+      "word_count": 2267,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "debugging-techniques-that-outlast-any-framework",
+      "source": "post.json",
+      "word_count": 2693,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
       "slug": "dependency-confusion-npm-vs-pypi-defenses",
       "source": "post.json",
-      "word_count": 2618,
+      "word_count": 2413,
       "reasons": [
-        "generic_or_missing_meta_description"
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "detecting-silent-agent-failures",
+      "source": "post.json",
+      "word_count": 3150,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "docs-that-survive-the-bus-factor-fix",
+      "source": "post.json",
+      "word_count": 3174,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "drift-detection-the-plan-that-lies",
+      "source": "post.json",
+      "word_count": 3162,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "ebpf-observability-in-2026-what-actually-works",
+      "source": "post.json",
+      "word_count": 2650,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "evaluate-agents-with-spark-vs-custom-harness",
+      "source": "post.json",
+      "word_count": 2410,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "fastapi-vs-django-vs-flask-api-picks-for-2026",
+      "source": "post.json",
+      "word_count": 2801,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "flaky-tests-reliability-bug-not-test-noise",
+      "source": "post.json",
+      "word_count": 3190,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "foreign-ai-models-vs-sovereign-fintech-stacks-2026-reality",
+      "source": "post.json",
+      "word_count": 2471,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "fraud-detection-rules-vs-scoring-where-they-meet",
+      "source": "post.json",
+      "word_count": 3403,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "gateway-api-wont-fix-your-ingress-mess",
+      "source": "post.json",
+      "word_count": 2549,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "global-state-is-the-wrong-tool-for-ai-features",
+      "source": "post.json",
+      "word_count": 2484,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "golden-paths-become-load-bearing-walls",
+      "source": "post.json",
+      "word_count": 2895,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "graceful-shutdown-sigkill-is-not-the-enemy",
+      "source": "post.json",
+      "word_count": 2775,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "graphql-vs-rest-vs-trpc-2026s-api-fight",
+      "source": "post.json",
+      "word_count": 2534,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "hallucination-detection-metrics-that-mislead",
+      "source": "post.json",
+      "word_count": 2424,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "hpa-vs-keda-vs-karpenter-autoscaling-traps",
+      "source": "post.json",
+      "word_count": 3468,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "http3-changes-less-than-the-demos-imply",
+      "source": "post.json",
+      "word_count": 2481,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "human-in-the-loop-when-agents-need-a-human-veto",
+      "source": "post.json",
+      "word_count": 2886,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "iso-20022-where-payment-rails-actually-break",
+      "source": "post.json",
+      "word_count": 3166,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "jwt-sessions-revocation-rotation-storage",
+      "source": "post.json",
+      "word_count": 3129,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "k6-vs-locust-traffic-models-that-lie",
+      "source": "post.json",
+      "word_count": 2580,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "kyc-integrations-the-data-you-shouldnt-store",
+      "source": "post.json",
+      "word_count": 3668,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "latency-trade-offs-nairobi-teams-beat-global-ai-providers",
+      "source": "post.json",
+      "word_count": 2665,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "least-privilege-for-agents-the-config-line-nobody-writes",
+      "source": "post.json",
+      "word_count": 2721,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "llm-agents-why-monoliths-win",
+      "source": "post.json",
+      "word_count": 2282,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "llm-drift-the-silent-quality-drop-metrics-miss",
+      "source": "post.json",
+      "word_count": 2178,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "llm-eval-drift-that-users-notice-first",
+      "source": "post.json",
+      "word_count": 3153,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "llm-metrics-that-stop-wasting-time",
+      "source": "post.json",
+      "word_count": 2831,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "llm-risks-underestimated-in-owasp-top-10",
+      "source": "post.json",
+      "word_count": 2420,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "llmops-2026-evaluation-stack-that-replaced-rag-dashboards",
+      "source": "post.json",
+      "word_count": 2715,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "local-llm-agents-vllm-vs-ollama-for-fintech",
+      "source": "post.json",
+      "word_count": 3237,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "map-legacy-code-with-ai-before-it-breaks",
+      "source": "post.json",
+      "word_count": 2588,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "mcp-servers-the-3-hidden-costs-nobody-quotes",
+      "source": "post.json",
+      "word_count": 3310,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "mobile-first-ai-fails-you-didnt-plan",
+      "source": "post.json",
+      "word_count": 2587,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "mobile-money-agent-fees-why-your-bot-keeps-failing",
+      "source": "post.json",
+      "word_count": 2704,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "model-evals-the-gaps-that-let-drift-slip-through",
+      "source": "post.json",
+      "word_count": 2935,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "multi-region-active-active-the-hidden-costs",
+      "source": "post.json",
+      "word_count": 3349,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "nextjs-15-vs-remix-vs-sveltekit-2026-choices",
+      "source": "post.json",
+      "word_count": 2640,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "oauth-21-migration-what-breaks-in-existing-integrations",
+      "source": "post.json",
+      "word_count": 3442,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "object-storage-lifecycle-policies-explained",
+      "source": "post.json",
+      "word_count": 2521,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "observability-2026-ditch-the-three-pillars",
+      "source": "post.json",
+      "word_count": 2751,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "pagination-for-large-datasets-offset-vs-cursor",
+      "source": "post.json",
+      "word_count": 2947,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "pci-dss-architecture-12-requirements-that-matter",
+      "source": "post.json",
+      "word_count": 2933,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "personal-ai-assistants-avoid-vendor-lock-in-traps",
+      "source": "post.json",
+      "word_count": 2769,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "platform-engineering-roi-metrics-that-fund-teams",
+      "source": "post.json",
+      "word_count": 2624,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "poolers-wont-save-your-serverless-db",
+      "source": "post.json",
+      "word_count": 2778,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "prompts-are-code-how-to-measure-their-value",
+      "source": "post.json",
+      "word_count": 3830,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "purpose-built-beats-general-ai-tools",
+      "source": "post.json",
+      "word_count": 2841,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "queueing-theory-for-backend-capacity",
+      "source": "post.json",
+      "word_count": 3248,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "rag-in-prod-what-tutorials-wont-tell-you",
+      "source": "post.json",
+      "word_count": 2797,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "rag-rots-if-you-dont-refresh-indexes",
+      "source": "post.json",
+      "word_count": 3141,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "rate-limiters-burst-vs-abuse-two-designs",
+      "source": "post.json",
+      "word_count": 2967,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "rbac-vs-abac-pick-by-blast-radius",
+      "source": "post.json",
+      "word_count": 2762,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "red-teaming-agents-without-killing-velocity",
+      "source": "post.json",
+      "word_count": 2816,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "redis-vs-valkey-vs-dragonfly-which-in-memory-store",
+      "source": "post.json",
+      "word_count": 3399,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "rogue-agent-api-calls-stop-the-bleeding",
+      "source": "post.json",
+      "word_count": 2376,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "run-apis-in-50-spots-what-breaks-first",
+      "source": "post.json",
+      "word_count": 2410,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "rust-rewrites-where-they-pay-off-where-they-dont",
+      "source": "post.json",
+      "word_count": 2393,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "rust-sdk-vs-fastapi-for-llm-ops-trust-in-2026",
+      "source": "post.json",
+      "word_count": 2123,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "saga-pattern-orchestration-vs-choreography-in-payments",
+      "source": "post.json",
+      "word_count": 3184,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "sbom-attestation-that-gets-used",
+      "source": "post.json",
+      "word_count": 3362,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "self-service-ai-tooling-where-it-breaks-first",
+      "source": "post.json",
+      "word_count": 2914,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "self-service-is-broken-without-ai-ops",
+      "source": "post.json",
+      "word_count": 2710,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "settlement-vs-clearing-backend-engineers-guide",
+      "source": "post.json",
+      "word_count": 2845,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "spot-ais-hidden-cost-spike-in-your-stack",
+      "source": "post.json",
+      "word_count": 2659,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "sqlalchemy-vs-asyncpg-pooling-in-async-services",
+      "source": "post.json",
+      "word_count": 2546,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "staging-wont-catch-prod-bugs-make",
+      "source": "post.json",
+      "word_count": 2106,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "stop-trusting-agents-for-core-logic",
+      "source": "post.json",
+      "word_count": 2600,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "structured-logging-searchable-at-scale",
+      "source": "post.json",
+      "word_count": 3965,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "tech-debt-when-half-your-stack-is-unfamiliar",
+      "source": "post.json",
+      "word_count": 2918,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "test-ai-code-without-testing-the-ai",
+      "source": "post.json",
+      "word_count": 3406,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "vibe-coding-mvp-gem-prod-albatross",
+      "source": "post.json",
+      "word_count": 3217,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "virtual-threads-what-actually-changes",
+      "source": "post.json",
+      "word_count": 2822,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "waf-and-bot-management-what-they-miss",
+      "source": "post.json",
+      "word_count": 3075,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "websockets-vs-server-sent-events-latency-over-3g",
+      "source": "post.json",
+      "word_count": 2933,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "when-flags-become-experiments",
+      "source": "post.json",
+      "word_count": 2895,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "when-velocity-is-hard-to-measure-evaluating-engineering",
+      "source": "post.json",
+      "word_count": 2725,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "which-agent-stack-survives-3g",
+      "source": "post.json",
+      "word_count": 2569,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "why-do-production-agents-still-need-humans",
+      "source": "post.json",
+      "word_count": 2549,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "why-leader-election-fails-on-cloud-networks",
+      "source": "post.json",
+      "word_count": 2535,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "why-progressive-web-apps-fail-on-2g-and-how-to-fix",
+      "source": "post.json",
+      "word_count": 2493,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "why-your-multi-agent-system-degraded-slowly",
+      "source": "post.json",
+      "word_count": 2396,
+      "reasons": [
+        "missing_eeat_footer"
       ],
       "duplicate_of": null
     },
@@ -189,16 +1252,18 @@
         "generic_or_missing_meta_description"
       ],
       "duplicate_of": null
+    },
+    {
+      "slug": "zig-vs-rust-vs-go-compile-errors-compared",
+      "source": "post.json",
+      "word_count": 2981,
+      "reasons": [
+        "missing_eeat_footer"
+      ],
+      "duplicate_of": null
     }
   ],
   "keep": [
-    {
-      "slug": "7-adr-traps-that-cause-stale-decisions",
-      "source": "post.json",
-      "word_count": 2932,
-      "reasons": [],
-      "duplicate_of": null
-    },
     {
       "slug": "7-bundling-decisions-that-still-matter",
       "source": "post.json",
@@ -217,34 +1282,6 @@
       "slug": "7-patterns-for-systems-that-wont-die-when-networks",
       "source": "post.json",
       "word_count": 3573,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "7-ways-to-measure-prompt-platform-roi-in-2026",
-      "source": "post.json",
-      "word_count": 2861,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "agent-access-for-non-ai-engineers",
-      "source": "post.json",
-      "word_count": 3147,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "agent-auth-where-the-docs-ended-up-lying",
-      "source": "post.json",
-      "word_count": 2748,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "agent-code-review-7-traps-that-slip-through",
-      "source": "post.json",
-      "word_count": 3466,
       "reasons": [],
       "duplicate_of": null
     },
@@ -277,23 +1314,9 @@
       "duplicate_of": null
     },
     {
-      "slug": "agent-followed-instructions-too-literally-the-cron-job-trap",
-      "source": "post.json",
-      "word_count": 2494,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
       "slug": "agent-frameworks-stop-rewriting-the-same-glue-code",
       "source": "post.json",
       "word_count": 2629,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "agent-permissions-the-mistake-that-breaks-production",
-      "source": "post.json",
-      "word_count": 3405,
       "reasons": [],
       "duplicate_of": null
     },
@@ -312,30 +1335,9 @@
       "duplicate_of": null
     },
     {
-      "slug": "agent-tracing-when-logs-lie-and-metrics-mislead",
-      "source": "post.json",
-      "word_count": 1909,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
       "slug": "agentic-ai-cost-control-7-tools-one-backfire",
       "source": "post.json",
       "word_count": 2985,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "agentic-systems-architecture-principles-that-hold",
-      "source": "post.json",
-      "word_count": 2979,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "agentic-workflows-surviving-network-partitions",
-      "source": "post.json",
-      "word_count": 3589,
       "reasons": [],
       "duplicate_of": null
     },
@@ -361,48 +1363,6 @@
       "duplicate_of": null
     },
     {
-      "slug": "ai-agents-eat-your-budget-3-ways",
-      "source": "post.json",
-      "word_count": 2483,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "ai-answers-first-judgment-later",
-      "source": "post.json",
-      "word_count": 2751,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "ai-chats-hidden-wcag-fails",
-      "source": "post.json",
-      "word_count": 2763,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "ai-code-in-prod-postmortems-still-work",
-      "source": "post.json",
-      "word_count": 2262,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "ai-errors-hide-in-plain-latency",
-      "source": "post.json",
-      "word_count": 2096,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "ai-experimentation-guardrails-not-gates",
-      "source": "post.json",
-      "word_count": 2429,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
       "slug": "ai-features-as-tech-debt-or-golden-paths",
       "source": "post.json",
       "word_count": 2397,
@@ -413,20 +1373,6 @@
       "slug": "ai-features-rot-faster-than-you-build-them",
       "source": "post.json",
       "word_count": 2901,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "ai-fixes-legacy-code-nobody-owns",
-      "source": "post.json",
-      "word_count": 3722,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "ai-glue-code-3-ways-to-avoid-duct-taping-models",
-      "source": "post.json",
-      "word_count": 2777,
       "reasons": [],
       "duplicate_of": null
     },
@@ -452,23 +1398,9 @@
       "duplicate_of": null
     },
     {
-      "slug": "ai-native-apps-forget-the-old-stack",
-      "source": "post.json",
-      "word_count": 2028,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
       "slug": "ai-observability-isnt-monitoring-heres-why",
       "source": "post.json",
       "word_count": 2830,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "ai-ops-pagerduty-vs-opsgenie-which-burns-your-team",
-      "source": "post.json",
-      "word_count": 2655,
       "reasons": [],
       "duplicate_of": null
     },
@@ -480,37 +1412,9 @@
       "duplicate_of": null
     },
     {
-      "slug": "ai-payments-break-in-m-pesa-first",
-      "source": "post.json",
-      "word_count": 2895,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "ai-scanners-overlook-real-vulns",
-      "source": "post.json",
-      "word_count": 2437,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
       "slug": "ai-stole-system-design",
       "source": "post.json",
       "word_count": 2185,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "ai-ui-tools-promise-vs-production",
-      "source": "post.json",
-      "word_count": 2181,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "ai-unit-costs-the-metric-both-teams-fight-over",
-      "source": "post.json",
-      "word_count": 2700,
       "reasons": [],
       "duplicate_of": null
     },
@@ -543,13 +1447,6 @@
       "duplicate_of": null
     },
     {
-      "slug": "audit-logs-ship-them-fast-keep-them-forever",
-      "source": "post.json",
-      "word_count": 2793,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
       "slug": "audit-trails-for-ai-agents-what-breaks-first",
       "source": "post.json",
       "word_count": 3080,
@@ -564,30 +1461,9 @@
       "duplicate_of": null
     },
     {
-      "slug": "aws-local-zones-vs-localstack-ai-microservices-in",
-      "source": "post.json",
-      "word_count": 2819,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
       "slug": "background-jobs-why-restarts-lose-work",
       "source": "post.json",
       "word_count": 2637,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "backpressure-in-streaming-pipelines-the-silent-killer",
-      "source": "post.json",
-      "word_count": 3236,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "boring-aws-lambda-layers-that-dont-lock",
-      "source": "post.json",
-      "word_count": 2422,
       "reasons": [],
       "duplicate_of": null
     },
@@ -620,13 +1496,6 @@
       "duplicate_of": null
     },
     {
-      "slug": "canary-rollbacks-automate-the-decision-not-the-deploy",
-      "source": "post.json",
-      "word_count": 2565,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
       "slug": "chaos-engineering-without-an-sre-team",
       "source": "post.json",
       "word_count": 2713,
@@ -634,100 +1503,9 @@
       "duplicate_of": null
     },
     {
-      "slug": "cicd-for-ai-code-test-secure-rollback-fast",
-      "source": "post.json",
-      "word_count": 2508,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "cicd-pipelines-stall-with-gpu-pods-2026-benchmarks",
-      "source": "post.json",
-      "word_count": 2646,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "claude-code-after-a-year-daily-wins",
-      "source": "post.json",
-      "word_count": 2524,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "codebase-due-diligence-read-the-tests-first",
-      "source": "post.json",
-      "word_count": 2485,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "commit-ownership-in-ai-pair-coding",
-      "source": "post.json",
-      "word_count": 2851,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "compare-kafka-redpanda-nats-for-event-driven-systems",
-      "source": "post.json",
-      "word_count": 2724,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
       "slug": "context-windows-agents-that-run-for-days",
       "source": "post.json",
       "word_count": 3443,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "contract-testing-is-not-optional",
-      "source": "post.json",
-      "word_count": 3072,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "core-web-vitals-what-actually-moves-the-needle",
-      "source": "post.json",
-      "word_count": 3127,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "cost-tools-fail-when-agents-scale-autonomously",
-      "source": "post.json",
-      "word_count": 2230,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "cross-border-fintech-why-your-kyc-fails-in-dakar",
-      "source": "post.json",
-      "word_count": 2653,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "csrf-and-samesite-cookies-what-breaks",
-      "source": "post.json",
-      "word_count": 2677,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "currency-switch-fails-in-ghana-one-config-file-to-rule",
-      "source": "post.json",
-      "word_count": 2579,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "database-restore-drills-that-mean-something",
-      "source": "post.json",
-      "word_count": 3089,
       "reasons": [],
       "duplicate_of": null
     },
@@ -746,34 +1524,6 @@
       "duplicate_of": null
     },
     {
-      "slug": "debug-ai-agents-failures-arent-just-bugs",
-      "source": "post.json",
-      "word_count": 2167,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "debugging-techniques-that-outlast-any-framework",
-      "source": "post.json",
-      "word_count": 2286,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "detect-lazy-agents-without-false-alarms",
-      "source": "post.json",
-      "word_count": 2887,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "detecting-silent-agent-failures",
-      "source": "post.json",
-      "word_count": 3026,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
       "slug": "distributed-locks-safe-only-with-fencing",
       "source": "post.json",
       "word_count": 3386,
@@ -788,13 +1538,6 @@
       "duplicate_of": null
     },
     {
-      "slug": "docs-that-survive-the-bus-factor-fix",
-      "source": "post.json",
-      "word_count": 3089,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
       "slug": "double-entry-ledger-concurrent-write-errors",
       "source": "post.json",
       "word_count": 2922,
@@ -802,23 +1545,9 @@
       "duplicate_of": null
     },
     {
-      "slug": "drift-detection-the-plan-that-lies",
-      "source": "post.json",
-      "word_count": 3215,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
       "slug": "duckdb-in-production-when-it-replaces-a-warehouse",
       "source": "post.json",
       "word_count": 2723,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "ebpf-observability-in-2026-what-actually-works",
-      "source": "post.json",
-      "word_count": 2772,
       "reasons": [],
       "duplicate_of": null
     },
@@ -844,13 +1573,6 @@
       "duplicate_of": null
     },
     {
-      "slug": "evaluate-agents-with-spark-vs-custom-harness",
-      "source": "post.json",
-      "word_count": 2430,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
       "slug": "event-sourcing-pay-the-complexity-tax-only-here",
       "source": "post.json",
       "word_count": 2091,
@@ -865,34 +1587,6 @@
       "duplicate_of": null
     },
     {
-      "slug": "fastapi-vs-django-vs-flask-api-picks-for-2026",
-      "source": "post.json",
-      "word_count": 2904,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "flaky-tests-reliability-bug-not-test-noise",
-      "source": "post.json",
-      "word_count": 3189,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "foreign-ai-models-vs-sovereign-fintech-stacks-2026-reality",
-      "source": "post.json",
-      "word_count": 2333,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "fraud-detection-rules-vs-scoring-where-they-meet",
-      "source": "post.json",
-      "word_count": 3367,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
       "slug": "frontend-to-backend-stop-learning-frameworks",
       "source": "post.json",
       "word_count": 2495,
@@ -900,72 +1594,9 @@
       "duplicate_of": null
     },
     {
-      "slug": "gateway-api-wont-fix-your-ingress-mess",
-      "source": "post.json",
-      "word_count": 2669,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "global-state-is-the-wrong-tool-for-ai-features",
-      "source": "post.json",
-      "word_count": 2357,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "golden-paths-become-load-bearing-walls",
-      "source": "post.json",
-      "word_count": 2601,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
       "slug": "golden-paths-that-dont-handcuff",
       "source": "post.json",
       "word_count": 2301,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "graceful-shutdown-sigkill-is-not-the-enemy",
-      "source": "post.json",
-      "word_count": 2737,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "graphql-vs-rest-vs-trpc-2026s-api-fight",
-      "source": "post.json",
-      "word_count": 2644,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "hallucination-detection-metrics-that-mislead",
-      "source": "post.json",
-      "word_count": 2598,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "hpa-vs-keda-vs-karpenter-autoscaling-traps",
-      "source": "post.json",
-      "word_count": 3432,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "http3-changes-less-than-the-demos-imply",
-      "source": "post.json",
-      "word_count": 2575,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "human-in-the-loop-when-agents-need-a-human-veto",
-      "source": "post.json",
-      "word_count": 2824,
       "reasons": [],
       "duplicate_of": null
     },
@@ -998,72 +1629,9 @@
       "duplicate_of": null
     },
     {
-      "slug": "iso-20022-where-payment-rails-actually-break",
-      "source": "post.json",
-      "word_count": 3389,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
       "slug": "istio-and-cilium-what-really-breaks-in-production",
       "source": "post.json",
       "word_count": 2675,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "jwt-sessions-revocation-rotation-storage",
-      "source": "post.json",
-      "word_count": 2756,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "k6-vs-locust-traffic-models-that-lie",
-      "source": "post.json",
-      "word_count": 2653,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "kyc-integrations-the-data-you-shouldnt-store",
-      "source": "post.json",
-      "word_count": 3205,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "latency-trade-offs-nairobi-teams-beat-global-ai-providers",
-      "source": "post.json",
-      "word_count": 2844,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "least-privilege-for-agents-the-config-line-nobody-writes",
-      "source": "post.json",
-      "word_count": 2765,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "llm-agents-why-monoliths-win",
-      "source": "post.json",
-      "word_count": 2239,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "llm-drift-the-silent-quality-drop-metrics-miss",
-      "source": "post.json",
-      "word_count": 2121,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "llm-eval-drift-that-users-notice-first",
-      "source": "post.json",
-      "word_count": 3176,
       "reasons": [],
       "duplicate_of": null
     },
@@ -1075,65 +1643,9 @@
       "duplicate_of": null
     },
     {
-      "slug": "llm-metrics-that-stop-wasting-time",
-      "source": "post.json",
-      "word_count": 2611,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "llm-risks-underestimated-in-owasp-top-10",
-      "source": "post.json",
-      "word_count": 1866,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "llmops-2026-evaluation-stack-that-replaced-rag-dashboards",
-      "source": "post.json",
-      "word_count": 2601,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "local-llm-agents-vllm-vs-ollama-for-fintech",
-      "source": "post.json",
-      "word_count": 3190,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "log-audit-costs-without-breaking-compliance",
-      "source": "post.json",
-      "word_count": 2564,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
       "slug": "m-pesa-daraja-20-your-2026-migration-checklist",
       "source": "post.json",
       "word_count": 2900,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "map-legacy-code-with-ai-before-it-breaks",
-      "source": "post.json",
-      "word_count": 2544,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "mcp-hidden-cost-traps",
-      "source": "post.json",
-      "word_count": 2570,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "mcp-servers-the-3-hidden-costs-nobody-quotes",
-      "source": "post.json",
-      "word_count": 3284,
       "reasons": [],
       "duplicate_of": null
     },
@@ -1152,37 +1664,9 @@
       "duplicate_of": null
     },
     {
-      "slug": "mobile-first-ai-fails-you-didnt-plan",
-      "source": "post.json",
-      "word_count": 2502,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "mobile-money-agent-fees-why-your-bot-keeps-failing",
-      "source": "post.json",
-      "word_count": 2654,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
       "slug": "mobile-money-agents-when-m-pesa-api-fails",
       "source": "post.json",
       "word_count": 2840,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "model-evals-the-gaps-that-let-drift-slip-through",
-      "source": "post.json",
-      "word_count": 2956,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "model-router-keep-it-simple-keep-it-local",
-      "source": "post.json",
-      "word_count": 2795,
       "reasons": [],
       "duplicate_of": null
     },
@@ -1194,13 +1678,6 @@
       "duplicate_of": null
     },
     {
-      "slug": "most-llm-cost-dashboards-lie",
-      "source": "post.json",
-      "word_count": 2611,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
       "slug": "multi-agent-systems-why-failures-hide",
       "source": "post.json",
       "word_count": 2590,
@@ -1208,44 +1685,9 @@
       "duplicate_of": null
     },
     {
-      "slug": "multi-region-active-active-the-hidden-costs",
-      "source": "post.json",
-      "word_count": 3397,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "nextjs-15-vs-remix-vs-sveltekit-2026-choices",
-      "source": "post.json",
-      "word_count": 2652,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
       "slug": "normalize-vs-denormalize-the-readwrite-split",
       "source": "post.json",
       "word_count": 2355,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "oauth-21-migration-what-breaks-in-existing-integrations",
-      "source": "post.json",
-      "word_count": 3560,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "object-storage-lifecycle-policies-explained",
-      "source": "post.json",
-      "word_count": 2811,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "observability-2026-ditch-the-three-pillars",
-      "source": "post.json",
-      "word_count": 2814,
       "reasons": [],
       "duplicate_of": null
     },
@@ -1292,48 +1734,6 @@
       "duplicate_of": null
     },
     {
-      "slug": "orchestration-tax-kills-multi-agent-systems",
-      "source": "post.json",
-      "word_count": 2643,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "pagination-for-large-datasets-offset-vs-cursor",
-      "source": "post.json",
-      "word_count": 2996,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "pci-dss-architecture-12-requirements-that-matter",
-      "source": "post.json",
-      "word_count": 2724,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "personal-ai-assistants-avoid-vendor-lock-in-traps",
-      "source": "post.json",
-      "word_count": 3070,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "pick-one-stripe-lemon-squeezy-paddle-in-2026",
-      "source": "post.json",
-      "word_count": 2733,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "platform-engineering-roi-metrics-that-fund-teams",
-      "source": "post.json",
-      "word_count": 2549,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
       "slug": "platform-teams-agentic-world-struggle",
       "source": "post.json",
       "word_count": 2566,
@@ -1344,13 +1744,6 @@
       "slug": "platform-teams-in-2026-docs-vs-production-reality",
       "source": "post.json",
       "word_count": 3593,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "poolers-wont-save-your-serverless-db",
-      "source": "post.json",
-      "word_count": 2791,
       "reasons": [],
       "duplicate_of": null
     },
@@ -1383,44 +1776,9 @@
       "duplicate_of": null
     },
     {
-      "slug": "prompts-are-code-how-to-measure-their-value",
-      "source": "post.json",
-      "word_count": 3794,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "property-based-testing-vs-example-tests-the-bug-gap",
-      "source": "post.json",
-      "word_count": 3687,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "purpose-built-beats-general-ai-tools",
-      "source": "post.json",
-      "word_count": 3110,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
       "slug": "python-deps-uv-vs-poetry-vs-pip-tools",
       "source": "post.json",
       "word_count": 2329,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "queueing-theory-for-backend-capacity",
-      "source": "post.json",
-      "word_count": 2857,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "rag-in-prod-what-tutorials-wont-tell-you",
-      "source": "post.json",
-      "word_count": 2854,
       "reasons": [],
       "duplicate_of": null
     },
@@ -1439,27 +1797,6 @@
       "duplicate_of": null
     },
     {
-      "slug": "rag-rots-if-you-dont-refresh-indexes",
-      "source": "post.json",
-      "word_count": 2945,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "rate-limiters-burst-vs-abuse-two-designs",
-      "source": "post.json",
-      "word_count": 3063,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "rbac-vs-abac-pick-by-blast-radius",
-      "source": "post.json",
-      "word_count": 2320,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
       "slug": "read-replicas-the-bug-factory-you-built",
       "source": "post.json",
       "word_count": 3035,
@@ -1470,20 +1807,6 @@
       "slug": "reconciling-mobile-money-edge-cases-banks-ignore",
       "source": "post.json",
       "word_count": 3444,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "red-teaming-agents-without-killing-velocity",
-      "source": "post.json",
-      "word_count": 2249,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "redis-vs-valkey-vs-dragonfly-which-in-memory-store",
-      "source": "post.json",
-      "word_count": 3496,
       "reasons": [],
       "duplicate_of": null
     },
@@ -1509,55 +1832,6 @@
       "duplicate_of": null
     },
     {
-      "slug": "rogue-agent-api-calls-stop-the-bleeding",
-      "source": "post.json",
-      "word_count": 2098,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "run-apis-in-50-spots-what-breaks-first",
-      "source": "post.json",
-      "word_count": 2344,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "rust-rewrites-where-they-pay-off-where-they-dont",
-      "source": "post.json",
-      "word_count": 2341,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "rust-sdk-vs-fastapi-for-llm-ops-trust-in-2026",
-      "source": "post.json",
-      "word_count": 2061,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "saga-pattern-orchestration-vs-choreography-in-payments",
-      "source": "post.json",
-      "word_count": 3116,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "sandboxed-computer-use-agents-with-gvisor",
-      "source": "post.json",
-      "word_count": 2898,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "sbom-attestation-that-gets-used",
-      "source": "post.json",
-      "word_count": 3399,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
       "slug": "scope-agent-permissions-per-task",
       "source": "post.json",
       "word_count": 3910,
@@ -1579,30 +1853,9 @@
       "duplicate_of": null
     },
     {
-      "slug": "self-service-ai-tooling-where-it-breaks-first",
-      "source": "post.json",
-      "word_count": 2986,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "self-service-is-broken-without-ai-ops",
-      "source": "post.json",
-      "word_count": 2486,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
       "slug": "serve-4g-as-baseline-apps-in-2026",
       "source": "post.json",
       "word_count": 2772,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "settlement-vs-clearing-backend-engineers-guide",
-      "source": "post.json",
-      "word_count": 2929,
       "reasons": [],
       "duplicate_of": null
     },
@@ -1614,37 +1867,9 @@
       "duplicate_of": null
     },
     {
-      "slug": "soft-deletes-fail-what-breaks-first",
-      "source": "post.json",
-      "word_count": 2575,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "spot-ais-hidden-cost-spike-in-your-stack",
-      "source": "post.json",
-      "word_count": 2735,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
       "slug": "spot-evictions-the-retry-logic-that-holds-up",
       "source": "post.json",
       "word_count": 2625,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "sqlalchemy-vs-asyncpg-pooling-in-async-services",
-      "source": "post.json",
-      "word_count": 2578,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "staging-wont-catch-prod-bugs-make",
-      "source": "post.json",
-      "word_count": 2613,
       "reasons": [],
       "duplicate_of": null
     },
@@ -1670,23 +1895,9 @@
       "duplicate_of": null
     },
     {
-      "slug": "stop-trusting-agents-for-core-logic",
-      "source": "post.json",
-      "word_count": 2260,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
       "slug": "store-data-once-serve-everywhere-cheaper",
       "source": "post.json",
       "word_count": 2397,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "structured-logging-searchable-at-scale",
-      "source": "post.json",
-      "word_count": 3934,
       "reasons": [],
       "duplicate_of": null
     },
@@ -1701,20 +1912,6 @@
       "slug": "supervisor-vs-swarm-vs-debate-vs-pipeline",
       "source": "post.json",
       "word_count": 3877,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "tech-debt-when-half-your-stack-is-unfamiliar",
-      "source": "post.json",
-      "word_count": 2800,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "test-ai-code-without-testing-the-ai",
-      "source": "post.json",
-      "word_count": 3174,
       "reasons": [],
       "duplicate_of": null
     },
@@ -1761,37 +1958,9 @@
       "duplicate_of": null
     },
     {
-      "slug": "ussdsms-fallback-the-session-trap",
-      "source": "post.json",
-      "word_count": 3223,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
       "slug": "vibe-code-works-great-fails-forever",
       "source": "post.json",
       "word_count": 2656,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "vibe-coding-mvp-gem-prod-albatross",
-      "source": "post.json",
-      "word_count": 3053,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "virtual-threads-what-actually-changes",
-      "source": "post.json",
-      "word_count": 2920,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "waf-and-bot-management-what-they-miss",
-      "source": "post.json",
-      "word_count": 3168,
       "reasons": [],
       "duplicate_of": null
     },
@@ -1817,65 +1986,9 @@
       "duplicate_of": null
     },
     {
-      "slug": "websockets-vs-server-sent-events-latency-over-3g",
-      "source": "post.json",
-      "word_count": 2793,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "when-flags-become-experiments",
-      "source": "post.json",
-      "word_count": 3017,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "when-velocity-is-hard-to-measure-evaluating-engineering",
-      "source": "post.json",
-      "word_count": 2741,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
       "slug": "when-your-agent-goes-silent-degrade-gracefully",
       "source": "post.json",
       "word_count": 2504,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "which-agent-stack-survives-3g",
-      "source": "post.json",
-      "word_count": 2532,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "why-do-production-agents-still-need-humans",
-      "source": "post.json",
-      "word_count": 2396,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "why-leader-election-fails-on-cloud-networks",
-      "source": "post.json",
-      "word_count": 2644,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "why-progressive-web-apps-fail-on-2g-and-how-to-fix",
-      "source": "post.json",
-      "word_count": 2402,
-      "reasons": [],
-      "duplicate_of": null
-    },
-    {
-      "slug": "why-your-multi-agent-system-degraded-slowly",
-      "source": "post.json",
-      "word_count": 2869,
       "reasons": [],
       "duplicate_of": null
     },
@@ -1899,18 +2012,29 @@
       "word_count": 2878,
       "reasons": [],
       "duplicate_of": null
-    },
-    {
-      "slug": "zig-vs-rust-vs-go-compile-errors-compared",
-      "source": "post.json",
-      "word_count": 2606,
-      "reasons": [],
-      "duplicate_of": null
     }
   ],
   "retired": [
     {
       "slug": "15-agents-blew-up-our-logs-why-we-pinned-models-logs",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "2026-alert-triage-when-opsgenie-slept-for-you",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "2026-tech-salaries-where-cuts-stopped-where-raises",
       "source": "tombstone",
       "word_count": 0,
       "reasons": [
@@ -1946,6 +2070,33 @@
       "duplicate_of": null
     },
     {
+      "slug": "3-ways-container-builds-got-3x-faster-in-2026",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "40-ai-code-meant-60-more-alerts",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "5-ai-tools-that-let-us-ship-faster-than-sf-teams",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
       "slug": "5-notification-systems-ranked-push-email-sms",
       "source": "tombstone",
       "word_count": 0,
@@ -1956,6 +2107,42 @@
     },
     {
       "slug": "50-locations-50-headaches-edge-native-backends-in",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "7-async-practices-that-cut-meeting-load",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "7-idp-shifts-for-ai-feature-delivery",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "7-kubernetes-resource-traps-that-bite-in-prod",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "7-skills-senior-engineers-need-now-agents-are-live",
       "source": "tombstone",
       "word_count": 0,
       "reasons": [
@@ -1991,7 +2178,178 @@
       "duplicate_of": null
     },
     {
+      "slug": "agent-audit-trails-event-log-vs-state-snapshots",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "agent-code-review-gap-nobody-admits",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "agent-compliance-in-african-fintech-the-cbn-gap",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "agent-flooded-our-api-with-bad-calls-overnight",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "agent-governance-opa-vs-kyverno-after-our-incident",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "agent-reliability-7-metrics-users-trust",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "agent-systems-circuit-breakers-are-not-enough",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "agent-versioning-the-contract-you-forgot",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "agentic-finops-is-a-trap",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "agentic-workflows-how-we-kept-the-lights",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "agents-247-vs-on-demand-42k-bill-shock",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
       "slug": "agents-running-hours-youre-losing-context-fast",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "ai-agent-postmortem-human-loop-vs-blind-replay",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "ai-agent-postmortems-the-three-surprises",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "ai-agent-postmortems-trace-vs-logs-vs-code",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "ai-agents-killed-dev-tool-sales-cycles",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "ai-agents-vs-argo-tekton-which-pipeline-heals-itself",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "ai-alert-triage-cut-pages-80-in-production",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "ai-apps-break-when-you-treat-them-like-regular-software",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "ai-ate-the-niches-first",
       "source": "tombstone",
       "word_count": 0,
       "reasons": [
@@ -2009,7 +2367,250 @@
       "duplicate_of": null
     },
     {
+      "slug": "ai-burnout-why-output-pressure-rose-even-as-tools-got",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "ai-code-40-how-to-keep-it-from-rotting-your-repo",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "ai-code-traps-copilot-vs-cursor-smackdown",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "ai-codebase-onboarding-2-paths-tested",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "ai-era-promotions-hinge-on-this-one-thing",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "ai-feature-drift-why-your-model-died-at-midnight",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "ai-features-m-pesa-paystack-flutterwave-traps",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "ai-freelance-rates-2026-which-stacks-still-pay",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "ai-in-local-currency-costs-that-surprise",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "ai-interviews-4-questions-that-caught-80-of-weak",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "ai-interviews-break-systems-5-real-mistakes-in-2026",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "ai-interviews-broke-system-design-3-patterns-that",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "ai-interviews-now-ask-for-this",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "ai-micro-saas-under-150month-the-real-infra-choices",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "ai-native-apps-break-when-you-copy-old-rules",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "ai-observability-the-metrics-that-matter",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "ai-on-slow-networks-nairobi-teams-2026-playbook",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "ai-pair-prompts-9-setups-we-tried-in-2026",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "ai-proof-your-mid-level-salary",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "ai-reshaped-my-engineering-principles",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "ai-rollouts-live-or-die-by-flags",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "ai-sales-cycles-3x-faster-40-less-talk",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "ai-sales-cycles-why-dev-tools-now-need-3-demos",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "ai-static-analysis-vs-legacy-sast-5x-faster-scans",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "ai-steals-junior-tasks-3-skills-that-protect-pay",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "ai-supply-chain-attacks-what-actually-broke",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
       "slug": "ai-tools-rewrote-my-engineering-rules",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "ai-ui-generation-what-it-fixed-and-what-still-breaks",
       "source": "tombstone",
       "word_count": 0,
       "reasons": [
@@ -2027,6 +2628,42 @@
       "duplicate_of": null
     },
     {
+      "slug": "ai-ui-tools-broke-my-react-flow-heres-why",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "api-abuse-2026-5-attacks-we-missed-until-costs-spiked",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "api-abuse-patterns-rising-in-2026",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "api-attacks-rising-40-the-3-patterns-to-block-now",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
       "slug": "apis-must-die-in-2026",
       "source": "tombstone",
       "word_count": 0,
@@ -2036,7 +2673,70 @@
       "duplicate_of": null
     },
     {
+      "slug": "apm-lied-about-our-ai-incidents",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
       "slug": "arm-in-production-graviton4-vs-ampere-in-2026",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "audit-logs-compliance-vs-performance",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "audit-trails-immutabledb-vs-dynamodb-streams",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "aws-cost-levers-2026-the-3-that-cut-bills-30",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "aws-costs-for-nairobi-saas-2026-bill-split",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "bank-apis-broke-under-african-2g",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "bm25-vs-dense-embeddings-hybrid-search-reality",
       "source": "tombstone",
       "word_count": 0,
       "reasons": [
@@ -2063,7 +2763,160 @@
       "duplicate_of": null
     },
     {
+      "slug": "build-in-public-without-burning-out",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "bundle-size-70-lighter-with-server-components",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "cdc-pipeline-death-spiral-one-bad-llm-call-can-crash",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "choose-no-code-only-when",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "cicd-for-django-in-20ms-africa-networks",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "circleci-still-beats-github-actions-at-50k-builds",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "cloud-agents-burned-18k-8-tools-that-didnt-work",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "computer-use-agents-the-permission-trap",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "context-engineering-the-real-fix-for-agent-hallucinations",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "context-windows-live-longer-than-you-think",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "cpu-based-autoscaling-is-mostly-wrong",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "cqrs-when-it-pays-off-and-when-it-breaks",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "cut-cold-starts-70-lambda-cost-hack",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "cut-false-positives-85-with-this-ci-security-trick",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "dependency-pinning-the-lockfile-lie",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
       "slug": "deploy-a-solo-stack-for-20month-in-2026",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "deployment-platforms-senior-vs-new-hire",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "double-the-price-double-the-revenue",
       "source": "tombstone",
       "word_count": 0,
       "reasons": [
@@ -2081,7 +2934,79 @@
       "duplicate_of": null
     },
     {
+      "slug": "envelope-encryption-with-cloud-kms-key-rotation-traps",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "event-driven-beats-agent-driven-910-times",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
       "slug": "failed-ai-wrappers-2026-what-the-survivors-did-right",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "feature-flags-became-ai-rollout-platforms",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "fintech-features-break-in-ghana-the-real-fix",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "fix-ai-agent-failures-postmortem-guide",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "found-niche-in-2026-saas-that-ai-cant-copy",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "freelance-vs-full-time-african-devs-real-tradeoffs",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "hire-for-agents-not-autocomplete",
       "source": "tombstone",
       "word_count": 0,
       "reasons": [
@@ -2099,7 +3024,232 @@
       "duplicate_of": null
     },
     {
+      "slug": "json-modes-hidden-costs-revealed",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "json-modes-silent-failures-exposed",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "keep-multi-model-systems-stable-6-rules-that-worked",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "kill-noisy-alerts-the-triage-system-that-restored-sleep",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "kubernetes-or-nomad-the-real-experiment-cost-split",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "legacy-systems-what-new-hires-find-in-week-one",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "llm-evals-skip-the-hype-track-these-4-metrics",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "llm-output-metrics-that-actually-move-the-needle",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "m-pesa-failures-cost-us-40-hours",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "marketing-without-budget-5k-mrr-in-18-months",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
       "slug": "mcp-servers-real-time-pipelines-without-agents",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "mcp-vs-a2a-pick-the-wrong-layer",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "mentoring-without-formal-authority-the-invisible-mandate",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "message-queues-vs-event-streams-7-traps",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "meter-dev-tool-pricing-in-2026",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "micro-saas-niches-eaten-by-ai-in-2026",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "migrations-stop-running-them-live",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "move-images-50-faster-in-2026-with-starlink-cdn",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "multi-agent-dx-langgraph-vs-crewai-gaps",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "multi-agent-handoffs-the-latency-tax-nobody-measures",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "multi-agent-systems-break-first",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "multi-agent-systems-when-they-quietly-degrade",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "ndpr-2026-broke-fintech-apis",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "negotiate-2026-pay-when-ai-steals-40-of-your-job",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "negotiate-pay-in-2026-with-ai-proof-points",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "negotiate-salaries-with-ai-skills-in-2026",
       "source": "tombstone",
       "word_count": 0,
       "reasons": [
@@ -2117,7 +3267,187 @@
       "duplicate_of": null
     },
     {
+      "slug": "neon-vs-planetscale-vs-turso-which-broke-first",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "nigerias-2026-api-rules-broke-our-microservices",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "nodejs-memory-leak-find-it-in-10-min",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "observability-agents-lied-to-us",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "observe-llm-features-90-faster",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "offline-agent-workflows-for-last-mile-ops",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "offline-first-apps-what-3g-markets-taught-us",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "one-misconfigured-vector-db-killed-our-rag-pipeline",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "one-payment-stack-for-kenya-nigeria-ghana",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "open-banking-apis-the-integration-traps",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "open-source-contributions-the-credibility-trap",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "papss-and-mobile-money-where-integration-breaks",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
       "slug": "pass-interviews-without-a-cs-degree",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "portfolio-projects-hiring-managers-skip",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "portfolio-projects-that-hire-remote-senior-devs",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "portfolio-that-hires-show-constraints-not-code",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "postgres-17-buried-redis-s3-cron",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "pr-checklists-are-dead-ai-agents-do-reviews-now",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "price-ai-proof-skills-in-2026",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "price-saas-tools-in-2026-what-we-learned-pricing-a",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "price-your-remote-job-like-a-new-york-dev",
       "source": "tombstone",
       "word_count": 0,
       "reasons": [
@@ -2135,7 +3465,214 @@
       "duplicate_of": null
     },
     {
+      "slug": "promotions-in-the-ai-era-the-mechanism",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "prompt-injection-got-the-hype-poison-data-ruined-us",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "prompt-injections-hidden-aws-tax",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
       "slug": "purpose-built-ai-is-a-trap-for-solo-founders",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "pypi-poisoned-models-hit-prod-in-2025",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "rag-pipelines-4-silent-prod-killers",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "react-19-compiler-my-components-changed-how",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "rebalance-pay-when-ai-fills-half-your-role",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "remote-premium-rates-skills-ai-cant-copy",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "remote-salary-negotiate-without-sounding-cheap",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "remote-work-in-2026-which-tools-survived",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "replace-managed-services-with-postgres-17",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "runbooks-vs-ai-which-cuts-outages-50",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "save-12kmonth-cloud-egress-costs-in-2026",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "security-engineering-isnt-a-ladder",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "self-healing-ai-agents-vs-rule-based-ops-40-fewer",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "self-service-ai-tooling-the-permission-trap",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "senior-engineer-the-bar-moved-nobody-updated-the-rubric",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "senior-engineer-title-inflation-in-2026",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "senior-role-projects-3-real-paths",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "senior-without-the-title-what-stalls-engineers",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "ship-1mb-pages-on-4g-starlink-africa-case-study",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "ship-a-solo-project-pipeline-under-20month",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "ship-logs-at-50k-eps-opentelemetry-fluent-bit-clickhouse",
       "source": "tombstone",
       "word_count": 0,
       "reasons": [
@@ -2153,7 +3690,106 @@
       "duplicate_of": null
     },
     {
+      "slug": "show-real-work-not-ai-clones",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
       "slug": "signals-5-state-tricks-that-broke-my-app",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "skip-m-pesa-build-one-api-for-3-african-markets",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "slos-for-agentic-features-beyond-latency",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "small-language-models-the-classifier-trap",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "spot-instances-vs-on-demand-for-ai-experiments",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "starlink-4g-fallback-serve-pages-under-800ms",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "starlink-in-production-what-changed-in-our-stack",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "stay-relevant-when-tools-change-faster-than-you-can",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "stop-false-positives-in-ci-scanning-now",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "stop-guessing-tech-stacks-validate-tools-in-2-hours",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "stride-is-a-checklist-not-a-threat-model",
       "source": "tombstone",
       "word_count": 0,
       "reasons": [
@@ -2171,7 +3807,196 @@
       "duplicate_of": null
     },
     {
+      "slug": "tame-python-asyncs-hidden-traps",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "technical-debt-defend-priorities-to-stakeholders",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "temporal-changed-our-agent-retries-for-good",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "thundering-herd-the-hidden-scaling-trap",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "tool-calling-patterns-patterns-that-survive-load-vs",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "trim-llm-bills-3-finops-moves-that-work",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "two-engineer-classes-the-ai-tool-norm-trap",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "ussd-fintech-in-2026-the-300m-user-channel-nobody",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "velocity-up-ownership-down-team-scaling-trap",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "webhooks-2026-retries-idempotency-and-the-9995",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "which-ai-wrappers-made-money-in-2026",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "who-owns-ai-generated-code",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "who-signs-off-on-ai-code",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "why-ai-interviewers-failed-68-of-us-in-2026",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "why-does-my-agent-version-break-clients",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "why-does-my-model-drift-after-deploy",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
       "slug": "why-i-picked-playwright-and-vitest-in-2026",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "why-monoliths-die-slowly-in-2026",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "why-our-schema-survived-ai-scaling",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "why-platform-metrics-lie",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "why-scaling-agents-kills-plain-logs",
+      "source": "tombstone",
+      "word_count": 0,
+      "reasons": [
+        "tombstone (pipeline-managed, noindex)"
+      ],
+      "duplicate_of": null
+    },
+    {
+      "slug": "world-models-wont-replace-your-backend",
       "source": "tombstone",
       "word_count": 0,
       "reasons": [

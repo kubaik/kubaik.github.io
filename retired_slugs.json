@@ -47,6 +47,10 @@
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
     "source": "ledger_diff"
   },
+  "7-code-review-traps-when-ai-writes-half-your-code": {
+    "retired_at": "2026-12-01T08:55:33.009399+00:00",
+    "source": "ledger_diff"
+  },
   "7-idp-shifts-for-ai-feature-delivery": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
     "source": "ledger_diff"
@@ -61,6 +65,10 @@
   },
   "7-ways-to-earn-extra-in-2026-without-shipping-saas": {
     "retired_at": "2026-10-26T09:14:08.122341+00:00",
+    "source": "ledger_diff"
+  },
+  "7-ways-to-measure-prompt-platform-roi-in-2026": {
+    "retired_at": "2026-12-01T08:55:33.009399+00:00",
     "source": "ledger_diff"
   },
   "9-ai-wrapper-plays-that-worked-in-2026": {
@@ -159,6 +167,10 @@
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
     "source": "ledger_diff"
   },
+  "ai-chats-hidden-wcag-fails": {
+    "retired_at": "2026-12-01T08:55:33.009399+00:00",
+    "source": "ledger_diff"
+  },
   "ai-code-40-how-to-keep-it-from-rotting-your-repo": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
     "source": "ledger_diff"
@@ -175,12 +187,20 @@
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
     "source": "ledger_diff"
   },
+  "ai-errors-hide-in-plain-latency": {
+    "retired_at": "2026-12-01T08:55:33.009399+00:00",
+    "source": "ledger_diff"
+  },
   "ai-feature-drift-why-your-model-died-at-midnight": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
     "source": "ledger_diff"
   },
   "ai-features-m-pesa-paystack-flutterwave-traps": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
+    "source": "ledger_diff"
+  },
+  "ai-fixes-legacy-code-nobody-owns": {
+    "retired_at": "2026-12-01T08:55:33.009399+00:00",
     "source": "ledger_diff"
   },
   "ai-freelance-rates-2026-which-stacks-still-pay": {
@@ -303,6 +323,10 @@
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
     "source": "ledger_diff"
   },
+  "audit-logs-ship-them-fast-keep-them-forever": {
+    "retired_at": "2026-12-01T08:55:33.009399+00:00",
+    "source": "ledger_diff"
+  },
   "audit-trails-immutabledb-vs-dynamodb-streams": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
     "source": "ledger_diff"
@@ -325,6 +349,10 @@
   },
   "bootstrapped-5k-mrr-without-ads": {
     "retired_at": "2026-10-26T09:14:08.122341+00:00",
+    "source": "ledger_diff"
+  },
+  "boring-aws-lambda-layers-that-dont-lock": {
+    "retired_at": "2026-12-01T08:55:33.009399+00:00",
     "source": "ledger_diff"
   },
   "build-apps-that-still-work-on-500-ms-latency": {
@@ -387,6 +415,10 @@
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
     "source": "ledger_diff"
   },
+  "database-restore-drills-that-mean-something": {
+    "retired_at": "2026-12-01T08:55:33.009399+00:00",
+    "source": "ledger_diff"
+  },
   "dependency-pinning-the-lockfile-lie": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
     "source": "ledger_diff"
@@ -397,6 +429,10 @@
   },
   "deployment-platforms-senior-vs-new-hire": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
+    "source": "ledger_diff"
+  },
+  "detect-lazy-agents-without-false-alarms": {
+    "retired_at": "2026-12-01T08:55:33.009399+00:00",
     "source": "ledger_diff"
   },
   "double-the-price-double-the-revenue": {
@@ -479,12 +515,20 @@
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
     "source": "ledger_diff"
   },
+  "log-audit-costs-without-breaking-compliance": {
+    "retired_at": "2026-12-01T08:55:33.009399+00:00",
+    "source": "ledger_diff"
+  },
   "m-pesa-failures-cost-us-40-hours": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
     "source": "ledger_diff"
   },
   "marketing-without-budget-5k-mrr-in-18-months": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
+    "source": "ledger_diff"
+  },
+  "mcp-hidden-cost-traps": {
+    "retired_at": "2026-12-01T08:55:33.009399+00:00",
     "source": "ledger_diff"
   },
   "mcp-servers-real-time-pipelines-without-agents": {
@@ -513,6 +557,14 @@
   },
   "migrations-stop-running-them-live": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
+    "source": "ledger_diff"
+  },
+  "model-router-keep-it-simple-keep-it-local": {
+    "retired_at": "2026-12-01T08:55:33.009399+00:00",
+    "source": "ledger_diff"
+  },
+  "most-llm-cost-dashboards-lie": {
+    "retired_at": "2026-12-01T08:55:33.009399+00:00",
     "source": "ledger_diff"
   },
   "move-images-50-faster-in-2026-with-starlink-cdn": {
@@ -603,12 +655,20 @@
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
     "source": "ledger_diff"
   },
+  "orchestration-tax-kills-multi-agent-systems": {
+    "retired_at": "2026-12-01T08:55:33.009399+00:00",
+    "source": "ledger_diff"
+  },
   "papss-and-mobile-money-where-integration-breaks": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
     "source": "ledger_diff"
   },
   "pass-interviews-without-a-cs-degree": {
     "retired_at": "2026-10-26T09:14:08.122341+00:00",
+    "source": "ledger_diff"
+  },
+  "pick-one-stripe-lemon-squeezy-paddle-in-2026": {
+    "retired_at": "2026-12-01T08:55:33.009399+00:00",
     "source": "ledger_diff"
   },
   "portfolio-projects-hiring-managers-skip": {
@@ -659,6 +719,10 @@
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
     "source": "ledger_diff"
   },
+  "property-based-testing-vs-example-tests-the-bug-gap": {
+    "retired_at": "2026-12-01T08:55:33.009399+00:00",
+    "source": "ledger_diff"
+  },
   "purpose-built-ai-is-a-trap-for-solo-founders": {
     "retired_at": "2026-10-30T12:24:31.521891+00:00",
     "source": "ledger_diff"
@@ -697,6 +761,10 @@
   },
   "runbooks-vs-ai-which-cuts-outages-50": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
+    "source": "ledger_diff"
+  },
+  "sandboxed-computer-use-agents-with-gvisor": {
+    "retired_at": "2026-12-01T08:55:33.009399+00:00",
     "source": "ledger_diff"
   },
   "save-12kmonth-cloud-egress-costs-in-2026": {
@@ -767,6 +835,10 @@
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
     "source": "ledger_diff"
   },
+  "soft-deletes-fail-what-breaks-first": {
+    "retired_at": "2026-12-01T08:55:33.009399+00:00",
+    "source": "ledger_diff"
+  },
   "spot-instances-vs-on-demand-for-ai-experiments": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
     "source": "ledger_diff"
@@ -829,6 +901,10 @@
   },
   "ussd-fintech-in-2026-the-300m-user-channel-nobody": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
+    "source": "ledger_diff"
+  },
+  "ussdsms-fallback-the-session-trap": {
+    "retired_at": "2026-12-01T08:55:33.009399+00:00",
     "source": "ledger_diff"
   },
   "velocity-up-ownership-down-team-scaling-trap": {

@@ -1,9 +1,18 @@
 {
-  "generated_at": "2026-11-30T08:32:51Z",
+  "generated_at": "2026-12-01T08:54:47Z",
   "dry_run": false,
   "min_score": 0.5,
   "max_deletions": 2,
-  "total_candidates_found": 0,
-  "acted": [],
+  "total_candidates_found": 1,
+  "acted": [
+    {
+      "slug": "7-code-review-traps-when-ai-writes-half-your-code",
+      "title": "Reviewing AI-generated code: seven recurring failure modes",
+      "words": 2597,
+      "score": 0.5,
+      "keeper_slug": "agent-code-review-7-traps-that-slip-through",
+      "keeper_title": "Seven recurring defects in AI-generated code"
+    }
+  ],
   "deferred": []
 }
