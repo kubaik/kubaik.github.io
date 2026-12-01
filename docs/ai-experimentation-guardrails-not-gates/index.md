@@ -4,7 +4,7 @@
 
 Most tutorials describe the happy path of an AI feature: pick a model, send a prompt, render the output. The failure modes show up later, when dozens of developers across an organization want to do that at once.
 
-A common pattern in organizations adopting LLM features looks like this. Product managers want fast validation of an AI hypothesis. Developers need an API key and a place to run code. The platform or MLOps team is the only group with authority to provision cloud resources and manage provider credentials. Requests queue up. The queue becomes the bottleneck, and the bottleneck produces shadow IT: personal provider accounts, hardcoded keys in repositories, and Lambda functions nobody knows exist until the bill arrives.
+A common pattern in organizations adopting LLM features looks like this. Product managers want fast validation of an AI hypothesis. Developers need an API key and a place to run code. The platform or MLOps team is the only group with authority to provision cloud resources and manage provider credentials. Requests queue up. The queue becomes the bottleneck, and the bottleneck produces shadow IT: personal provider accounts, hardcoded keys in repositories, and functions nobody knows exist until the bill arrives.
 
 The goal is not to eliminate that central team. It is to stop the central team from being a manual approval gate for every experiment. The workable alternative is a self-service layer with guardrails baked in: a standardized provisioning path that is fast enough to use voluntarily, and constrained enough that cost, security, and observability are handled by default rather than by policy review.
 
@@ -39,7 +39,7 @@ A typical resource set for one sandbox:
 
 The key architectural decision is the proxy. Every LLM call flows through one function that the platform team controls. That function is where authentication, routing, budget enforcement, logging, and credential handling live. The developer never sees the underlying provider key, and the platform team never has to review each request by hand.
 
-The tradeoff is real and worth stating: the proxy adds a hop of latency and becomes a shared dependency. If it is down, every experiment is down. That is why the proxy needs to be stateless, horizontally scalable, and instrumented from day one.
+The tradeoff is real and worth stating: the proxy adds a hop of latency and becomes a shared dependency. If it is down, every experiment is down. That is why the proxy needs to be stateless, horizontally scalable, and instrumented from day one. AWS documents the relevant concurrency and scaling behavior for Lambda in its [developer guide](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html), and API Gateway's throttling limits are documented in [its own guide](https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html); both are worth reading before sizing the proxy.
 
 ## Proxy logic: budget enforcement and routing
 
@@ -108,9 +108,11 @@ def lambda_handler(event, context):
 
 Two details matter more than they appear to.
 
-First, the token count has to come from somewhere trustworthy. Counting tokens in the proxy before dispatch is approximate for some providers; reconciling against the provider's reported usage after the call is more accurate but means the budget check is always one request behind. A workable compromise is to pre-count, enforce, then reconcile the counter asynchronously. Either way, never accept a client-supplied token count as the basis for budget enforcement.
+First, the token count has to come from somewhere trustworthy. Counting tokens in the proxy before dispatch is approximate for some providers; reconciling against the provider's reported usage after the call is more accurate but means the budget check is always one request behind. A workable compromise is to pre-count, enforce, then reconcile the counter asynchronously. Either way, never accept a client-supplied token count as the basis for budget enforcement. Provider APIs generally return usage metadata in the response body; for example, the Amazon Bedrock [Converse API](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_Converse.html) returns token usage fields that can be used for reconciliation.
 
-Second, the counter update must be atomic. A read-then-write pattern lets concurrent requests all read the same value and all pass the check, which is exactly how a budget cap gets exceeded under load. The conditional update above fails the write if another request already pushed the counter over the limit, and the proxy translates that failure into a `429`.
+Second, the counter update must be atomic. A read-then-write pattern lets concurrent requests all read the same value and all pass the check, which is exactly how a budget cap gets exceeded under load. The conditional update above fails the write if another request already pushed the counter over the limit, and the proxy translates that failure into a `429`. DynamoDB's [conditional write semantics](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/WorkingWithItems.html) are the mechanism being relied on here: the write succeeds only if the condition holds at the moment of the write.
+
+Note one subtlety in the code above: the `ConditionExpression` compares against `max_monthly_tokens`, which must exist as an attribute on the item. If it is absent, the condition fails and every request is rejected. Validate the schema at provisioning time rather than discovering this in production.
 
 ## Provisioning: one module, consistent tags
 
@@ -152,9 +154,9 @@ resource "aws_api_gateway_rest_api" "experiment_api" {
 }
 ```
 
-The tags are not decoration. They are the join key between an experiment and its spend. If the tags are missing or inconsistent, cost attribution breaks, and the platform team loses the ability to answer the only question that matters when a bill spikes: which experiment caused this?
+The tags are not decoration. They are the join key between an experiment and its spend. If the tags are missing or inconsistent, cost attribution breaks, and the platform team loses the ability to answer the only question that matters when a bill spikes: which experiment caused this? AWS's [tagging best practices](https://docs.aws.amazon.com/tag-editor/latest/userguide/tagging.html) describe the mechanics; the discipline of applying them uniformly is what makes cost allocation possible.
 
-The IAM role deserves the same care. Scope it to the specific model invocation actions the experiment is configured for, and nothing broader. A proxy that can call every model in every region is a much larger blast radius than one that can call a single model.
+The IAM role deserves the same care. Scope it to the specific model invocation actions the experiment is configured for, and nothing broader. A proxy that can call every model in every region is a much larger blast radius than one that can call a single model. The [IAM policy evaluation logic](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html) is explicit that an explicit deny always wins and that the default is deny, so start from a policy that grants only the needed actions rather than starting broad and narrowing later.
 
 ## What to measure, and how
 
@@ -177,6 +179,8 @@ Two of these are worth elaborating.
 
 For cost per experiment, the arithmetic is straightforward once you have the inputs: multiply tokens by the provider's per-token price, add the fixed cost of the sandbox resources (compute, gateway requests, storage), and divide by the number of active experiments. Do this with your own rates rather than borrowing figures from someone else's writeup, because provider pricing changes and your resource mix will not match anyone else's.
 
+*Illustrative example (numbers are assumptions, not measurements).* Suppose an experiment sends 2,000 requests per month, averaging 1,500 input tokens and 400 output tokens each. That is 3,000,000 input tokens and 800,000 output tokens per month. If the provider charges $3 per million input tokens and $15 per million output tokens, the model cost is (3 × $3) + (0.8 × $15) = $9 + $12 = $21 per month. Add the sandbox's fixed resource cost, say $15 per month for compute, gateway requests, and storage at list prices, for roughly $36 per experiment-month. The point of the worked example is the method, not the dollar figure: substitute your own request volume, token mix, and rates.
+
 ## Failure modes to design against
 
 **Provider throttling.** External model endpoints apply their own rate limits, and a shared proxy concentrates all experiment traffic behind one set of credentials. Without retry with exponential backoff and jitter, and without a circuit breaker, a burst from one experiment can cause failures across all of them. Build retry logic into the proxy from the start; retrofitting it after an incident is more expensive.
@@ -187,7 +191,9 @@ For cost per experiment, the arithmetic is straightforward once you have the inp
 
 **Overly generous defaults.** A sandbox with a high default budget cap will produce surprise bills before anyone notices. Start with tight defaults and require an explicit, recorded request to raise them. The friction is the point: it forces a moment of cost awareness at the right time.
 
-**Logging sensitive data.** Requests and responses logged for observability can contain user data or secrets. Redact at the proxy, and treat the log store as sensitive infrastructure rather than a debugging convenience.
+**Logging sensitive data.** Requests and responses logged for observability can contain user data or secrets. Redact at the proxy, and treat the log store as sensitive infrastructure rather than a debugging convenience. The OWASP [Top 10 for LLM Applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/) lists sensitive information disclosure as a distinct risk class, and logging pipelines are a common place for it to happen.
+
+**Silent budget exhaustion.** When the cap is hit, experiments fail with `429` and no one may notice until a demo breaks. Emit a metric or alert at, say, 80% of the cap so the team can request an increase before the wall.
 
 ## Decision checklist
 
