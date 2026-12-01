@@ -48,3 +48,38 @@ def test_probation_attempts_roundtrip(tmp_path):
     data = ep.record_probation_attempts(["b"], {"a": ["e3"]}, f)
     assert data == {"a": {"attempts": 2, "last_errors": ["e3"],
                           "last_attempt_at": data["a"]["last_attempt_at"]}}
+
+
+def test_strip_links_keeps_text():
+    c = "See [the spec](https://example.org/x) and [docs](https://ok.org/)."
+    assert ep.strip_links(c, ["https://example.org/x"]) == "See the spec and [docs](https://ok.org/)."
+
+
+def test_dead_links_classification(monkeypatch):
+    import requests
+
+    codes = {"https://ok.org/": 200, "https://bot.org/": 403, "https://gone.org/x": 404,
+             "https://err.org/": 503}
+
+    class R:
+        def __init__(self, c):
+            self.status_code = c
+
+        def close(self):
+            pass
+
+    def fake(url, **kw):
+        if url == "https://dns.invalid/":
+            raise requests.ConnectionError("dns")
+        return R(codes[url])
+
+    monkeypatch.setattr(requests, "head", fake)
+    monkeypatch.setattr(requests, "get", fake)
+    body = " ".join(f"[x]({u})" for u in list(codes) + ["https://dns.invalid/", "https://kubailabs.com/a/"])
+    assert sorted(ep.dead_links(body)) == ["https://dns.invalid/", "https://err.org/", "https://gone.org/x"]
+
+
+def test_repetitive_draft_rejected(tmp_path):
+    srcs = "[a](https://docs.python.org/3/) [b](https://www.postgresql.org/docs/)"
+    loop = " ".join(["Consumer groups track delivery per consumer in a stream."] * 50)
+    assert "repetitive" in ep.publish_problem("Redis streams consumer groups", "r", loop + " " + srcs, tmp_path)

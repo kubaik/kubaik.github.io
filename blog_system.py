@@ -5175,6 +5175,30 @@ Return ONLY the JSON object.""",
 
         pre_save_gate(post, self.output_dir)
 
+        # Site-level value gate for NEW posts (topical scope, honest title, >=2
+        # primary-source domains, few invented scenarios, no duplicate search
+        # intent). Runs BEFORE ensure_sources: the keyword-mapped "Official
+        # documentation" links it appends must never count as the article's own
+        # sources. Links are verified live first; invented URLs are unlinked so
+        # they cannot count either. Re-saves of existing posts are governed by
+        # build-time probation instead.
+        if not (Path(self.output_dir) / post.slug / "post.json").exists():
+            if os.getenv("SOURCE_VERIFY_ONLINE", "1") == "1":
+                _dead = editorial_policy.dead_links(post.content)
+                if _dead:
+                    post.content = editorial_policy.strip_links(post.content, _dead)
+                    print(f"  🔗 Unlinked {len(_dead)} dead/invented source URL(s): "
+                          + ", ".join(_dead[:5]))
+            _policy_problem = editorial_policy.publish_problem(
+                post.full_title or post.title, post.slug, post.content,
+                Path(self.output_dir),
+            )
+            if _policy_problem:
+                raise ValueError(
+                    f"Refusing to save '{post.title}': {_policy_problem} "
+                    "(adsense_fixes/editorial_policy.py)."
+                )
+
         # Primary sources: code-driven, verified, no LLM (generation_guards.ensure_sources).
         try:
             post.content, _n_src = gg.ensure_sources(
@@ -5189,21 +5213,6 @@ Return ONLY the JSON object.""",
         ):
             post.monetization_data = dict(post.monetization_data or {})
             post.monetization_data["needs_source_review"] = True
-
-        # Site-level value gate for NEW posts (topical scope, honest title, >=2
-        # primary-source domains, few invented scenarios, no duplicate search
-        # intent). Runs after ensure_sources so verified links count. Re-saves of
-        # existing posts are governed by build-time probation instead.
-        if not (Path(self.output_dir) / post.slug / "post.json").exists():
-            _policy_problem = editorial_policy.publish_problem(
-                post.full_title or post.title, post.slug, post.content,
-                Path(self.output_dir),
-            )
-            if _policy_problem:
-                raise ValueError(
-                    f"Refusing to save '{post.title}': {_policy_problem} "
-                    "(adsense_fixes/editorial_policy.py)."
-                )
 
         is_dup, dup_slug, dup_title, dup_score = self.content_duplicate_gate.check(
             title=post.title,

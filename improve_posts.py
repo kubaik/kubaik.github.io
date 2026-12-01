@@ -60,32 +60,8 @@ SOURCES_RULE_PROBATION = (
 
 
 def _dead_links(body: str, timeout: float = 10.0):
-    """External links in body that do not exist.
-
-    Dead  = DNS/connection failure, 404, 410 or 5xx (after a GET fallback).
-    Alive = 2xx/3xx, and 401/403/405/429: the server answered but refuses
-    scripted clients (bot protection on e.g. iso20022.org rejected a real,
-    official URL). An invented path on a real docs site still returns 404."""
-    import requests
-
-    ua = {"User-Agent": "Mozilla/5.0 (compatible; kubailabs-linkcheck/1.1; +https://kubailabs.com)"}
-    blocked_but_alive = {401, 403, 405, 429}
-    dead = []
-    for url in sorted(set(re.findall(r"\]\((https?://[^)\s]+)\)", body))):
-        status = None
-        for method in ("head", "get"):
-            try:
-                r = getattr(requests, method)(url, allow_redirects=True, timeout=timeout,
-                                              headers=ua, stream=(method == "get"))
-                status = r.status_code
-                r.close()
-            except requests.RequestException:
-                status = None
-            if status is not None and (status < 400 or status in blocked_but_alive):
-                break
-        if status is None or not (status < 400 or status in blocked_but_alive):
-            dead.append(url)
-    return dead
+    """Shared with the publish gate: adsense_fixes.editorial_policy.dead_links."""
+    return editorial_policy.dead_links(body, timeout)
 
 
 FOOTER_SPLIT = "\n---\n\n### About this article"

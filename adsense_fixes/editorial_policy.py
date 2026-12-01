@@ -162,6 +162,46 @@ def probation_slugs(docs_dir: Path) -> Set[str]:
     return out
 
 
+# ── Live link verification (publish gate + probation rewrites) ─────────────
+_MD_LINK = re.compile(r"\[([^\]]*)\]\((https?://[^)\s]+)\)")
+BLOCKED_BUT_ALIVE = {401, 403, 405, 429}
+
+
+def dead_links(content: str, timeout: float = 10.0) -> List[str]:
+    """External links that do not exist.
+
+    Dead  = DNS/connection failure, 404, 410 or 5xx (HEAD, then GET fallback).
+    Alive = 2xx/3xx, and 401/403/405/429 (server answered but refuses scripts,
+    e.g. bot-protected iso20022.org). An invented path on a real docs site
+    still returns 404, which is how LLM-invented "sources" are caught."""
+    import requests
+
+    ua = {"User-Agent": "Mozilla/5.0 (compatible; kubailabs-linkcheck/1.1; +https://kubailabs.com)"}
+    dead = []
+    for url in sorted({u for _, u in _MD_LINK.findall(content or "")
+                       if not any(h in u for h in OWN_HOSTS)}):
+        status = None
+        for method in ("head", "get"):
+            try:
+                r = getattr(requests, method)(url, allow_redirects=True, timeout=timeout,
+                                              headers=ua, stream=(method == "get"))
+                status = r.status_code
+                r.close()
+            except requests.RequestException:
+                status = None
+            if status is not None and (status < 400 or status in BLOCKED_BUT_ALIVE):
+                break
+        if status is None or not (status < 400 or status in BLOCKED_BUT_ALIVE):
+            dead.append(url)
+    return dead
+
+
+def strip_links(content: str, urls: Iterable[str]) -> str:
+    """[text](url) -> text for each url; the sentence stays, the fake source goes."""
+    bad = set(urls)
+    return _MD_LINK.sub(lambda m: m.group(1) if m.group(2) in bad else m.group(0), content or "")
+
+
 # ── Probation rewrite attempts (written by improve_posts.py --probation) ────
 PROBATION_ATTEMPTS_FILE = Path(__file__).resolve().parent.parent / "adsense_recovery" / "probation_attempts.json"
 MAX_PROBATION_ATTEMPTS = 3   # failed automated rewrites before a post is deleted
@@ -229,6 +269,17 @@ def duplicate_intent(title: str, slug: str, content: str, docs_dir: Path,
 
 
 # ── Publish gate (new posts) ────────────────────────────────────────────────
+MIN_UNIQUE_SENTENCE_RATIO = 0.95   # every current post scores >= 0.985
+
+
+def unique_sentence_ratio(content: str) -> float:
+    """Share of distinct prose sentences (>= 6 words, code excluded). Catches
+    padded/looping LLM output; the existing corpus scores 0.985-1.0."""
+    text = re.sub(r"```.*?```", " ", content or "", flags=re.S)
+    sents = [x.strip().lower() for x in re.split(r"(?<=[.!?])\s+", text) if len(x.split()) >= 6]
+    return len(set(sents)) / len(sents) if sents else 1.0
+
+
 def publish_problem(title: str, slug: str, content: str, docs_dir: Path) -> Optional[str]:
     """Return a rejection reason, or None. Called by BlogSystem.save_post()."""
     p = title_problem(title, slug)
@@ -237,6 +288,9 @@ def publish_problem(title: str, slug: str, content: str, docs_dir: Path) -> Opti
     n = len(source_domains(content))
     if n < MIN_SOURCE_DOMAINS:
         return f"only {n} primary-source domain(s); need {MIN_SOURCE_DOMAINS}"
+    u = unique_sentence_ratio(content)
+    if u < MIN_UNIQUE_SENTENCE_RATIO:
+        return f"repetitive text: only {u:.0%} of sentences are unique (min {MIN_UNIQUE_SENTENCE_RATIO:.0%})"
     k = illustrative_count(content)
     if k > MAX_ILLUSTRATIVE_PUBLISH:
         return f"{k} 'illustrative' scenarios; max {MAX_ILLUSTRATIVE_PUBLISH}"

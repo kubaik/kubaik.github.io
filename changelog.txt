@@ -179,3 +179,24 @@ Deletion bookkeeping (2026-12-01)
   ledgers keep the slugs: docs/_removed_posts.json (tombstones),
   blocked_topics.json (no regeneration), published_slugs.json, .preflight_index.
   process_regeneration_queue marks missing posts resolved (never recreates).
+
+New-post quality review (2026-12-01)
+------------------------------------
+Traced every path to docs/: only `blog_system.py auto` creates posts, via
+save_post(); other writers only edit existing posts. Gates in order: velocity
+(hold, probation <= 25%, 3/week, 1/day) -> word count >= 1800 -> claim gate ->
+narrative-title -> pre_save_gate -> editorial_policy -> ensure_sources ->
+duplicate-content -> slug collision -> title validator.
+Fixed:
+* Links in new posts were never verified live; LLM-invented URLs could count as
+  sources. save_post now checks every external link (editorial_policy.dead_links,
+  shared with improve_posts) and unlinks dead/invented ones before counting.
+  Network failure -> links count as dead -> post rejected (fails closed).
+* editorial_policy gate ran after ensure_sources, so its keyword-mapped filler
+  links could satisfy ">= 2 primary-source domains". Gate now runs first.
+* No repetition check: a draft repeating one sentence 170x was saved. New:
+  unique-sentence ratio >= 0.95 (all 247 current posts score >= 0.985).
+Verified on a copy with save_post(): no-source, invented-URL, career and
+repetitive drafts rejected; a draft with 2 real sources saved. 27 tests pass.
+Sanity: 235/247 current posts would pass as new drafts; the 12 that would not
+hit stricter new-post rules (duplicate intent, incident title).
