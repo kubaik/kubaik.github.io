@@ -13,7 +13,7 @@
 
 'use strict';
 
-const CACHE_VERSION = 'v1796626795';
+const CACHE_VERSION = 'v1796650992';
 const CACHE_SHELL = `shell-${CACHE_VERSION}`;
 const CACHE_PAGES = `pages-${CACHE_VERSION}`;
 const CACHE_IMAGES = `images-${CACHE_VERSION}`;
