@@ -7,14 +7,6 @@ Total: 109 kept posts not yet indexed (from the Dec 7 export). Order: rewritten 
 
 ## Day 2 — Tue 08 Dec
 
-- [ ] https://kubailabs.com/currency-switch-fails-in-ghana-one-config-file-to-rule/ _(crawled, not indexed)_
-- [ ] https://kubailabs.com/m-pesa-daraja-20-your-2026-migration-checklist/ _(crawled, not indexed)_
-- [ ] https://kubailabs.com/stop-assuming-payment-apis-never-fail/ _(crawled, not indexed)_
-- [ ] https://kubailabs.com/multi-agent-systems-why-failures-hide/ _(crawled, not indexed)_
-- [ ] https://kubailabs.com/edge-agents-vs-cloud-round-trips-in-2026/ _(crawled, not indexed)_
-- [ ] https://kubailabs.com/python-deps-uv-vs-poetry-vs-pip-tools/ _(crawled, not indexed)_
-- [ ] https://kubailabs.com/ai-payments-break-in-m-pesa-first/ _(crawled, not indexed)_
-- [ ] https://kubailabs.com/rag-is-not-enough-hybrid-search-reranking-in-2026/ _(crawled, not indexed)_
 - [ ] https://kubailabs.com/debug-ai-agents-failures-arent-just-bugs/ _(crawled, not indexed)_
 - [ ] https://kubailabs.com/ai-agents-circuit-breakers-are-not-optional/ _(crawled, not indexed)_
 
