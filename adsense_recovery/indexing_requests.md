@@ -5,21 +5,8 @@ Stop for the day if you see "Quota exceeded" and carry the rest over.
 
 Total: 109 kept posts not yet indexed (from the Dec 7 export). Order: rewritten posts Google rejected → other crawled-not-indexed → never-crawled posts (core fintech / Python / LLM topics and best-sourced first).
 
-## Day 2 — Tue 08 Dec
-
-- [ ] https://kubailabs.com/debug-ai-agents-failures-arent-just-bugs/ _(crawled, not indexed)_
-- [ ] https://kubailabs.com/ai-agents-circuit-breakers-are-not-optional/ _(crawled, not indexed)_
-
 ## Day 3 — Wed 09 Dec
 
-- [ ] https://kubailabs.com/when-flags-become-experiments/ _(crawled, not indexed)_
-- [ ] https://kubailabs.com/event-sourcing-pay-the-complexity-tax-only-here/ _(crawled, not indexed)_
-- [ ] https://kubailabs.com/waf-and-bot-management-what-they-miss/ _(crawled, not indexed)_
-- [ ] https://kubailabs.com/self-service-is-broken-without-ai-ops/ _(crawled, not indexed)_
-- [ ] https://kubailabs.com/ai-ops-pagerduty-vs-opsgenie-which-burns-your-team/ _(crawled, not indexed)_
-- [ ] https://kubailabs.com/on-call-without-derailing-projects/ _(crawled, not indexed)_
-- [ ] https://kubailabs.com/rate-limiters-burst-vs-abuse-two-designs/ _(crawled, not indexed)_
-- [ ] https://kubailabs.com/llm-risks-underestimated-in-owasp-top-10/ _(never crawled)_
 - [ ] https://kubailabs.com/llmops-2026-evaluation-stack-that-replaced-rag-dashboards/ _(never crawled)_
 - [ ] https://kubailabs.com/built-a-multi-agent-system-without-langgraph/ _(never crawled)_
 
