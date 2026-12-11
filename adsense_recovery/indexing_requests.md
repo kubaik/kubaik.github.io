@@ -5,22 +5,8 @@ Stop for the day if you see "Quota exceeded" and carry the rest over.
 
 Total: 109 kept posts not yet indexed (from the Dec 7 export). Order: rewritten posts Google rejected → other crawled-not-indexed → never-crawled posts (core fintech / Python / LLM topics and best-sourced first).
 
-## Day 3 — Wed 09 Dec
-
-- [ ] https://kubailabs.com/llmops-2026-evaluation-stack-that-replaced-rag-dashboards/ _(never crawled)_
-- [ ] https://kubailabs.com/built-a-multi-agent-system-without-langgraph/ _(never crawled)_
-
 ## Day 4 — Thu 10 Dec
 
-- [ ] https://kubailabs.com/build-agent-workflows-that-survive-restarts/ _(never crawled)_
-- [ ] https://kubailabs.com/unlock-python-313s-free-threaded-gil-for-web-apps/ _(never crawled)_
-- [ ] https://kubailabs.com/llm-metrics-that-stop-wasting-time/ _(never crawled)_
-- [ ] https://kubailabs.com/mobile-money-agents-when-m-pesa-api-fails/ _(never crawled)_
-- [ ] https://kubailabs.com/which-agent-stack-survives-3g/ _(never crawled)_
-- [ ] https://kubailabs.com/llm-agents-why-monoliths-win/ _(never crawled)_
-- [ ] https://kubailabs.com/least-privilege-for-agents-the-config-line-nobody-writes/ _(never crawled)_
-- [ ] https://kubailabs.com/object-storage-lifecycle-policies-explained/ _(never crawled)_
-- [ ] https://kubailabs.com/postgres-17-swallowed-redis-kafka-timescale/ _(never crawled)_
 - [ ] https://kubailabs.com/evaluate-agents-with-spark-vs-custom-harness/ _(never crawled)_
 
 ## Day 5 — Fri 11 Dec
