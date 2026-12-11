@@ -7,6 +7,12 @@ Total: 109 kept posts not yet indexed (from the Dec 7 export). Order: rewritten 
 
 ## Day 4 — Thu 10 Dec
 
+     https://kubailabs.com/agent-tracing-when-logs-lie-and-metrics-mislead/
+
+     https://kubailabs.com/rust-sdk-vs-fastapi-for-llm-ops-trust-in-2026/
+
+      https://kubailabs.com/agent-platform-abstractions-a-case-study/
+
 - [ ] https://kubailabs.com/evaluate-agents-with-spark-vs-custom-harness/ _(never crawled)_
 
 ## Day 5 — Fri 11 Dec
