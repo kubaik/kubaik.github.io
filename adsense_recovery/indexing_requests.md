@@ -5,24 +5,8 @@ Stop for the day if you see "Quota exceeded" and carry the rest over.
 
 Total: 109 kept posts not yet indexed (from the Dec 7 export). Order: rewritten posts Google rejected → other crawled-not-indexed → never-crawled posts (core fintech / Python / LLM topics and best-sourced first).
 
-## Day 4 — Thu 10 Dec
-
-     https://kubailabs.com/agent-tracing-when-logs-lie-and-metrics-mislead/
-
-     https://kubailabs.com/rust-sdk-vs-fastapi-for-llm-ops-trust-in-2026/
-
-      https://kubailabs.com/agent-platform-abstractions-a-case-study/
-
-- [ ] https://kubailabs.com/evaluate-agents-with-spark-vs-custom-harness/ _(never crawled)_
-
 ## Day 5 — Fri 11 Dec
 
-- [ ] https://kubailabs.com/reconciling-mobile-money-edge-cases-banks-ignore/ _(never crawled)_
-- [ ] https://kubailabs.com/agent-drift-the-failure-mode-you-didnt-log/ _(never crawled)_
-- [ ] https://kubailabs.com/agentic-ai-cost-control-7-tools-one-backfire/ _(never crawled)_
-- [ ] https://kubailabs.com/agentic-workflows-surviving-network-partitions/ _(never crawled)_
-- [ ] https://kubailabs.com/merge-three-payment-apis-into-one-system/ _(never crawled)_
-- [ ] https://kubailabs.com/agent-auth-where-the-docs-ended-up-lying/ _(never crawled)_
 - [ ] https://kubailabs.com/agent-frameworks-stop-rewriting-the-same-glue-code/ _(never crawled)_
 - [ ] https://kubailabs.com/aws-local-zones-vs-localstack-ai-microservices-in/ _(never crawled)_
 - [ ] https://kubailabs.com/llm-eval-drift-that-users-notice-first/ _(never crawled)_
