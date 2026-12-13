@@ -5,21 +5,8 @@ Stop for the day if you see "Quota exceeded" and carry the rest over.
 
 Total: 109 kept posts not yet indexed (from the Dec 7 export). Order: rewritten posts Google rejected → other crawled-not-indexed → never-crawled posts (core fintech / Python / LLM topics and best-sourced first).
 
-## Day 5 — Fri 11 Dec
-
-- [ ] https://kubailabs.com/agent-frameworks-stop-rewriting-the-same-glue-code/ _(never crawled)_
-- [ ] https://kubailabs.com/aws-local-zones-vs-localstack-ai-microservices-in/ _(never crawled)_
-- [ ] https://kubailabs.com/llm-eval-drift-that-users-notice-first/ _(never crawled)_
-- [ ] https://kubailabs.com/audit-trails-for-ai-agents-what-breaks-first/ _(never crawled)_
-
 ## Day 6 — Sat 12 Dec
 
-- [ ] https://kubailabs.com/llm-drift-the-silent-quality-drop-metrics-miss/ _(never crawled)_
-- [ ] https://kubailabs.com/redis-vs-valkey-vs-dragonfly-which-in-memory-store/ _(never crawled)_
-- [ ] https://kubailabs.com/stop-putting-llm-keys-in-env/ _(never crawled)_
-- [ ] https://kubailabs.com/llm-evals-langsmith-vs-promptfoo-in-prod/ _(never crawled)_
-- [ ] https://kubailabs.com/aws-cloudwatch-synthetics-for-ai-pipelines/ _(never crawled)_
-- [ ] https://kubailabs.com/agentic-systems-architecture-principles-that-hold/ _(never crawled)_
 - [ ] https://kubailabs.com/rag-in-prod-what-tutorials-wont-tell-you/ _(never crawled)_
 - [ ] https://kubailabs.com/offline-agents-local-first-sync-patterns/ _(never crawled)_
 - [ ] https://kubailabs.com/agent-auth-the-silent-deployment-killer/ _(never crawled)_
