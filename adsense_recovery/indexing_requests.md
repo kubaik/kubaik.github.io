@@ -7,7 +7,6 @@ Total: 109 kept posts not yet indexed (from the Dec 7 export). Order: rewritten 
 
 ## Day 6 — Sat 12 Dec
 
-- [ ] https://kubailabs.com/rag-in-prod-what-tutorials-wont-tell-you/ _(never crawled)_
 - [ ] https://kubailabs.com/offline-agents-local-first-sync-patterns/ _(never crawled)_
 - [ ] https://kubailabs.com/agent-auth-the-silent-deployment-killer/ _(never crawled)_
 - [ ] https://kubailabs.com/agent-permissions-the-mistake-that-breaks-production/ _(never crawled)_
