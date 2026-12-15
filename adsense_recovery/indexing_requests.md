@@ -5,22 +5,8 @@ Stop for the day if you see "Quota exceeded" and carry the rest over.
 
 Total: 109 kept posts not yet indexed (from the Dec 7 export). Order: rewritten posts Google rejected → other crawled-not-indexed → never-crawled posts (core fintech / Python / LLM topics and best-sourced first).
 
-## Day 6 — Sat 12 Dec
-
-- [ ] https://kubailabs.com/offline-agents-local-first-sync-patterns/ _(never crawled)_
-- [ ] https://kubailabs.com/agent-auth-the-silent-deployment-killer/ _(never crawled)_
-- [ ] https://kubailabs.com/agent-permissions-the-mistake-that-breaks-production/ _(never crawled)_
-
 ## Day 7 — Sun 13 Dec
 
-- [ ] https://kubailabs.com/cross-border-fintech-why-your-kyc-fails-in-dakar/ _(never crawled)_
-- [ ] https://kubailabs.com/local-llm-agents-vllm-vs-ollama-for-fintech/ _(never crawled)_
-- [ ] https://kubailabs.com/webhook-delivery-that-survives-outages/ _(never crawled)_
-- [ ] https://kubailabs.com/3-llm-context-techniques-when-each-fails/ _(never crawled)_
-- [ ] https://kubailabs.com/kyc-integrations-the-data-you-shouldnt-store/ _(never crawled)_
-- [ ] https://kubailabs.com/7-guardrails-for-safer-llm-apps/ _(never crawled)_
-- [ ] https://kubailabs.com/vibe-coding-mvp-gem-prod-albatross/ _(never crawled)_
-- [ ] https://kubailabs.com/ai-glue-code-3-ways-to-avoid-duct-taping-models/ _(never crawled)_
 - [ ] https://kubailabs.com/csrf-and-samesite-cookies-what-breaks/ _(never crawled)_
 - [ ] https://kubailabs.com/build-a-search-system-in-2026-semantic-keyword/ _(never crawled)_
 
