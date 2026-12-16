@@ -5,8 +5,6 @@ Stop for the day if you see "Quota exceeded" and carry the rest over.
 
 Total: 109 kept posts not yet indexed (from the Dec 7 export). Order: rewritten posts Google rejected → other crawled-not-indexed → never-crawled posts (core fintech / Python / LLM topics and best-sourced first).
 
-## Day 7 — Sun 13 Dec
-
 ## Day 8 — Mon 14 Dec
 
 - [ ] https://kubailabs.com/alerts-2026-ai-turns-false-alarms-to-silence/ _(never crawled)_
