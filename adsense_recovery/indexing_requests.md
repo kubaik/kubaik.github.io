@@ -7,17 +7,8 @@ Total: 109 kept posts not yet indexed (from the Dec 7 export). Order: rewritten 
 
 ## Day 7 — Sun 13 Dec
 
-- [ ] https://kubailabs.com/csrf-and-samesite-cookies-what-breaks/ _(never crawled)_
-- [ ] https://kubailabs.com/build-a-search-system-in-2026-semantic-keyword/ _(never crawled)_
-
 ## Day 8 — Mon 14 Dec
 
-- [ ] https://kubailabs.com/use-feature-flags-to-deploy-ai-models-safely/ _(never crawled)_
-- [ ] https://kubailabs.com/cicd-for-ai-code-test-secure-rollback-fast/ _(never crawled)_
-- [ ] https://kubailabs.com/supervisor-vs-swarm-vs-debate-vs-pipeline/ _(never crawled)_
-- [ ] https://kubailabs.com/structured-logging-searchable-at-scale/ _(never crawled)_
-- [ ] https://kubailabs.com/debugging-techniques-that-outlast-any-framework/ _(never crawled)_
-- [ ] https://kubailabs.com/zig-vs-rust-vs-go-compile-errors-compared/ _(never crawled)_
 - [ ] https://kubailabs.com/alerts-2026-ai-turns-false-alarms-to-silence/ _(never crawled)_
 - [ ] https://kubailabs.com/ai-made-self-service-platforms-trivial-in-2026/ _(never crawled)_
 - [ ] https://kubailabs.com/african-devs-ai-tools-that-work-now-2026/ _(never crawled)_
