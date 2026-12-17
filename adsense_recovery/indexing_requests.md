@@ -7,21 +7,8 @@ Total: 109 kept posts not yet indexed (from the Dec 7 export). Order: rewritten 
 
 ## Day 8 — Mon 14 Dec
 
-- [ ] https://kubailabs.com/alerts-2026-ai-turns-false-alarms-to-silence/ _(never crawled)_
-- [ ] https://kubailabs.com/ai-made-self-service-platforms-trivial-in-2026/ _(never crawled)_
-- [ ] https://kubailabs.com/african-devs-ai-tools-that-work-now-2026/ _(never crawled)_
-- [ ] https://kubailabs.com/hpa-vs-keda-vs-karpenter-autoscaling-traps/ _(never crawled)_
-
 ## Day 9 — Tue 15 Dec
 
-- [ ] https://kubailabs.com/big-model-api-vs-fine-tune-the-2026-math/ _(never crawled)_
-- [ ] https://kubailabs.com/nextjs-15-vs-remix-vs-sveltekit-2026-choices/ _(never crawled)_
-- [ ] https://kubailabs.com/store-data-once-serve-everywhere-cheaper/ _(never crawled)_
-- [ ] https://kubailabs.com/buy-vs-build-ai-3-hard-rules-for-2026/ _(never crawled)_
-- [ ] https://kubailabs.com/ebpf-observability-in-2026-what-actually-works/ _(never crawled)_
-- [ ] https://kubailabs.com/5-ways-to-find-hidden-latency-before-production/ _(never crawled)_
-- [ ] https://kubailabs.com/tool-calls-under-load-async-batch-vs-fire-and-forget/ _(never crawled)_
-- [ ] https://kubailabs.com/ai-observability-isnt-monitoring-heres-why/ _(never crawled)_
 - [ ] https://kubailabs.com/compare-kafka-redpanda-nats-for-event-driven-systems/ _(never crawled)_
 - [ ] https://kubailabs.com/run-apis-in-50-spots-what-breaks-first/ _(never crawled)_
 
