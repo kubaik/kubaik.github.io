@@ -10,7 +10,7 @@
         <meta name="base-path" content="">
         <meta property="article:author" content="Kubai Kevin">
         <meta property="article:published_time" content="2026-06-10T02:38:19.531287">
-        <meta property="article:modified_time" content="2026-12-21T08:33:29.525252+00:00">
+        <meta property="article:modified_time" content="2026-12-21T09:01:13.655892+00:00">
         <meta property="article:section" content="Technology">
         <meta property="og:type" content="article">
         <meta property="og:title" content="Merge three payment APIs into one system">
@@ -63,7 +63,7 @@
       "headline": "Merge three payment APIs into one system",
       "description": "How to consolidate multiple payment provider integrations behind one gateway: routing, idempotency, webhook normalization, and observability.",
       "datePublished": "2026-06-10T02:38:19+00:00",
-      "dateModified": "2026-12-21T08:33:29+00:00",
+      "dateModified": "2026-12-21T09:01:13+00:00",
       "wordCount": 3288,
       "timeRequired": "PT16M",
       "articleSection": "Technology",
@@ -588,7 +588,7 @@ else:
 </tbody>
 </table>
 <p>Keying dedup on the bare reference silently discarded 3,120 real payments whose references collided across providers. A permissive status mapping treated 31 reversed payments as paid; an explicit map that routes unknown statuses to review marked none of them paid and flagged 31 for a human.</p>
-<p><em>How this was measured: <a href="https://github.com/kubaik/kubaik.github.io/blob/main/experiments/merge-three-payment-apis-into-one-system/experiment.py"><code>experiments/merge-three-payment-apis-into-one-system/experiment.py</code></a> simulates the client-side logic above against a local mock provider, not a live payment API, so the failure rates are inputs, not observations of any real provider. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.</em></p>
+<p><em>How this was measured: <a href="https://github.com/kubaik/kubailabs-experiments/blob/main/merge-three-payment-apis-into-one-system/experiment.py"><code>kubailabs-experiments/merge-three-payment-apis-into-one-system/experiment.py</code></a> simulates the client-side logic above against a local mock provider, not a live payment API, so the failure rates are inputs, not observations of any real provider. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.</em></p>
 <!-- experiment:end -->
 
 <h2 id="do-this-in-the-next-30-minutes">Do this in the next 30 minutes</h2>

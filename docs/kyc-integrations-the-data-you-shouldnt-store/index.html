@@ -10,7 +10,7 @@
         <meta name="base-path" content="">
         <meta property="article:author" content="Kubai Kevin">
         <meta property="article:published_time" content="2026-10-30T09:37:11.782350">
-        <meta property="article:modified_time" content="2026-12-21T08:33:29.422939+00:00">
+        <meta property="article:modified_time" content="2026-12-21T09:01:13.551688+00:00">
         <meta property="article:section" content="Technology">
         <meta property="og:type" content="article">
         <meta property="og:title" content="KYC integrations: the data you shouldn&#39;t store">
@@ -63,7 +63,7 @@
       "headline": "KYC integrations: the data you shouldn't store",
       "description": "How to route KYC verification through a narrow sidecar, persist only decisions and references, and prove deletion works.",
       "datePublished": "2026-10-30T09:37:11+00:00",
-      "dateModified": "2026-12-21T08:33:29+00:00",
+      "dateModified": "2026-12-21T09:01:13+00:00",
       "wordCount": 3881,
       "timeRequired": "PT19M",
       "articleSection": "Technology",
@@ -462,7 +462,7 @@ def record_outcome(db, user_ref: str, vendor_payload: dict) -&gt; dict:
 </tbody>
 </table>
 <p>Deleting the user's row looked complete, but the scan found 396 records in logs and caches still holding the deleted users' ID numbers, names and dates of birth. Keeping only the decision and the provider's reference left nothing to find, and the scan is the cheap way to prove it in CI.</p>
-<p><em>How this was measured: <a href="https://github.com/kubaik/kubaik.github.io/blob/main/experiments/kyc-integrations-the-data-you-shouldnt-store/experiment.py"><code>experiments/kyc-integrations-the-data-you-shouldnt-store/experiment.py</code></a> simulates the client-side logic above against a local mock provider, not a live payment API, so the failure rates are inputs, not observations of any real provider. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.</em></p>
+<p><em>How this was measured: <a href="https://github.com/kubaik/kubailabs-experiments/blob/main/kyc-integrations-the-data-you-shouldnt-store/experiment.py"><code>kubailabs-experiments/kyc-integrations-the-data-you-shouldnt-store/experiment.py</code></a> simulates the client-side logic above against a local mock provider, not a live payment API, so the failure rates are inputs, not observations of any real provider. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.</em></p>
 <!-- experiment:end -->
 
 <h2 id="what-to-check-in-the-next-30-minutes">What to check in the next 30 minutes</h2>
@@ -507,10 +507,10 @@ def record_outcome(db, user_ref: str, vendor_payload: dict) -&gt; dict:
                         <span class="related-meta">16 min read · 22 September 2026</span>
                     </a>
                     
-                    <a class="related-card" href="/settlement-vs-clearing-backend-engineers-guide/">
-                        <h3>Settlement vs clearing: backend engineer&#39;s guide</h3>
-                        <p>Why payment ledgers drift: model clearing obligations and settlement money as two ledgers, reconcile them, and enforce finality in your schema.</p>
-                        <span class="related-meta">15 min read · 28 September 2026</span>
+                    <a class="related-card" href="/rag-rots-if-you-dont-refresh-indexes/">
+                        <h3>RAG rots if you don’t refresh indexes</h3>
+                        <p>Why RAG indexes drift from source documents, how to detect stale chunks cheaply, and how to size an incremental refresh pipeline.</p>
+                        <span class="related-meta">16 min read · 4 August 2026</span>
                     </a>
                     
                 </div>

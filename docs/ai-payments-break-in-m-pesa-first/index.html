@@ -10,7 +10,7 @@
         <meta name="base-path" content="">
         <meta property="article:author" content="Kubai Kevin">
         <meta property="article:published_time" content="2026-08-23T01:36:53.754567">
-        <meta property="article:modified_time" content="2026-12-21T08:33:29.168771+00:00">
+        <meta property="article:modified_time" content="2026-12-21T09:01:12.051327+00:00">
         <meta property="article:section" content="Technology">
         <meta property="og:type" content="article">
         <meta property="og:title" content="AI payments break in M-Pesa first">
@@ -63,7 +63,7 @@
       "headline": "AI payments break in M-Pesa first",
       "description": "Payment APIs confirm success, not failure semantics. Build deduplication, reconciliation, and error normalization before AI features trust provider state.",
       "datePublished": "2026-08-23T01:36:53+00:00",
-      "dateModified": "2026-12-21T08:33:29+00:00",
+      "dateModified": "2026-12-21T09:01:12+00:00",
       "wordCount": 3050,
       "timeRequired": "PT15M",
       "articleSection": "Technology",
@@ -551,7 +551,7 @@ async def webhook(provider: str, event: PaymentEvent):
 </tbody>
 </table>
 <p>Deduplicating on the transaction id stops double credits but still lets a late contradictory callback overwrite a settled transaction (26 wrong). Treating the first terminal status as final fixes both.</p>
-<p><em>How this was measured: <a href="https://github.com/kubaik/kubaik.github.io/blob/main/experiments/ai-payments-break-in-m-pesa-first/experiment.py"><code>experiments/ai-payments-break-in-m-pesa-first/experiment.py</code></a> simulates the client-side logic above against a local mock provider, not a live payment API, so the failure rates are inputs, not observations of any real provider. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.</em></p>
+<p><em>How this was measured: <a href="https://github.com/kubaik/kubailabs-experiments/blob/main/ai-payments-break-in-m-pesa-first/experiment.py"><code>kubailabs-experiments/ai-payments-break-in-m-pesa-first/experiment.py</code></a> simulates the client-side logic above against a local mock provider, not a live payment API, so the failure rates are inputs, not observations of any real provider. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.</em></p>
 <!-- experiment:end -->
 
 <h2 id="faq">FAQ</h2>

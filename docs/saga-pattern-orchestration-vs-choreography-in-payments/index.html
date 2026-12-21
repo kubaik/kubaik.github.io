@@ -10,7 +10,7 @@
         <meta name="base-path" content="">
         <meta property="article:author" content="Kubai Kevin">
         <meta property="article:published_time" content="2026-11-10T06:34:03.559543">
-        <meta property="article:modified_time" content="2026-12-21T08:33:29.643589+00:00">
+        <meta property="article:modified_time" content="2026-12-21T09:01:13.891813+00:00">
         <meta property="article:section" content="Technology">
         <meta property="og:type" content="article">
         <meta property="og:title" content="Saga pattern: orchestration vs choreography in payments">
@@ -63,7 +63,7 @@
       "headline": "Saga pattern: orchestration vs choreography in payments",
       "description": "How orchestration and choreography differ for payment sagas, where each fails, and a checklist for choosing between a central coordinator and events.",
       "datePublished": "2026-11-10T06:34:03+00:00",
-      "dateModified": "2026-12-21T08:33:29+00:00",
+      "dateModified": "2026-12-21T09:01:13+00:00",
       "wordCount": 3409,
       "timeRequired": "PT17M",
       "articleSection": "Technology",
@@ -430,7 +430,7 @@ async function compensate(state: SagaState): Promise&lt;SagaState&gt; {
 </tbody>
 </table>
 <p>With pure choreography, 26 customers were charged for orders that neither shipped nor got refunded, and nothing in the system knew. Adding timeouts and retries, either as a watchdog next to the services or inside an orchestrator, brought that to 0. The difference that matters is who owns the timeout, not the messaging style.</p>
-<p><em>How this was measured: <a href="https://github.com/kubaik/kubaik.github.io/blob/main/experiments/saga-pattern-orchestration-vs-choreography-in-payments/experiment.py"><code>experiments/saga-pattern-orchestration-vs-choreography-in-payments/experiment.py</code></a> simulates the client-side logic above against a local mock provider, not a live payment API, so the failure rates are inputs, not observations of any real provider. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.</em></p>
+<p><em>How this was measured: <a href="https://github.com/kubaik/kubailabs-experiments/blob/main/saga-pattern-orchestration-vs-choreography-in-payments/experiment.py"><code>kubailabs-experiments/saga-pattern-orchestration-vs-choreography-in-payments/experiment.py</code></a> simulates the client-side logic above against a local mock provider, not a live payment API, so the failure rates are inputs, not observations of any real provider. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.</em></p>
 <!-- experiment:end -->
 
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>

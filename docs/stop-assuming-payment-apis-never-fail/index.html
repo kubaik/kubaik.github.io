@@ -10,7 +10,7 @@
         <meta name="base-path" content="">
         <meta property="article:author" content="Kubai Kevin">
         <meta property="article:published_time" content="2026-09-13T03:56:25.937261">
-        <meta property="article:modified_time" content="2026-12-21T08:33:29.726152+00:00">
+        <meta property="article:modified_time" content="2026-12-21T09:01:14.006759+00:00">
         <meta property="article:section" content="Technology">
         <meta property="og:type" content="article">
         <meta property="og:title" content="Stop assuming payment APIs never fail">
@@ -63,7 +63,7 @@
       "headline": "Stop assuming payment APIs never fail",
       "description": "How to combine AI recommendations with M-Pesa, Paystack and Flutterwave calls so gateway timeouts, rate limits and duplicate charges don't break checkout.",
       "datePublished": "2026-09-13T03:56:25+00:00",
-      "dateModified": "2026-12-21T08:33:29+00:00",
+      "dateModified": "2026-12-21T09:01:14+00:00",
       "wordCount": 2862,
       "timeRequired": "PT14M",
       "articleSection": "Technology",
@@ -546,7 +546,7 @@ log.info('payment_attempt', provider=provider, user=user_id, latency_ms=latency)
 </tbody>
 </table>
 <p>With no retry, 49 of the 92 failed checkouts had in fact been charged: the customer saw an error but was charged anyway. Retrying cut failed checkouts from 92 to 0. Without an idempotency key the same retries charged 53 customers more than once; with the key the provider replayed the original charge and nobody was charged twice.</p>
-<p><em>How this was measured: <a href="https://github.com/kubaik/kubaik.github.io/blob/main/experiments/stop-assuming-payment-apis-never-fail/experiment.py"><code>experiments/stop-assuming-payment-apis-never-fail/experiment.py</code></a> simulates the client-side logic above against a local mock provider, not a live payment API, so the failure rates are inputs, not observations of any real provider. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.</em></p>
+<p><em>How this was measured: <a href="https://github.com/kubaik/kubailabs-experiments/blob/main/stop-assuming-payment-apis-never-fail/experiment.py"><code>kubailabs-experiments/stop-assuming-payment-apis-never-fail/experiment.py</code></a> simulates the client-side logic above against a local mock provider, not a live payment API, so the failure rates are inputs, not observations of any real provider. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.</em></p>
 <!-- experiment:end -->
 
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
@@ -615,22 +615,22 @@ for key in r.scan_iter('fallback:*'):
                 <h2>Related Articles</h2>
                 <div class="related-grid">
                     
-                    <a class="related-card" href="/m-pesa-daraja-20-your-2026-migration-checklist/">
-                        <h3>M-Pesa Daraja 2.0: your 2026 migration checklist</h3>
-                        <p>A practical checklist for migrating an M-Pesa Daraja integration across a breaking API change: auth, idempotency, callbacks, error handling and rollout.</p>
-                        <span class="related-meta">16 min read · 2 July 2026</span>
-                    </a>
-                    
                     <a class="related-card" href="/mobile-money-agents-when-m-pesa-api-fails/">
                         <h3>Mobile money agents: when M-Pesa API fails</h3>
                         <p>Mobile money APIs return pending, then settle asynchronously. Learn to poll, deduplicate callbacks, and reconcile orphaned transactions.</p>
                         <span class="related-meta">15 min read · 18 September 2026</span>
                     </a>
                     
-                    <a class="related-card" href="/ai-payments-break-in-m-pesa-first/">
-                        <h3>AI payments break in M-Pesa first</h3>
-                        <p>Payment APIs confirm success, not failure semantics. Build deduplication, reconciliation, and error normalization before AI features trust provider state.</p>
-                        <span class="related-meta">15 min read · 23 August 2026</span>
+                    <a class="related-card" href="/m-pesa-daraja-20-your-2026-migration-checklist/">
+                        <h3>M-Pesa Daraja 2.0: your 2026 migration checklist</h3>
+                        <p>A practical checklist for migrating an M-Pesa Daraja integration across a breaking API change: auth, idempotency, callbacks, error handling and rollout.</p>
+                        <span class="related-meta">16 min read · 2 July 2026</span>
+                    </a>
+                    
+                    <a class="related-card" href="/aws-cloudwatch-synthetics-for-ai-pipelines/">
+                        <h3>AWS CloudWatch Synthetics for AI pipelines</h3>
+                        <p>Build CloudWatch Synthetics canaries that exercise a full AI pipeline journey, not just an endpoint ping, and alarm on whole-flow failure.</p>
+                        <span class="related-meta">13 min read · 10 August 2026</span>
                     </a>
                     
                 </div>

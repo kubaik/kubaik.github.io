@@ -10,7 +10,7 @@
         <meta name="base-path" content="">
         <meta property="article:author" content="Kubai Kevin">
         <meta property="article:published_time" content="2026-08-12T12:52:38.265562">
-        <meta property="article:modified_time" content="2026-10-08T18:40:43.497267+00:00">
+        <meta property="article:modified_time" content="2026-12-21T09:01:13.971171+00:00">
         <meta property="article:section" content="Technology">
         <meta property="og:type" content="article">
         <meta property="og:title" content="Spot evictions: the retry logic that holds up">
@@ -63,9 +63,9 @@
       "headline": "Spot evictions: the retry logic that holds up",
       "description": "Spot evictions break naive retry logic. Learn how to decouple retries from instance lifecycle, add jitter, and avoid coordinated retry storms.",
       "datePublished": "2026-08-12T12:52:38+00:00",
-      "dateModified": "2026-10-08T18:40:43+00:00",
-      "wordCount": 2625,
-      "timeRequired": "PT13M",
+      "dateModified": "2026-12-21T09:01:13+00:00",
+      "wordCount": 2865,
+      "timeRequired": "PT14M",
       "articleSection": "Technology",
       "inLanguage": "en-US",
       "author": {
@@ -252,10 +252,10 @@
                         <a href="/about/">More about the author →</a>
                     </p>
                     <p class="author-meta" style="margin:0.4rem 0 0;font-size:0.82rem;color:#888;">
-                        13 min read
-                        &nbsp;·&nbsp; 2625 words
+                        14 min read
+                        &nbsp;·&nbsp; 2865 words
                         
-                        &nbsp;·&nbsp; Updated 2026-10-08
+                        &nbsp;·&nbsp; Updated 2026-12-21
                         
                         &nbsp;·&nbsp; <span title="Drafted by AI, topic-selected by the author — see the AI content policy">AI-assisted</span>
                     </p>
@@ -501,6 +501,47 @@ func Run(ctx context.Context, rdb *redis.Client, q Enqueuer, errs ErrorRateSourc
 <li><strong>You cannot tolerate any data loss.</strong> Spot eviction can kill a job mid-execution. If the job is not checkpointed, its work is lost. For non-idempotent jobs, that is a correctness problem, not a cost problem.</li>
 <li><strong>You do not have the operational capacity to run the buffer and controller.</strong> A managed queue with built-in retry and dead-letter support may be a better fit if you do not want to operate Redis or Kafka.</li>
 </ul>
+<!-- experiment:start -->
+<h2 id="measured-restarting-400-jobs-after-a-mass-spot-eviction">Measured: restarting 400 jobs after a mass Spot eviction</h2>
+<p>400 one-hour jobs are evicted at the same moment, each somewhere between 5 and 55 minutes in. The shared dependency admits 20 restarts per second and rejects the rest. Seeded and deterministic.</p>
+<table>
+<thead>
+<tr>
+<th>Policy</th>
+<th>Peak restart attempts in one second</th>
+<th>Restarts rejected</th>
+<th>Time until all jobs restarted</th>
+<th>Compute lost to the eviction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>immediate restart, retry every 1s</td>
+<td>400</td>
+<td>3,800</td>
+<td>20s</td>
+<td>198 h</td>
+</tr>
+<tr>
+<td>jittered start + jittered backoff</td>
+<td>21</td>
+<td>1</td>
+<td>32s</td>
+<td>198 h</td>
+</tr>
+<tr>
+<td>jittered backoff + checkpoint every 10 min</td>
+<td>21</td>
+<td>1</td>
+<td>32s</td>
+<td>32 h</td>
+</tr>
+</tbody>
+</table>
+<p>Restarting immediately sent 400 restart attempts into a dependency that admits 20 a second and collected 3,800 rejections. Jitter spread the restarts out (only 1 rejected) at the price of a slightly longer recovery. Neither changes how much work was thrown away (198 compute-hours); checkpointing every 10 minutes cut that to 32.</p>
+<p><em>How this was measured: <a href="https://github.com/kubaik/kubailabs-experiments/blob/main/spot-evictions-the-retry-logic-that-holds-up/experiment.py"><code>kubailabs-experiments/spot-evictions-the-retry-logic-that-holds-up/experiment.py</code></a> simulates a fleet-wide eviction and a shared dependency in one process; the job length, eviction timing and admission rate are inputs, not measurements of any cloud provider. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.</em></p>
+<!-- experiment:end -->
+
 <h2 id="faq">FAQ</h2>
 <p><strong>What is the smallest sensible base delay?</strong>
 It depends on the downstream's rate limit and the size of the fleet. As a starting point, pick a base delay that is at least as long as the time it takes the downstream to recover from a burst — often tens of seconds. A base delay in the low single-digit seconds is usually too short for a large fleet, because even with jitter the retries arrive close together.</p>
@@ -539,7 +580,7 @@ Yes. The controller can be a Kubernetes controller that watches for node termina
                     <strong>How this article was made:</strong> Drafted with AI assistance
                     under <a href="/about/#editorial">Kubai Kevin's editorial rules</a>
                     and published by an automated pipeline without line-by-line human editing.
-                    It cites 4 primary-source
+                    It cites 5 primary-source
                     domains; before publishing it passed
                     automated checks for topical scope, near-duplicate content, unsupported
                     claims and broken links. Verify figures against the linked sources before

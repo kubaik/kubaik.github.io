@@ -10,7 +10,7 @@
         <meta name="base-path" content="">
         <meta property="article:author" content="Kubai Kevin">
         <meta property="article:published_time" content="2026-11-13T18:26:53.122295">
-        <meta property="article:modified_time" content="2026-11-13T19:22:14.177255+00:00">
+        <meta property="article:modified_time" content="2026-12-21T09:01:12.288533+00:00">
         <meta property="article:section" content="Technology">
         <meta property="og:type" content="article">
         <meta property="og:title" content="Distributed locks: safe only with fencing">
@@ -63,9 +63,9 @@
       "headline": "Distributed locks: safe only with fencing",
       "description": "A lease can expire while its holder is still running. Fencing tokens, enforced by the protected resource, are what make a distributed lock safe.",
       "datePublished": "2026-11-13T18:26:53+00:00",
-      "dateModified": "2026-11-13T19:22:14+00:00",
-      "wordCount": 3386,
-      "timeRequired": "PT17M",
+      "dateModified": "2026-12-21T09:01:12+00:00",
+      "wordCount": 3581,
+      "timeRequired": "PT18M",
       "articleSection": "Technology",
       "inLanguage": "en-US",
       "author": {
@@ -252,10 +252,10 @@
                         <a href="/about/">More about the author →</a>
                     </p>
                     <p class="author-meta" style="margin:0.4rem 0 0;font-size:0.82rem;color:#888;">
-                        17 min read
-                        &nbsp;·&nbsp; 3386 words
+                        18 min read
+                        &nbsp;·&nbsp; 3581 words
                         
-                        &nbsp;·&nbsp; Updated 2026-11-13
+                        &nbsp;·&nbsp; Updated 2026-12-21
                         
                         &nbsp;·&nbsp; <span title="Drafted by AI, topic-selected by the author — see the AI content policy">AI-assisted</span>
                     </p>
@@ -423,6 +423,37 @@ return token
 <p>Consider a sequence allocator that hands out blocks of IDs. Service A acquires the lock with a 10-second TTL, reads the stored counter (say 1,000), and plans to write back 1,100 after a short computation. Before the write, A is paused for 12 seconds by a stop-the-world GC pause. The lease expires; service B acquires the lock, reads the counter (still 1,000), and writes back 1,100. A wakes and writes back 1,100 as well. Both services believe they own the range 1,000–1,099, and one range is silently lost or duplicated.</p>
 <p>Now add fencing. The lock hands out token 33 to A and token 34 to B. A's write carries 33, B's carries 34. The resource stores the last accepted token alongside the counter. B's write with 34 succeeds and sets the last token to 34. A's write with 33 arrives later and is rejected because 33 is not greater than 34. A can then re-read the counter, recompute a fresh range, and retry under a new lock acquisition. The pause still happened, the lease still expired, and the lock still churned, but no range was lost. That is the entire value of the token: it converts a timing failure into a detectable, retryable error.</p>
 <p>The same reasoning applies to a file writer. Without fencing, a paused writer can overwrite a newer version with an older one. With fencing, the write is a conditional put against a stored token, and the older writer's request fails with a conflict the application can handle.</p>
+<!-- experiment:start -->
+<h2 id="measured-lease-expiry-with-and-without-fencing-tokens">Measured: lease expiry with and without fencing tokens</h2>
+<p>5,000 jobs, each holding a 10s lease for 1-6s of work; 2% of holders stall for 5-40s mid-job. Seeded and deterministic.</p>
+<table>
+<thead>
+<tr>
+<th>Design</th>
+<th>Lost updates (stale write accepted)</th>
+<th>Stale writes rejected</th>
+<th>Side effects outside storage sent twice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>lease only</td>
+<td>77</td>
+<td>0</td>
+<td>77</td>
+</tr>
+<tr>
+<td>lease + fencing token checked by storage</td>
+<td>0</td>
+<td>77</td>
+<td>77</td>
+</tr>
+</tbody>
+</table>
+<p>Without fencing, every expired lease became a lost update (77). With the storage rejecting older tokens, all 77 stale writes bounced. The last column is what fencing does not fix: anything the paused holder already did outside the fenced storage, such as sending an email, still happened twice (77 times).</p>
+<p><em>How this was measured: <a href="https://github.com/kubaik/kubailabs-experiments/blob/main/distributed-locks-safe-only-with-fencing/experiment.py"><code>kubailabs-experiments/distributed-locks-safe-only-with-fencing/experiment.py</code></a> simulates lock holders and a storage service in one process; the stall probability, stall lengths and lease time are inputs, not measurements of any lock service. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.</em></p>
+<!-- experiment:end -->
+
 <h2 id="the-check-to-run-before-the-next-deploy">The check to run before the next deploy</h2>
 <p>The next time a lock is added to a codebase, the first question is not which service to use. It is what the resource does when it receives a write with a token lower than the last one it accepted. If the answer is "nothing, it just writes," the lock is not a lock; it is a lease with a hope. The fix is a single conditional in the write path: compare the incoming token to the stored token, reject if it is not greater, and update the stored token in the same transaction. In Postgres that is one <code>UPDATE ... WHERE last_token &lt; $1 RETURNING ...</code>; in S3 it is a conditional <code>PutObject</code> with <code>If-Match</code> on the token object; in a file system it is an atomic rename with a token-named file. Pick the resource that holds the data, add the check, and then the choice between Redis and etcd becomes a latency question rather than a safety question.</p>
 <p><strong>Action for the next 30 minutes:</strong> find every place in the codebase that calls a lock's acquire, and for each one write down the resource it protects and whether that resource compares a stored token to an incoming one. Any lock whose resource does not compare tokens is an efficiency lock whether or not the team knows it; either add the conditional write or document the accepted risk.</p>
@@ -450,7 +481,7 @@ return token
                     <strong>How this article was made:</strong> Drafted with AI assistance
                     under <a href="/about/#editorial">Kubai Kevin's editorial rules</a>
                     and published by an automated pipeline without line-by-line human editing.
-                    It cites 2 primary-source
+                    It cites 3 primary-source
                     domains; before publishing it passed
                     automated checks for topical scope, near-duplicate content, unsupported
                     claims and broken links. Verify figures against the linked sources before
@@ -471,16 +502,16 @@ return token
                         <span class="related-meta">13 min read · 17 October 2026</span>
                     </a>
                     
+                    <a class="related-card" href="/idempotency-keys-what-they-fix-what-they-dont/">
+                        <h3>Idempotency keys: what they fix, what they don&#39;t</h3>
+                        <p>How idempotency keys work, where they fail, and the failure modes they don&#39;t cover: concurrent retries, key reuse, expiry, and partial failures.</p>
+                        <span class="related-meta">15 min read · 21 September 2026</span>
+                    </a>
+                    
                     <a class="related-card" href="/store-data-once-serve-everywhere-cheaper/">
                         <h3>Store data once, serve everywhere: cheaper</h3>
                         <p>How to serve reads from regional caches instead of replicating your database everywhere, with worked cost math, invalidation code, and failure modes.</p>
                         <span class="related-meta">12 min read · 25 June 2026</span>
-                    </a>
-                    
-                    <a class="related-card" href="/idempotency-keys-what-they-fix-what-they-dont/">
-                        <h3>Idempotency keys: what they fix, what they don&#39;t</h3>
-                        <p>How idempotency keys work, where they fail, and the failure modes they don&#39;t cover: concurrent retries, key reuse, expiry, and partial failures.</p>
-                        <span class="related-meta">14 min read · 21 September 2026</span>
                     </a>
                     
                 </div>

@@ -153,7 +153,7 @@
     "reasons": [
       "Tags absent from body: Distributed Systems, Messaging"
     ],
-    "words": 2453
+    "words": 2452
   },
   "ai-revives-unloved-legacy-codebases": {
     "verdict": "IMPROVE",
@@ -250,7 +250,7 @@
     "reasons": [
       "Tags absent from body: CI/CD"
     ],
-    "words": 2482
+    "words": 2728
   },
   "chaos-engineering-without-an-sre-team": {
     "verdict": "KEEP",
@@ -322,12 +322,12 @@
     "reasons": [
       "Tags absent from body: API Design, Fintech"
     ],
-    "words": 2291
+    "words": 2290
   },
   "dead-letter-queues-stop-poison-messages": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2402
+    "words": 2684
   },
   "debug-ai-agent-failures-differently": {
     "verdict": "IMPROVE",
@@ -355,7 +355,7 @@
     "reasons": [
       "Tags absent from body: Distributed Systems, AWS"
     ],
-    "words": 3226
+    "words": 3432
   },
   "distroless-images-smaller-attack-surface": {
     "verdict": "KEEP",
@@ -374,7 +374,7 @@
     "reasons": [
       "Tags absent from body: Payments, CI/CD"
     ],
-    "words": 2651
+    "words": 2891
   },
   "duckdb-in-production-when-it-replaces-a-warehouse": {
     "verdict": "IMPROVE",
@@ -396,7 +396,7 @@
   "flaky-tests-reliability-bug-not-test-noise": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 3003
+    "words": 3278
   },
   "foreign-ai-models-vs-sovereign-fintech-stacks-2026-reality": {
     "verdict": "IMPROVE",
@@ -469,9 +469,9 @@
   "idempotency-keys-what-they-fix-what-they-dont": {
     "verdict": "IMPROVE",
     "reasons": [
-      "Tags absent from body: Distributed Systems, Payments, API Design"
+      "Tags absent from body: Distributed Systems, API Design"
     ],
-    "words": 2560
+    "words": 2802
   },
   "idp-for-ai-2026-stack-evolution": {
     "verdict": "KEEP",
@@ -500,14 +500,14 @@
   "jwt-sessions-revocation-rotation-storage": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2944
+    "words": 3204
   },
   "kyc-integrations-the-data-you-shouldnt-store": {
     "verdict": "IMPROVE",
     "reasons": [
       "Tags absent from body: Fintech, Messaging"
     ],
-    "words": 3749
+    "words": 3748
   },
   "local-llm-agents-vllm-vs-ollama-for-fintech": {
     "verdict": "IMPROVE",
@@ -521,7 +521,7 @@
     "reasons": [
       "Tags absent from body: Mobile Money, API Design, Identity & Access"
     ],
-    "words": 2312
+    "words": 2311
   },
   "map-legacy-code-with-ai-before-it-breaks": {
     "verdict": "KEEP",
@@ -543,7 +543,7 @@
   "merge-three-payment-apis-into-one-system": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2959
+    "words": 2958
   },
   "mobile-first-ai-fails-you-didnt-plan": {
     "verdict": "IMPROVE",
@@ -562,7 +562,7 @@
   "mobile-money-agents-when-m-pesa-api-fails": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2707
+    "words": 2706
   },
   "monolith-to-services-without-a-rewrite": {
     "verdict": "KEEP",
@@ -623,7 +623,7 @@
     "reasons": [
       "Tags absent from body: AI Agents, AWS"
     ],
-    "words": 2735
+    "words": 3026
   },
   "postgres-vector-search-what-breaks-first": {
     "verdict": "KEEP",
@@ -659,14 +659,14 @@
   "read-replicas-the-bug-factory-you-built": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2981
+    "words": 3241
   },
   "reconciling-mobile-money-edge-cases-banks-ignore": {
     "verdict": "IMPROVE",
     "reasons": [
       "Tags absent from body: Distributed Systems, Messaging"
     ],
-    "words": 3528
+    "words": 3527
   },
   "red-teaming-agents-without-killing-velocity": {
     "verdict": "IMPROVE",
@@ -713,7 +713,7 @@
     "reasons": [
       "Tags absent from body: Distributed Systems, Engineering Careers, Identity & Access"
     ],
-    "words": 3269
+    "words": 3268
   },
   "scope-agent-permissions-per-task": {
     "verdict": "KEEP",
@@ -745,7 +745,7 @@
   "settlement-vs-clearing-backend-engineers-guide": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2895
+    "words": 2894
   },
   "ship-evals-before-your-agent-ships": {
     "verdict": "IMPROVE",
@@ -764,7 +764,7 @@
   "spot-evictions-the-retry-logic-that-holds-up": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2113
+    "words": 2359
   },
   "sqlalchemy-vs-asyncpg-pooling-in-async-services": {
     "verdict": "KEEP",
@@ -783,14 +783,14 @@
     "reasons": [
       "Tags absent from body: Mobile Money, API Design"
     ],
-    "words": 2343
+    "words": 2342
   },
   "stop-the-writes-zero-downtime-db-migrations": {
     "verdict": "IMPROVE",
     "reasons": [
       "Tags absent from body: Databases, Distributed Systems, Messaging"
     ],
-    "words": 2535
+    "words": 2775
   },
   "stop-trusting-agents-for-core-logic": {
     "verdict": "KEEP",
@@ -831,7 +831,7 @@
   "tool-calls-why-retries-stampede": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2180
+    "words": 2459
   },
   "unlock-python-313s-free-threaded-gil-for-web-apps": {
     "verdict": "KEEP",

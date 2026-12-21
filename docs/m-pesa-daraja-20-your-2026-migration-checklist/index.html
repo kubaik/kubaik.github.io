@@ -10,7 +10,7 @@
         <meta name="base-path" content="">
         <meta property="article:author" content="Kubai Kevin">
         <meta property="article:published_time" content="2026-07-02T16:41:45.048601">
-        <meta property="article:modified_time" content="2026-12-21T08:33:29.475381+00:00">
+        <meta property="article:modified_time" content="2026-12-21T09:01:13.601972+00:00">
         <meta property="article:section" content="Technology">
         <meta property="og:type" content="article">
         <meta property="og:title" content="M-Pesa Daraja 2.0: your 2026 migration checklist">
@@ -63,7 +63,7 @@
       "headline": "M-Pesa Daraja 2.0: your 2026 migration checklist",
       "description": "A practical checklist for migrating an M-Pesa Daraja integration across a breaking API change: auth, idempotency, callbacks, error handling and rollout.",
       "datePublished": "2026-07-02T16:41:45+00:00",
-      "dateModified": "2026-12-21T08:33:29+00:00",
+      "dateModified": "2026-12-21T09:01:13+00:00",
       "wordCount": 3103,
       "timeRequired": "PT16M",
       "articleSection": "Technology",
@@ -701,7 +701,7 @@ def test_timestamp_is_fourteen_digits():
 </tbody>
 </table>
 <p>Caching cuts token requests from 14,456 to 9. Caching right up to <code>expires_in</code> still produced 3 requests that left with a valid token and arrived with an expired one; refreshing 60s early removed all of them.</p>
-<p><em>How this was measured: <a href="https://github.com/kubaik/kubaik.github.io/blob/main/experiments/m-pesa-daraja-20-your-2026-migration-checklist/experiment.py"><code>experiments/m-pesa-daraja-20-your-2026-migration-checklist/experiment.py</code></a> simulates the client-side logic above against a local mock provider, not a live payment API, so the failure rates are inputs, not observations of any real provider. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.</em></p>
+<p><em>How this was measured: <a href="https://github.com/kubaik/kubailabs-experiments/blob/main/m-pesa-daraja-20-your-2026-migration-checklist/experiment.py"><code>kubailabs-experiments/m-pesa-daraja-20-your-2026-migration-checklist/experiment.py</code></a> simulates the client-side logic above against a local mock provider, not a live payment API, so the failure rates are inputs, not observations of any real provider. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.</em></p>
 <!-- experiment:end -->
 
 <h2 id="faq">FAQ</h2>

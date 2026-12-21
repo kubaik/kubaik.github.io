@@ -10,7 +10,7 @@
         <meta name="base-path" content="">
         <meta property="article:author" content="Kubai Kevin">
         <meta property="article:published_time" content="2026-09-21T04:01:53.975376">
-        <meta property="article:modified_time" content="2026-10-04T10:32:25.550143+00:00">
+        <meta property="article:modified_time" content="2026-12-21T09:01:12.250555+00:00">
         <meta property="article:section" content="Technology">
         <meta property="og:type" content="article">
         <meta property="og:title" content="Dead-letter queues: stop poison messages">
@@ -63,9 +63,9 @@
       "headline": "Dead-letter queues: stop poison messages",
       "description": "Design retry caps, DLQs, and alerts so a poison message is isolated in seconds. Includes working Redis Queue code and pytest tests.",
       "datePublished": "2026-09-21T04:01:53+00:00",
-      "dateModified": "2026-10-04T10:32:25+00:00",
-      "wordCount": 2982,
-      "timeRequired": "PT15M",
+      "dateModified": "2026-12-21T09:01:12+00:00",
+      "wordCount": 3256,
+      "timeRequired": "PT16M",
       "articleSection": "Technology",
       "inLanguage": "en-US",
       "author": {
@@ -252,10 +252,10 @@
                         <a href="/about/">More about the author →</a>
                     </p>
                     <p class="author-meta" style="margin:0.4rem 0 0;font-size:0.82rem;color:#888;">
-                        15 min read
-                        &nbsp;·&nbsp; 2982 words
+                        16 min read
+                        &nbsp;·&nbsp; 3256 words
                         
-                        &nbsp;·&nbsp; Updated 2026-10-04
+                        &nbsp;·&nbsp; Updated 2026-12-21
                         
                         &nbsp;·&nbsp; <span title="Drafted by AI, topic-selected by the author — see the AI content policy">AI-assisted</span>
                     </p>
@@ -503,6 +503,51 @@ fi
 <li><strong>Recovery time.</strong> Time how long it takes to re-enqueue every DLQ entry after a fix. With a replay script, this is bounded by your script's throughput; without one, it is bounded by how long it takes someone to reconstruct payloads by hand.</li>
 </ul>
 <p>A controlled test with 1,000 jobs, 10% of which are poison, is a reasonable harness. Your numbers will vary with payload size, Redis latency, and worker count, but the direction is consistent: a retry cap plus automatic DLQ routing turns a multi-minute detection window into seconds, and it stops a single bad message from consuming a worker indefinitely.</p>
+<!-- experiment:start -->
+<h2 id="measured-poison-messages-with-and-without-a-dead-letter-queue">Measured: poison messages with and without a dead-letter queue</h2>
+<p>50,000 messages; 89 of them (0.2%) can never succeed and 5% fail transiently (50% success per retry). One worker, 10 ms per attempt, 10-minute budget. Seeded and deterministic.</p>
+<table>
+<thead>
+<tr>
+<th>Policy</th>
+<th>Good messages processed</th>
+<th>Good messages still waiting</th>
+<th>Attempts spent on poison</th>
+<th>Poison in DLQ</th>
+<th>Recoverable messages in DLQ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>retry in place (head of line)</td>
+<td>437</td>
+<td>49,474</td>
+<td>59,545</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>requeue to tail forever</td>
+<td>49,911</td>
+<td>0</td>
+<td>7,526</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>max 5 attempts, then DLQ</td>
+<td>49,826</td>
+<td>0</td>
+<td>445</td>
+<td>89</td>
+<td>85</td>
+</tr>
+</tbody>
+</table>
+<p>Retrying in place let the first poison message block the queue: 437 messages got through and 49,474 were stuck behind it. Requeueing to the tail kept traffic moving but spent 7,526 attempts on messages that can never succeed. Capping at 5 attempts left nothing waiting and parked all 89 poison messages in the DLQ after 445 attempts. The cost: 85 recoverable messages that happened to fail five times in a row were parked too, which is why a DLQ needs a redrive path and an alert, not just a bucket.</p>
+<p><em>How this was measured: <a href="https://github.com/kubaik/kubailabs-experiments/blob/main/dead-letter-queues-stop-poison-messages/experiment.py"><code>kubailabs-experiments/dead-letter-queues-stop-poison-messages/experiment.py</code></a> simulates one queue worker in a single process; the poison and transient-failure rates and the per-attempt cost are inputs, not measurements of any queue product. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.</em></p>
+<!-- experiment:end -->
+
 <h2 id="common-questions-and-variations">Common questions and variations</h2>
 <p><strong>How do I replay jobs from the dead-letter queue?</strong></p>
 <p>Write a small script that pops entries from the DLQ and re-enqueues them. Always add a <code>replayed_at</code> field so you can track how many times a job has been replayed. If a job fails again after replay, it goes back to the DLQ — but now you have two entries, which helps you spot patterns.</p>
@@ -567,7 +612,7 @@ def replay_dlq(queue_name: str, limit: int = 10):
                     <strong>How this article was made:</strong> Drafted with AI assistance
                     under <a href="/about/#editorial">Kubai Kevin's editorial rules</a>
                     and published by an automated pipeline without line-by-line human editing.
-                    It cites 2 primary-source
+                    It cites 3 primary-source
                     domains; before publishing it passed
                     automated checks for topical scope, near-duplicate content, unsupported
                     claims and broken links. Verify figures against the linked sources before
@@ -582,22 +627,22 @@ def replay_dlq(queue_name: str, limit: int = 10):
                 <h2>Related Articles</h2>
                 <div class="related-grid">
                     
-                    <a class="related-card" href="/webhooks-done-right-retries-that-dont-explode-in-2026/">
-                        <h3>Webhooks done right: retries that don’t explode in 2026</h3>
-                        <p>A practical guide to webhook delivery: idempotency, retry budgets, silent rate limits, poison-message triage, and what to instrument before you scale.</p>
-                        <span class="related-meta">10 min read · 25 June 2026</span>
-                    </a>
-                    
                     <a class="related-card" href="/spot-evictions-the-retry-logic-that-holds-up/">
                         <h3>Spot evictions: the retry logic that holds up</h3>
                         <p>Spot evictions break naive retry logic. Learn how to decouple retries from instance lifecycle, add jitter, and avoid coordinated retry storms.</p>
-                        <span class="related-meta">13 min read · 12 August 2026</span>
+                        <span class="related-meta">14 min read · 12 August 2026</span>
                     </a>
                     
                     <a class="related-card" href="/stop-assuming-payment-apis-never-fail/">
                         <h3>Stop assuming payment APIs never fail</h3>
                         <p>How to combine AI recommendations with M-Pesa, Paystack and Flutterwave calls so gateway timeouts, rate limits and duplicate charges don&#39;t break checkout.</p>
                         <span class="related-meta">14 min read · 13 September 2026</span>
+                    </a>
+                    
+                    <a class="related-card" href="/webhooks-done-right-retries-that-dont-explode-in-2026/">
+                        <h3>Webhooks done right: retries that don’t explode in 2026</h3>
+                        <p>A practical guide to webhook delivery: idempotency, retry budgets, silent rate limits, poison-message triage, and what to instrument before you scale.</p>
+                        <span class="related-meta">10 min read · 25 June 2026</span>
                     </a>
                     
                 </div>

@@ -10,7 +10,7 @@
         <meta name="base-path" content="">
         <meta property="article:author" content="Kubai Kevin">
         <meta property="article:published_time" content="2026-10-27T17:43:39.631250">
-        <meta property="article:modified_time" content="2026-11-30T09:26:58.468399+00:00">
+        <meta property="article:modified_time" content="2026-12-21T09:01:13.326514+00:00">
         <meta property="article:section" content="Technology">
         <meta property="og:type" content="article">
         <meta property="og:title" content="JWT sessions: revocation, rotation, storage">
@@ -63,9 +63,9 @@
       "headline": "JWT sessions: revocation, rotation, storage",
       "description": "How to handle JWT revocation honestly: short-lived access tokens, refresh token rotation with reuse detection, storage trade-offs and failure modes.",
       "datePublished": "2026-10-27T17:43:39+00:00",
-      "dateModified": "2026-11-30T09:26:58+00:00",
-      "wordCount": 3129,
-      "timeRequired": "PT16M",
+      "dateModified": "2026-12-21T09:01:13+00:00",
+      "wordCount": 3378,
+      "timeRequired": "PT17M",
       "articleSection": "Technology",
       "inLanguage": "en-US",
       "author": {
@@ -283,10 +283,10 @@
                         <a href="/about/">More about the author →</a>
                     </p>
                     <p class="author-meta" style="margin:0.4rem 0 0;font-size:0.82rem;color:#888;">
-                        16 min read
-                        &nbsp;·&nbsp; 3129 words
+                        17 min read
+                        &nbsp;·&nbsp; 3378 words
                         
-                        &nbsp;·&nbsp; Updated 2026-11-30
+                        &nbsp;·&nbsp; Updated 2026-12-21
                         
                         &nbsp;·&nbsp; <span title="Drafted by AI, topic-selected by the author — see the AI content policy">AI-assisted</span>
                     </p>
@@ -453,6 +453,43 @@ async function rotateRefreshToken(db, oldToken) {
 </ul>
 <p>A recurring architectural mistake is adopting JWTs because they are perceived as modern, without evaluating revocation requirements. If a product has an admin panel that must revoke access instantly, or handles sensitive data, a server-side session with a short idle timeout may be the better default.</p>
 <p>The counterintuitive part is that the more revocation matters, the less suitable JWTs become. Their strength is stateless verification; their weakness is stateful invalidation. Choose based on which property is needed more.</p>
+<!-- experiment:start -->
+<h2 id="measured-how-long-stolen-jwts-keep-working">Measured: how long stolen JWTs keep working</h2>
+<p>5,000 users with stolen tokens. Refresh tokens last 30 days; users are active 8 hours a day. Seeded and deterministic.</p>
+<table>
+<thead>
+<tr>
+<th>Design</th>
+<th>Stolen access token works after reset, up to</th>
+<th>Stolen refresh token works for (median)</th>
+<th>Refresh calls per user per day</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>60-min access token, static refresh token</td>
+<td>60 min</td>
+<td>720.0 h</td>
+<td>8</td>
+</tr>
+<tr>
+<td>5-min access token, static refresh token</td>
+<td>5 min</td>
+<td>720.0 h</td>
+<td>96</td>
+</tr>
+<tr>
+<td>5-min access token, rotation + reuse detection</td>
+<td>5 min</td>
+<td>4.4 h</td>
+<td>96</td>
+</tr>
+</tbody>
+</table>
+<p>A password reset cannot touch a stateless access token: a stolen 60-minute token kept working for up to 60 minutes, a 5-minute one for 5, at the cost of 96 refresh calls per user per day instead of 8. Short access tokens do nothing about a stolen refresh token, which stayed usable for 720 hours. Rotating refresh tokens with reuse detection cut that to a median of 4.4 hours, because the legitimate client's next refresh exposes the thief.</p>
+<p><em>How this was measured: <a href="https://github.com/kubaik/kubailabs-experiments/blob/main/jwt-sessions-revocation-rotation-storage/experiment.py"><code>kubailabs-experiments/jwt-sessions-revocation-rotation-storage/experiment.py</code></a> simulates token lifetimes and theft timing in one process; the TTLs, active hours and theft timing are inputs, not measurements of any identity provider. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.</em></p>
+<!-- experiment:end -->
+
 <h2 id="decision-checklist">Decision checklist</h2>
 <p>Before committing to a JWT session design, answer these questions in writing:</p>
 <ul>
@@ -489,7 +526,7 @@ async function rotateRefreshToken(db, oldToken) {
                     <strong>How this article was made:</strong> Drafted with AI assistance
                     under <a href="/about/#editorial">Kubai Kevin's editorial rules</a>
                     and published by an automated pipeline without line-by-line human editing.
-                    It cites 3 primary-source
+                    It cites 4 primary-source
                     domains; before publishing it passed
                     automated checks for topical scope, near-duplicate content, unsupported
                     claims and broken links. Verify figures against the linked sources before
@@ -510,16 +547,16 @@ async function rotateRefreshToken(db, oldToken) {
                         <span class="related-meta">20 min read · 19 September 2026</span>
                     </a>
                     
+                    <a class="related-card" href="/m-pesa-daraja-20-your-2026-migration-checklist/">
+                        <h3>M-Pesa Daraja 2.0: your 2026 migration checklist</h3>
+                        <p>A practical checklist for migrating an M-Pesa Daraja integration across a breaking API change: auth, idempotency, callbacks, error handling and rollout.</p>
+                        <span class="related-meta">16 min read · 2 July 2026</span>
+                    </a>
+                    
                     <a class="related-card" href="/replace-env-with-these-in-2026/">
                         <h3>Replace .env with these in 2026</h3>
                         <p>Why .env files fail in production and how managed secret stores, vault agents and encrypted-file workflows replace them, with rotation and caching tradeoffs.</p>
                         <span class="related-meta">15 min read · 18 June 2026</span>
-                    </a>
-                    
-                    <a class="related-card" href="/encryption-at-rest-vs-in-transit-the-gap/">
-                        <h3>Encryption at rest vs in transit: the gap</h3>
-                        <p>Encryption at rest vs in transit: where the guarantees break. Learn the tradeoffs, failure modes, and a 30-minute audit to enforce TLS in PostgreSQL.</p>
-                        <span class="related-meta">11 min read · 23 November 2026</span>
                     </a>
                     
                 </div>

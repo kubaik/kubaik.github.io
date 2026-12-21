@@ -10,7 +10,7 @@
         <meta name="base-path" content="">
         <meta property="article:author" content="Kubai Kevin">
         <meta property="article:published_time" content="2026-08-13T08:44:44.433311">
-        <meta property="article:modified_time" content="2026-12-21T08:33:29.227839+00:00">
+        <meta property="article:modified_time" content="2026-12-21T09:01:12.155133+00:00">
         <meta property="article:section" content="Technology">
         <meta property="og:type" content="article">
         <meta property="og:title" content="Currency switch fails in Ghana: one config file to rule them all">
@@ -63,7 +63,7 @@
       "headline": "Currency switch fails in Ghana: one config file to rule them all",
       "description": "Why currency switches silently resolve to the wrong code, and how to extract, validate, and normalize currency deterministically.",
       "datePublished": "2026-08-13T08:44:44+00:00",
-      "dateModified": "2026-12-21T08:33:29+00:00",
+      "dateModified": "2026-12-21T09:01:12+00:00",
       "wordCount": 2730,
       "timeRequired": "PT14M",
       "articleSection": "Technology",
@@ -525,7 +525,7 @@ WHERE currency IN ('NGN', 'GHS', 'KES');
 </tbody>
 </table>
 <p>The naive resolver booked 3,701 payments in the wrong currency (1,248 cedi payments as shillings) and got 1,459 amounts wrong, mostly XOF amounts multiplied by 100. Checking every location in a fixed order, uppercasing, and using the ISO exponent got all of them right.</p>
-<p><em>How this was measured: <a href="https://github.com/kubaik/kubaik.github.io/blob/main/experiments/currency-switch-fails-in-ghana-one-config-file-to-rule/experiment.py"><code>experiments/currency-switch-fails-in-ghana-one-config-file-to-rule/experiment.py</code></a> simulates the client-side logic above against a local mock provider, not a live payment API, so the failure rates are inputs, not observations of any real provider. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.</em></p>
+<p><em>How this was measured: <a href="https://github.com/kubaik/kubailabs-experiments/blob/main/currency-switch-fails-in-ghana-one-config-file-to-rule/experiment.py"><code>kubailabs-experiments/currency-switch-fails-in-ghana-one-config-file-to-rule/experiment.py</code></a> simulates the client-side logic above against a local mock provider, not a live payment API, so the failure rates are inputs, not observations of any real provider. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.</em></p>
 <!-- experiment:end -->
 
 <h2 id="escalation-when-the-fixes-do-not-resolve-it">Escalation when the fixes do not resolve it</h2>

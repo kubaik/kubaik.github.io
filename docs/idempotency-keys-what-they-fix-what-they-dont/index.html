@@ -10,7 +10,7 @@
         <meta name="base-path" content="">
         <meta property="article:author" content="Kubai Kevin">
         <meta property="article:published_time" content="2026-09-21T09:17:49.117913">
-        <meta property="article:modified_time" content="2026-10-04T10:39:32.174043+00:00">
+        <meta property="article:modified_time" content="2026-12-21T09:01:13.261237+00:00">
         <meta property="article:section" content="Technology">
         <meta property="og:type" content="article">
         <meta property="og:title" content="Idempotency keys: what they fix, what they don&#39;t">
@@ -63,9 +63,9 @@
       "headline": "Idempotency keys: what they fix, what they don't",
       "description": "How idempotency keys work, where they fail, and the failure modes they don't cover: concurrent retries, key reuse, expiry, and partial failures.",
       "datePublished": "2026-09-21T09:17:49+00:00",
-      "dateModified": "2026-10-04T10:39:32+00:00",
-      "wordCount": 2797,
-      "timeRequired": "PT14M",
+      "dateModified": "2026-12-21T09:01:13+00:00",
+      "wordCount": 3021,
+      "timeRequired": "PT15M",
       "articleSection": "Technology",
       "inLanguage": "en-US",
       "author": {
@@ -252,10 +252,10 @@
                         <a href="/about/">More about the author →</a>
                     </p>
                     <p class="author-meta" style="margin:0.4rem 0 0;font-size:0.82rem;color:#888;">
-                        14 min read
-                        &nbsp;·&nbsp; 2797 words
+                        15 min read
+                        &nbsp;·&nbsp; 3021 words
                         
-                        &nbsp;·&nbsp; Updated 2026-10-04
+                        &nbsp;·&nbsp; Updated 2026-12-21
                         
                         &nbsp;·&nbsp; <span title="Drafted by AI, topic-selected by the author — see the AI content policy">AI-assisted</span>
                     </p>
@@ -459,6 +459,44 @@ def log_idempotency(key, endpoint, outcome, status):
 <p><strong>Table growth.</strong> Track <code>pg_total_relation_size('idempotency_keys')</code> over a week. From the observed request rate you can compute how many rows a given TTL accumulates: <code>rows ≈ requests_per_second × 86400 × ttl_days × (1 + retry_fraction)</code>. That arithmetic is the honest way to size the retention window, rather than quoting a row count.</p>
 <p><strong>Conflict and mismatch rates.</strong> Count requests by outcome (<code>hit</code>, <code>miss</code>, <code>conflict</code>, <code>mismatch</code>) and alert on the ratio. A rising conflict ratio means clients are retrying too aggressively. A rising mismatch ratio means a client library is reusing keys. Both are leading indicators of an incident, and both are cheap to compute from the log fields above.</p>
 <p>Run these measurements once, record the numbers for your deployment, and revisit them when the database or the client mix changes.</p>
+<!-- experiment:start -->
+<h2 id="measured-idempotency-keys-under-double-clicks-late-retries-and-key-reuse">Measured: idempotency keys under double-clicks, late retries and key reuse</h2>
+<p>20,000 payment requests: 3% double-clicked (0-200 ms apart), 1% retried 25-72 hours later, and 0.5% reusing their key for a different amount. Seeded and deterministic.</p>
+<table>
+<thead>
+<tr>
+<th>Implementation</th>
+<th>Payments executed twice</th>
+<th>Old response replayed for a different amount</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>check-then-store, 24h retention</td>
+<td>318</td>
+<td>93</td>
+</tr>
+<tr>
+<td>atomic insert, 24h retention</td>
+<td>199</td>
+<td>93</td>
+</tr>
+<tr>
+<td>atomic + payload fingerprint, 24h</td>
+<td>199</td>
+<td>0</td>
+</tr>
+<tr>
+<td>atomic + fingerprint, 7-day retention</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>A check-then-store implementation let 119 double-clicks race through. An atomic insert closed the race but still replayed a stale response 93 times when a key was reused for a different amount; fingerprinting the payload turns those into errors. The remaining 199 duplicates are retries that arrived after the key expired, which only a retention window longer than your clients' retry horizon removes.</p>
+<p><em>How this was measured: <a href="https://github.com/kubaik/kubailabs-experiments/blob/main/idempotency-keys-what-they-fix-what-they-dont/experiment.py"><code>kubailabs-experiments/idempotency-keys-what-they-fix-what-they-dont/experiment.py</code></a> simulates an idempotency store in one process; the client behaviour rates, the non-atomic race window and the retry delays are inputs, not measurements of any API. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.</em></p>
+<!-- experiment:end -->
+
 <h2 id="common-questions-and-variations">Common questions and variations</h2>
 <p><strong>Should the idempotency key be generated by the client or the server?</strong>
 Client. The whole point is that the client can retry the same logical operation. If the server generates the key, the client has no way to reference the original request. The exception is server-to-server calls where the caller controls both sides; in that case, a deterministic key derived from the operation (e.g., <code>charge:{order_id}</code>) works and avoids the key-reuse problem entirely.</p>
@@ -498,7 +536,7 @@ Many payment processors and managed LLM gateways accept a client-supplied idempo
                     <strong>How this article was made:</strong> Drafted with AI assistance
                     under <a href="/about/#editorial">Kubai Kevin's editorial rules</a>
                     and published by an automated pipeline without line-by-line human editing.
-                    It cites 4 primary-source
+                    It cites 5 primary-source
                     domains; before publishing it passed
                     automated checks for topical scope, near-duplicate content, unsupported
                     claims and broken links. Verify figures against the linked sources before
@@ -522,7 +560,7 @@ Many payment processors and managed LLM gateways accept a client-supplied idempo
                     <a class="related-card" href="/double-entry-ledger-concurrent-write-errors/">
                         <h3>Double-entry ledger: concurrent write errors</h3>
                         <p>Why concurrent writes corrupt double-entry ledgers, and how to enforce the debit-equals-credit invariant with isolation, locks, and triggers.</p>
-                        <span class="related-meta">15 min read · 1 October 2026</span>
+                        <span class="related-meta">16 min read · 1 October 2026</span>
                     </a>
                     
                     <a class="related-card" href="/stop-assuming-payment-apis-never-fail/">

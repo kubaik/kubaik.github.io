@@ -10,7 +10,7 @@
         <meta name="base-path" content="">
         <meta property="article:author" content="Kubai Kevin">
         <meta property="article:published_time" content="2026-09-28T04:25:56.078134">
-        <meta property="article:modified_time" content="2026-12-21T08:33:29.690975+00:00">
+        <meta property="article:modified_time" content="2026-12-21T09:01:13.938199+00:00">
         <meta property="article:section" content="Technology">
         <meta property="og:type" content="article">
         <meta property="og:title" content="Settlement vs clearing: backend engineer&#39;s guide">
@@ -63,7 +63,7 @@
       "headline": "Settlement vs clearing: backend engineer's guide",
       "description": "Why payment ledgers drift: model clearing obligations and settlement money as two ledgers, reconcile them, and enforce finality in your schema.",
       "datePublished": "2026-09-28T04:25:56+00:00",
-      "dateModified": "2026-12-21T08:33:29+00:00",
+      "dateModified": "2026-12-21T09:01:13+00:00",
       "wordCount": 3077,
       "timeRequired": "PT15M",
       "articleSection": "Technology",
@@ -499,7 +499,7 @@ def reconcile(clearing_ledger, settlement_ledger, as_of: datetime.date):
 </tbody>
 </table>
 <p>Paying out cleared balances meant the platform was, at its peak, 26,712,925 minor units ahead of the money it had actually received, and merchants went negative on 800 merchant-days (every merchant, every settlement day: the fee alone guarantees it) once refunds and fees settled. 1,471,631 minor units ended up paid out that the platform never received. Paying out only settled money kept all three at zero.</p>
-<p><em>How this was measured: <a href="https://github.com/kubaik/kubaik.github.io/blob/main/experiments/settlement-vs-clearing-backend-engineers-guide/experiment.py"><code>experiments/settlement-vs-clearing-backend-engineers-guide/experiment.py</code></a> simulates the client-side logic above against a local mock provider, not a live payment API, so the failure rates are inputs, not observations of any real provider. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.</em></p>
+<p><em>How this was measured: <a href="https://github.com/kubaik/kubailabs-experiments/blob/main/settlement-vs-clearing-backend-engineers-guide/experiment.py"><code>kubailabs-experiments/settlement-vs-clearing-backend-engineers-guide/experiment.py</code></a> simulates the client-side logic above against a local mock provider, not a live payment API, so the failure rates are inputs, not observations of any real provider. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.</em></p>
 <!-- experiment:end -->
 
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>

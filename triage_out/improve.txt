@@ -49,7 +49,7 @@ docs/graphql-vs-rest-vs-trpc-2026s-api-fight/	Tags absent from body: Reliability
 docs/hallucination-detection-metrics-that-mislead/	Tags absent from body: LLMs
 docs/http3-changes-less-than-the-demos-imply/	Tags absent from body: Backend Engineering
 docs/human-in-the-loop-when-agents-need-a-human-veto/	Tags absent from body: LLMs, Distributed Systems, Payments
-docs/idempotency-keys-what-they-fix-what-they-dont/	Tags absent from body: Distributed Systems, Payments, API Design
+docs/idempotency-keys-what-they-fix-what-they-dont/	Tags absent from body: Distributed Systems, API Design
 docs/iso-20022-where-payment-rails-actually-break/	Tags absent from body: Mobile Money
 docs/istio-and-cilium-what-really-breaks-in-production/	Tags absent from body: Identity & Access, CI/CD
 docs/kyc-integrations-the-data-you-shouldnt-store/	Tags absent from body: Fintech, Messaging
