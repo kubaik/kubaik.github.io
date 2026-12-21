@@ -324,7 +324,7 @@ Some teams store a transaction hash in DynamoDB with a conditional write (`Condi
 
 With no retry, 49 of the 92 failed checkouts had in fact been charged: the customer saw an error but was charged anyway. Retrying cut failed checkouts from 92 to 0. Without an idempotency key the same retries charged 53 customers more than once; with the key the provider replayed the original charge and nobody was charged twice.
 
-*How this was measured: [`experiments/stop-assuming-payment-apis-never-fail/experiment.py`](https://github.com/kubaik/kubaik.github.io/blob/main/experiments/stop-assuming-payment-apis-never-fail/experiment.py) simulates the client-side logic above against a local mock provider, not a live payment API, so the failure rates are inputs, not observations of any real provider. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.*
+*How this was measured: [`kubailabs-experiments/stop-assuming-payment-apis-never-fail/experiment.py`](https://github.com/kubaik/kubailabs-experiments/blob/main/stop-assuming-payment-apis-never-fail/experiment.py) simulates the client-side logic above against a local mock provider, not a live payment API, so the failure rates are inputs, not observations of any real provider. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.*
 <!-- experiment:end -->
 
 ## Frequently Asked Questions

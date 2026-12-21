@@ -82,6 +82,23 @@ Use a drain-copy-flip when any of these hold:
 - You cannot tolerate a divergent read at any point.
 - The cut-over window must be bounded and provable, not best-effort.
 
+<!-- experiment:start -->
+## Measured: losing writes during a live table copy
+
+100,000 rows copied at 5,000 rows/s (20s) while the application updates 200 random rows per second. Seeded and deterministic.
+
+| Strategy | Rows stale or missing an update after cutover | Writes paused |
+|---|---|---|
+| copy, then flip | 2,008 | 0.0s |
+| dual-write, backfill overwrites | 7 | 0.0s |
+| copy + change capture, short drain | 0 | 0.5s |
+| drain, copy, flip | 0 | 20.0s |
+
+Copying and then flipping lost 2,008 updates that landed on rows already copied. Dual writes fixed most of that, but a backfill racing the application left 7 rows stale. Capturing changes during the copy and draining briefly to flip, or draining for the whole copy, both ended with no stale rows; the difference is 0.5s versus 20s of paused writes, and how much machinery you run to get there.
+
+*How this was measured: [`kubailabs-experiments/stop-the-writes-zero-downtime-db-migrations/experiment.py`](https://github.com/kubaik/kubailabs-experiments/blob/main/stop-the-writes-zero-downtime-db-migrations/experiment.py) simulates a table copy and a concurrent write stream in one process; the table size, write rate, copy speed and backfill race rate are inputs, not measurements of any database. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.*
+<!-- experiment:end -->
+
 ## A decision checklist
 
 Run through these before choosing an approach. Each answer should be a number or a yes/no, not a feeling.
@@ -145,3 +162,29 @@ kafka-consumer-groups --bootstrap-server localhost:9092 --describe --group your-
 ```
 
 Write down two numbers: current depth and current lag. Then run a load test at your expected peak and write down the same two numbers again. If depth does not return to zero within your acceptable cut-over window, you need a drain gate — and you now have the baseline to size it.
+
+## Related reading
+
+- Migrations? Stop running them live
+- 50 locations, 50 headaches: edge-native backends in
+- Audit logs: compliance vs performance
+
+## Official documentation
+
+- [PostgreSQL documentation](https://www.postgresql.org/docs/)
+- [Apache Kafka documentation](https://kafka.apache.org/documentation/)
+
+---
+
+### About this article
+
+**Written by:** [Kubai Kevin](/about/), software developer based in Nairobi, Kenya.
+
+**How this article was produced:** This article was drafted by an automated LLM pipeline and passed automated checks (length, uniqueness, citation and claim filters). It has not been individually reviewed or edited line by line by a human before publication. Figures, benchmarks and scenarios are illustrative unless a source is linked; verify against official documentation before relying on them in production. See the [AI content policy](/ai-content-policy/).
+
+**Corrections:** Report errors via the [contact page](/contact/).
+
+**Last generated:** July 2026
+
+<!-- enhanced:v1 -->
+

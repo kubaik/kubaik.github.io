@@ -306,6 +306,22 @@ Rather than trust a table of numbers from someone else's machine, instrument you
 
 A controlled test with 1,000 jobs, 10% of which are poison, is a reasonable harness. Your numbers will vary with payload size, Redis latency, and worker count, but the direction is consistent: a retry cap plus automatic DLQ routing turns a multi-minute detection window into seconds, and it stops a single bad message from consuming a worker indefinitely.
 
+<!-- experiment:start -->
+## Measured: poison messages with and without a dead-letter queue
+
+50,000 messages; 89 of them (0.2%) can never succeed and 5% fail transiently (50% success per retry). One worker, 10 ms per attempt, 10-minute budget. Seeded and deterministic.
+
+| Policy | Good messages processed | Good messages still waiting | Attempts spent on poison | Poison in DLQ | Recoverable messages in DLQ |
+|---|---|---|---|---|---|
+| retry in place (head of line) | 437 | 49,474 | 59,545 | 0 | 0 |
+| requeue to tail forever | 49,911 | 0 | 7,526 | 0 | 0 |
+| max 5 attempts, then DLQ | 49,826 | 0 | 445 | 89 | 85 |
+
+Retrying in place let the first poison message block the queue: 437 messages got through and 49,474 were stuck behind it. Requeueing to the tail kept traffic moving but spent 7,526 attempts on messages that can never succeed. Capping at 5 attempts left nothing waiting and parked all 89 poison messages in the DLQ after 445 attempts. The cost: 85 recoverable messages that happened to fail five times in a row were parked too, which is why a DLQ needs a redrive path and an alert, not just a bucket.
+
+*How this was measured: [`kubailabs-experiments/dead-letter-queues-stop-poison-messages/experiment.py`](https://github.com/kubaik/kubailabs-experiments/blob/main/dead-letter-queues-stop-poison-messages/experiment.py) simulates one queue worker in a single process; the poison and transient-failure rates and the per-attempt cost are inputs, not measurements of any queue product. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.*
+<!-- experiment:end -->
+
 ## Common questions and variations
 
 **How do I replay jobs from the dead-letter queue?**
@@ -358,3 +374,29 @@ Redis has a 512MB value limit, but you should keep messages well under 1MB. If y
 ## Your next 30 minutes
 
 Open your current worker code and add a single `MAX_RETRIES` constant with a value of 3. Then wrap your job function in a `try/except` that catches one specific transient exception, retries up to the cap, and re-raises everything else. Run your existing test suite. If a poison message still blocks the queue, you will see it in the test output — and now you have a place to put the DLQ logic.
+
+## Related reading
+
+- Build agent workflows that survive restarts
+- [Webhook delivery that survives outages](https://kubailabs.com/webhook-delivery-that-survives-outages/)
+- Stabilize multi-model agent routers: six production rules
+
+## Official documentation
+
+- [Redis documentation](https://redis.io/docs/)
+- [Docker documentation](https://docs.docker.com/)
+
+---
+
+### About this article
+
+**Written by:** [Kubai Kevin](/about/), software developer based in Nairobi, Kenya.
+
+**How this article was produced:** This article was drafted by an automated LLM pipeline and passed automated checks (length, uniqueness, citation and claim filters). It has not been individually reviewed or edited line by line by a human before publication. Figures, benchmarks and scenarios are illustrative unless a source is linked; verify against official documentation before relying on them in production. See the [AI content policy](/ai-content-policy/).
+
+**Corrections:** Report errors via the [contact page](/contact/).
+
+**Last generated:** September 2026
+
+<!-- enhanced:v1 -->
+

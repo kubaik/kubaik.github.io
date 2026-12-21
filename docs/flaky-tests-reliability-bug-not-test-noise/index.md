@@ -213,6 +213,22 @@ Even a well-designed triage process has predictable failure modes, and naming th
 - **Retry laundering.** Retries get added to more tests over time because they are cheap and effective at greening the suite. Mitigation: require a classification label before a retry is permitted, and audit the labels periodically.
 - **Blast-radius inflation.** Everything gets marked high blast radius and the priority ordering collapses. Mitigation: define blast radius concretely — for example, by which user-facing endpoints the covered code serves — rather than by intuition.
 
+<!-- experiment:start -->
+## Measured: what retrying flaky tests does to a real race condition
+
+300 CI builds. Eight tests fail 2% of the time for test-only timing reasons; test_concurrent_refund fails 3% of the time because of a real race in the code under test. Seeded and deterministic.
+
+| CI policy | Red builds | Times the real race was recorded | Most-failing test in the record |
+|---|---|---|---|
+| no retries | 54 | 9 | test_timing_7 (9) |
+| retry 2×, discard first-attempt failures | 0 | 0 | nothing recorded |
+| retry 2× for the gate, record every first-attempt failure | 0 | 9 | test_timing_7 (9) |
+
+Without retries, 54 of 300 builds went red, mostly from test-only flakes, and people learn to click re-run. Retrying and discarding failures turned the build green but recorded the real race 0 times. Retrying for the gate while keeping every first-attempt failure kept builds green (0 red) and recorded the race 9 times. Those failures sit in the same record as the timing flakes, so triage still has to tell them apart, but only this policy keeps the evidence while keeping the build usable.
+
+*How this was measured: [`kubailabs-experiments/flaky-tests-reliability-bug-not-test-noise/experiment.py`](https://github.com/kubaik/kubailabs-experiments/blob/main/flaky-tests-reliability-bug-not-test-noise/experiment.py) simulates CI runs of a test suite in one process; the flake rates and the bug's failure rate are inputs, not measurements of any real suite. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.*
+<!-- experiment:end -->
+
 ## Frequently asked questions
 
 **How do I tell if a flaky test is a production bug or just a bad test?**

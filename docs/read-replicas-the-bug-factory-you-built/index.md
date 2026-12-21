@@ -136,6 +136,22 @@ The more interesting question is whether a replica is needed at all. Vertical sc
 
 **Pitfall: believing the ORM handles it.** Some ORMs advertise automatic read/write splitting. Read the fine print: many route based on whether a transaction is open, not on whether the specific entity was just written. A read in a new transaction after a write in a previous one may still go to the replica.
 
+<!-- experiment:start -->
+## Measured: stale reads after a write, by read routing
+
+20,000 write-then-read sessions. Replica lag is typically tens of milliseconds, but 2% of the time it is 2-15s behind. Users read back after a median of about half a second. Seeded and deterministic.
+
+| Routing | Users who saw their own write missing | Reads sent to primary | Average added wait |
+|---|---|---|---|
+| all reads to replica | 919 | 0.0% | 0.0 ms |
+| primary for 1s after a write | 95 | 75.0% | 0.0 ms |
+| wait for replica to reach the write (≤0.5s), else primary | 0 | 2.1% | 12.0 ms |
+
+Sending every read to the replica showed 919 users a page without the change they had just made, almost all during lag spikes. Pinning to the primary for a second after a write still missed 95: the spikes last longer than the pin. Waiting for the replica to catch up to the write's log position, with a primary fallback, removed them all.
+
+*How this was measured: [`kubailabs-experiments/read-replicas-the-bug-factory-you-built/experiment.py`](https://github.com/kubaik/kubailabs-experiments/blob/main/read-replicas-the-bug-factory-you-built/experiment.py) simulates replica lag and user read-back timing in one process; the lag distribution, spike frequency and read-back delays are inputs, not measurements of any database. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.*
+<!-- experiment:end -->
+
 ## A decision checklist for each read path
 
 For every read in the data-access layer, answer these questions in order:
@@ -163,3 +179,29 @@ There is no universal number. The threshold should be derived from the applicati
 ## What to do next
 
 Open the data-access layer and find every place a read is routed to a replica. For each one, apply the decision checklist above, starting with the read that follows a user profile update — that is the one most likely to be reported as a bug. Then add a counter for replica reads that follow a write in the same request context and watch it for a day. That counter is the early warning system, and adding it takes less than thirty minutes.
+
+## Related reading
+
+- [Stop the writes — zero-downtime DB migrations](https://kubailabs.com/stop-the-writes-zero-downtime-db-migrations/)
+- Neon vs PlanetScale vs Turso: which broke first?
+- CQRS: when it pays off and when it breaks
+
+## Official documentation
+
+- [PostgreSQL documentation](https://www.postgresql.org/docs/)
+- [Stripe: idempotent requests](https://docs.stripe.com/api/idempotent_requests)
+
+---
+
+### About this article
+
+**Written by:** [Kubai Kevin](/about/), software developer based in Nairobi, Kenya.
+
+**How this article was produced:** This article was drafted by an automated LLM pipeline and passed automated checks (length, uniqueness, citation and claim filters). It has not been individually reviewed or edited line by line by a human before publication. Figures, benchmarks and scenarios are illustrative unless a source is linked; verify against official documentation before relying on them in production. See the [AI content policy](/ai-content-policy/).
+
+**Corrections:** Report errors via the [contact page](/contact/).
+
+**Last generated:** October 2026
+
+<!-- enhanced:v1 -->
+

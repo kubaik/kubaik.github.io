@@ -244,3 +244,31 @@ Measured experiments for fintech posts (2026-12-21)
 * Workflow: experiments run before the rebuild on every run; a failed claim fails
   the build. tests/test_experiments.py checks run + determinism (identical on
   Python 3.10/3.11/3.12).
+
+Experiments extended to indexed posts (2026-12-21)
+--------------------------------------------------
+* 12 more experiments for indexed posts with a measurable mechanism: dead-letter
+  queues, fencing tokens, idempotency-key limits, retry stampedes, ledger
+  concurrency, replica lag, spot-eviction recovery, serverless poolers, flaky
+  tests, canary sample sizes, JWT revocation, live-table migrations. 22 total.
+* run_experiments.py: optional "SCOPE:" line per experiment for the "How this
+  was measured" note (existing 10 unchanged); more closing headings recognised.
+* Claim checks caught 7 modelling bugs while writing these (fixed); where the
+  measurement contradicted the textbook answer (jitter alone did not help a
+  fan-out stampede; a z-test was looser than the post's threshold at 20k
+  requests) the text reports the measured result.
+* ~85 other indexed posts are opinion/process/AI-tooling with nothing honest to
+  simulate; left without experiments.
+
+Experiments moved to their own repo (2026-12-21)
+------------------------------------------------
+* Code now lives in the public repo github.com/kubaik/kubailabs-experiments
+  (22 experiments, _lib, README with links to each article, pytest suite, CI on
+  Python 3.10/3.11/3.12 that also compares output fingerprints across versions).
+* Blog workflow checks that repo out into ./experiments (git-ignored) before
+  "Run article experiments"; run_experiments.py finds it there, via
+  EXPERIMENTS_DIR, or as a sibling clone. Post links now point to the new repo.
+* Change-tracking state moved from experiments/*/result.json to
+  adsense_recovery/experiment_results.json (dates preserved).
+* Removed from the blog repo: experiments/, tests/test_experiments.py, stale
+  .git lock files.

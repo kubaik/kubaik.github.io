@@ -238,7 +238,7 @@ jobs:
             # Shares its rules with the publish gate and build-time probation
             # (adsense_fixes/editorial_policy.py). Report-only here.
             - name: 🧪 Editorial-policy unit tests
-              run: python -m pytest -q tests/test_editorial_policy.py tests/test_improve_posts.py tests/test_experiments.py
+              run: python -m pytest -q tests/test_editorial_policy.py tests/test_improve_posts.py
 
             - name: 🧭 AdSense recovery triage (report only)
               run: python scripts/adsense_recovery_triage.py --docs ./docs --out "$RUNNER_TEMP/adsense_recovery"
@@ -368,6 +368,12 @@ jobs:
             # in the post; rewrites a post only when its result changes. A failed
             # claim check exits non-zero and fails the run, so a post can never
             # keep publishing a result its own code no longer supports.
+            - name: Check out experiments repo
+              uses: actions/checkout@v4
+              with:
+                  repository: kubaik/kubailabs-experiments
+                  path: experiments
+
             - name: 🧪 Run article experiments and embed results
               run: python scripts/run_experiments.py --apply
 

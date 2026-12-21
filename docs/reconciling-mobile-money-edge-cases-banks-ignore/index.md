@@ -216,7 +216,7 @@ Track the false variance rate explicitly. A high variance rate that turns out to
 
 Same-day matching buries the 91 real problems under 130 false alarms from timing alone. Matching on the provider reference with a one-day window finds all 91 and raises 0 false alarms. The window here matches the one-day delay injected above; size yours from the delays you actually observe between transaction and webhook.
 
-*How this was measured: [`experiments/reconciling-mobile-money-edge-cases-banks-ignore/experiment.py`](https://github.com/kubaik/kubaik.github.io/blob/main/experiments/reconciling-mobile-money-edge-cases-banks-ignore/experiment.py) simulates the client-side logic above against a local mock provider, not a live payment API, so the failure rates are inputs, not observations of any real provider. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.*
+*How this was measured: [`kubailabs-experiments/reconciling-mobile-money-edge-cases-banks-ignore/experiment.py`](https://github.com/kubaik/kubailabs-experiments/blob/main/reconciling-mobile-money-edge-cases-banks-ignore/experiment.py) simulates the client-side logic above against a local mock provider, not a live payment API, so the failure rates are inputs, not observations of any real provider. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.*
 <!-- experiment:end -->
 
 ## A decision checklist

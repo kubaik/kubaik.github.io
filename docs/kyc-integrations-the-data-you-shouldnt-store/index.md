@@ -202,7 +202,7 @@ Claims about data minimisation are only worth what can be measured. There are a 
 
 Deleting the user's row looked complete, but the scan found 396 records in logs and caches still holding the deleted users' ID numbers, names and dates of birth. Keeping only the decision and the provider's reference left nothing to find, and the scan is the cheap way to prove it in CI.
 
-*How this was measured: [`experiments/kyc-integrations-the-data-you-shouldnt-store/experiment.py`](https://github.com/kubaik/kubaik.github.io/blob/main/experiments/kyc-integrations-the-data-you-shouldnt-store/experiment.py) simulates the client-side logic above against a local mock provider, not a live payment API, so the failure rates are inputs, not observations of any real provider. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.*
+*How this was measured: [`kubailabs-experiments/kyc-integrations-the-data-you-shouldnt-store/experiment.py`](https://github.com/kubaik/kubailabs-experiments/blob/main/kyc-integrations-the-data-you-shouldnt-store/experiment.py) simulates the client-side logic above against a local mock provider, not a live payment API, so the failure rates are inputs, not observations of any real provider. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.*
 <!-- experiment:end -->
 
 ## What to check in the next 30 minutes

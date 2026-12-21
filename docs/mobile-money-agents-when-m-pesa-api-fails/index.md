@@ -240,7 +240,7 @@ Once you fix the callback issue, you'll likely encounter these related problems:
 
 Treating a slow or silent payment as failed and resubmitting charged 192 customers twice. Waiting only for callbacks left 100 payments in limbo. Querying status with backoff for anything still pending after 60s resolved every payment with no duplicates, at a cost of 578 status queries.
 
-*How this was measured: [`experiments/mobile-money-agents-when-m-pesa-api-fails/experiment.py`](https://github.com/kubaik/kubaik.github.io/blob/main/experiments/mobile-money-agents-when-m-pesa-api-fails/experiment.py) simulates the client-side logic above against a local mock provider, not a live payment API, so the failure rates are inputs, not observations of any real provider. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.*
+*How this was measured: [`kubailabs-experiments/mobile-money-agents-when-m-pesa-api-fails/experiment.py`](https://github.com/kubaik/kubailabs-experiments/blob/main/mobile-money-agents-when-m-pesa-api-fails/experiment.py) simulates the client-side logic above against a local mock provider, not a live payment API, so the failure rates are inputs, not observations of any real provider. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.*
 <!-- experiment:end -->
 
 ## When none of these work: escalation path

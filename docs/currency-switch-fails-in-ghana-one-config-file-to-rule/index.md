@@ -327,7 +327,7 @@ Custom response headers are not readable by cross-origin JavaScript unless liste
 
 The naive resolver booked 3,701 payments in the wrong currency (1,248 cedi payments as shillings) and got 1,459 amounts wrong, mostly XOF amounts multiplied by 100. Checking every location in a fixed order, uppercasing, and using the ISO exponent got all of them right.
 
-*How this was measured: [`experiments/currency-switch-fails-in-ghana-one-config-file-to-rule/experiment.py`](https://github.com/kubaik/kubaik.github.io/blob/main/experiments/currency-switch-fails-in-ghana-one-config-file-to-rule/experiment.py) simulates the client-side logic above against a local mock provider, not a live payment API, so the failure rates are inputs, not observations of any real provider. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.*
+*How this was measured: [`kubailabs-experiments/currency-switch-fails-in-ghana-one-config-file-to-rule/experiment.py`](https://github.com/kubaik/kubailabs-experiments/blob/main/currency-switch-fails-in-ghana-one-config-file-to-rule/experiment.py) simulates the client-side logic above against a local mock provider, not a live payment API, so the failure rates are inputs, not observations of any real provider. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.*
 <!-- experiment:end -->
 
 ## Escalation when the fixes do not resolve it

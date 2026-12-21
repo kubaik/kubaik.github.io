@@ -195,7 +195,7 @@ Check current operating hours against the operator's documentation before relyin
 
 Paying out cleared balances meant the platform was, at its peak, 26,712,925 minor units ahead of the money it had actually received, and merchants went negative on 800 merchant-days (every merchant, every settlement day: the fee alone guarantees it) once refunds and fees settled. 1,471,631 minor units ended up paid out that the platform never received. Paying out only settled money kept all three at zero.
 
-*How this was measured: [`experiments/settlement-vs-clearing-backend-engineers-guide/experiment.py`](https://github.com/kubaik/kubaik.github.io/blob/main/experiments/settlement-vs-clearing-backend-engineers-guide/experiment.py) simulates the client-side logic above against a local mock provider, not a live payment API, so the failure rates are inputs, not observations of any real provider. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.*
+*How this was measured: [`kubailabs-experiments/settlement-vs-clearing-backend-engineers-guide/experiment.py`](https://github.com/kubaik/kubailabs-experiments/blob/main/settlement-vs-clearing-backend-engineers-guide/experiment.py) simulates the client-side logic above against a local mock provider, not a live payment API, so the failure rates are inputs, not observations of any real provider. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.*
 <!-- experiment:end -->
 
 ## Frequently Asked Questions

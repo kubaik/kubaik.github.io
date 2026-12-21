@@ -194,6 +194,23 @@ If the workload is genuinely bursty with long idle periods — a batch job that 
 
 Finally, if you are using a managed agent platform that already handles rate limiting per tool, check its documentation before reimplementing this. Several platforms expose per-tool rate-limit configuration that does what the code above does without the Redis dependency.
 
+<!-- experiment:start -->
+## Measured: retry storms after a 30-second tool outage
+
+500 workers each calling a tool every ~4s (about 125 req/s normally) against an API that serves 100 req/s and rejects the rest. The API is down from t=20s to t=50s. Seeded and deterministic.
+
+| Retry policy | Peak req/s after recovery | Requests rejected after recovery | Time until load ≤ capacity for 5s |
+|---|---|---|---|
+| fixed 1s retry | 500 | 10,135 | not within run |
+| exponential backoff, no jitter | 134 | 1,471 | not within run |
+| exponential backoff + full jitter | 200 | 5,874 | 0s |
+| backoff + jitter + shared token bucket | 120 | 30 | 0s |
+
+When the API came back, fixed-interval retries hit it with 500 req/s against a capacity of 100 and never settled. Per-client exponential backoff still produced 1,471 rejections without jitter (returning in waves that kept load over capacity through the end of the run) and 5,874 with full jitter, which retries sooner on average. Neither fixes a fan-out workload on its own. A token bucket shared by the whole fleet capped load at 120 req/s and left 30 rejections.
+
+*How this was measured: [`kubailabs-experiments/tool-calls-why-retries-stampede/experiment.py`](https://github.com/kubaik/kubailabs-experiments/blob/main/tool-calls-why-retries-stampede/experiment.py) simulates agent workers and a rate-limited tool API in one process; the worker count, capacity, call rate and outage length are inputs, not measurements of any real API. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.*
+<!-- experiment:end -->
+
 ## Frequently asked questions
 
 **How do I know whether my system has a thundering herd?**
@@ -215,3 +232,29 @@ Yes, by the cost of one Redis round trip per call — typically a small single-d
 ## What to do next
 
 Add a retry counter to your tool wrapper — one increment per retry, exported as a metric labelled by tool name — and let it run for a day. Then look at the ratio of retries to total calls for each tool. Start with the tool that has the highest ratio: that is where the leverage is. If the ratio is under 2%, the current policy is probably fine. If it is above 5%, the shared token bucket described above is the next step, applied to that one tool first.
+
+## Related reading
+
+- Thundering Herd: The Hidden Scaling Trap
+- Tool calling patterns: patterns that survive load vs
+- Supervisor vs swarm vs debate vs pipeline
+
+## Official documentation
+
+- [Redis documentation](https://redis.io/docs/)
+- [Stripe: idempotent requests](https://docs.stripe.com/api/idempotent_requests)
+
+---
+
+### About this article
+
+**Written by:** [Kubai Kevin](/about/), software developer based in Nairobi, Kenya.
+
+**How this article was produced:** This article was drafted by an automated LLM pipeline and passed automated checks (length, uniqueness, citation and claim filters). It has not been individually reviewed or edited line by line by a human before publication. Figures, benchmarks and scenarios are illustrative unless a source is linked; verify against official documentation before relying on them in production. See the [AI content policy](/ai-content-policy/).
+
+**Corrections:** Report errors via the [contact page](/contact/).
+
+**Last generated:** September 2026
+
+<!-- enhanced:v1 -->
+

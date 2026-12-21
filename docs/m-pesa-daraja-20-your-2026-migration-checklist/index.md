@@ -443,7 +443,7 @@ Run the migration in this order. Each step is a gate.
 
 Caching cuts token requests from 14,456 to 9. Caching right up to `expires_in` still produced 3 requests that left with a valid token and arrived with an expired one; refreshing 60s early removed all of them.
 
-*How this was measured: [`experiments/m-pesa-daraja-20-your-2026-migration-checklist/experiment.py`](https://github.com/kubaik/kubaik.github.io/blob/main/experiments/m-pesa-daraja-20-your-2026-migration-checklist/experiment.py) simulates the client-side logic above against a local mock provider, not a live payment API, so the failure rates are inputs, not observations of any real provider. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.*
+*How this was measured: [`kubailabs-experiments/m-pesa-daraja-20-your-2026-migration-checklist/experiment.py`](https://github.com/kubaik/kubailabs-experiments/blob/main/m-pesa-daraja-20-your-2026-migration-checklist/experiment.py) simulates the client-side logic above against a local mock provider, not a live payment API, so the failure rates are inputs, not observations of any real provider. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.*
 <!-- experiment:end -->
 
 ## FAQ

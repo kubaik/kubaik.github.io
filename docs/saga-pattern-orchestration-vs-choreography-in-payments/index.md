@@ -156,7 +156,7 @@ Run the same queries against both designs if a migration is under consideration;
 
 With pure choreography, 26 customers were charged for orders that neither shipped nor got refunded, and nothing in the system knew. Adding timeouts and retries, either as a watchdog next to the services or inside an orchestrator, brought that to 0. The difference that matters is who owns the timeout, not the messaging style.
 
-*How this was measured: [`experiments/saga-pattern-orchestration-vs-choreography-in-payments/experiment.py`](https://github.com/kubaik/kubaik.github.io/blob/main/experiments/saga-pattern-orchestration-vs-choreography-in-payments/experiment.py) simulates the client-side logic above against a local mock provider, not a live payment API, so the failure rates are inputs, not observations of any real provider. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.*
+*How this was measured: [`kubailabs-experiments/saga-pattern-orchestration-vs-choreography-in-payments/experiment.py`](https://github.com/kubaik/kubailabs-experiments/blob/main/saga-pattern-orchestration-vs-choreography-in-payments/experiment.py) simulates the client-side logic above against a local mock provider, not a live payment API, so the failure rates are inputs, not observations of any real provider. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.*
 <!-- experiment:end -->
 
 ## Frequently Asked Questions

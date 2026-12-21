@@ -10,18 +10,22 @@ argues about (retries, idempotency, callbacks, reconciliation, rounding...).
 Its output is real and reproducible, and it fails (non-zero exit) when the
 article's claim stops holding, which fails the build.
 
-Contract for an experiment: print "TITLE: <heading>" on the first line, then
+Contract for an experiment: print "TITLE: <heading>" on the first line,
+optionally "SCOPE: <what is simulated and what is an input>" on the second, then
 markdown. Deterministic: two runs must print identical output.
 
   python scripts/run_experiments.py            # dry run: run + report
   python scripts/run_experiments.py --apply    # embed in posts (only rewrites on change)
   python scripts/run_experiments.py --check    # CI: fail on error or non-determinism
+
+Experiments: https://github.com/kubaik/kubailabs-experiments (see experiments_dir()).
 """
 from __future__ import annotations
 
 import argparse
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -29,8 +33,22 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-EXP_DIR, DOCS = ROOT / "experiments", ROOT / "docs"
-REPO_URL = "https://github.com/kubaik/kubaik.github.io/blob/main/experiments"
+DOCS = ROOT / "docs"
+# Experiments live in their own public repo. CI checks it out into ./experiments
+# (git-ignored here); locally, point EXPERIMENTS_DIR at your clone, or keep a
+# sibling checkout named kubailabs-experiments next to this repo.
+REPO_NAME = "kubailabs-experiments"
+REPO_URL = f"https://github.com/kubaik/{REPO_NAME}/blob/main"
+STATE_FILE = ROOT / "adsense_recovery" / "experiment_results.json"   # sha256 + changed_on per slug
+
+
+def experiments_dir() -> Path:
+    for cand in (os.environ.get("EXPERIMENTS_DIR"), ROOT / "experiments",
+                 ROOT.parent / REPO_NAME, ROOT.parent / REPO_NAME / REPO_NAME):
+        if cand and (Path(cand) / "_lib" / "sim.py").exists():
+            return Path(cand)
+    raise SystemExit(f"experiments repo not found: clone github.com/kubaik/{REPO_NAME} "
+                     "into ./experiments or set EXPERIMENTS_DIR")
 START, END = "<!-- experiment:start -->", "<!-- experiment:end -->"
 BLOCK_RX = re.compile(re.escape(START) + r".*?" + re.escape(END), re.S)
 # insert before the first closing-type section; otherwise append
@@ -38,7 +56,10 @@ CLOSING_RX = re.compile(
     r"^## +(FAQ|Frequently Asked Questions|What to do next|Where to go from here|Related reading|"
     r"Official documentation|Do this in the next|What to check in the next|Your next 30 minutes|"
     r"Action for the next|One thing to do|Next step|A decision checklist|Decision checklist|"
-    r"Escalation when|When none of these work)", re.M | re.I)
+    r"Escalation when|When none of these work|The next 30 minutes|What to do in the next|"
+    r"The check to run|Common questions)", re.M | re.I)
+DEFAULT_SCOPE = ("simulates the client-side logic above against a local mock provider, not a live payment "
+                 "API, so the failure rates are inputs, not observations of any real provider.")
 
 
 def run(path: Path) -> str:
@@ -53,10 +74,12 @@ def section(slug: str, output: str, changed_on: str) -> str:
     if not first.startswith("TITLE: "):
         raise RuntimeError(f"{slug}: first line must be 'TITLE: ...'")
     title = first[len("TITLE: "):].strip()
-    note = (f"*How this was measured: [`experiments/{slug}/experiment.py`]({REPO_URL}/{slug}/experiment.py) "
-            "simulates the client-side logic above against a local mock provider, not a live payment "
-            "API, so the failure rates are inputs, not observations of any real provider. It uses only "
-            "the Python standard library, runs on every build of this site in GitHub Actions, and fails "
+    scope = DEFAULT_SCOPE
+    if body.startswith("SCOPE: "):                       # optional second line
+        scope_line, _, body = body.partition("\n")
+        scope = scope_line[len("SCOPE: "):].strip()
+    note = (f"*How this was measured: [`{REPO_NAME}/{slug}/experiment.py`]({REPO_URL}/{slug}/experiment.py) "
+            f"{scope} It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails "
             f"the build if the result stops supporting this article. Results last changed {changed_on}.*")
     return f"{START}\n## {title}\n\n{body.strip()}\n\n{note}\n{END}"
 
@@ -77,7 +100,10 @@ def main() -> int:
     g.add_argument("--check", action="store_true")
     a = ap.parse_args()
     failures, changed = 0, 0
-    for exp in sorted(EXP_DIR.glob("*/experiment.py")):
+    exp_dir = experiments_dir()
+    state = json.loads(STATE_FILE.read_text()) if STATE_FILE.exists() else {}
+    print(f"experiments: {exp_dir}")
+    for exp in sorted(exp_dir.glob("*/experiment.py")):
         slug = exp.parent.name
         if slug.startswith("_"):
             continue
@@ -90,8 +116,7 @@ def main() -> int:
             failures += 1
             continue
         digest = hashlib.sha256(out.encode()).hexdigest()
-        meta_path = exp.parent / "result.json"
-        meta = json.loads(meta_path.read_text()) if meta_path.exists() else {}
+        meta = state.get(slug, {})
         today = datetime.now(timezone.utc).date().isoformat()
         changed_on = meta.get("changed_on", today) if meta.get("sha256") == digest else today
         pj = DOCS / slug / "post.json"
@@ -112,7 +137,8 @@ def main() -> int:
             md = pj.parent / "index.md"
             title = post.get("full_title") or post.get("title", "")
             md.write_text(f"# {title}\n\n{new_content}\n", "utf-8")
-            meta_path.write_text(json.dumps({"sha256": digest, "changed_on": changed_on}, indent=1) + "\n")
+            state[slug] = {"sha256": digest, "changed_on": changed_on}
+            STATE_FILE.write_text(json.dumps(state, indent=1, sort_keys=True) + "\n")
     print(f"\n{changed} post(s) {'updated' if a.apply else 'need updating'}, {failures} failure(s)")
     return 1 if failures else 0
 

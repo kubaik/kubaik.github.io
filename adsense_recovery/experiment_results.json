@@ -1,0 +1,90 @@
+{
+ "ai-payments-break-in-m-pesa-first": {
+  "changed_on": "2026-12-21",
+  "sha256": "8b026a8f54154b80034a5015aa4b0aa09aa6587a2dbc60dd2d3e638e7d681a79"
+ },
+ "canary-rollbacks-automate-the-decision-not-the-deploy": {
+  "changed_on": "2026-12-21",
+  "sha256": "d7e4d37eb50e0ca200971a66874abac60d44ebe98c54ba790e72c3f9ba7fcb40"
+ },
+ "currency-switch-fails-in-ghana-one-config-file-to-rule": {
+  "changed_on": "2026-12-21",
+  "sha256": "703b56b77050fb28fa82cb3e91180331b1d653d6054241202ff6a08a83689112"
+ },
+ "dead-letter-queues-stop-poison-messages": {
+  "changed_on": "2026-12-21",
+  "sha256": "81be9c8a697645fb7d9b326034b993fa4bb7aa9aa8218f65e26bb01f350efe49"
+ },
+ "distributed-locks-safe-only-with-fencing": {
+  "changed_on": "2026-12-21",
+  "sha256": "1b5b9a77d6274d97302f4910b3c5155df7ca42dbe6c950f9881524c78ad489dd"
+ },
+ "double-entry-ledger-concurrent-write-errors": {
+  "changed_on": "2026-12-21",
+  "sha256": "5f6ff992efba78663c09d50d9c7b50720fc6afe8612450521bb0f69e805d9775"
+ },
+ "flaky-tests-reliability-bug-not-test-noise": {
+  "changed_on": "2026-12-21",
+  "sha256": "e4a695f3a8ce01fb2ee9ab2cceadb8d736b3ae24fd804f750e4291bfbdb5b97c"
+ },
+ "idempotency-keys-what-they-fix-what-they-dont": {
+  "changed_on": "2026-12-21",
+  "sha256": "cc1e47f3bd2a2ae76777a77515c01fad966c70535ddff9cfd80c5745add831db"
+ },
+ "jwt-sessions-revocation-rotation-storage": {
+  "changed_on": "2026-12-21",
+  "sha256": "706db33d25b6c1d9bd9fdae1dd82b40b671439d7e72c6ef67664226d198ab45e"
+ },
+ "kyc-integrations-the-data-you-shouldnt-store": {
+  "changed_on": "2026-12-21",
+  "sha256": "c4f1e84716a61c9468ffa142b9d8961d0eefc3bb9588aec6e52b3ee9cd4f6dec"
+ },
+ "m-pesa-daraja-20-your-2026-migration-checklist": {
+  "changed_on": "2026-12-21",
+  "sha256": "6844f66fcf9c144ac7e4174b9da3a23c5bc9dc4407d4607a5af93772fdd4fe09"
+ },
+ "merge-three-payment-apis-into-one-system": {
+  "changed_on": "2026-12-21",
+  "sha256": "2a840bb25923d6346c3bb17aef23953c07246f22bd26d7b42646ee4176fa1645"
+ },
+ "mobile-money-agents-when-m-pesa-api-fails": {
+  "changed_on": "2026-12-21",
+  "sha256": "57ab941e363bf2bd0eb2bdcb8c7091cca1be9f097ed358adccca826454bbf084"
+ },
+ "poolers-wont-save-your-serverless-db": {
+  "changed_on": "2026-12-21",
+  "sha256": "6e957860f1fe3851a7cb39f080d36847acee04e148c69325a448415e0084a562"
+ },
+ "read-replicas-the-bug-factory-you-built": {
+  "changed_on": "2026-12-21",
+  "sha256": "f3457f52f171f67d8dd2f38a41f86d3e41263c5fb5977bf49dc6bb4f526e6128"
+ },
+ "reconciling-mobile-money-edge-cases-banks-ignore": {
+  "changed_on": "2026-12-21",
+  "sha256": "fd28a15e1958c72e88cbd96eabf95665529f520c7e8ab0925d073324e8bd2c31"
+ },
+ "saga-pattern-orchestration-vs-choreography-in-payments": {
+  "changed_on": "2026-12-21",
+  "sha256": "a36e6e48a48ac597dbaf620a92ddeb0c4e6891e6f9c5a3200f6d25b268f42664"
+ },
+ "settlement-vs-clearing-backend-engineers-guide": {
+  "changed_on": "2026-12-21",
+  "sha256": "7560603dc3d3c6fcca24535bcbb5e02973fdad2fe3e43eb3177f9a1183b98450"
+ },
+ "spot-evictions-the-retry-logic-that-holds-up": {
+  "changed_on": "2026-12-21",
+  "sha256": "7e136a1954090b296374d3ae33137b0e2b8e2c50315fc3c2ed68ec0866c86a75"
+ },
+ "stop-assuming-payment-apis-never-fail": {
+  "changed_on": "2026-12-21",
+  "sha256": "d7ecfb92026177165d166171c1b2f25082fe5b2e7a4760313bb886e3b52c16e5"
+ },
+ "stop-the-writes-zero-downtime-db-migrations": {
+  "changed_on": "2026-12-21",
+  "sha256": "1ff0aba3c885c3c81f8ca64b96a6777f2b69a760ea05afaf5be7a65ceaac41fc"
+ },
+ "tool-calls-why-retries-stampede": {
+  "changed_on": "2026-12-21",
+  "sha256": "5c0eb819e825abda01ac981eb9d959db3de41281cfb8f6db41ac163545579538"
+ }
+}

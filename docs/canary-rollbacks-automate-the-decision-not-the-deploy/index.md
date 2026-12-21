@@ -199,6 +199,22 @@ A short decision checklist:
 
 If all four are yes, automated canary analysis is worth the investment. If any is no, fix observability or traffic volume first, or choose a simpler strategy.
 
+<!-- experiment:start -->
+## Measured: canary rollback rules, false alarms and misses
+
+2,000 deploys, 10% of them bad (error rate 1.0% → 1.5%). The rule decides from the canary's request count alone. Seeded and deterministic.
+
+| Rule | Good deploys rolled back | Bad deploys that passed |
+|---|---|---|
+| error rate > 1.2× baseline, 1,000-request floor | 371 | 59 |
+| error rate > 1.2× baseline, 5,000-request floor | 135 | 8 |
+| error rate > 1.2× baseline, 20,000-request floor | 5 | 0 |
+
+The same relative threshold behaves completely differently by sample size. With 1,000 requests the canary cannot tell a 1.5% error rate from noise: 371 good deploys were rolled back and 59 bad ones passed, which is how teams learn to ignore the analyzer. A 5,000-request floor cut that to 135 and 8; 20,000 to 5 and 0. The floor, not the threshold, decides whether the canary has any power.
+
+*How this was measured: [`kubailabs-experiments/canary-rollbacks-automate-the-decision-not-the-deploy/experiment.py`](https://github.com/kubaik/kubailabs-experiments/blob/main/canary-rollbacks-automate-the-decision-not-the-deploy/experiment.py) simulates canary error counts in one process; the deploy mix, error rates and canary sample sizes are inputs, not measurements of any rollout tool. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.*
+<!-- experiment:end -->
+
 ## The next 30 minutes: audit one analysis template
 
 Open your canary analysis configuration — an Argo Rollouts `AnalysisTemplate`, a Flagger `MetricTemplate`, or a custom script. Look at the success condition for the error-rate metric and answer three questions: does it compare the canary to the live baseline or to a fixed threshold; does it require a minimum request count; does it smooth across more than one window?

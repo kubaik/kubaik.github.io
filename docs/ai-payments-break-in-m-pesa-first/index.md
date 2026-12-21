@@ -315,7 +315,7 @@ Finally, it is the wrong choice if your team has no relational database experien
 
 Deduplicating on the transaction id stops double credits but still lets a late contradictory callback overwrite a settled transaction (26 wrong). Treating the first terminal status as final fixes both.
 
-*How this was measured: [`experiments/ai-payments-break-in-m-pesa-first/experiment.py`](https://github.com/kubaik/kubaik.github.io/blob/main/experiments/ai-payments-break-in-m-pesa-first/experiment.py) simulates the client-side logic above against a local mock provider, not a live payment API, so the failure rates are inputs, not observations of any real provider. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.*
+*How this was measured: [`kubailabs-experiments/ai-payments-break-in-m-pesa-first/experiment.py`](https://github.com/kubaik/kubailabs-experiments/blob/main/ai-payments-break-in-m-pesa-first/experiment.py) simulates the client-side logic above against a local mock provider, not a live payment API, so the failure rates are inputs, not observations of any real provider. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.*
 <!-- experiment:end -->
 
 ## FAQ

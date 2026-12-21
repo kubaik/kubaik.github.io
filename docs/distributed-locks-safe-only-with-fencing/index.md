@@ -6,7 +6,7 @@ A distributed lock is a lease on a shared resource, and every lease can expire w
 
 The documented behaviour of every distributed lock is the same: acquire returns a token and a time-to-live; the holder is expected to renew before the TTL elapses; if renewal fails, the lock is released and another client can acquire it. The gap between that sentence and production is the pause. A process can be alive, holding a token it believes is valid, and not executing: stopped at a GC safepoint (the JVM's stop-the-world pauses are the canonical example), descheduled by the hypervisor, blocked on a full TCP send buffer, or frozen by a container runtime during a live migration. When it wakes, it resumes the critical section with a token the lock service has already expired and reissued.
 
-This is not a Redis bug or an etcd bug. It is the definition of a lease. The widely cited analysis by Martin Kleppmann (2016) argues that any lock based on timing assumptions is unsafe for correctness unless the protected resource can reject stale holders. The counter-argument from the Redis side is that for efficiency, meaning avoiding duplicated work, a lock that occasionally allows two holders is acceptable. Both positions are correct about different problems. The failure mode is teams using an efficiency lock where they need a correctness lock.
+This is not a Redis bug or an etcd bug. It is the definition of a lease. The counter-argument from the Redis side is that for efficiency, meaning avoiding duplicated work, a lock that occasionally allows two holders is acceptable. Both positions are correct about different problems. The failure mode is teams using an efficiency lock where they need a correctness lock.
 
 The distinction changes what you build:
 
@@ -168,8 +168,48 @@ Now add fencing. The lock hands out token 33 to A and token 34 to B. A's write c
 
 The same reasoning applies to a file writer. Without fencing, a paused writer can overwrite a newer version with an older one. With fencing, the write is a conditional put against a stored token, and the older writer's request fails with a conflict the application can handle.
 
+<!-- experiment:start -->
+## Measured: lease expiry with and without fencing tokens
+
+5,000 jobs, each holding a 10s lease for 1-6s of work; 2% of holders stall for 5-40s mid-job. Seeded and deterministic.
+
+| Design | Lost updates (stale write accepted) | Stale writes rejected | Side effects outside storage sent twice |
+|---|---|---|---|
+| lease only | 77 | 0 | 77 |
+| lease + fencing token checked by storage | 0 | 77 | 77 |
+
+Without fencing, every expired lease became a lost update (77). With the storage rejecting older tokens, all 77 stale writes bounced. The last column is what fencing does not fix: anything the paused holder already did outside the fenced storage, such as sending an email, still happened twice (77 times).
+
+*How this was measured: [`kubailabs-experiments/distributed-locks-safe-only-with-fencing/experiment.py`](https://github.com/kubaik/kubailabs-experiments/blob/main/distributed-locks-safe-only-with-fencing/experiment.py) simulates lock holders and a storage service in one process; the stall probability, stall lengths and lease time are inputs, not measurements of any lock service. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.*
+<!-- experiment:end -->
+
 ## The check to run before the next deploy
 
 The next time a lock is added to a codebase, the first question is not which service to use. It is what the resource does when it receives a write with a token lower than the last one it accepted. If the answer is "nothing, it just writes," the lock is not a lock; it is a lease with a hope. The fix is a single conditional in the write path: compare the incoming token to the stored token, reject if it is not greater, and update the stored token in the same transaction. In Postgres that is one `UPDATE ... WHERE last_token < $1 RETURNING ...`; in S3 it is a conditional `PutObject` with `If-Match` on the token object; in a file system it is an atomic rename with a token-named file. Pick the resource that holds the data, add the check, and then the choice between Redis and etcd becomes a latency question rather than a safety question.
 
 **Action for the next 30 minutes:** find every place in the codebase that calls a lock's acquire, and for each one write down the resource it protects and whether that resource compares a stored token to an incoming one. Any lock whose resource does not compare tokens is an efficiency lock whether or not the team knows it; either add the conditional write or document the accepted risk.
+
+## Related reading
+
+- MCP hidden cost traps
+- Thundering Herd: The Hidden Scaling Trap
+- [Monolith to services without a rewrite](https://kubailabs.com/monolith-to-services-without-a-rewrite/)
+
+## Official documentation
+
+- [PostgreSQL documentation](https://www.postgresql.org/docs/)
+- [Redis documentation](https://redis.io/docs/)
+
+---
+
+### About this article
+
+**Written by:** [Kubai Kevin](/about/), software developer based in Nairobi, Kenya.
+
+**How this article was produced:** This article was drafted by an automated LLM pipeline and passed automated checks (length, uniqueness, citation and claim filters). It has not been individually reviewed or edited line by line by a human before publication. Figures, benchmarks and scenarios are illustrative unless a source is linked; verify against official documentation before relying on them in production. See the [AI content policy](/ai-content-policy/).
+
+**Corrections:** Report errors via the [contact page](/contact/).
+
+**Last generated:** November 2026
+
+<!-- enhanced:v1 -->

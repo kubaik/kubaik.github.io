@@ -187,6 +187,22 @@ This adds a small per-query overhead and requires every client to set the field.
 
 In these cases a traditional pooler is the right tool. Isolate it in its own network segment and use private endpoints so traffic does not cross a billed boundary unnecessarily.
 
+<!-- experiment:start -->
+## Measured: a serverless burst against a 100-connection database
+
+600 function invocations arrive within 200 ms; Postgres allows 100 connections; each function runs 300-900 ms and its query takes 5-25 ms. Connected directly, a function keeps its connection for its whole run; through a pooler, a server connection is used only for the query. Connection cost as seen by the function: direct to Postgres 45 ms, transaction pooler in front 25 ms, HTTP/WebSocket multiplexer 8 ms. Seeded and deterministic.
+
+| Design | Invocations rejected | p50 latency | p95 latency |
+|---|---|---|---|
+| direct to Postgres | 500 | 61 ms | 69 ms |
+| transaction pooler in front | 0 | 41 ms | 49 ms |
+| HTTP/WebSocket multiplexer | 0 | 24 ms | 32 ms |
+
+Going direct, 500 of 600 invocations hit the connection limit, because each function held a connection for its whole run. A transaction pooler removed every rejection by sharing 100 server connections across all 600 functions. It did not remove the cost of each cold function opening its own connection: with the connection costs assumed here, p50 was 41 ms through the pooler versus 24 ms over a reused channel. The pooler protects the database; the function's latency depends on what it reconnects to.
+
+*How this was measured: [`kubailabs-experiments/poolers-wont-save-your-serverless-db/experiment.py`](https://github.com/kubaik/kubailabs-experiments/blob/main/poolers-wont-save-your-serverless-db/experiment.py) simulates connection setup and queueing in one process; the connection costs, query times and connection limit are inputs, not measurements of Postgres or any pooler. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.*
+<!-- experiment:end -->
+
 ## What to do in the next 30 minutes
 
 Open the proxy or pooler configuration and find the client wait timeout — the setting that governs how long a client waits for a backend connection. In PgBouncer it is `query_wait_timeout`; in other proxies it has a different name. If the value is greater than 5 seconds or unset, set it to 5 seconds and redeploy. Then check whether there is a metric for client wait time. If not, add one. That single metric tells whether the proxy is absorbing bursts or queueing them, and it is the first thing to look at when latency degrades under load.

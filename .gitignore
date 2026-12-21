@@ -69,3 +69,5 @@ adsense_audit_report.json
 .citation_backups/
 .quality_review_backups/
 .sources_backups/
+# checked out from github.com/kubaik/kubailabs-experiments during CI builds
+/experiments/

@@ -287,6 +287,22 @@ This approach trades operational complexity for cost savings. It is a poor fit w
 - **You cannot tolerate any data loss.** Spot eviction can kill a job mid-execution. If the job is not checkpointed, its work is lost. For non-idempotent jobs, that is a correctness problem, not a cost problem.
 - **You do not have the operational capacity to run the buffer and controller.** A managed queue with built-in retry and dead-letter support may be a better fit if you do not want to operate Redis or Kafka.
 
+<!-- experiment:start -->
+## Measured: restarting 400 jobs after a mass Spot eviction
+
+400 one-hour jobs are evicted at the same moment, each somewhere between 5 and 55 minutes in. The shared dependency admits 20 restarts per second and rejects the rest. Seeded and deterministic.
+
+| Policy | Peak restart attempts in one second | Restarts rejected | Time until all jobs restarted | Compute lost to the eviction |
+|---|---|---|---|---|
+| immediate restart, retry every 1s | 400 | 3,800 | 20s | 198 h |
+| jittered start + jittered backoff | 21 | 1 | 32s | 198 h |
+| jittered backoff + checkpoint every 10 min | 21 | 1 | 32s | 32 h |
+
+Restarting immediately sent 400 restart attempts into a dependency that admits 20 a second and collected 3,800 rejections. Jitter spread the restarts out (only 1 rejected) at the price of a slightly longer recovery. Neither changes how much work was thrown away (198 compute-hours); checkpointing every 10 minutes cut that to 32.
+
+*How this was measured: [`kubailabs-experiments/spot-evictions-the-retry-logic-that-holds-up/experiment.py`](https://github.com/kubaik/kubailabs-experiments/blob/main/spot-evictions-the-retry-logic-that-holds-up/experiment.py) simulates a fleet-wide eviction and a shared dependency in one process; the job length, eviction timing and admission rate are inputs, not measurements of any cloud provider. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.*
+<!-- experiment:end -->
+
 ## FAQ
 
 **What is the smallest sensible base delay?**
@@ -306,3 +322,30 @@ Yes. The controller can be a Kubernetes controller that watches for node termina
 Pick one Spot-backed workload and add a single counter that increments every time a worker starts a retry. Emit it with the attempt number as a label. Run the workload for a day, then plot retries per minute against your downstream error rate.
 
 If the two lines move together, your retry policy is amplifying downstream problems and is worth fixing. If they are independent, the current policy is providing enough separation and you can leave it alone. This measurement takes less time than implementing the full pattern and tells you whether the pattern is needed at all.
+
+## Related reading
+
+- [Webhook delivery that survives outages](https://kubailabs.com/webhook-delivery-that-survives-outages/)
+- Spot instances vs on-demand for AI experiments
+- Tool calling patterns: patterns that survive load vs
+
+## Official documentation
+
+- [Redis documentation](https://redis.io/docs/)
+- [Kubernetes documentation](https://kubernetes.io/docs/home/)
+- [Apache Kafka documentation](https://kafka.apache.org/documentation/)
+- [Stripe: idempotent requests](https://docs.stripe.com/api/idempotent_requests)
+
+---
+
+### About this article
+
+**Written by:** [Kubai Kevin](/about/), software developer based in Nairobi, Kenya.
+
+**How this article was produced:** This article was drafted by an automated LLM pipeline and passed automated checks (length, uniqueness, citation and claim filters). It has not been individually reviewed or edited line by line by a human before publication. Figures, benchmarks and scenarios are illustrative unless a source is linked; verify against official documentation before relying on them in production. See the [AI content policy](/ai-content-policy/).
+
+**Corrections:** Report errors via the [contact page](/contact/).
+
+**Last generated:** August 2026
+
+<!-- enhanced:v1 -->

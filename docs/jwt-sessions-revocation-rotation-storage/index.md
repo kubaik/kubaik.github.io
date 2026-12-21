@@ -167,6 +167,22 @@ A recurring architectural mistake is adopting JWTs because they are perceived as
 
 The counterintuitive part is that the more revocation matters, the less suitable JWTs become. Their strength is stateless verification; their weakness is stateful invalidation. Choose based on which property is needed more.
 
+<!-- experiment:start -->
+## Measured: how long stolen JWTs keep working
+
+5,000 users with stolen tokens. Refresh tokens last 30 days; users are active 8 hours a day. Seeded and deterministic.
+
+| Design | Stolen access token works after reset, up to | Stolen refresh token works for (median) | Refresh calls per user per day |
+|---|---|---|---|
+| 60-min access token, static refresh token | 60 min | 720.0 h | 8 |
+| 5-min access token, static refresh token | 5 min | 720.0 h | 96 |
+| 5-min access token, rotation + reuse detection | 5 min | 4.4 h | 96 |
+
+A password reset cannot touch a stateless access token: a stolen 60-minute token kept working for up to 60 minutes, a 5-minute one for 5, at the cost of 96 refresh calls per user per day instead of 8. Short access tokens do nothing about a stolen refresh token, which stayed usable for 720 hours. Rotating refresh tokens with reuse detection cut that to a median of 4.4 hours, because the legitimate client's next refresh exposes the thief.
+
+*How this was measured: [`kubailabs-experiments/jwt-sessions-revocation-rotation-storage/experiment.py`](https://github.com/kubaik/kubailabs-experiments/blob/main/jwt-sessions-revocation-rotation-storage/experiment.py) simulates token lifetimes and theft timing in one process; the TTLs, active hours and theft timing are inputs, not measurements of any identity provider. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.*
+<!-- experiment:end -->
+
 ## Decision checklist
 
 Before committing to a JWT session design, answer these questions in writing:

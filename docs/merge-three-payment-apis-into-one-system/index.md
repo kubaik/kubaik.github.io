@@ -402,7 +402,7 @@ The most valuable first step is not to rewrite anything. It is to measure the co
 
 Keying dedup on the bare reference silently discarded 3,120 real payments whose references collided across providers. A permissive status mapping treated 31 reversed payments as paid; an explicit map that routes unknown statuses to review marked none of them paid and flagged 31 for a human.
 
-*How this was measured: [`experiments/merge-three-payment-apis-into-one-system/experiment.py`](https://github.com/kubaik/kubaik.github.io/blob/main/experiments/merge-three-payment-apis-into-one-system/experiment.py) simulates the client-side logic above against a local mock provider, not a live payment API, so the failure rates are inputs, not observations of any real provider. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.*
+*How this was measured: [`kubailabs-experiments/merge-three-payment-apis-into-one-system/experiment.py`](https://github.com/kubaik/kubailabs-experiments/blob/main/merge-three-payment-apis-into-one-system/experiment.py) simulates the client-side logic above against a local mock provider, not a live payment API, so the failure rates are inputs, not observations of any real provider. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.*
 <!-- experiment:end -->
 
 ## Do this in the next 30 minutes

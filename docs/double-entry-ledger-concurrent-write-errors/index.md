@@ -239,6 +239,23 @@ If `SERIALIZABLE`, explicit locking, and deferred triggers are all in place and 
 3. Reconsider the storage engine. A ledger-specific database that handles the invariant internally is a legitimate option for new systems, though migrating an existing one is a separate project.
 4. Bring in a specialist. Complex concurrency bugs are worth an outside pair of eyes before they become an audit finding.
 
+<!-- experiment:start -->
+## Measured: concurrent transfers and the debit-equals-credit invariant
+
+20,000 transfers between 30 hot accounts, 8 running at a time. Seeded and deterministic.
+
+| Strategy | Money created (+) or destroyed (−) | Accounts with wrong balance | Deadlocks | Serialization retries |
+|---|---|---|---|---|
+| read-modify-write, READ COMMITTED | -75,970 | 30 | 0 | 0 |
+| row locks in request order | 0 | 0 | 81 | 0 |
+| row locks in account-id order | 0 | 0 | 0 | 0 |
+| SERIALIZABLE + retry on conflict | 0 | 0 | 0 | 10,365 |
+
+Plain read-modify-write under READ COMMITTED left 30 of 30 accounts wrong and the books out of balance by -75,970. Row locks fixed the balances but, taken in request order, deadlocked 81 times; taking them in account-id order removed the deadlocks. SERIALIZABLE was correct at the cost of 10,365 retries, so it is only safe with retry logic and idempotent transfers.
+
+*How this was measured: [`kubailabs-experiments/double-entry-ledger-concurrent-write-errors/experiment.py`](https://github.com/kubaik/kubailabs-experiments/blob/main/double-entry-ledger-concurrent-write-errors/experiment.py) simulates concurrent transactions against a balance table in one process with a simplified model of each isolation level; the account count, transfer volume and concurrency are inputs, not measurements of a specific database. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.*
+<!-- experiment:end -->
+
 ## FAQ
 
 **What isolation level should a double-entry ledger use in PostgreSQL?**
@@ -268,3 +285,29 @@ HAVING SUM(amount) != 0;
 ```
 
 If it returns rows, you have a live consistency bug and the deferred constraint trigger is the fastest mitigation. If it returns nothing, check `pg_stat_database.xact_rollback` and your application logs for serialization failures and deadlocks. Either result tells you which fix to apply first.
+
+## Related reading
+
+- [Offline-first money apps with DynamoDB Streams](https://kubailabs.com/offline-first-money-apps-with-dynamodb-streams/)
+- [Reconciling mobile money: edge cases banks ignore](https://kubailabs.com/reconciling-mobile-money-edge-cases-banks-ignore/)
+- Agent platform abstractions: a case study
+
+## Official documentation
+
+- [PostgreSQL documentation](https://www.postgresql.org/docs/)
+- [Stripe: idempotent requests](https://docs.stripe.com/api/idempotent_requests)
+
+---
+
+### About this article
+
+**Written by:** [Kubai Kevin](/about/), software developer based in Nairobi, Kenya.
+
+**How this article was produced:** This article was drafted by an automated LLM pipeline and passed automated checks (length, uniqueness, citation and claim filters). It has not been individually reviewed or edited line by line by a human before publication. Figures, benchmarks and scenarios are illustrative unless a source is linked; verify against official documentation before relying on them in production. See the [AI content policy](/ai-content-policy/).
+
+**Corrections:** Report errors via the [contact page](/contact/).
+
+**Last generated:** October 2026
+
+<!-- enhanced:v1 -->
+
