@@ -142,6 +142,29 @@ jobs:
                   git fetch origin main
                   git checkout origin/main -- .trending_hashtag_cache.json 2>/dev/null || true
 
+            # Experiments repo is checked out BEFORE generation: every new post's
+            # experiment is written here (experiments.required_for_new_posts) and
+            # pushed to github.com/kubaik/kubailabs-experiments before the blog deploys.
+            # EXPERIMENTS_REPO_TOKEN: fine-grained PAT, Contents read/write on that repo
+            # only. Without it the checkout is read-only and blog_system.py refuses to
+            # publish new posts (fail closed) — existing posts still get their results.
+            - name: Check out experiments repo
+              uses: actions/checkout@v4
+              with:
+                  repository: kubaik/kubailabs-experiments
+                  path: experiments
+                  token: ${{ secrets.EXPERIMENTS_REPO_TOKEN || github.token }}
+
+            - name: Enable experiment pushes when the token is configured
+              env:
+                  HAS_TOKEN: ${{ secrets.EXPERIMENTS_REPO_TOKEN != '' }}
+              run: |
+                  if [ "$HAS_TOKEN" = "true" ]; then
+                    echo "EXPERIMENTS_PUSH=true" >> "$GITHUB_ENV"
+                  else
+                    echo "::warning::EXPERIMENTS_REPO_TOKEN not set: new posts are blocked (each needs a pushed experiment)."
+                  fi
+
             # Never on push: a manual commit must not generate or publish content.
             - name: Generate new blog content (velocity-capped)
               if: github.event_name != 'push' && github.event.inputs.regenerate_og_only != 'true'
@@ -238,7 +261,7 @@ jobs:
             # Shares its rules with the publish gate and build-time probation
             # (adsense_fixes/editorial_policy.py). Report-only here.
             - name: 🧪 Editorial-policy unit tests
-              run: python -m pytest -q tests/test_editorial_policy.py tests/test_improve_posts.py
+              run: python -m pytest -q tests/test_editorial_policy.py tests/test_improve_posts.py tests/test_experiment_pipeline.py
 
             - name: 🧭 AdSense recovery triage (report only)
               run: python scripts/adsense_recovery_triage.py --docs ./docs --out "$RUNNER_TEMP/adsense_recovery"
@@ -368,14 +391,31 @@ jobs:
             # in the post; rewrites a post only when its result changes. A failed
             # claim check exits non-zero and fails the run, so a post can never
             # keep publishing a result its own code no longer supports.
-            - name: Check out experiments repo
-              uses: actions/checkout@v4
-              with:
-                  repository: kubaik/kubailabs-experiments
-                  path: experiments
-
             - name: 🧪 Run article experiments and embed results
               run: python scripts/run_experiments.py --apply
+
+            # Must succeed before the blog commit/deploy below, so a new post's
+            # "How this was measured" link never points at code that isn't public.
+            - name: 🧪 Push new experiments + README table
+              if: env.EXPERIMENTS_PUSH == 'true'
+              run: |
+                  python scripts/run_experiments.py --sync-readme
+                  cd experiments
+                  # Drop experiments whose post was refused after the experiment was written
+                  # (e.g. a late save-time check), so only published posts' code goes public.
+                  for d in $(git ls-files --others --directory --exclude-standard | grep -v '^_' ); do
+                    slug="${d%/}"
+                    [ -f "../docs/$slug/post.json" ] || { echo "orphan experiment: $slug"; rm -rf "$slug"; }
+                  done
+                  git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+                  git config user.name "github-actions[bot]"
+                  git add -A
+                  if git diff --staged --quiet; then
+                    echo "No new experiments"
+                  else
+                    git commit -m "Add experiments for new posts ($(date '+%Y-%m-%d'))"
+                    git push origin HEAD:main || { git pull --rebase origin main && git push origin HEAD:main; }
+                  fi
 
             - name: 🔁 Rebuild site
               run: |

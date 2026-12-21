@@ -93,12 +93,59 @@ def embed(content: str, block: str) -> str:
     return content.rstrip() + "\n\n" + block + "\n"
 
 
+def embed_result(slug: str, output: str, content: str) -> str:
+    """Used by BlogSystem.save_post for a NEW post: embed an already-validated
+    experiment output and record it in the state file. Returns the new content."""
+    today = datetime.now(timezone.utc).date().isoformat()
+    state = json.loads(STATE_FILE.read_text()) if STATE_FILE.exists() else {}
+    state[slug] = {"sha256": hashlib.sha256(output.encode()).hexdigest(), "changed_on": today}
+    STATE_FILE.parent.mkdir(parents=True, exist_ok=True)
+    STATE_FILE.write_text(json.dumps(state, indent=1, sort_keys=True) + "\n")
+    return embed(content, section(slug, output, today))
+
+
+def sync_readme(exp_dir: Path) -> bool:
+    """Regenerate the experiments table in the experiments repo README (between
+    markers). Returns True if the README changed."""
+    readme = exp_dir / "README.md"
+    if not readme.exists():
+        return False
+    text = readme.read_text("utf-8")
+    start, end = "<!-- experiments:start -->", "<!-- experiments:end -->"
+    if start not in text or end not in text:
+        return False
+    rows = []
+    for exp in sorted(exp_dir.glob("*/experiment.py")):
+        slug = exp.parent.name
+        if slug.startswith("_"):
+            continue
+        title = run(exp).splitlines()[0][len("TITLE: "):].replace("Measured: ", "")
+        pj = DOCS / slug / "post.json"
+        art = slug
+        if pj.exists():
+            p = json.loads(pj.read_text("utf-8"))
+            art = f"[{p.get('full_title') or p.get('title')}](https://kubailabs.com/{slug}/)"
+        rows.append(f"| [`{slug}/`]({slug}/experiment.py) | {title[:1].upper() + title[1:]} | {art} |")
+    block = (f"{start}\n| Code | What it measures | Article |\n|---|---|---|\n" + "\n".join(rows) + f"\n{end}")
+    new = re.sub(re.escape(start) + r".*?" + re.escape(end), lambda _: block, text, flags=re.S)
+    if new != text:
+        readme.write_text(new, "utf-8")
+        return True
+    return False
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     g = ap.add_mutually_exclusive_group()
     g.add_argument("--apply", action="store_true")
     g.add_argument("--check", action="store_true")
+    g.add_argument("--sync-readme", action="store_true",
+                   help="regenerate the experiments table in the experiments repo README")
     a = ap.parse_args()
+    if a.sync_readme:
+        changed = sync_readme(experiments_dir())
+        print("README updated" if changed else "README already up to date")
+        return 0
     failures, changed = 0, 0
     exp_dir = experiments_dir()
     state = json.loads(STATE_FILE.read_text()) if STATE_FILE.exists() else {}

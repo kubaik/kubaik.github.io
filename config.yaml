@@ -300,6 +300,8 @@ content_topics:
     - Refactoring safely in systems without tests
     - Choosing observability signals for new services
 duplicate_similarity_threshold: 0.4
+experiments:
+    required_for_new_posts: true
 google_adsense_id: ca-pub-4477679588953789
 google_adsense_verification: ca-pub-4477679588953789
 google_analytics_id: G-DST4PJYK6V

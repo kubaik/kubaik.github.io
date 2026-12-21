@@ -272,3 +272,43 @@ Experiments moved to their own repo (2026-12-21)
   adsense_recovery/experiment_results.json (dates preserved).
 * Removed from the blog repo: experiments/, tests/test_experiments.py, stale
   .git lock files.
+
+2026-12-21 — Every new post ships with a measured experiment
+-------------------------------------------------------------
+Why: the 22 posts with reproducible results are the site's only original data.
+New posts now follow the same pattern automatically: experiment first, article second.
+
+adsense_fixes/experiment_pipeline.py (new)
+  - topic_is_measurable(): picker only uses topics with a measurable mechanism
+    (retries, queues, locks, caching, replication, ledgers, ...). 51 of 290 config
+    topics pass both this and the editorial policy.
+  - generate(): LLM writes experiment.py from a spec + the _lib/sim.py API + an
+    accepted example; up to 3 attempts, each rejection fed back to the LLM.
+  - static_problems(): stdlib allowlist + _lib.sim only; no file/network/process/
+    clock/eval; seeded random.Random; >= 2 check() calls; TITLE + SCOPE lines.
+  - run_candidate(): runs twice in a temp dir (different PYTHONHASHSEED, 60 s cap);
+    must exit 0 (claim checks pass), print a table, be byte-identical across runs,
+    and avoid "illustrative/hypothetical".
+  - article_context(): the real output is injected into the article prompt; the
+    article may cite only those numbers and must not write its own Measured section.
+  - publish_blocker(): fail closed when the experiments checkout is missing, or in CI
+    when EXPERIMENTS_REPO_TOKEN is not configured.
+
+blog_system.py
+  - eligible_topics() replaces filter_safe_topics() in the pickers when
+    experiments.required_for_new_posts is true.
+  - generate_blog_post(): _prepare_experiment() runs before each bundle attempt;
+    an unmeasurable topic or failed experiment moves on to the next topic.
+  - save_post(): a NEW post without a passing experiment is refused. On success the
+    experiment is written to kubailabs-experiments/<slug>/experiment.py and the
+    result embedded (after all other save-time gates).
+  - auto mode: blocks publishing with a clear reason when publish_blocker() fires.
+  - init: adds experiments.required_for_new_posts: true to config.yaml.
+
+scripts/run_experiments.py: embed_result() for new posts; --sync-readme regenerates
+  the experiments table in the experiments repo README (between markers).
+workflow: experiments repo checked out before generation (EXPERIMENTS_REPO_TOKEN);
+  new "Push new experiments + README table" step runs before the blog commit and
+  deploy, and drops experiments whose post was refused late.
+tests/test_experiment_pipeline.py (new, 17 tests) added to the CI pytest step.
+config.yaml: experiments.required_for_new_posts: true

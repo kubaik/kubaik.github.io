@@ -37,6 +37,25 @@ from adsense_fixes.internal_linker import build_posts_index, inject_internal_lin
 
 from velocity_controller import VelocityController
 from adsense_fixes import editorial_policy
+from adsense_fixes import experiment_pipeline as xp
+
+
+def _experiments_required() -> bool:
+    """config.yaml experiments.required_for_new_posts (read fresh; cheap)."""
+    try:
+        with open("config.yaml", "r", encoding="utf-8") as _f:
+            return xp.required(yaml.safe_load(_f) or {})
+    except Exception:
+        return False
+
+
+def eligible_topics(topics):
+    """Topics the picker may use: policy-safe, and measurable when every new post
+    must ship with an experiment (adsense_fixes/experiment_pipeline.py)."""
+    safe = filter_safe_topics(topics)
+    if _experiments_required():
+        safe = [t for t in safe if xp.topic_is_measurable(t)]
+    return safe
 import generation_guards as gg
 import entity_gate
 import quality_gate
@@ -3683,6 +3702,8 @@ class BlogSystem:
             existing_titles = _load_existing_titles(self.output_dir)
 
             try:
+                if getattr(self, "require_experiment", False):
+                    await self._prepare_experiment(current_topic)
                 bundle = await self._generate_full_bundle(
                     current_topic, current_keywords, existing_titles
                 )
@@ -4442,6 +4463,28 @@ class BlogSystem:
             raise ValueError(f"LLM proposed unusable topic '{new_topic}': {_why}")
         return new_topic
 
+    async def _prepare_experiment(self, topic: str) -> None:
+        """Experiment first, article second: write + run + validate the topic's
+        simulation, then ground the article prompt in its real output. Raises so
+        generate_blog_post moves on to another topic when it can't be measured."""
+        self.pending_experiment = None
+        self.experiment_context = ""
+        if not xp.topic_is_measurable(topic):
+            raise ValueError(f"topic has no measurable mechanism for an experiment: '{topic}'")
+        exp_root = xp.experiments_dir(Path(__file__).resolve().parent)
+        if exp_root is None:
+            raise ValueError("kubailabs-experiments checkout not found")
+        cache = self.__dict__.setdefault("_experiment_cache", {})
+        if topic not in cache:
+            print(f"  🧪 Writing and running an experiment for '{topic}'…")
+            cache[topic] = await xp.generate(self, topic, exp_root)
+        code, output, errors = cache[topic]
+        if not code:
+            raise ValueError("no experiment passed validation: " + "; ".join(errors)[:300])
+        print("  ✅ Experiment passed: " + output.splitlines()[0])
+        self.pending_experiment = (code, output)
+        self.experiment_context = xp.article_context(output)
+
     async def _generate_full_bundle(
         self,
         topic: str,
@@ -4509,7 +4552,7 @@ class BlogSystem:
                 "content": f"""\
 Write a 2500-word {format_name} blog post about: "{topic}"{keyword_text}
 
-{title_guidance}{existing_hint}
+{title_guidance}{existing_hint}{getattr(self, "experiment_context", "")}
 
 CONTENT QUALITY BAR — A POST THAT BREAKS ANY OF THESE IS DISCARDED:
 1. 2000+ words of substantive, non-repetitive content. Every section must teach
@@ -5106,7 +5149,7 @@ Return ONLY the JSON object.""",
 
         all_topics = self.config.get("content_topics", [])
 
-        safe_topics = filter_safe_topics(all_topics)
+        safe_topics = eligible_topics(all_topics)
         candidates = [
             t
             for t in safe_topics
@@ -5257,6 +5300,30 @@ Return ONLY the JSON object.""",
             post.meta_description = _truncate_description(
                 post.meta_description.strip(), 155
             )
+
+        # Every new post ships with a validated experiment when configured
+        # (adsense_fixes/experiment_pipeline.py). Fail closed: no experiment, no post.
+        _is_new = not (self.output_dir / post.slug / "post.json").exists()
+        if _is_new and getattr(self, "require_experiment", False):
+            pending = getattr(self, "pending_experiment", None)
+            if not pending:
+                raise ValueError(
+                    f"Refusing to save '{post.title}': new posts must ship with a passing "
+                    "experiment (experiments.required_for_new_posts in config.yaml)."
+                )
+            code, output = pending
+            exp_root = xp.experiments_dir(Path(__file__).resolve().parent)
+            if exp_root is None:
+                raise ValueError(f"Refusing to save '{post.title}': experiments repo not found.")
+            xp.save(exp_root, post.slug, code)
+            import importlib.util as _ilu
+
+            _spec = _ilu.spec_from_file_location(
+                "run_experiments", Path(__file__).resolve().parent / "scripts" / "run_experiments.py")
+            _rx = _ilu.module_from_spec(_spec)
+            _spec.loader.exec_module(_rx)
+            post.content = _rx.embed_result(post.slug, output, post.content)
+            print(f"  🧪 Experiment saved to {exp_root.name}/{post.slug}/ and embedded in the post")
 
         post_dir = self.output_dir / post.slug
         post_dir.mkdir(exist_ok=True)
@@ -5448,14 +5515,14 @@ def pick_next_topic(
         except (json.JSONDecodeError, FileNotFoundError):
             used = []
 
-    available = [t for t in filter_safe_topics(topics) if t not in used]
+    available = [t for t in eligible_topics(topics) if t not in used]
     if not available:
         # Cycling topics is how near-duplicate posts get written. Reset only the
         # used-history; the duplicate checks below still reject covered topics.
         print(
             "All topics used, resetting used-history (duplicate checks still apply)..."
         )
-        available = filter_safe_topics(topics)
+        available = eligible_topics(topics)
         used = []
 
     docs_dir = Path("./docs")
@@ -5749,8 +5816,14 @@ def create_sample_config(config_path: str = "config.yaml"):
         "hook_style": "auto",
         "author_career_start_year": AUTHOR_CAREER_START_YEAR,  # shown on /about/
     }
+    if "experiments" not in existing:
+        # every new post ships with a measured experiment (experiment_pipeline.py)
+        existing["experiments"] = {"required_for_new_posts": True}
+        changed_keys_pre = ["experiments"]
+    else:
+        changed_keys_pre = []
 
-    changed_keys: list[str] = []
+    changed_keys: list[str] = list(changed_keys_pre)
     for key, default in SCALAR_DEFAULTS.items():
         if key not in existing:
             existing[key] = default
@@ -6220,6 +6293,18 @@ if __name__ == "__main__":
                 sys.exit(0)
 
             blog_system = BlogSystem(config)
+            blog_system.require_experiment = xp.required(config)
+            if blog_system.require_experiment:
+                _xb = xp.publish_blocker(Path(__file__).resolve().parent)
+                if _xb:
+                    print("\n" + "═" * 68)
+                    print("🛑  PUBLISHING BLOCKED — NO POST PUBLISHED")
+                    print("═" * 68)
+                    print(f"  Reason : {_xb}")
+                    print("  Action : every new post must ship with an experiment\n"
+                          "           (experiments.required_for_new_posts in config.yaml).")
+                    print("═" * 68 + "\n")
+                    sys.exit(0)
 
             try:
                 topic = pick_next_topic(preflight_index=blog_system.preflight_index)
