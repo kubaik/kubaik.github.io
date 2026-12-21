@@ -5,7 +5,7 @@
     <link>https://kubailabs.com</link>
     <description>Fintech and payments backends, Python and AWS, and production LLM integration — written from Nairobi.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 21 Dec 2026 04:42:11 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 08:01:30 +0000</lastBuildDate>
     <item>
       <title>Dependency confusion: npm vs PyPI defenses</title>
       <link>https://kubailabs.com/dependency-confusion-npm-vs-pypi-defenses/</link>
@@ -98,41 +98,6 @@
       <guid>https://kubailabs.com/backpressure-in-streaming-pipelines-the-silent-killer/</guid>
     </item>
     <item>
-      <title>Graceful shutdown: SIGKILL is not the enemy</title>
-      <link>https://kubailabs.com/graceful-shutdown-sigkill-is-not-the-enemy/</link>
-      <description>Why SIGKILL isn&apos;t the real problem: design workers around a shutdown deadline, atomic checkpoints and idempotent side effects.</description>
-      <pubDate>Fri, 20 Nov 2026 06:22:38 +0000</pubDate>
-      <guid>https://kubailabs.com/graceful-shutdown-sigkill-is-not-the-enemy/</guid>
-    </item>
-    <item>
-      <title>CSRF and SameSite cookies: what breaks</title>
-      <link>https://kubailabs.com/csrf-and-samesite-cookies-what-breaks/</link>
-      <description>How SameSite=Lax, Strict and None change CSRF exposure, which attacks survive the default, and how to verify cookie behavior in a real browser.</description>
-      <pubDate>Thu, 19 Nov 2026 20:13:23 +0000</pubDate>
-      <guid>https://kubailabs.com/csrf-and-samesite-cookies-what-breaks/</guid>
-    </item>
-    <item>
-      <title>On-call without derailing projects</title>
-      <link>https://kubailabs.com/on-call-without-derailing-projects/</link>
-      <description>On-call rotations erode project delivery when alerts are noisy and capacity isn&apos;t planned.</description>
-      <pubDate>Thu, 19 Nov 2026 06:34:43 +0000</pubDate>
-      <guid>https://kubailabs.com/on-call-without-derailing-projects/</guid>
-    </item>
-    <item>
-      <title>Object storage lifecycle policies explained</title>
-      <link>https://kubailabs.com/object-storage-lifecycle-policies-explained/</link>
-      <description>How lifecycle rules transition, expire and delete objects on S3, GCS and Azure, with minimum durations, versioning traps and verification steps.</description>
-      <pubDate>Wed, 18 Nov 2026 20:12:15 +0000</pubDate>
-      <guid>https://kubailabs.com/object-storage-lifecycle-policies-explained/</guid>
-    </item>
-    <item>
-      <title>RBAC vs ABAC: pick by blast radius</title>
-      <link>https://kubailabs.com/rbac-vs-abac-pick-by-blast-radius/</link>
-      <description>RBAC and ABAC fail in opposite directions. Decide which model carries each check by measuring what a wrong allow costs, not by maturity.</description>
-      <pubDate>Tue, 17 Nov 2026 07:08:29 +0000</pubDate>
-      <guid>https://kubailabs.com/rbac-vs-abac-pick-by-blast-radius/</guid>
-    </item>
-    <item>
       <title>Human-in-the-loop: when agents need a human veto</title>
       <link>https://kubailabs.com/human-in-the-loop-when-agents-need-a-human-veto/</link>
       <description>Where to place a human veto for AI agents, how to enforce it in code with signed approval tokens, and how to detect rubber-stamping.</description>
@@ -140,11 +105,46 @@
       <guid>https://kubailabs.com/human-in-the-loop-when-agents-need-a-human-veto/</guid>
     </item>
     <item>
-      <title>Designing multi-region active-active systems: costs and trade-offs</title>
-      <link>https://kubailabs.com/multi-region-active-active-the-hidden-costs/</link>
-      <description>A technical guide to the real costs of multi-region active-active: data conflicts, replication lag, failover measurement, and a decision checklist.</description>
-      <pubDate>Sun, 15 Nov 2026 18:39:30 +0000</pubDate>
-      <guid>https://kubailabs.com/multi-region-active-active-the-hidden-costs/</guid>
+      <title>Your platform team is too big</title>
+      <link>https://kubailabs.com/your-platform-team-is-too-big/</link>
+      <description>Small engineering orgs often staff a platform team before scoping the platform as a product. Here is a staffing test, a written boundary, and paved roads.</description>
+      <pubDate>Sat, 14 Nov 2026 17:48:24 +0000</pubDate>
+      <guid>https://kubailabs.com/your-platform-team-is-too-big/</guid>
+    </item>
+    <item>
+      <title>Distributed locks: safe only with fencing</title>
+      <link>https://kubailabs.com/distributed-locks-safe-only-with-fencing/</link>
+      <description>A lease can expire while its holder is still running. Fencing tokens, enforced by the protected resource, are what make a distributed lock safe.</description>
+      <pubDate>Fri, 13 Nov 2026 18:26:53 +0000</pubDate>
+      <guid>https://kubailabs.com/distributed-locks-safe-only-with-fencing/</guid>
+    </item>
+    <item>
+      <title>Virtual threads: what changes and what doesn&apos;t</title>
+      <link>https://kubailabs.com/virtual-threads-what-actually-changes/</link>
+      <description>Virtual threads make thread-per-request cheap but do not raise downstream capacity. How to check pools, pinning, thread-locals, and measure the effect.</description>
+      <pubDate>Fri, 13 Nov 2026 05:44:40 +0000</pubDate>
+      <guid>https://kubailabs.com/virtual-threads-what-actually-changes/</guid>
+    </item>
+    <item>
+      <title>Canary rollbacks: automate the decision, not the deploy</title>
+      <link>https://kubailabs.com/canary-rollbacks-automate-the-decision-not-the-deploy/</link>
+      <description>Design canary rollback analysis that resists noise: sample-size floors, relative thresholds, shadow-mode calibration, and failure modes that erode trust.</description>
+      <pubDate>Wed, 11 Nov 2026 05:19:28 +0000</pubDate>
+      <guid>https://kubailabs.com/canary-rollbacks-automate-the-decision-not-the-deploy/</guid>
+    </item>
+    <item>
+      <title>Saga pattern: orchestration vs choreography in payments</title>
+      <link>https://kubailabs.com/saga-pattern-orchestration-vs-choreography-in-payments/</link>
+      <description>How orchestration and choreography differ for payment sagas, where each fails, and a checklist for choosing between a central coordinator and events.</description>
+      <pubDate>Tue, 10 Nov 2026 06:34:03 +0000</pubDate>
+      <guid>https://kubailabs.com/saga-pattern-orchestration-vs-choreography-in-payments/</guid>
+    </item>
+    <item>
+      <title>SQLAlchemy vs asyncpg: pooling in async services</title>
+      <link>https://kubailabs.com/sqlalchemy-vs-asyncpg-pooling-in-async-services/</link>
+      <description>How SQLAlchemy&apos;s async engine and asyncpg pools differ, how to size them against Postgres max_connections, and which failure modes bite first.</description>
+      <pubDate>Tue, 03 Nov 2026 05:54:22 +0000</pubDate>
+      <guid>https://kubailabs.com/sqlalchemy-vs-asyncpg-pooling-in-async-services/</guid>
     </item>
   </channel>
 </rss>

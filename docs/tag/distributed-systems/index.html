@@ -44,7 +44,7 @@
       <a href="/tag/">Topics</a> <span aria-hidden="true">›</span>
       <span aria-current="page">Distributed Systems</span>
     </nav>
-    <h2>59 articles tagged <em>Distributed Systems</em></h2>
+    <h2>34 articles tagged <em>Distributed Systems</em></h2>
     <div class="post-grid">
 
       <a class="post-card" href="/dependency-confusion-npm-vs-pypi-defenses/">
@@ -67,25 +67,10 @@
         <p class="post-excerpt">Background jobs lose work on restart because delivery is not execution. Learn the at-least-once model, idempotency keys, and the ack-after-commit mistake.</p>
         <p class="post-reading-time">13 min read · 26 November 2026</p>
       </a>
-      <a class="post-card" href="/graceful-shutdown-sigkill-is-not-the-enemy/">
-        <h3>Graceful shutdown: SIGKILL is not the enemy</h3>
-        <p class="post-excerpt">Why SIGKILL isn&#x27;t the real problem: design workers around a shutdown deadline, atomic checkpoints and idempotent side effects.</p>
-        <p class="post-reading-time">14 min read · 20 November 2026</p>
-      </a>
       <a class="post-card" href="/human-in-the-loop-when-agents-need-a-human-veto/">
         <h3>Human-in-the-loop: when agents need a human veto</h3>
         <p class="post-excerpt">Where to place a human veto for AI agents, how to enforce it in code with signed approval tokens, and how to detect rubber-stamping.</p>
         <p class="post-reading-time">14 min read · 16 November 2026</p>
-      </a>
-      <a class="post-card" href="/multi-region-active-active-the-hidden-costs/">
-        <h3>Designing multi-region active-active systems: costs and trade-offs</h3>
-        <p class="post-excerpt">A technical guide to the real costs of multi-region active-active: data conflicts, replication lag, failover measurement, and a decision checklist.</p>
-        <p class="post-reading-time">17 min read · 15 November 2026</p>
-      </a>
-      <a class="post-card" href="/python-deps-uv-vs-poetry-vs-pip-tools/">
-        <h3>Python deps: uv vs Poetry vs pip-tools</h3>
-        <p class="post-excerpt">Compare uv, Poetry and pip-tools by resolver, lockfile and environment model, with a worked example, failure modes and a decision checklist.</p>
-        <p class="post-reading-time">12 min read · 15 November 2026</p>
       </a>
       <a class="post-card" href="/distributed-locks-safe-only-with-fencing/">
         <h3>Distributed locks: safe only with fencing</h3>
@@ -97,35 +82,10 @@
         <p class="post-excerpt">How orchestration and choreography differ for payment sagas, where each fails, and a checklist for choosing between a central coordinator and events.</p>
         <p class="post-reading-time">16 min read · 10 November 2026</p>
       </a>
-      <a class="post-card" href="/waf-and-bot-management-what-they-miss/">
-        <h3>WAF and bot management: what they miss</h3>
-        <p class="post-excerpt">What WAFs and bot managers can and cannot see, how to measure rate limits from logs, and which controls belong in application code.</p>
-        <p class="post-reading-time">15 min read · 9 November 2026</p>
-      </a>
-      <a class="post-card" href="/redis-vs-valkey-vs-dragonfly-which-in-memory-store/">
-        <h3>Redis vs Valkey vs Dragonfly: which in-memory store?</h3>
-        <p class="post-excerpt">Compare Redis, Valkey and Dragonfly by compatibility surface, concurrency model and failure modes, with a command-list method for scoping migration.</p>
-        <p class="post-reading-time">17 min read · 7 November 2026</p>
-      </a>
-      <a class="post-card" href="/audit-trails-for-ai-agents-what-breaks-first/">
-        <h3>Audit trails for AI agents: what breaks first</h3>
-        <p class="post-excerpt">Design append-only decision records for AI agents: write-ahead ordering, policy snapshots, idempotency keys, and reconstruction drills that expose gaps.</p>
-        <p class="post-reading-time">15 min read · 5 November 2026</p>
-      </a>
       <a class="post-card" href="/ai-answers-first-judgment-later/">
         <h3>AI answers first, judgment later</h3>
         <p class="post-excerpt">Restructure junior mentoring so AI answers start a review conversation: prompts as design docs, named assumptions, and measurable checks.</p>
         <p class="post-reading-time">15 min read · 29 October 2026</p>
-      </a>
-      <a class="post-card" href="/drift-detection-the-plan-that-lies/">
-        <h3>Terraform Drift Detection: Separating Observation from Remediation</h3>
-        <p class="post-excerpt">Why terraform plan misses drift, how to build a refresh-only detection pipeline with classification, and when auto-remediation causes outages.</p>
-        <p class="post-reading-time">16 min read · 26 October 2026</p>
-      </a>
-      <a class="post-card" href="/agentic-systems-architecture-principles-that-hold/">
-        <h3>Agentic systems: architecture principles that hold</h3>
-        <p class="post-excerpt">Build agentic systems with per-run deadlines, token budgets, stable idempotency keys, and bounded fan-out. Includes Python patterns and tests.</p>
-        <p class="post-reading-time">15 min read · 23 October 2026</p>
       </a>
       <a class="post-card" href="/agent-code-review-7-traps-that-slip-through/">
         <h3>Seven recurring defects in AI-generated code</h3>
@@ -137,11 +97,6 @@
         <p class="post-excerpt">How network delay, clock skew and lease expiry break leader election on cloud networks, and how leases, linearizable reads and fencing tokens contain the damage.</p>
         <p class="post-reading-time">13 min read · 17 October 2026</p>
       </a>
-      <a class="post-card" href="/rate-limiters-burst-vs-abuse-two-designs/">
-        <h3>Rate limiters: burst vs abuse, two designs</h3>
-        <p class="post-excerpt">Two rate limiter designs compared: token bucket with concurrency cap versus sliding window with penalty box, including tuning and failure modes.</p>
-        <p class="post-reading-time">15 min read · 11 October 2026</p>
-      </a>
       <a class="post-card" href="/webhook-delivery-that-survives-outages/">
         <h3>Webhook delivery that survives outages</h3>
         <p class="post-excerpt">How to build durable webhook delivery with a transactional outbox, at-least-once queues, idempotency keys, and a retry schedule that outlasts outages.</p>
@@ -151,11 +106,6 @@
         <h3>Double-entry ledger: concurrent write errors</h3>
         <p class="post-excerpt">Why concurrent writes corrupt double-entry ledgers, and how to enforce the debit-equals-credit invariant with isolation, locks, and triggers.</p>
         <p class="post-reading-time">15 min read · 1 October 2026</p>
-      </a>
-      <a class="post-card" href="/agentic-workflows-surviving-network-partitions/">
-        <h3>Agentic workflows: surviving network partitions</h3>
-        <p class="post-excerpt">Why retries duplicate agent actions over flaky links, and how idempotency keys, an outbox and reconciliation prevent it.</p>
-        <p class="post-reading-time">18 min read · 1 October 2026</p>
       </a>
       <a class="post-card" href="/duckdb-in-production-when-it-replaces-a-warehouse/">
         <h3>DuckDB in production: when it replaces a warehouse</h3>
@@ -187,16 +137,6 @@
         <p class="post-excerpt">How to expose internal tools to LLM agents safely: typed schemas, dry-run defaults, idempotency keys, wall-clock budgets and replayable traces.</p>
         <p class="post-reading-time">15 min read · 17 September 2026</p>
       </a>
-      <a class="post-card" href="/which-agent-stack-survives-3g/">
-        <h3>Which agent stack survives 3G?</h3>
-        <p class="post-excerpt">Compare edge-deployed and centralised agent architectures under reconnection storms, with instrumentation, coalescing arithmetic and failure modes.</p>
-        <p class="post-reading-time">13 min read · 16 September 2026</p>
-      </a>
-      <a class="post-card" href="/agent-platform-abstractions-a-case-study/">
-        <h3>Agent platform abstractions: a case study</h3>
-        <p class="post-excerpt">Why agent failures are platform failures: typed tool contracts, durable execution, and structured traces that make runs replayable and retries safe.</p>
-        <p class="post-reading-time">11 min read · 16 September 2026</p>
-      </a>
       <a class="post-card" href="/memory-systems-for-production-agents/">
         <h3>Memory Systems for Production Agents</h3>
         <p class="post-excerpt">How in-memory stores, caches, and stateful services leak context in production agents, plus code, failure modes, and instrumentation to measure it yourself.</p>
@@ -206,11 +146,6 @@
         <h3>Stop trusting agents for core logic</h3>
         <p class="post-excerpt">Why agent-orchestrated systems drift into hidden coupling, and how contract-first design, policy as code and boundary instrumentation restore reviewable structure.</p>
         <p class="post-reading-time">13 min read · 14 September 2026</p>
-      </a>
-      <a class="post-card" href="/hybrid-cloud-routing-cost-speed-balance-for-sea/">
-        <h3>Hybrid Cloud Routing: Cost-Speed Balance for SEA</h3>
-        <p class="post-excerpt">How SEA teams route latency-sensitive traffic locally and bursty workloads to the cloud, with Nginx fallback config, failure modes, and cost checks.</p>
-        <p class="post-reading-time">13 min read · 4 September 2026</p>
       </a>
       <a class="post-card" href="/idp-for-ai-2026-stack-evolution/">
         <h3>IDP for AI: 2026 stack evolution</h3>
@@ -227,60 +162,20 @@
         <p class="post-excerpt">Always-on agents bill you while idle; on-demand agents bill you at wake-up. A cost model, failure modes, and how to measure both.</p>
         <p class="post-reading-time">15 min read · 30 August 2026</p>
       </a>
-      <a class="post-card" href="/agent-tracing-when-logs-lie-and-metrics-mislead/">
-        <h3>Tracing background agents without misleading spans</h3>
-        <p class="post-excerpt">How to model async agent work as explicit spans, propagate context across brokers, and measure whether your traces account for queue time.</p>
-        <p class="post-reading-time">9 min read · 28 August 2026</p>
-      </a>
       <a class="post-card" href="/ai-payments-break-in-m-pesa-first/">
         <h3>AI payments break in M-Pesa first</h3>
         <p class="post-excerpt">Payment APIs confirm success, not failure semantics. Build deduplication, reconciliation, and error normalization before AI features trust provider state.</p>
         <p class="post-reading-time">14 min read · 23 August 2026</p>
-      </a>
-      <a class="post-card" href="/evolve-your-monolith-without-rewriting-in-2026/">
-        <h3>Evolve your monolith without rewriting in 2026</h3>
-        <p class="post-excerpt">A three-layer FastAPI layout (API, domain, infra) that keeps a monolith evolvable: worked code, failure modes, cache stampede fixes, and how to measure.</p>
-        <p class="post-reading-time">15 min read · 19 August 2026</p>
-      </a>
-      <a class="post-card" href="/agent-frameworks-stop-rewriting-the-same-glue-code/">
-        <h3>Agent frameworks: stop rewriting the same glue code</h3>
-        <p class="post-excerpt">Agent glue code — retries, credentials, state — is mostly boilerplate. Here are three abstractions, worked examples, and how to measure the savings.</p>
-        <p class="post-reading-time">13 min read · 10 August 2026</p>
       </a>
       <a class="post-card" href="/offline-first-money-apps-with-dynamodb-streams/">
         <h3>Offline-first money apps with DynamoDB Streams</h3>
         <p class="post-excerpt">Design an offline-first mobile-money sync pipeline on DynamoDB Streams: idempotency keys, conditional balance writes, DLQ handling, and how to measure it.</p>
         <p class="post-reading-time">15 min read · 8 August 2026</p>
       </a>
-      <a class="post-card" href="/supervisor-vs-swarm-vs-debate-vs-pipeline/">
-        <h3>Supervisor vs swarm vs debate vs pipeline</h3>
-        <p class="post-excerpt">Compare four multi-agent orchestration patterns: supervisor, swarm, debate, and pipeline. Covers failure modes, backpressure, retries, and how to measure each.</p>
-        <p class="post-reading-time">19 min read · 3 August 2026</p>
-      </a>
-      <a class="post-card" href="/agent-permissions-the-mistake-that-breaks-production/">
-        <h3>Agent permissions: the mistake that breaks production</h3>
-        <p class="post-excerpt">How to design desktop automation agents that run under standard user rights, locked sessions and legacy applications, with heartbeat monitoring and atomic state changes.</p>
-        <p class="post-reading-time">17 min read · 30 July 2026</p>
-      </a>
-      <a class="post-card" href="/cache-stampedes-the-patterns-that-scale-and-the-ones/">
-        <h3>Cache stampedes: the patterns that scale and the ones…</h3>
-        <p class="post-excerpt">How cache stampedes happen, why lazy TTLs fail under load, and how to implement coordinated refresh with locks, stale fallbacks, and jitter.</p>
-        <p class="post-reading-time">16 min read · 21 July 2026</p>
-      </a>
-      <a class="post-card" href="/ai-features-as-tech-debt-or-golden-paths/">
-        <h3>AI features as tech debt or golden paths</h3>
-        <p class="post-excerpt">Why wrapper-plus-cache AI features fail under network drops and model drift, and how to design state-machine fallbacks you can actually measure.</p>
-        <p class="post-reading-time">12 min read · 17 July 2026</p>
-      </a>
       <a class="post-card" href="/agent-context-short-term-vs-long-term-memory/">
         <h3>Agent context: short-term vs long-term memory</h3>
         <p class="post-excerpt">Compare Redis-style short-term agent context with Postgres event logs: latency, durability, auditability, cost, and how to measure each.</p>
         <p class="post-reading-time">15 min read · 9 July 2026</p>
-      </a>
-      <a class="post-card" href="/evaluate-agents-with-spark-vs-custom-harness/">
-        <h3>Evaluate agents with Spark vs custom harness</h3>
-        <p class="post-excerpt">Compare dataframe-oriented and custom Python agent evaluation harnesses on observability, replay and framework overhead, with a measurement procedure.</p>
-        <p class="post-reading-time">12 min read · 3 July 2026</p>
       </a>
       <a class="post-card" href="/serve-4g-as-baseline-apps-in-2026/">
         <h3>Serve 4G-as-baseline apps in 2026</h3>
@@ -291,11 +186,6 @@
         <h3>Stop the writes — zero-downtime DB migrations</h3>
         <p class="post-excerpt">Zero-downtime migrations fail when writes keep flowing during the copy. A drain-copy-flip state machine, with instrumentation and a decision checklist.</p>
         <p class="post-reading-time">13 min read · 2 July 2026</p>
-      </a>
-      <a class="post-card" href="/5-ways-to-find-hidden-latency-before-production/">
-        <h3>Finding Latency Regressions Before They Reach Production</h3>
-        <p class="post-excerpt">Five techniques for catching load-dependent and unattributable latency regressions before production, with failure modes, measurement methods and a selection table.</p>
-        <p class="post-reading-time">14 min read · 30 June 2026</p>
       </a>
       <a class="post-card" href="/monolith-to-services-without-a-rewrite/">
         <h3>Monolith to services without a rewrite</h3>
@@ -317,16 +207,6 @@
         <p class="post-excerpt">Ten failure modes that make vibe-coded MVPs unmaintainable, with code fixes, measurement recipes, and a hardening checklist for each.</p>
         <p class="post-reading-time">13 min read · 20 June 2026</p>
       </a>
-      <a class="post-card" href="/run-apis-in-50-spots-what-breaks-first/">
-        <h3>Run APIs in 50 spots: what breaks first</h3>
-        <p class="post-excerpt">A data-model, not network, problem: commit lag, connection multiplication, invalidation races, clock drift, and how to measure each.</p>
-        <p class="post-reading-time">12 min read · 19 June 2026</p>
-      </a>
-      <a class="post-card" href="/7-patterns-for-systems-that-wont-die-when-networks/">
-        <h3>7 patterns for systems that won’t die when networks</h3>
-        <p class="post-excerpt">Concrete patterns for building services that tolerate network partitions: retries, idempotency, outbox, sagas, and how to measure each trade-off.</p>
-        <p class="post-reading-time">18 min read · 14 June 2026</p>
-      </a>
       <a class="post-card" href="/reconciling-mobile-money-edge-cases-banks-ignore/">
         <h3>Reconciling mobile money: edge cases banks ignore</h3>
         <p class="post-excerpt">Why provider webhooks are only approximate signals, and how to reconcile them against MNO ledgers with tolerance windows, dedup keys and batch jobs.</p>
@@ -336,11 +216,6 @@
         <h3>Designing a personal AI assistant to avoid vendor lock-in</h3>
         <p class="post-excerpt">How to structure a personal AI assistant around your own contracts, self-hosted components and measured latency so no vendor SDK owns your code.</p>
         <p class="post-reading-time">14 min read · 11 June 2026</p>
-      </a>
-      <a class="post-card" href="/event-sourcing-pay-the-complexity-tax-only-here/">
-        <h3>Event sourcing: pay the complexity tax only here</h3>
-        <p class="post-excerpt">When an append-only event log earns its cost, when a temporal table is enough, and how to measure replay and projection lag before committing.</p>
-        <p class="post-reading-time">10 min read · 9 June 2026</p>
       </a>
     </div>
   </main>

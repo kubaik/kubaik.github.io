@@ -454,7 +454,7 @@ A useful implementation has three states: closed, open, and half-open. After the
 <p>Open the module that makes your service's model calls. For every call, check two things: whether its deadline is shorter than the user-visible budget for that operation, and whether the call can return a value instead of raising. Then add a <code>source</code> field to the return value (<code>model</code>, <code>cache</code>, or <code>fallback</code>) and emit it as a metric label. That single field is what makes degradation measurable, and measurement is what turns a vague resilience goal into a decision you can defend.</p>
 <h2 id="related-reading">Related reading</h2>
 <ul>
-<li><a href="https://kubailabs.com/ai-agents-circuit-breakers-are-not-optional/">AI agents: circuit breakers are not optional</a></li>
+<li>AI agents: circuit breakers are not optional</li>
 <li>Tool calling patterns: patterns that survive load vs</li>
 <li>Agent Systems: Circuit Breakers Are Not Enough</li>
 </ul>
@@ -491,22 +491,22 @@ A useful implementation has three states: closed, open, and half-open. After the
                 <h2>Related Articles</h2>
                 <div class="related-grid">
                     
-                    <a class="related-card" href="/ai-agents-circuit-breakers-are-not-optional/">
-                        <h3>AI agents: circuit breakers are not optional</h3>
-                        <p>AI agents fail by hanging and returning plausible garbage, not by crashing. Here is how to add a circuit breaker that catches semantic failures.</p>
-                        <span class="related-meta">13 min read · 3 July 2026</span>
-                    </a>
-                    
-                    <a class="related-card" href="/ai-features-as-tech-debt-or-golden-paths/">
-                        <h3>AI features as tech debt or golden paths</h3>
-                        <p>Why wrapper-plus-cache AI features fail under network drops and model drift, and how to design state-machine fallbacks you can actually measure.</p>
-                        <span class="related-meta">12 min read · 17 July 2026</span>
-                    </a>
-                    
                     <a class="related-card" href="/agent-access-for-non-ai-engineers/">
                         <h3>Agent access for non-AI engineers</h3>
                         <p>How to expose internal tools to LLM agents safely: typed schemas, dry-run defaults, idempotency keys, wall-clock budgets and replayable traces.</p>
                         <span class="related-meta">15 min read · 17 September 2026</span>
+                    </a>
+                    
+                    <a class="related-card" href="/local-llm-agents-vllm-vs-ollama-for-fintech/">
+                        <h3>Local LLM agents: vLLM vs Ollama for fintech</h3>
+                        <p>Compare vLLM and Ollama for on-premises fintech agents: concurrency, guided JSON, VRAM math, measurement method and a decision checklist.</p>
+                        <span class="related-meta">16 min read · 18 September 2026</span>
+                    </a>
+                    
+                    <a class="related-card" href="/rogue-agent-api-calls-stop-the-bleeding/">
+                        <h3>Rogue Agent API Calls: Stop the Bleeding</h3>
+                        <p>Diagnose and stop runaway AI agent API calls: bounded pagination, idempotent processing, call budgets, circuit breakers, and metrics.</p>
+                        <span class="related-meta">12 min read · 7 September 2026</span>
                     </a>
                     
                 </div>

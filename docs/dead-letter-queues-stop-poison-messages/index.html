@@ -545,7 +545,7 @@ def replay_dlq(queue_name: str, limit: int = 10):
 <p>Open your current worker code and add a single <code>MAX_RETRIES</code> constant with a value of 3. Then wrap your job function in a <code>try/except</code> that catches one specific transient exception, retries up to the cap, and re-raises everything else. Run your existing test suite. If a poison message still blocks the queue, you will see it in the test output — and now you have a place to put the DLQ logic.</p>
 <h2 id="related-reading">Related reading</h2>
 <ul>
-<li><a href="https://kubailabs.com/build-agent-workflows-that-survive-restarts/">Build agent workflows that survive restarts</a></li>
+<li>Build agent workflows that survive restarts</li>
 <li><a href="https://kubailabs.com/webhook-delivery-that-survives-outages/">Webhook delivery that survives outages</a></li>
 <li>Stabilize multi-model agent routers: six production rules</li>
 </ul>
@@ -582,22 +582,22 @@ def replay_dlq(queue_name: str, limit: int = 10):
                 <h2>Related Articles</h2>
                 <div class="related-grid">
                     
-                    <a class="related-card" href="/build-agent-workflows-that-survive-restarts/">
-                        <h3>Build agent workflows that survive restarts</h3>
-                        <p>How to build agent task pipelines that resume after crashes, schema drift and model changes, using Redis streams, idempotent steps and replay.</p>
-                        <span class="related-meta">12 min read · 6 July 2026</span>
-                    </a>
-                    
-                    <a class="related-card" href="/built-a-multi-agent-system-without-langgraph/">
-                        <h3>Built a multi-agent system without LangGraph</h3>
-                        <p>Build a multi-agent research pipeline with Redis Streams, Step Functions retries and FastAPI, plus the failure modes that matter and how to measure them.</p>
-                        <span class="related-meta">13 min read · 27 July 2026</span>
-                    </a>
-                    
                     <a class="related-card" href="/webhooks-done-right-retries-that-dont-explode-in-2026/">
                         <h3>Webhooks done right: retries that don’t explode in 2026</h3>
                         <p>A practical guide to webhook delivery: idempotency, retry budgets, silent rate limits, poison-message triage, and what to instrument before you scale.</p>
                         <span class="related-meta">10 min read · 25 June 2026</span>
+                    </a>
+                    
+                    <a class="related-card" href="/stop-assuming-payment-apis-never-fail/">
+                        <h3>Stop assuming payment APIs never fail</h3>
+                        <p>How to combine AI recommendations with M-Pesa, Paystack and Flutterwave calls so gateway timeouts, rate limits and duplicate charges don&#39;t break checkout.</p>
+                        <span class="related-meta">13 min read · 13 September 2026</span>
+                    </a>
+                    
+                    <a class="related-card" href="/spot-evictions-the-retry-logic-that-holds-up/">
+                        <h3>Spot evictions: the retry logic that holds up</h3>
+                        <p>Spot evictions break naive retry logic. Learn how to decouple retries from instance lifecycle, add jitter, and avoid coordinated retry storms.</p>
+                        <span class="related-meta">13 min read · 12 August 2026</span>
                     </a>
                     
                 </div>

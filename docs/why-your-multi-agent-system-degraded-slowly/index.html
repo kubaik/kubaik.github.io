@@ -527,12 +527,6 @@ async def call_agent(payload: dict) -&gt; dict:
                 <h2>Related Articles</h2>
                 <div class="related-grid">
                     
-                    <a class="related-card" href="/supervisor-vs-swarm-vs-debate-vs-pipeline/">
-                        <h3>Supervisor vs swarm vs debate vs pipeline</h3>
-                        <p>Compare four multi-agent orchestration patterns: supervisor, swarm, debate, and pipeline. Covers failure modes, backpressure, retries, and how to measure each.</p>
-                        <span class="related-meta">19 min read · 3 August 2026</span>
-                    </a>
-                    
                     <a class="related-card" href="/mcp-servers-the-3-hidden-costs-nobody-quotes/">
                         <h3>Operating MCP Servers in Production: Four Cost Drivers</h3>
                         <p>How MCP servers behave under concurrency: memory retention, event-loop latency, framing overhead, and security surface, with ways to measure each.</p>
@@ -543,6 +537,12 @@ async def call_agent(payload: dict) -&gt; dict:
                         <h3>WebSockets vs Server-Sent Events: latency over 3G</h3>
                         <p>Compare WebSockets and SSE for mobile clients: frame and header overhead, idle-timeout disconnects, reconnect behavior, and how to measure each on your own traffic.</p>
                         <span class="related-meta">15 min read · 21 August 2026</span>
+                    </a>
+                    
+                    <a class="related-card" href="/tool-calls-why-retries-stampede/">
+                        <h3>Tool calls: why retries stampede</h3>
+                        <p>Why per-client backoff fails under fan-out tool use, and how shared token buckets, single-flight and one-layer retries fix it.</p>
+                        <span class="related-meta">12 min read · 22 September 2026</span>
                     </a>
                     
                 </div>

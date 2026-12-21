@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Postgresql Articles — Kubai Kevin</title>
-  <meta name="description" content="Articles on Postgresql covering practical, hands-on approaches to postgresql for software developers, including &quot;Encryption at rest vs in transit: the gap,&quot; &quot;Distributed locks: safe only with fencing,&quot; and &quot;Architecture decision records: seven failure modes and fixes&quot;.">
+  <meta name="description" content="Articles on Postgresql covering practical, hands-on approaches to postgresql for software developers, including &quot;Encryption at rest vs in transit: the gap,&quot; &quot;Distributed locks: safe only with fencing,&quot; and &quot;SQLAlchemy vs asyncpg: pooling in async services&quot;.">
   <meta name="robots" content="index, follow">
   <meta name="base-path" content="">
   <link rel="canonical" href="https://kubailabs.com/tag/postgresql/">
@@ -13,20 +13,20 @@
   <link rel="stylesheet" href="/static/style.css">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Postgresql Articles — Kubai Kevin">
-  <meta property="og:description" content="Articles on Postgresql covering practical, hands-on approaches to postgresql for software developers, including &quot;Encryption at rest vs in transit: the gap,&quot; &quot;Distributed locks: safe only with fencing,&quot; and &quot;Architecture decision records: seven failure modes and fixes&quot;.">
+  <meta property="og:description" content="Articles on Postgresql covering practical, hands-on approaches to postgresql for software developers, including &quot;Encryption at rest vs in transit: the gap,&quot; &quot;Distributed locks: safe only with fencing,&quot; and &quot;SQLAlchemy vs asyncpg: pooling in async services&quot;.">
   <meta property="og:url" content="https://kubailabs.com/tag/postgresql/">
   <meta property="og:image" content="https://kubailabs.com/static/og-default.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Postgresql Articles — Kubai Kevin">
-  <meta name="twitter:description" content="Articles on Postgresql covering practical, hands-on approaches to postgresql for software developers, including &quot;Encryption at rest vs in transit: the gap,&quot; &quot;Distributed locks: safe only with fencing,&quot; and &quot;Architecture decision records: seven failure modes and fixes&quot;.">
+  <meta name="twitter:description" content="Articles on Postgresql covering practical, hands-on approaches to postgresql for software developers, including &quot;Encryption at rest vs in transit: the gap,&quot; &quot;Distributed locks: safe only with fencing,&quot; and &quot;SQLAlchemy vs asyncpg: pooling in async services&quot;.">
   <meta name="twitter:image" content="https://kubailabs.com/static/og-default.png">
   <meta name="twitter:site" content="@KubaiKevin">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"CollectionPage",
     "name":"Postgresql Articles","url":"https://kubailabs.com/tag/postgresql/",
-    "description":"Articles on Postgresql covering practical, hands-on approaches to postgresql for software developers, including \"Encryption at rest vs in transit: the gap,\" \"Distributed locks: safe only with fencing,\" and \"Architecture decision records: seven failure modes and fixes\"."}
+    "description":"Articles on Postgresql covering practical, hands-on approaches to postgresql for software developers, including \"Encryption at rest vs in transit: the gap,\" \"Distributed locks: safe only with fencing,\" and \"SQLAlchemy vs asyncpg: pooling in async services\"."}
   </script>
 </head>
 <body>
@@ -44,7 +44,7 @@
       <a href="/tag/">Topics</a> <span aria-hidden="true">›</span>
       <span aria-current="page">Postgresql</span>
     </nav>
-    <h2>29 articles tagged <em>Postgresql</em></h2>
+    <h2>20 articles tagged <em>Postgresql</em></h2>
     <div class="post-grid">
 
       <a class="post-card" href="/encryption-at-rest-vs-in-transit-the-gap/">
@@ -56,16 +56,6 @@
         <h3>Distributed locks: safe only with fencing</h3>
         <p class="post-excerpt">A lease can expire while its holder is still running. Fencing tokens, enforced by the protected resource, are what make a distributed lock safe.</p>
         <p class="post-reading-time">17 min read · 13 November 2026</p>
-      </a>
-      <a class="post-card" href="/7-adr-traps-that-cause-stale-decisions/">
-        <h3>Architecture decision records: seven failure modes and fixes</h3>
-        <p class="post-excerpt">Why ADR logs go stale and how to keep them trustworthy: status drift, missing context, supersession, discoverability, and a 30-minute audit.</p>
-        <p class="post-reading-time">14 min read · 12 November 2026</p>
-      </a>
-      <a class="post-card" href="/pagination-for-large-datasets-offset-vs-cursor/">
-        <h3>Pagination for large datasets: offset vs cursor</h3>
-        <p class="post-excerpt">How offset and keyset (cursor) pagination differ in cost, correctness and security, with SQL, signed cursors and a verification checklist.</p>
-        <p class="post-reading-time">15 min read · 8 November 2026</p>
       </a>
       <a class="post-card" href="/sqlalchemy-vs-asyncpg-pooling-in-async-services/">
         <h3>SQLAlchemy vs asyncpg: pooling in async services</h3>
@@ -102,11 +92,6 @@
         <p class="post-excerpt">Long-running agents fail when context is treated as a log. Keep constraints verbatim, checkpoint durable state, and cap the working set per cycle.</p>
         <p class="post-reading-time">17 min read · 19 September 2026</p>
       </a>
-      <a class="post-card" href="/stop-putting-llm-keys-in-env/">
-        <h3>Stop Putting LLM Keys in .env</h3>
-        <p class="post-excerpt">Why flat .env files fail at scale for LLM API keys, and how a secrets manager plus gateway brokering scoped credentials fixes rotation and leaks.</p>
-        <p class="post-reading-time">14 min read · 17 September 2026</p>
-      </a>
       <a class="post-card" href="/only-boring-stacks-survive-ai-services/">
         <h3>Only boring stacks survive AI services</h3>
         <p class="post-excerpt">Why monoliths beat microservices for solo AI builders, how to spot the &quot;one more abstraction&quot; trap, and how to measure when vertical scaling stops working.</p>
@@ -137,20 +122,10 @@
         <p class="post-excerpt">Zero-downtime migrations fail when writes keep flowing during the copy. A drain-copy-flip state machine, with instrumentation and a decision checklist.</p>
         <p class="post-reading-time">13 min read · 2 July 2026</p>
       </a>
-      <a class="post-card" href="/postgres-17-swallowed-redis-kafka-timescale/">
-        <h3>Postgres 17 swallowed Redis, Kafka, Timescale</h3>
-        <p class="post-excerpt">How to evaluate consolidating Redis, Kafka and a time-series database into Postgres extensions, with honest limits, failure modes and a checklist.</p>
-        <p class="post-reading-time">14 min read · 2 July 2026</p>
-      </a>
       <a class="post-card" href="/rag-on-legacy-systems-vector-db-vs-full-text-sql/">
         <h3>RAG on legacy systems: vector DB vs. full-text SQL</h3>
         <p class="post-excerpt">Compare vector databases and in-database vector search for adding RAG to legacy systems, with latency, cost, and operational trade-offs.</p>
         <p class="post-reading-time">14 min read · 30 June 2026</p>
-      </a>
-      <a class="post-card" href="/when-flags-become-experiments/">
-        <h3>When flags become experiments</h3>
-        <p class="post-excerpt">How to evaluate and run self-hosted feature flags and experiments when conversions arrive as SMS replies and connectivity is unreliable.</p>
-        <p class="post-reading-time">14 min read · 28 June 2026</p>
       </a>
       <a class="post-card" href="/spot-ais-hidden-cost-spike-in-your-stack/">
         <h3>Diagnosing cloud cost spikes after AI-assisted refactors</h3>
@@ -162,11 +137,6 @@
         <p class="post-excerpt">Most monolith-to-services migrations fail on data coupling, not code structure. Here is how to audit coupling and measure the latency tax before extracting.</p>
         <p class="post-reading-time">14 min read · 27 June 2026</p>
       </a>
-      <a class="post-card" href="/rag-is-not-enough-hybrid-search-reranking-in-2026/">
-        <h3>RAG is not enough: hybrid search + reranking in 2026</h3>
-        <p class="post-excerpt">Dense retrieval alone ranks poorly. A two-stage pipeline of BM25 plus a cross-encoder reranker fixes it. Architecture, code, and how to measure it.</p>
-        <p class="post-reading-time">12 min read · 27 June 2026</p>
-      </a>
       <a class="post-card" href="/store-data-once-serve-everywhere-cheaper/">
         <h3>Store data once, serve everywhere: cheaper</h3>
         <p class="post-excerpt">How to serve reads from regional caches instead of replicating your database everywhere, with worked cost math, invalidation code, and failure modes.</p>
@@ -176,21 +146,6 @@
         <h3>Tool calling: stateless beats stateful under load</h3>
         <p class="post-excerpt">How request-scoped and pooled tool calls behave under load, what to instrument, and a decision checklist for choosing between them.</p>
         <p class="post-reading-time">11 min read · 19 June 2026</p>
-      </a>
-      <a class="post-card" href="/build-a-search-system-in-2026-semantic-keyword/">
-        <h3>Build a search system in 2026: semantic, keyword</h3>
-        <p class="post-excerpt">How to build a hybrid search service with PostgreSQL, pgvector, and Redis: schema, keyword and semantic queries, reranking, caching, and how to measure recall.</p>
-        <p class="post-reading-time">13 min read · 10 June 2026</p>
-      </a>
-      <a class="post-card" href="/event-sourcing-pay-the-complexity-tax-only-here/">
-        <h3>Event sourcing: pay the complexity tax only here</h3>
-        <p class="post-excerpt">When an append-only event log earns its cost, when a temporal table is enough, and how to measure replay and projection lag before committing.</p>
-        <p class="post-reading-time">10 min read · 9 June 2026</p>
-      </a>
-      <a class="post-card" href="/rag-in-prod-what-tutorials-wont-tell-you/">
-        <h3>RAG in prod: what tutorials won’t tell you</h3>
-        <p class="post-excerpt">Why nightly vector re-indexing stalls RAG retrieval, and how splitting hot and cold tiers fixes latency, memory and refresh cost.</p>
-        <p class="post-reading-time">14 min read · 8 June 2026</p>
       </a>
     </div>
   </main>

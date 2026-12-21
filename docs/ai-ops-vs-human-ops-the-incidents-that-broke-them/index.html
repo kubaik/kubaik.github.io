@@ -473,7 +473,7 @@ class RemediationAgent:
 <p>Open your incident tracker, filter to the last 90 days, and tag each incident with two fields: a normalized signature (for example <code>deployment_5xx_spike</code>) and whether the resolving action was confirmed causal in the postmortem. Then compute the repeat rate: incidents whose signature has appeared more than once, divided by total incidents. If that number is below half, your next investment is incident history and runbook hygiene, not an autonomous agent.</p>
 <h2 id="related-reading">Related reading</h2>
 <ul>
-<li><a href="https://kubailabs.com/ai-ops-pagerduty-vs-opsgenie-which-burns-your-team/">AI ops: PagerDuty vs Opsgenie — which burns your team</a></li>
+<li>AI ops: PagerDuty vs Opsgenie — which burns your team</li>
 <li>Designing an AI Alert Triage Layer That Reduces Pages</li>
 <li>2026 alert triage: when Opsgenie slept for you</li>
 </ul>
@@ -511,22 +511,22 @@ class RemediationAgent:
                 <h2>Related Articles</h2>
                 <div class="related-grid">
                     
-                    <a class="related-card" href="/ai-ops-pagerduty-vs-opsgenie-which-burns-your-team/">
-                        <h3>AI ops: PagerDuty vs Opsgenie — which burns your team</h3>
-                        <p>A technical comparison of clustering-based and conversation-based AI incident tooling, with a measurement plan and a decision framework for on-call teams.</p>
-                        <span class="related-meta">13 min read · 29 June 2026</span>
-                    </a>
-                    
                     <a class="related-card" href="/agents-create-incidents-at-2am/">
                         <h3>Agents create incidents at 2am</h3>
                         <p>Why autonomous agents that can open, mutate, or page on incidents cause 2am page storms, and how write boundaries and idempotent alerting fix it.</p>
                         <span class="related-meta">12 min read · 6 August 2026</span>
                     </a>
                     
-                    <a class="related-card" href="/debug-ai-agents-failures-arent-just-bugs/">
-                        <h3>Debug AI agents: failures aren&#39;t just bugs</h3>
-                        <p>Compare structured failure narratives and LLM-assisted root cause graphs for agent postmortems, with a decision checklist and measurement plan.</p>
-                        <span class="related-meta">11 min read · 1 July 2026</span>
+                    <a class="related-card" href="/debug-ai-agent-failures-differently/">
+                        <h3>Debug AI agent failures differently</h3>
+                        <p>Structured logs catch infrastructure faults; behavior traces catch hallucinations and prompt drift. How to instrument both, measure detection time, and pick a stack.</p>
+                        <span class="related-meta">13 min read · 27 June 2026</span>
+                    </a>
+                    
+                    <a class="related-card" href="/agent-compliance-the-layer-you-build-after-failure/">
+                        <h3>Agent compliance: the layer you build after failure</h3>
+                        <p>Why pre-execution policy alone misses most agent compliance failures, and how to design a decision trace that reconstructs them.</p>
+                        <span class="related-meta">16 min read · 22 September 2026</span>
                     </a>
                     
                 </div>

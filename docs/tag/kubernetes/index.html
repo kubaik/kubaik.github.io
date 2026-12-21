@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kubernetes Articles — Kubai Kevin</title>
-  <meta name="description" content="Articles on Kubernetes covering container orchestration and Kubernetes cluster management, including &quot;Your health check is lying…,&quot; &quot;Graceful shutdown: SIGKILL is not the enemy,&quot; and &quot;Gateway API won&#x27;t fix your Ingress mess&quot;.">
+  <meta name="description" content="Articles on Kubernetes covering container orchestration and Kubernetes cluster management, including &quot;Your health check is lying…,&quot; &quot;Gateway API won&#x27;t fix your Ingress mess,&quot; and &quot;Distroless images: smaller attack surface&quot;.">
   <meta name="robots" content="index, follow">
   <meta name="base-path" content="">
   <link rel="canonical" href="https://kubailabs.com/tag/kubernetes/">
@@ -13,20 +13,20 @@
   <link rel="stylesheet" href="/static/style.css">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Kubernetes Articles — Kubai Kevin">
-  <meta property="og:description" content="Articles on Kubernetes covering container orchestration and Kubernetes cluster management, including &quot;Your health check is lying…,&quot; &quot;Graceful shutdown: SIGKILL is not the enemy,&quot; and &quot;Gateway API won&#x27;t fix your Ingress mess&quot;.">
+  <meta property="og:description" content="Articles on Kubernetes covering container orchestration and Kubernetes cluster management, including &quot;Your health check is lying…,&quot; &quot;Gateway API won&#x27;t fix your Ingress mess,&quot; and &quot;Distroless images: smaller attack surface&quot;.">
   <meta property="og:url" content="https://kubailabs.com/tag/kubernetes/">
   <meta property="og:image" content="https://kubailabs.com/static/og-default.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Kubernetes Articles — Kubai Kevin">
-  <meta name="twitter:description" content="Articles on Kubernetes covering container orchestration and Kubernetes cluster management, including &quot;Your health check is lying…,&quot; &quot;Graceful shutdown: SIGKILL is not the enemy,&quot; and &quot;Gateway API won&#x27;t fix your Ingress mess&quot;.">
+  <meta name="twitter:description" content="Articles on Kubernetes covering container orchestration and Kubernetes cluster management, including &quot;Your health check is lying…,&quot; &quot;Gateway API won&#x27;t fix your Ingress mess,&quot; and &quot;Distroless images: smaller attack surface&quot;.">
   <meta name="twitter:image" content="https://kubailabs.com/static/og-default.png">
   <meta name="twitter:site" content="@KubaiKevin">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"CollectionPage",
     "name":"Kubernetes Articles","url":"https://kubailabs.com/tag/kubernetes/",
-    "description":"Articles on Kubernetes covering container orchestration and Kubernetes cluster management, including \"Your health check is lying\u2026,\" \"Graceful shutdown: SIGKILL is not the enemy,\" and \"Gateway API won't fix your Ingress mess\"."}
+    "description":"Articles on Kubernetes covering container orchestration and Kubernetes cluster management, including \"Your health check is lying\u2026,\" \"Gateway API won't fix your Ingress mess,\" and \"Distroless images: smaller attack surface\"."}
   </script>
 </head>
 <body>
@@ -44,18 +44,13 @@
       <a href="/tag/">Topics</a> <span aria-hidden="true">›</span>
       <span aria-current="page">Kubernetes</span>
     </nav>
-    <h2>25 articles tagged <em>Kubernetes</em></h2>
+    <h2>18 articles tagged <em>Kubernetes</em></h2>
     <div class="post-grid">
 
       <a class="post-card" href="/your-health-check-is-lying/">
         <h3>Your health check is lying…</h3>
         <p class="post-excerpt">Your readiness probe returns 200 but users see 500s.</p>
         <p class="post-reading-time">14 min read · 26 November 2026</p>
-      </a>
-      <a class="post-card" href="/graceful-shutdown-sigkill-is-not-the-enemy/">
-        <h3>Graceful shutdown: SIGKILL is not the enemy</h3>
-        <p class="post-excerpt">Why SIGKILL isn&#x27;t the real problem: design workers around a shutdown deadline, atomic checkpoints and idempotent side effects.</p>
-        <p class="post-reading-time">14 min read · 20 November 2026</p>
       </a>
       <a class="post-card" href="/gateway-api-wont-fix-your-ingress-mess/">
         <h3>Gateway API won&#x27;t fix your Ingress mess</h3>
@@ -71,16 +66,6 @@
         <h3>OpenTelemetry collector pipelines: sampling, batching…</h3>
         <p class="post-excerpt">How receivers, processors, and exporters interact under load, with worked memory arithmetic, sampling trade-offs, routing isolation, and metrics to watch.</p>
         <p class="post-reading-time">13 min read · 30 October 2026</p>
-      </a>
-      <a class="post-card" href="/hpa-vs-keda-vs-karpenter-autoscaling-traps/">
-        <h3>Choosing HPA, KEDA, and Karpenter for Kubernetes scaling</h3>
-        <p class="post-excerpt">How Kubernetes pod autoscalers (HPA, KEDA) and node autoscalers (Karpenter) divide responsibility, with configs and failure modes.</p>
-        <p class="post-reading-time">17 min read · 26 October 2026</p>
-      </a>
-      <a class="post-card" href="/sbom-attestation-that-gets-used/">
-        <h3>SBOM + attestation that gets used</h3>
-        <p class="post-excerpt">How to generate, sign, attach and enforce SBOMs and attestations so admission control, CI gates and incident triage actually consume them.</p>
-        <p class="post-reading-time">17 min read · 3 October 2026</p>
       </a>
       <a class="post-card" href="/chaos-engineering-without-an-sre-team/">
         <h3>Chaos engineering without an SRE team</h3>
@@ -122,11 +107,6 @@
         <p class="post-excerpt">Why agent jobs hang without errors, and how to bound each attempt with client timeouts, DNS limits, and retry structure that fires.</p>
         <p class="post-reading-time">12 min read · 11 August 2026</p>
       </a>
-      <a class="post-card" href="/ebpf-observability-in-2026-what-actually-works/">
-        <h3>Writing eBPF Programs That Pass the Verifier</h3>
-        <p class="post-excerpt">How to build kprobe and tracepoint eBPF programs with libbpf, fix common verifier rejections, and measure overhead instead of trusting published numbers.</p>
-        <p class="post-reading-time">13 min read · 9 August 2026</p>
-      </a>
       <a class="post-card" href="/ai-made-self-service-platforms-trivial-in-2026/">
         <h3>AI made self-service platforms trivial in 2026</h3>
         <p class="post-excerpt">AI can draft Terraform and Kubernetes manifests, but correctness still needs policy checks, schema validation, and runtime verification before merge.</p>
@@ -147,25 +127,10 @@
         <p class="post-excerpt">How AI-assisted refactors bypass caches, exhaust connection pools and inflate managed-service capacity, with commands and metrics to confirm each cause.</p>
         <p class="post-reading-time">13 min read · 28 June 2026</p>
       </a>
-      <a class="post-card" href="/platform-teams-in-2026-docs-vs-production-reality/">
-        <h3>Platform teams in 2026: Docs vs. production reality</h3>
-        <p class="post-excerpt">Platform docs describe happy paths; production exposes the gaps. Covers cluster defaults, IDP design by company size, Helm guardrails, and policy enforcement.</p>
-        <p class="post-reading-time">18 min read · 27 June 2026</p>
-      </a>
       <a class="post-card" href="/self-healing-pipelines-argo-vs-crossplane-in-2026/">
         <h3>Self-healing pipelines: Argo vs Crossplane in 2026</h3>
         <p class="post-excerpt">Compare Argo CD and Crossplane for self-healing infrastructure: reconciliation models, health signals, failure modes, and how to measure detection and recovery yourself.</p>
         <p class="post-reading-time">13 min read · 25 June 2026</p>
-      </a>
-      <a class="post-card" href="/alerts-2026-ai-turns-false-alarms-to-silence/">
-        <h3>Alerts 2026: AI turns false alarms to silence</h3>
-        <p class="post-excerpt">Build a webhook service that counts alert firings per fingerprint and demotes noisy alerts, plus how to measure whether it works.</p>
-        <p class="post-reading-time">15 min read · 24 June 2026</p>
-      </a>
-      <a class="post-card" href="/use-feature-flags-to-deploy-ai-models-safely/">
-        <h3>Use feature flags to deploy AI models safely</h3>
-        <p class="post-excerpt">Use feature flags to canary, shadow and roll back AI model changes without redeploys, with code, metrics and failure-mode handling.</p>
-        <p class="post-reading-time">15 min read · 20 June 2026</p>
       </a>
       <a class="post-card" href="/observability-2026-ditch-the-three-pillars/">
         <h3>Observability 2026: ditch the three pillars</h3>

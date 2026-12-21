@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mobile Money Articles — Kubai Kevin</title>
-  <meta name="description" content="Articles on Mobile Money covering practical, hands-on approaches to mobile money for software developers, including &quot;Audit trails for AI agents: what breaks first,&quot; &quot;ISO 20022: where payment rails actually break,&quot; and &quot;Mobile money agents: when M-Pesa API fails&quot;.">
+  <meta name="description" content="Articles on Mobile Money covering practical, hands-on approaches to mobile money for software developers, including &quot;ISO 20022: where payment rails actually break,&quot; &quot;Mobile money agents: when M-Pesa API fails,&quot; and &quot;Stop assuming payment APIs never fail&quot;.">
   <meta name="robots" content="index, follow">
   <meta name="base-path" content="">
   <link rel="canonical" href="https://kubailabs.com/tag/mobile-money/">
@@ -13,20 +13,20 @@
   <link rel="stylesheet" href="/static/style.css">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Mobile Money Articles — Kubai Kevin">
-  <meta property="og:description" content="Articles on Mobile Money covering practical, hands-on approaches to mobile money for software developers, including &quot;Audit trails for AI agents: what breaks first,&quot; &quot;ISO 20022: where payment rails actually break,&quot; and &quot;Mobile money agents: when M-Pesa API fails&quot;.">
+  <meta property="og:description" content="Articles on Mobile Money covering practical, hands-on approaches to mobile money for software developers, including &quot;ISO 20022: where payment rails actually break,&quot; &quot;Mobile money agents: when M-Pesa API fails,&quot; and &quot;Stop assuming payment APIs never fail&quot;.">
   <meta property="og:url" content="https://kubailabs.com/tag/mobile-money/">
   <meta property="og:image" content="https://kubailabs.com/static/og-default.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Mobile Money Articles — Kubai Kevin">
-  <meta name="twitter:description" content="Articles on Mobile Money covering practical, hands-on approaches to mobile money for software developers, including &quot;Audit trails for AI agents: what breaks first,&quot; &quot;ISO 20022: where payment rails actually break,&quot; and &quot;Mobile money agents: when M-Pesa API fails&quot;.">
+  <meta name="twitter:description" content="Articles on Mobile Money covering practical, hands-on approaches to mobile money for software developers, including &quot;ISO 20022: where payment rails actually break,&quot; &quot;Mobile money agents: when M-Pesa API fails,&quot; and &quot;Stop assuming payment APIs never fail&quot;.">
   <meta name="twitter:image" content="https://kubailabs.com/static/og-default.png">
   <meta name="twitter:site" content="@KubaiKevin">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"CollectionPage",
     "name":"Mobile Money Articles","url":"https://kubailabs.com/tag/mobile-money/",
-    "description":"Articles on Mobile Money covering practical, hands-on approaches to mobile money for software developers, including \"Audit trails for AI agents: what breaks first,\" \"ISO 20022: where payment rails actually break,\" and \"Mobile money agents: when M-Pesa API fails\"."}
+    "description":"Articles on Mobile Money covering practical, hands-on approaches to mobile money for software developers, including \"ISO 20022: where payment rails actually break,\" \"Mobile money agents: when M-Pesa API fails,\" and \"Stop assuming payment APIs never fail\"."}
   </script>
 </head>
 <body>
@@ -44,14 +44,9 @@
       <a href="/tag/">Topics</a> <span aria-hidden="true">›</span>
       <span aria-current="page">Mobile Money</span>
     </nav>
-    <h2>15 articles tagged <em>Mobile Money</em></h2>
+    <h2>11 articles tagged <em>Mobile Money</em></h2>
     <div class="post-grid">
 
-      <a class="post-card" href="/audit-trails-for-ai-agents-what-breaks-first/">
-        <h3>Audit trails for AI agents: what breaks first</h3>
-        <p class="post-excerpt">Design append-only decision records for AI agents: write-ahead ordering, policy snapshots, idempotency keys, and reconstruction drills that expose gaps.</p>
-        <p class="post-reading-time">15 min read · 5 November 2026</p>
-      </a>
       <a class="post-card" href="/iso-20022-where-payment-rails-actually-break/">
         <h3>ISO 20022: where payment rails actually break</h3>
         <p class="post-excerpt">Why ISO 20022 migrations fail on semantics, not syntax: layered validation, mapping policy, reference data versioning, and how to measure rejection rates.</p>
@@ -72,11 +67,6 @@
         <p class="post-excerpt">Where retry loops, stale config caches, and proxy-rewritten payloads defeat automation, and how to route business-critical failures to human review.</p>
         <p class="post-reading-time">13 min read · 9 September 2026</p>
       </a>
-      <a class="post-card" href="/agent-auth-where-the-docs-ended-up-lying/">
-        <h3>Agent auth: where the docs ended up lying</h3>
-        <p class="post-excerpt">Design agent auth for USSD, SMS and battery-backed devices: device anchoring, network binding, split tokens, clock drift and failure detection.</p>
-        <p class="post-reading-time">14 min read · 24 August 2026</p>
-      </a>
       <a class="post-card" href="/ai-payments-break-in-m-pesa-first/">
         <h3>AI payments break in M-Pesa first</h3>
         <p class="post-excerpt">Payment APIs confirm success, not failure semantics. Build deduplication, reconciliation, and error normalization before AI features trust provider state.</p>
@@ -96,16 +86,6 @@
         <h3>Mobile money agent fees: why your bot keeps failing</h3>
         <p class="post-excerpt">Why payment agents fail after idle periods: socket-to-session binding, keep-alive traps, and egress timers, with diagnostics and fixes.</p>
         <p class="post-reading-time">14 min read · 5 August 2026</p>
-      </a>
-      <a class="post-card" href="/agents-keep-breaking-prod-3-boundary-rules-you-still-need/">
-        <h3>Agents keep breaking prod: 3 boundary rules you still need</h3>
-        <p class="post-excerpt">Agents that mutate external state fail silently when 2xx is mistaken for completion. Three boundary rules: outcome polling, schema drift gates, atomic claims.</p>
-        <p class="post-reading-time">14 min read · 17 July 2026</p>
-      </a>
-      <a class="post-card" href="/ai-in-slow-networks-why-models-flop-where-data-costs-rise/">
-        <h3>AI in slow networks: why models flop where data costs rise</h3>
-        <p class="post-excerpt">How to cut payload size, round-trips and cost for AI features on 2G/3G networks, with a worked ASR example, failure modes and a measurement checklist.</p>
-        <p class="post-reading-time">14 min read · 5 July 2026</p>
       </a>
       <a class="post-card" href="/m-pesa-daraja-20-your-2026-migration-checklist/">
         <h3>M-Pesa Daraja 2.0: your 2026 migration checklist</h3>

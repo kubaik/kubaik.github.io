@@ -1,62 +1,10 @@
 {
-  "2026-ai-stack-solo-saas-cost-showdown": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: AI Agents, LLMs"
-    ],
-    "words": 2547
-  },
-  "3-llm-context-techniques-when-each-fails": {
-    "verdict": "KEEP",
-    "reasons": [],
-    "words": 2994
-  },
-  "5-ways-to-find-hidden-latency-before-production": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: Performance, Observability, Distributed Systems"
-    ],
-    "words": 2495
-  },
-  "7-adr-traps-that-cause-stale-decisions": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: Software Architecture, AI Agents"
-    ],
-    "words": 2694
-  },
   "7-bundling-decisions-that-still-matter": {
     "verdict": "IMPROVE",
     "reasons": [
       "Tags absent from body: Backend Engineering"
     ],
-    "words": 2874
-  },
-  "7-guardrails-for-safer-llm-apps": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: AI Agents, Identity & Access"
-    ],
-    "words": 3606
-  },
-  "7-patterns-for-systems-that-wont-die-when-networks": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: Data Engineering, Messaging, Engineering Careers"
-    ],
-    "words": 3156
-  },
-  "9-vibe-coding-traps-that-break-production-code": {
-    "verdict": "KEEP",
-    "reasons": [],
-    "words": 2324
-  },
-  "african-devs-ai-tools-that-work-now-2026": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: Africa Tech"
-    ],
-    "words": 2226
+    "words": 2863
   },
   "african-fintech-agents-the-compliance-cliff-most-miss": {
     "verdict": "KEEP",
@@ -77,18 +25,6 @@
     ],
     "words": 2701
   },
-  "agent-auth-the-silent-deployment-killer": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: Identity & Access"
-    ],
-    "words": 2508
-  },
-  "agent-auth-where-the-docs-ended-up-lying": {
-    "verdict": "KEEP",
-    "reasons": [],
-    "words": 2431
-  },
   "agent-code-review-7-traps-that-slip-through": {
     "verdict": "IMPROVE",
     "reasons": [
@@ -108,19 +44,12 @@
     "reasons": [
       "Tags absent from body: Distributed Systems, Payments"
     ],
-    "words": 2727
-  },
-  "agent-drift-the-failure-mode-you-didnt-log": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: LLMs, Vector Search, Reliability"
-    ],
-    "words": 2835
+    "words": 2716
   },
   "agent-drift-why-it-hurts-ux": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2143
+    "words": 2132
   },
   "agent-drift-why-prod-breaks-without-human-checkpoints": {
     "verdict": "IMPROVE",
@@ -134,25 +63,6 @@
     "reasons": [],
     "words": 2402
   },
-  "agent-frameworks-stop-rewriting-the-same-glue-code": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: Distributed Systems, LLMs"
-    ],
-    "words": 2304
-  },
-  "agent-permissions-the-mistake-that-breaks-production": {
-    "verdict": "KEEP",
-    "reasons": [],
-    "words": 3073
-  },
-  "agent-platform-abstractions-a-case-study": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: Distributed Systems, LLMs"
-    ],
-    "words": 2007
-  },
   "agent-slos-measure-what-agents-actually-do": {
     "verdict": "IMPROVE",
     "reasons": [
@@ -160,52 +70,12 @@
     ],
     "words": 2307
   },
-  "agent-tracing-when-logs-lie-and-metrics-mislead": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: Observability, Distributed Systems, Messaging"
-    ],
-    "words": 1683
-  },
-  "agentic-ai-cost-control-7-tools-one-backfire": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: LLMs, Observability"
-    ],
-    "words": 2933
-  },
-  "agentic-systems-architecture-principles-that-hold": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: Distributed Systems, Software Architecture, LLMs"
-    ],
-    "words": 2580
-  },
-  "agentic-workflows-surviving-network-partitions": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: LLMs, Messaging"
-    ],
-    "words": 3444
-  },
   "agents-create-incidents-at-2am": {
     "verdict": "IMPROVE",
     "reasons": [
       "Tags absent from body: Reliability, Containers"
     ],
-    "words": 2180
-  },
-  "agents-keep-breaking-prod-3-boundary-rules-you-still-need": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: Payments, LLMs"
-    ],
-    "words": 2603
-  },
-  "ai-agents-circuit-breakers-are-not-optional": {
-    "verdict": "KEEP",
-    "reasons": [],
-    "words": 2278
+    "words": 2170
   },
   "ai-agents-eat-your-budget-3-ways": {
     "verdict": "KEEP",
@@ -238,38 +108,10 @@
     "reasons": [],
     "words": 2942
   },
-  "ai-experimentation-guardrails-not-gates": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: LLMs, Platform Engineering"
-    ],
-    "words": 2444
-  },
-  "ai-features-as-tech-debt-or-golden-paths": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: Reliability, LLMs, Platform Engineering"
-    ],
-    "words": 2386
-  },
   "ai-features-rot-faster-than-you-build-them": {
     "verdict": "KEEP",
     "reasons": [],
     "words": 2654
-  },
-  "ai-glue-code-3-ways-to-avoid-duct-taping-models": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: LLMs, CI/CD, Engineering Careers, Observability"
-    ],
-    "words": 2520
-  },
-  "ai-in-slow-networks-why-models-flop-where-data-costs-rise": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: Vector Search, Mobile Money"
-    ],
-    "words": 2653
   },
   "ai-made-self-service-platforms-trivial-in-2026": {
     "verdict": "IMPROVE",
@@ -299,24 +141,12 @@
     ],
     "words": 2306
   },
-  "ai-observability-isnt-monitoring-heres-why": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: LLMs, Vector Search"
-    ],
-    "words": 2444
-  },
-  "ai-ops-pagerduty-vs-opsgenie-which-burns-your-team": {
-    "verdict": "KEEP",
-    "reasons": [],
-    "words": 2410
-  },
   "ai-ops-vs-human-ops-the-incidents-that-broke-them": {
     "verdict": "IMPROVE",
     "reasons": [
       "Tags absent from body: Reliability, AI Agents, CI/CD"
     ],
-    "words": 2176
+    "words": 2164
   },
   "ai-payments-break-in-m-pesa-first": {
     "verdict": "IMPROVE",
@@ -353,13 +183,6 @@
     ],
     "words": 2721
   },
-  "ai-ui-tools-promise-vs-production": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: LLMs"
-    ],
-    "words": 1824
-  },
   "ai-unit-costs-the-metric-both-teams-fight-over": {
     "verdict": "KEEP",
     "reasons": [],
@@ -372,13 +195,6 @@
     ],
     "words": 1884
   },
-  "alerts-2026-ai-turns-false-alarms-to-silence": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: Reliability, Messaging"
-    ],
-    "words": 2255
-  },
   "always-on-agents-cost-more-than-you-think": {
     "verdict": "KEEP",
     "reasons": [],
@@ -387,7 +203,7 @@
   "apm-is-blind-to-your-ai-agents": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2336
+    "words": 2326
   },
   "audit-logs-that-scale-skip-the-3am-fire-drills": {
     "verdict": "IMPROVE",
@@ -395,13 +211,6 @@
       "Tags absent from body: Java, Reliability"
     ],
     "words": 3406
-  },
-  "audit-trails-for-ai-agents-what-breaks-first": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: Payments, Distributed Systems"
-    ],
-    "words": 2889
   },
   "aws-cloudwatch-synthetics-for-ai-pipelines": {
     "verdict": "IMPROVE",
@@ -429,39 +238,12 @@
     ],
     "words": 3040
   },
-  "big-model-api-vs-fine-tune-the-2026-math": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: LLMs"
-    ],
-    "words": 2829
-  },
-  "build-a-search-system-in-2026-semantic-keyword": {
-    "verdict": "KEEP",
-    "reasons": [],
-    "words": 1695
-  },
-  "build-agent-workflows-that-survive-restarts": {
-    "verdict": "KEEP",
-    "reasons": [],
-    "words": 1663
-  },
-  "built-a-multi-agent-system-without-langgraph": {
-    "verdict": "KEEP",
-    "reasons": [],
-    "words": 1968
-  },
   "buy-vs-build-ai-3-hard-rules-for-2026": {
     "verdict": "IMPROVE",
     "reasons": [
       "Tags absent from body: LLMs, Payments"
     ],
     "words": 3065
-  },
-  "cache-stampedes-the-patterns-that-scale-and-the-ones": {
-    "verdict": "KEEP",
-    "reasons": [],
-    "words": 2783
   },
   "canary-rollbacks-automate-the-decision-not-the-deploy": {
     "verdict": "IMPROVE",
@@ -474,13 +256,6 @@
     "verdict": "KEEP",
     "reasons": [],
     "words": 2482
-  },
-  "cicd-for-ai-code-test-secure-rollback-fast": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: LLMs, Testing"
-    ],
-    "words": 1815
   },
   "cicd-pipelines-stall-with-gpu-pods-2026-benchmarks": {
     "verdict": "IMPROVE",
@@ -513,11 +288,6 @@
     ],
     "words": 2624
   },
-  "compare-kafka-redpanda-nats-for-event-driven-systems": {
-    "verdict": "KEEP",
-    "reasons": [],
-    "words": 2892
-  },
   "context-windows-agents-that-run-for-days": {
     "verdict": "KEEP",
     "reasons": [],
@@ -547,13 +317,6 @@
     "reasons": [],
     "words": 2920
   },
-  "csrf-and-samesite-cookies-what-breaks": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: Payments"
-    ],
-    "words": 2528
-  },
   "currency-switch-fails-in-ghana-one-config-file-to-rule": {
     "verdict": "IMPROVE",
     "reasons": [
@@ -564,28 +327,14 @@
   "dead-letter-queues-stop-poison-messages": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2411
+    "words": 2402
   },
   "debug-ai-agent-failures-differently": {
     "verdict": "IMPROVE",
     "reasons": [
       "Tags absent from body: LLMs, Reliability, Observability"
     ],
-    "words": 2464
-  },
-  "debug-ai-agents-failures-arent-just-bugs": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: LLMs, Reliability, Vector Search"
-    ],
-    "words": 2074
-  },
-  "debugging-techniques-that-outlast-any-framework": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: Backend Engineering"
-    ],
-    "words": 2650
+    "words": 2454
   },
   "dependency-confusion-npm-vs-pypi-defenses": {
     "verdict": "IMPROVE",
@@ -625,14 +374,7 @@
     "reasons": [
       "Tags absent from body: Payments, CI/CD"
     ],
-    "words": 2660
-  },
-  "drift-detection-the-plan-that-lies": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: Reliability, Distributed Systems"
-    ],
-    "words": 3170
+    "words": 2651
   },
   "duckdb-in-production-when-it-replaces-a-warehouse": {
     "verdict": "IMPROVE",
@@ -640,16 +382,6 @@
       "Tags absent from body: Data Engineering, AWS, Distributed Systems"
     ],
     "words": 2443
-  },
-  "ebpf-observability-in-2026-what-actually-works": {
-    "verdict": "KEEP",
-    "reasons": [],
-    "words": 1872
-  },
-  "edge-agents-vs-cloud-round-trips-in-2026": {
-    "verdict": "KEEP",
-    "reasons": [],
-    "words": 1719
   },
   "encryption-at-rest-vs-in-transit-the-gap": {
     "verdict": "KEEP",
@@ -660,30 +392,6 @@
     "verdict": "KEEP",
     "reasons": [],
     "words": 2121
-  },
-  "evaluate-agents-with-spark-vs-custom-harness": {
-    "verdict": "KEEP",
-    "reasons": [],
-    "words": 2286
-  },
-  "event-sourcing-pay-the-complexity-tax-only-here": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: Distributed Systems, Data Engineering"
-    ],
-    "words": 1800
-  },
-  "evolve-your-monolith-without-rewriting-in-2026": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: Distributed Systems, Software Architecture"
-    ],
-    "words": 2138
-  },
-  "fastapi-vs-django-vs-flask-api-picks-for-2026": {
-    "verdict": "KEEP",
-    "reasons": [],
-    "words": 2816
   },
   "flaky-tests-reliability-bug-not-test-noise": {
     "verdict": "KEEP",
@@ -716,13 +424,6 @@
     ],
     "words": 2468
   },
-  "global-state-is-the-wrong-tool-for-ai-features": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: LLMs, TypeScript"
-    ],
-    "words": 2287
-  },
   "golden-paths-become-load-bearing-walls": {
     "verdict": "IMPROVE",
     "reasons": [
@@ -736,11 +437,6 @@
       "Tags absent from body: Platform Engineering, Containers"
     ],
     "words": 1909
-  },
-  "graceful-shutdown-sigkill-is-not-the-enemy": {
-    "verdict": "KEEP",
-    "reasons": [],
-    "words": 2723
   },
   "graphql-vs-rest-vs-trpc-2026s-api-fight": {
     "verdict": "IMPROVE",
@@ -756,13 +452,6 @@
     ],
     "words": 2403
   },
-  "hpa-vs-keda-vs-karpenter-autoscaling-traps": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: Containers, Messaging, Serverless"
-    ],
-    "words": 3347
-  },
   "http3-changes-less-than-the-demos-imply": {
     "verdict": "IMPROVE",
     "reasons": [
@@ -776,11 +465,6 @@
       "Tags absent from body: LLMs, Distributed Systems, Payments"
     ],
     "words": 2795
-  },
-  "hybrid-cloud-routing-cost-speed-balance-for-sea": {
-    "verdict": "KEEP",
-    "reasons": [],
-    "words": 2363
   },
   "idempotency-keys-what-they-fix-what-they-dont": {
     "verdict": "IMPROVE",
@@ -818,76 +502,12 @@
     "reasons": [],
     "words": 2944
   },
-  "k6-vs-locust-traffic-models-that-lie": {
-    "verdict": "KEEP",
-    "reasons": [],
-    "words": 2479
-  },
   "kyc-integrations-the-data-you-shouldnt-store": {
     "verdict": "IMPROVE",
     "reasons": [
       "Tags absent from body: Fintech, Messaging"
     ],
     "words": 3520
-  },
-  "latency-trade-offs-nairobi-teams-beat-global-ai-providers": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: Africa Tech, LLMs, Performance"
-    ],
-    "words": 2347
-  },
-  "least-privilege-for-agents-the-config-line-nobody-writes": {
-    "verdict": "KEEP",
-    "reasons": [],
-    "words": 2452
-  },
-  "llm-agents-why-monoliths-win": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: LLMs, Software Architecture, Containers"
-    ],
-    "words": 2084
-  },
-  "llm-drift-the-silent-quality-drop-metrics-miss": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: LLMs, Vector Search, Reliability"
-    ],
-    "words": 2072
-  },
-  "llm-eval-drift-that-users-notice-first": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: LLMs, AI Agents"
-    ],
-    "words": 2667
-  },
-  "llm-evals-langsmith-vs-promptfoo-in-prod": {
-    "verdict": "KEEP",
-    "reasons": [],
-    "words": 3020
-  },
-  "llm-metrics-that-stop-wasting-time": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: LLMs, Reliability, Vector Search"
-    ],
-    "words": 2609
-  },
-  "llm-risks-underestimated-in-owasp-top-10": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: LLMs, AI Agents, Observability"
-    ],
-    "words": 2498
-  },
-  "llmops-2026-evaluation-stack-that-replaced-rag-dashboards": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: LLMs, Vector Search, MLOps"
-    ],
-    "words": 2587
   },
   "local-llm-agents-vllm-vs-ollama-for-fintech": {
     "verdict": "IMPROVE",
@@ -914,8 +534,10 @@
     "words": 2955
   },
   "memory-systems-for-production-agents": {
-    "verdict": "KEEP",
-    "reasons": [],
+    "verdict": "IMPROVE",
+    "reasons": [
+      "Templated outline (50% of H2s reused across corpus)"
+    ],
     "words": 1957
   },
   "merge-three-payment-apis-into-one-system": {
@@ -940,34 +562,12 @@
   "mobile-money-agents-when-m-pesa-api-fails": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2501
-  },
-  "model-evals-the-gaps-that-let-drift-slip-through": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: LLMs, MLOps, AI Agents"
-    ],
-    "words": 2865
+    "words": 2488
   },
   "monolith-to-services-without-a-rewrite": {
     "verdict": "KEEP",
     "reasons": [],
     "words": 2656
-  },
-  "multi-agent-systems-why-failures-hide": {
-    "verdict": "KEEP",
-    "reasons": [],
-    "words": 2245
-  },
-  "multi-region-active-active-the-hidden-costs": {
-    "verdict": "KEEP",
-    "reasons": [],
-    "words": 3536
-  },
-  "nextjs-15-vs-remix-vs-sveltekit-2026-choices": {
-    "verdict": "KEEP",
-    "reasons": [],
-    "words": 2446
   },
   "normalize-vs-denormalize-the-readwrite-split": {
     "verdict": "IMPROVE",
@@ -976,18 +576,6 @@
     ],
     "words": 2285
   },
-  "oauth-21-migration-what-breaks-in-existing-integrations": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: Identity & Access"
-    ],
-    "words": 3427
-  },
-  "object-storage-lifecycle-policies-explained": {
-    "verdict": "KEEP",
-    "reasons": [],
-    "words": 2390
-  },
   "observability-2026-ditch-the-three-pillars": {
     "verdict": "IMPROVE",
     "reasons": [
@@ -995,27 +583,15 @@
     ],
     "words": 2385
   },
-  "offline-agents-local-first-sync-patterns": {
-    "verdict": "KEEP",
-    "reasons": [],
-    "words": 1962
-  },
   "offline-first-agents-for-field-teams": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2170
+    "words": 2161
   },
   "offline-first-money-apps-with-dynamodb-streams": {
     "verdict": "KEEP",
     "reasons": [],
     "words": 1929
-  },
-  "on-call-without-derailing-projects": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: Reliability"
-    ],
-    "words": 2652
   },
   "only-boring-stacks-survive-ai-services": {
     "verdict": "KEEP",
@@ -1027,11 +603,6 @@
     "reasons": [],
     "words": 2612
   },
-  "pagination-for-large-datasets-offset-vs-cursor": {
-    "verdict": "KEEP",
-    "reasons": [],
-    "words": 2706
-  },
   "pci-dss-architecture-12-requirements-that-matter": {
     "verdict": "KEEP",
     "reasons": [],
@@ -1042,20 +613,10 @@
     "reasons": [],
     "words": 2395
   },
-  "platform-engineering-roi-metrics-that-fund-teams": {
-    "verdict": "KEEP",
-    "reasons": [],
-    "words": 2521
-  },
   "platform-teams-agentic-world-struggle": {
     "verdict": "KEEP",
     "reasons": [],
     "words": 2331
-  },
-  "platform-teams-in-2026-docs-vs-production-reality": {
-    "verdict": "KEEP",
-    "reasons": [],
-    "words": 2926
   },
   "poolers-wont-save-your-serverless-db": {
     "verdict": "IMPROVE",
@@ -1063,13 +624,6 @@
       "Tags absent from body: AI Agents, AWS"
     ],
     "words": 2735
-  },
-  "postgres-17-swallowed-redis-kafka-timescale": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: Messaging, Databases"
-    ],
-    "words": 2718
   },
   "postgres-vector-search-what-breaks-first": {
     "verdict": "KEEP",
@@ -1083,48 +637,12 @@
     ],
     "words": 2049
   },
-  "prompt-injection-what-breaks-first-in-prod": {
-    "verdict": "KEEP",
-    "reasons": [],
-    "words": 2536
-  },
   "prompts-are-code-how-to-measure-their-value": {
     "verdict": "IMPROVE",
     "reasons": [
       "Tags absent from body: LLMs, AI Agents, CI/CD"
     ],
     "words": 3720
-  },
-  "purpose-built-beats-general-ai-tools": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: LLMs, Python"
-    ],
-    "words": 2680
-  },
-  "python-deps-uv-vs-poetry-vs-pip-tools": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: Distributed Systems, Containers"
-    ],
-    "words": 2286
-  },
-  "queueing-theory-for-backend-capacity": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: Observability"
-    ],
-    "words": 3097
-  },
-  "rag-in-prod-what-tutorials-wont-tell-you": {
-    "verdict": "KEEP",
-    "reasons": [],
-    "words": 2602
-  },
-  "rag-is-not-enough-hybrid-search-reranking-in-2026": {
-    "verdict": "KEEP",
-    "reasons": [],
-    "words": 2213
   },
   "rag-on-legacy-systems-vector-db-vs-full-text-sql": {
     "verdict": "KEEP",
@@ -1137,18 +655,6 @@
       "Tags absent from body: Vector Search, Messaging"
     ],
     "words": 3012
-  },
-  "rate-limiters-burst-vs-abuse-two-designs": {
-    "verdict": "KEEP",
-    "reasons": [],
-    "words": 2827
-  },
-  "rbac-vs-abac-pick-by-blast-radius": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: AI Agents"
-    ],
-    "words": 2523
   },
   "read-replicas-the-bug-factory-you-built": {
     "verdict": "KEEP",
@@ -1169,13 +675,6 @@
     ],
     "words": 2749
   },
-  "redis-vs-valkey-vs-dragonfly-which-in-memory-store": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: Databases, Distributed Systems"
-    ],
-    "words": 3311
-  },
   "regulations-forced-better-apis-the-2026-fintech": {
     "verdict": "IMPROVE",
     "reasons": [
@@ -1186,7 +685,7 @@
   "replace-env-with-these-in-2026": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2872
+    "words": 2863
   },
   "retire-api-versions-before-they-pile-up": {
     "verdict": "IMPROVE",
@@ -1202,22 +701,12 @@
     ],
     "words": 2171
   },
-  "run-apis-in-50-spots-what-breaks-first": {
-    "verdict": "KEEP",
-    "reasons": [],
-    "words": 2167
-  },
   "rust-rewrites-where-they-pay-off-where-they-dont": {
     "verdict": "IMPROVE",
     "reasons": [
       "Tags absent from body: Distributed Systems, LLMs"
     ],
     "words": 2285
-  },
-  "rust-sdk-vs-fastapi-for-llm-ops-trust-in-2026": {
-    "verdict": "KEEP",
-    "reasons": [],
-    "words": 2166
   },
   "saga-pattern-orchestration-vs-choreography-in-payments": {
     "verdict": "IMPROVE",
@@ -1226,17 +715,10 @@
     ],
     "words": 3035
   },
-  "sbom-attestation-that-gets-used": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: Reliability, Containers"
-    ],
-    "words": 3299
-  },
   "scope-agent-permissions-per-task": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 3778
+    "words": 3768
   },
   "secure-file-uploads-where-pipelines-break": {
     "verdict": "KEEP",
@@ -1255,13 +737,6 @@
     ],
     "words": 2700
   },
-  "self-service-is-broken-without-ai-ops": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: AI Agents, LLMs, Reliability"
-    ],
-    "words": 2605
-  },
   "serve-4g-as-baseline-apps-in-2026": {
     "verdict": "KEEP",
     "reasons": [],
@@ -1277,7 +752,7 @@
     "reasons": [
       "Tags absent from body: LLMs, Observability, Distributed Systems"
     ],
-    "words": 2607
+    "words": 2576
   },
   "spot-ais-hidden-cost-spike-in-your-stack": {
     "verdict": "IMPROVE",
@@ -1310,13 +785,6 @@
     ],
     "words": 2104
   },
-  "stop-putting-llm-keys-in-env": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: LLMs, Containers, Reliability"
-    ],
-    "words": 2796
-  },
   "stop-the-writes-zero-downtime-db-migrations": {
     "verdict": "IMPROVE",
     "reasons": [
@@ -1336,24 +804,12 @@
     ],
     "words": 2190
   },
-  "structured-logging-searchable-at-scale": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: Observability, Data Engineering"
-    ],
-    "words": 3910
-  },
   "structured-outputs-schema-vs-reality": {
     "verdict": "IMPROVE",
     "reasons": [
       "Tags absent from body: LLMs"
     ],
     "words": 2137
-  },
-  "supervisor-vs-swarm-vs-debate-vs-pipeline": {
-    "verdict": "KEEP",
-    "reasons": [],
-    "words": 3177
   },
   "tech-debt-when-half-your-stack-is-unfamiliar": {
     "verdict": "KEEP",
@@ -1372,63 +828,32 @@
     "reasons": [],
     "words": 2145
   },
-  "tool-calls-under-load-async-batch-vs-fire-and-forget": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: API Design, Performance, Messaging"
-    ],
-    "words": 2800
-  },
   "tool-calls-why-retries-stampede": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2190
-  },
-  "track-ai-agent-costs-in-fractal-workflows": {
-    "verdict": "KEEP",
-    "reasons": [],
-    "words": 2519
+    "words": 2180
   },
   "unlock-python-313s-free-threaded-gil-for-web-apps": {
     "verdict": "KEEP",
     "reasons": [],
     "words": 2489
   },
-  "use-feature-flags-to-deploy-ai-models-safely": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: CI/CD, Containers"
-    ],
-    "words": 2186
-  },
   "vibe-code-works-great-fails-forever": {
     "verdict": "IMPROVE",
     "reasons": [
       "Tags absent from body: Reliability, Distributed Systems, Python"
     ],
-    "words": 2386
-  },
-  "vibe-coding-mvp-gem-prod-albatross": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: Reliability"
-    ],
-    "words": 2931
+    "words": 2366
   },
   "virtual-threads-what-actually-changes": {
     "verdict": "KEEP",
     "reasons": [],
     "words": 2846
   },
-  "waf-and-bot-management-what-they-miss": {
-    "verdict": "KEEP",
-    "reasons": [],
-    "words": 2821
-  },
   "wasm-servers-beat-containers-here": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2230
+    "words": 2219
   },
   "webhook-delivery-that-survives-outages": {
     "verdict": "IMPROVE",
@@ -1440,19 +865,12 @@
   "webhooks-done-right-retries-that-dont-explode-in-2026": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 1873
+    "words": 1861
   },
   "websockets-vs-server-sent-events-latency-over-3g": {
     "verdict": "KEEP",
     "reasons": [],
     "words": 2705
-  },
-  "when-flags-become-experiments": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: CI/CD, Containers"
-    ],
-    "words": 2791
   },
   "when-velocity-is-hard-to-measure-evaluating-engineering": {
     "verdict": "IMPROVE",
@@ -1467,14 +885,7 @@
     "reasons": [
       "Tags absent from body: Reliability, LLMs, Identity & Access"
     ],
-    "words": 2263
-  },
-  "which-agent-stack-survives-3g": {
-    "verdict": "IMPROVE",
-    "reasons": [
-      "Tags absent from body: Distributed Systems, LLMs"
-    ],
-    "words": 2406
+    "words": 2253
   },
   "why-do-production-agents-still-need-humans": {
     "verdict": "KEEP",
@@ -1503,7 +914,7 @@
   "why-your-routing-layer-will-collapse-at-scale": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2101
+    "words": 2089
   },
   "your-health-check-is-lying": {
     "verdict": "KEEP",
@@ -1515,18 +926,14 @@
     "reasons": [
       "Tags absent from body: Engineering Careers, Reliability"
     ],
-    "words": 3546
+    "words": 3536
   },
   "zero-trust-ai-skip-the-latency-tax": {
     "verdict": "IMPROVE",
     "reasons": [
+      "Templated outline (50% of H2s reused across corpus)",
       "Tags absent from body: Identity & Access, Performance"
     ],
-    "words": 2794
-  },
-  "zig-vs-rust-vs-go-compile-errors-compared": {
-    "verdict": "KEEP",
-    "reasons": [],
-    "words": 2798
+    "words": 2780
   }
 }

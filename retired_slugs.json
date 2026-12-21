@@ -3,6 +3,10 @@
     "retired_at": "2026-10-30T12:24:31.521891+00:00",
     "source": "ledger_diff"
   },
+  "2026-ai-stack-solo-saas-cost-showdown": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
   "2026-alert-triage-when-opsgenie-slept-for-you": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
     "source": "ledger_diff"
@@ -13,6 +17,10 @@
   },
   "3-ai-coders-ranked-cursor-windsurf-claude-code-in": {
     "retired_at": "2026-10-26T09:14:08.122341+00:00",
+    "source": "ledger_diff"
+  },
+  "3-llm-context-techniques-when-each-fails": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
     "source": "ledger_diff"
   },
   "3-mistakes-that-break-deployments-for-everyone": {
@@ -39,8 +47,16 @@
     "retired_at": "2026-10-26T09:14:08.122341+00:00",
     "source": "ledger_diff"
   },
+  "5-ways-to-find-hidden-latency-before-production": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
   "50-locations-50-headaches-edge-native-backends-in": {
     "retired_at": "2026-10-26T09:14:08.122341+00:00",
+    "source": "ledger_diff"
+  },
+  "7-adr-traps-that-cause-stale-decisions": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
     "source": "ledger_diff"
   },
   "7-async-practices-that-cut-meeting-load": {
@@ -51,12 +67,20 @@
     "retired_at": "2026-12-01T08:55:33.009399+00:00",
     "source": "ledger_diff"
   },
+  "7-guardrails-for-safer-llm-apps": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
   "7-idp-shifts-for-ai-feature-delivery": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
     "source": "ledger_diff"
   },
   "7-kubernetes-resource-traps-that-bite-in-prod": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
+    "source": "ledger_diff"
+  },
+  "7-patterns-for-systems-that-wont-die-when-networks": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
     "source": "ledger_diff"
   },
   "7-skills-senior-engineers-need-now-agents-are-live": {
@@ -75,12 +99,28 @@
     "retired_at": "2026-10-26T09:14:08.122341+00:00",
     "source": "ledger_diff"
   },
+  "9-vibe-coding-traps-that-break-production-code": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
+  "african-devs-ai-tools-that-work-now-2026": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
   "african-fintech-rules-broke-our-stack": {
     "retired_at": "2026-10-26T09:14:08.122341+00:00",
     "source": "ledger_diff"
   },
   "agent-audit-trails-event-log-vs-state-snapshots": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
+    "source": "ledger_diff"
+  },
+  "agent-auth-the-silent-deployment-killer": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
+  "agent-auth-where-the-docs-ended-up-lying": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
     "source": "ledger_diff"
   },
   "agent-code-review-gap-nobody-admits": {
@@ -91,12 +131,28 @@
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
     "source": "ledger_diff"
   },
+  "agent-drift-the-failure-mode-you-didnt-log": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
   "agent-flooded-our-api-with-bad-calls-overnight": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
     "source": "ledger_diff"
   },
+  "agent-frameworks-stop-rewriting-the-same-glue-code": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
   "agent-governance-opa-vs-kyverno-after-our-incident": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
+    "source": "ledger_diff"
+  },
+  "agent-permissions-the-mistake-that-breaks-production": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
+  "agent-platform-abstractions-a-case-study": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
     "source": "ledger_diff"
   },
   "agent-reliability-7-metrics-users-trust": {
@@ -107,20 +163,40 @@
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
     "source": "ledger_diff"
   },
+  "agent-tracing-when-logs-lie-and-metrics-mislead": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
   "agent-versioning-the-contract-you-forgot": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
+    "source": "ledger_diff"
+  },
+  "agentic-ai-cost-control-7-tools-one-backfire": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
     "source": "ledger_diff"
   },
   "agentic-finops-is-a-trap": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
     "source": "ledger_diff"
   },
+  "agentic-systems-architecture-principles-that-hold": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
   "agentic-workflows-how-we-kept-the-lights": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
     "source": "ledger_diff"
   },
+  "agentic-workflows-surviving-network-partitions": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
   "agents-247-vs-on-demand-42k-bill-shock": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
+    "source": "ledger_diff"
+  },
+  "agents-keep-breaking-prod-3-boundary-rules-you-still-need": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
     "source": "ledger_diff"
   },
   "agents-running-hours-youre-losing-context-fast": {
@@ -137,6 +213,10 @@
   },
   "ai-agent-postmortems-trace-vs-logs-vs-code": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
+    "source": "ledger_diff"
+  },
+  "ai-agents-circuit-breakers-are-not-optional": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
     "source": "ledger_diff"
   },
   "ai-agents-killed-dev-tool-sales-cycles": {
@@ -191,8 +271,16 @@
     "retired_at": "2026-12-01T08:55:33.009399+00:00",
     "source": "ledger_diff"
   },
+  "ai-experimentation-guardrails-not-gates": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
   "ai-feature-drift-why-your-model-died-at-midnight": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
+    "source": "ledger_diff"
+  },
+  "ai-features-as-tech-debt-or-golden-paths": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
     "source": "ledger_diff"
   },
   "ai-features-m-pesa-paystack-flutterwave-traps": {
@@ -207,8 +295,16 @@
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
     "source": "ledger_diff"
   },
+  "ai-glue-code-3-ways-to-avoid-duct-taping-models": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
   "ai-in-local-currency-costs-that-surprise": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
+    "source": "ledger_diff"
+  },
+  "ai-in-slow-networks-why-models-flop-where-data-costs-rise": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
     "source": "ledger_diff"
   },
   "ai-interviews-4-questions-that-caught-80-of-weak": {
@@ -235,12 +331,20 @@
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
     "source": "ledger_diff"
   },
+  "ai-observability-isnt-monitoring-heres-why": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
   "ai-observability-the-metrics-that-matter": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
     "source": "ledger_diff"
   },
   "ai-on-slow-networks-nairobi-teams-2026-playbook": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
+    "source": "ledger_diff"
+  },
+  "ai-ops-pagerduty-vs-opsgenie-which-burns-your-team": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
     "source": "ledger_diff"
   },
   "ai-pair-prompts-9-setups-we-tried-in-2026": {
@@ -295,6 +399,14 @@
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
     "source": "ledger_diff"
   },
+  "ai-ui-tools-promise-vs-production": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
+  "alerts-2026-ai-turns-false-alarms-to-silence": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
   "api-abuse-2026-5-attacks-we-missed-until-costs-spiked": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
     "source": "ledger_diff"
@@ -327,6 +439,10 @@
     "retired_at": "2026-12-01T08:55:33.009399+00:00",
     "source": "ledger_diff"
   },
+  "audit-trails-for-ai-agents-what-breaks-first": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
   "audit-trails-immutabledb-vs-dynamodb-streams": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
     "source": "ledger_diff"
@@ -343,6 +459,10 @@
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
     "source": "ledger_diff"
   },
+  "big-model-api-vs-fine-tune-the-2026-math": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
   "bm25-vs-dense-embeddings-hybrid-search-reality": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
     "source": "ledger_diff"
@@ -355,6 +475,14 @@
     "retired_at": "2026-12-01T08:55:33.009399+00:00",
     "source": "ledger_diff"
   },
+  "build-a-search-system-in-2026-semantic-keyword": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
+  "build-agent-workflows-that-survive-restarts": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
   "build-apps-that-still-work-on-500-ms-latency": {
     "retired_at": "2026-10-26T09:14:08.122341+00:00",
     "source": "ledger_diff"
@@ -363,8 +491,16 @@
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
     "source": "ledger_diff"
   },
+  "built-a-multi-agent-system-without-langgraph": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
   "bundle-size-70-lighter-with-server-components": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
+    "source": "ledger_diff"
+  },
+  "cache-stampedes-the-patterns-that-scale-and-the-ones": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
     "source": "ledger_diff"
   },
   "cdc-pipeline-death-spiral-one-bad-llm-call-can-crash": {
@@ -373,6 +509,10 @@
   },
   "choose-no-code-only-when": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
+    "source": "ledger_diff"
+  },
+  "cicd-for-ai-code-test-secure-rollback-fast": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
     "source": "ledger_diff"
   },
   "cicd-for-django-in-20ms-africa-networks": {
@@ -385,6 +525,10 @@
   },
   "cloud-agents-burned-18k-8-tools-that-didnt-work": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
+    "source": "ledger_diff"
+  },
+  "compare-kafka-redpanda-nats-for-event-driven-systems": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
     "source": "ledger_diff"
   },
   "computer-use-agents-the-permission-trap": {
@@ -407,6 +551,10 @@
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
     "source": "ledger_diff"
   },
+  "csrf-and-samesite-cookies-what-breaks": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
   "cut-cold-starts-70-lambda-cost-hack": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
     "source": "ledger_diff"
@@ -417,6 +565,14 @@
   },
   "database-restore-drills-that-mean-something": {
     "retired_at": "2026-12-01T08:55:33.009399+00:00",
+    "source": "ledger_diff"
+  },
+  "debug-ai-agents-failures-arent-just-bugs": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
+  "debugging-techniques-that-outlast-any-framework": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
     "source": "ledger_diff"
   },
   "dependency-pinning-the-lockfile-lie": {
@@ -439,20 +595,48 @@
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
     "source": "ledger_diff"
   },
+  "drift-detection-the-plan-that-lies": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
   "drop-ec2-bills-70-without-code": {
     "retired_at": "2026-10-26T09:14:08.122341+00:00",
+    "source": "ledger_diff"
+  },
+  "ebpf-observability-in-2026-what-actually-works": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
+  "edge-agents-vs-cloud-round-trips-in-2026": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
     "source": "ledger_diff"
   },
   "envelope-encryption-with-cloud-kms-key-rotation-traps": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
     "source": "ledger_diff"
   },
+  "evaluate-agents-with-spark-vs-custom-harness": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
   "event-driven-beats-agent-driven-910-times": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
     "source": "ledger_diff"
   },
+  "event-sourcing-pay-the-complexity-tax-only-here": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
+  "evolve-your-monolith-without-rewriting-in-2026": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
   "failed-ai-wrappers-2026-what-the-survivors-did-right": {
     "retired_at": "2026-10-26T09:14:08.122341+00:00",
+    "source": "ledger_diff"
+  },
+  "fastapi-vs-django-vs-flask-api-picks-for-2026": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
     "source": "ledger_diff"
   },
   "feature-flags-became-ai-rollout-platforms": {
@@ -475,8 +659,24 @@
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
     "source": "ledger_diff"
   },
+  "global-state-is-the-wrong-tool-for-ai-features": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
+  "graceful-shutdown-sigkill-is-not-the-enemy": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
   "hire-for-agents-not-autocomplete": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
+    "source": "ledger_diff"
+  },
+  "hpa-vs-keda-vs-karpenter-autoscaling-traps": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
+  "hybrid-cloud-routing-cost-speed-balance-for-sea": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
     "source": "ledger_diff"
   },
   "internal-platform-adoption-one-metric-kills-velocity": {
@@ -491,6 +691,10 @@
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
     "source": "ledger_diff"
   },
+  "k6-vs-locust-traffic-models-that-lie": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
   "keep-multi-model-systems-stable-6-rules-that-worked": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
     "source": "ledger_diff"
@@ -503,16 +707,52 @@
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
     "source": "ledger_diff"
   },
+  "latency-trade-offs-nairobi-teams-beat-global-ai-providers": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
+  "least-privilege-for-agents-the-config-line-nobody-writes": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
   "legacy-systems-what-new-hires-find-in-week-one": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
+    "source": "ledger_diff"
+  },
+  "llm-agents-why-monoliths-win": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
+  "llm-drift-the-silent-quality-drop-metrics-miss": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
+  "llm-eval-drift-that-users-notice-first": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
+  "llm-evals-langsmith-vs-promptfoo-in-prod": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
     "source": "ledger_diff"
   },
   "llm-evals-skip-the-hype-track-these-4-metrics": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
     "source": "ledger_diff"
   },
+  "llm-metrics-that-stop-wasting-time": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
   "llm-output-metrics-that-actually-move-the-needle": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
+    "source": "ledger_diff"
+  },
+  "llm-risks-underestimated-in-owasp-top-10": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
+  "llmops-2026-evaluation-stack-that-replaced-rag-dashboards": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
     "source": "ledger_diff"
   },
   "log-audit-costs-without-breaking-compliance": {
@@ -559,6 +799,10 @@
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
     "source": "ledger_diff"
   },
+  "model-evals-the-gaps-that-let-drift-slip-through": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
   "model-router-keep-it-simple-keep-it-local": {
     "retired_at": "2026-12-01T08:55:33.009399+00:00",
     "source": "ledger_diff"
@@ -585,6 +829,14 @@
   },
   "multi-agent-systems-when-they-quietly-degrade": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
+    "source": "ledger_diff"
+  },
+  "multi-agent-systems-why-failures-hide": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
+  "multi-region-active-active-the-hidden-costs": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
     "source": "ledger_diff"
   },
   "ndpr-2026-broke-fintech-apis": {
@@ -615,12 +867,24 @@
     "retired_at": "2026-10-25T15:48:30.387744+00:00",
     "source": "ledger_diff"
   },
+  "nextjs-15-vs-remix-vs-sveltekit-2026-choices": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
   "nigerias-2026-api-rules-broke-our-microservices": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
     "source": "ledger_diff"
   },
   "nodejs-memory-leak-find-it-in-10-min": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
+    "source": "ledger_diff"
+  },
+  "oauth-21-migration-what-breaks-in-existing-integrations": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
+  "object-storage-lifecycle-policies-explained": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
     "source": "ledger_diff"
   },
   "observability-agents-lied-to-us": {
@@ -635,8 +899,16 @@
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
     "source": "ledger_diff"
   },
+  "offline-agents-local-first-sync-patterns": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
   "offline-first-apps-what-3g-markets-taught-us": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
+    "source": "ledger_diff"
+  },
+  "on-call-without-derailing-projects": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
     "source": "ledger_diff"
   },
   "one-misconfigured-vector-db-killed-our-rag-pipeline": {
@@ -659,6 +931,10 @@
     "retired_at": "2026-12-01T08:55:33.009399+00:00",
     "source": "ledger_diff"
   },
+  "pagination-for-large-datasets-offset-vs-cursor": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
   "papss-and-mobile-money-where-integration-breaks": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
     "source": "ledger_diff"
@@ -669,6 +945,14 @@
   },
   "pick-one-stripe-lemon-squeezy-paddle-in-2026": {
     "retired_at": "2026-12-01T08:55:33.009399+00:00",
+    "source": "ledger_diff"
+  },
+  "platform-engineering-roi-metrics-that-fund-teams": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
+  "platform-teams-in-2026-docs-vs-production-reality": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
     "source": "ledger_diff"
   },
   "portfolio-projects-hiring-managers-skip": {
@@ -685,6 +969,10 @@
   },
   "postgres-17-buried-redis-s3-cron": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
+    "source": "ledger_diff"
+  },
+  "postgres-17-swallowed-redis-kafka-timescale": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
     "source": "ledger_diff"
   },
   "pr-checklists-are-dead-ai-agents-do-reviews-now": {
@@ -715,6 +1003,10 @@
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
     "source": "ledger_diff"
   },
+  "prompt-injection-what-breaks-first-in-prod": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
   "prompt-injections-hidden-aws-tax": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
     "source": "ledger_diff"
@@ -727,12 +1019,40 @@
     "retired_at": "2026-10-30T12:24:31.521891+00:00",
     "source": "ledger_diff"
   },
+  "purpose-built-beats-general-ai-tools": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
   "pypi-poisoned-models-hit-prod-in-2025": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
     "source": "ledger_diff"
   },
+  "python-deps-uv-vs-poetry-vs-pip-tools": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
+  "queueing-theory-for-backend-capacity": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
+  "rag-in-prod-what-tutorials-wont-tell-you": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
+  "rag-is-not-enough-hybrid-search-reranking-in-2026": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
   "rag-pipelines-4-silent-prod-killers": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
+    "source": "ledger_diff"
+  },
+  "rate-limiters-burst-vs-abuse-two-designs": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
+  "rbac-vs-abac-pick-by-blast-radius": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
     "source": "ledger_diff"
   },
   "react-19-compiler-my-components-changed-how": {
@@ -741,6 +1061,10 @@
   },
   "rebalance-pay-when-ai-fills-half-your-role": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
+    "source": "ledger_diff"
+  },
+  "redis-vs-valkey-vs-dragonfly-which-in-memory-store": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
     "source": "ledger_diff"
   },
   "remote-premium-rates-skills-ai-cant-copy": {
@@ -759,8 +1083,16 @@
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
     "source": "ledger_diff"
   },
+  "run-apis-in-50-spots-what-breaks-first": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
   "runbooks-vs-ai-which-cuts-outages-50": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
+    "source": "ledger_diff"
+  },
+  "rust-sdk-vs-fastapi-for-llm-ops-trust-in-2026": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
     "source": "ledger_diff"
   },
   "sandboxed-computer-use-agents-with-gvisor": {
@@ -769,6 +1101,10 @@
   },
   "save-12kmonth-cloud-egress-costs-in-2026": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
+    "source": "ledger_diff"
+  },
+  "sbom-attestation-that-gets-used": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
     "source": "ledger_diff"
   },
   "security-engineering-isnt-a-ladder": {
@@ -781,6 +1117,10 @@
   },
   "self-service-ai-tooling-the-permission-trap": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
+    "source": "ledger_diff"
+  },
+  "self-service-is-broken-without-ai-ops": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
     "source": "ledger_diff"
   },
   "senior-engineer-the-bar-moved-nobody-updated-the-rubric": {
@@ -863,8 +1203,20 @@
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
     "source": "ledger_diff"
   },
+  "stop-putting-llm-keys-in-env": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
   "stride-is-a-checklist-not-a-threat-model": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
+    "source": "ledger_diff"
+  },
+  "structured-logging-searchable-at-scale": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
+  "supervisor-vs-swarm-vs-debate-vs-pipeline": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
     "source": "ledger_diff"
   },
   "survive-network-drops-agentic-workflows-that-keep-running": {
@@ -891,12 +1243,24 @@
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
     "source": "ledger_diff"
   },
+  "tool-calls-under-load-async-batch-vs-fire-and-forget": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
+  "track-ai-agent-costs-in-fractal-workflows": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
   "trim-llm-bills-3-finops-moves-that-work": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
     "source": "ledger_diff"
   },
   "two-engineer-classes-the-ai-tool-norm-trap": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
+    "source": "ledger_diff"
+  },
+  "use-feature-flags-to-deploy-ai-models-safely": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
     "source": "ledger_diff"
   },
   "ussd-fintech-in-2026-the-300m-user-channel-nobody": {
@@ -911,8 +1275,24 @@
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
     "source": "ledger_diff"
   },
+  "vibe-coding-mvp-gem-prod-albatross": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
+  "waf-and-bot-management-what-they-miss": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
   "webhooks-2026-retries-idempotency-and-the-9995": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
+    "source": "ledger_diff"
+  },
+  "when-flags-become-experiments": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
+    "source": "ledger_diff"
+  },
+  "which-agent-stack-survives-3g": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
     "source": "ledger_diff"
   },
   "which-ai-wrappers-made-money-in-2026": {
@@ -961,6 +1341,10 @@
   },
   "world-models-wont-replace-your-backend": {
     "retired_at": "2026-11-30T08:37:21.960011+00:00",
+    "source": "ledger_diff"
+  },
+  "zig-vs-rust-vs-go-compile-errors-compared": {
+    "retired_at": "2026-12-21T08:01:18.388191+00:00",
     "source": "ledger_diff"
   }
 }
