@@ -10,7 +10,7 @@
         <meta name="base-path" content="">
         <meta property="article:author" content="Kubai Kevin">
         <meta property="article:published_time" content="2026-10-30T09:37:11.782350">
-        <meta property="article:modified_time" content="2026-11-30T18:07:42.316831+00:00">
+        <meta property="article:modified_time" content="2026-12-21T08:33:29.422939+00:00">
         <meta property="article:section" content="Technology">
         <meta property="og:type" content="article">
         <meta property="og:title" content="KYC integrations: the data you shouldn&#39;t store">
@@ -63,9 +63,9 @@
       "headline": "KYC integrations: the data you shouldn't store",
       "description": "How to route KYC verification through a narrow sidecar, persist only decisions and references, and prove deletion works.",
       "datePublished": "2026-10-30T09:37:11+00:00",
-      "dateModified": "2026-11-30T18:07:42+00:00",
-      "wordCount": 3668,
-      "timeRequired": "PT18M",
+      "dateModified": "2026-12-21T08:33:29+00:00",
+      "wordCount": 3881,
+      "timeRequired": "PT19M",
       "articleSection": "Technology",
       "inLanguage": "en-US",
       "author": {
@@ -242,10 +242,10 @@
                         <a href="/about/">More about the author →</a>
                     </p>
                     <p class="author-meta" style="margin:0.4rem 0 0;font-size:0.82rem;color:#888;">
-                        18 min read
-                        &nbsp;·&nbsp; 3668 words
+                        19 min read
+                        &nbsp;·&nbsp; 3881 words
                         
-                        &nbsp;·&nbsp; Updated 2026-11-30
+                        &nbsp;·&nbsp; Updated 2026-12-21
                         
                         &nbsp;·&nbsp; <span title="Drafted by AI, topic-selected by the author — see the AI content policy">AI-assisted</span>
                     </p>
@@ -434,6 +434,37 @@ def record_outcome(db, user_ref: str, vendor_payload: dict) -&gt; dict:
 <p><strong>Watch the retention job's output.</strong> As noted above, the deletion job should emit a count of records removed. Alert if the count stays at zero beyond the expected cadence, and alert if it spikes, which can indicate a misconfigured retention period.</p>
 <p><strong>Compare against the contract.</strong> Read the vendor agreement's data retention, deletion, and sub-processor clauses and check that they match what the architecture assumes. If the design assumes the vendor retains evidence for five years but the contract says ninety days, the design is wrong.</p>
 <p><strong>Record the decision.</strong> For each persisted field, write down the answer to the three questions above, the owner, and the review date. A short table in the repository next to the schema is enough. The value is not the document itself but the fact that a future engineer adding a column has to confront the question.</p>
+<!-- experiment:start -->
+<h2 id="measured-what-survives-a-kyc-deletion-request">Measured: what survives a KYC deletion request</h2>
+<p>2,000 verifications of synthetic users; 198 of them then request deletion. The deletion job removes the user's row; a scanner then searches every store for the deleted users' national ID numbers. Seeded and deterministic.</p>
+<table>
+<thead>
+<tr>
+<th>Design</th>
+<th>Identity fields kept per user</th>
+<th>Records still holding deleted users' data</th>
+<th>Found in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>store the provider's full response</td>
+<td>3</td>
+<td>396</td>
+<td>application logs, response cache</td>
+</tr>
+<tr>
+<td>store decision + reference only</td>
+<td>0</td>
+<td>0</td>
+<td>none</td>
+</tr>
+</tbody>
+</table>
+<p>Deleting the user's row looked complete, but the scan found 396 records in logs and caches still holding the deleted users' ID numbers, names and dates of birth. Keeping only the decision and the provider's reference left nothing to find, and the scan is the cheap way to prove it in CI.</p>
+<p><em>How this was measured: <a href="https://github.com/kubaik/kubaik.github.io/blob/main/experiments/kyc-integrations-the-data-you-shouldnt-store/experiment.py"><code>experiments/kyc-integrations-the-data-you-shouldnt-store/experiment.py</code></a> simulates the client-side logic above against a local mock provider, not a live payment API, so the failure rates are inputs, not observations of any real provider. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.</em></p>
+<!-- experiment:end -->
+
 <h2 id="what-to-check-in-the-next-30-minutes">What to check in the next 30 minutes</h2>
 <p>Open the verification integration's webhook handler and the sidecar's request logging configuration, and search the codebase for every place the vendor's response body is written to a table, a log, or an error tracker. If there is a <code>raw_response</code> column or a <code>logger.info(response.json())</code> on the verification path, that is the first fix: replace it with an allow-list extraction like the one above, and add a scheduled deletion job for any historical rows that already contain raw identity data. That single change moves the system from "identity documents are stored and we hope" to "a decision and a pointer are stored", which is the architectural position every other compliance control depends on.</p>
                 
@@ -449,7 +480,7 @@ def record_outcome(db, user_ref: str, vendor_payload: dict) -&gt; dict:
                     <strong>How this article was made:</strong> Drafted with AI assistance
                     under <a href="/about/#editorial">Kubai Kevin's editorial rules</a>
                     and published by an automated pipeline without line-by-line human editing.
-                    It cites 2 primary-source
+                    It cites 3 primary-source
                     domains; before publishing it passed
                     automated checks for topical scope, near-duplicate content, unsupported
                     claims and broken links. Verify figures against the linked sources before
@@ -464,22 +495,22 @@ def record_outcome(db, user_ref: str, vendor_payload: dict) -&gt; dict:
                 <h2>Related Articles</h2>
                 <div class="related-grid">
                     
+                    <a class="related-card" href="/currency-switch-fails-in-ghana-one-config-file-to-rule/">
+                        <h3>Currency switch fails in Ghana: one config file to rule them all</h3>
+                        <p>Why currency switches silently resolve to the wrong code, and how to extract, validate, and normalize currency deterministically.</p>
+                        <span class="related-meta">14 min read · 13 August 2026</span>
+                    </a>
+                    
                     <a class="related-card" href="/agent-compliance-the-layer-you-build-after-failure/">
                         <h3>Agent compliance: the layer you build after failure</h3>
                         <p>Why pre-execution policy alone misses most agent compliance failures, and how to design a decision trace that reconstructs them.</p>
                         <span class="related-meta">16 min read · 22 September 2026</span>
                     </a>
                     
-                    <a class="related-card" href="/currency-switch-fails-in-ghana-one-config-file-to-rule/">
-                        <h3>Currency switch fails in Ghana: one config file to rule them all</h3>
-                        <p>Why currency switches silently resolve to the wrong code, and how to extract, validate, and normalize currency deterministically.</p>
-                        <span class="related-meta">13 min read · 13 August 2026</span>
-                    </a>
-                    
-                    <a class="related-card" href="/rag-rots-if-you-dont-refresh-indexes/">
-                        <h3>RAG rots if you don’t refresh indexes</h3>
-                        <p>Why RAG indexes drift from source documents, how to detect stale chunks cheaply, and how to size an incremental refresh pipeline.</p>
-                        <span class="related-meta">16 min read · 4 August 2026</span>
+                    <a class="related-card" href="/settlement-vs-clearing-backend-engineers-guide/">
+                        <h3>Settlement vs clearing: backend engineer&#39;s guide</h3>
+                        <p>Why payment ledgers drift: model clearing obligations and settlement money as two ledgers, reconcile them, and enforce finality in your schema.</p>
+                        <span class="related-meta">15 min read · 28 September 2026</span>
                     </a>
                     
                 </div>

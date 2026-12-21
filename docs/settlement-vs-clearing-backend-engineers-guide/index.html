@@ -10,7 +10,7 @@
         <meta name="base-path" content="">
         <meta property="article:author" content="Kubai Kevin">
         <meta property="article:published_time" content="2026-09-28T04:25:56.078134">
-        <meta property="article:modified_time" content="2026-11-30T12:47:49.547787+00:00">
+        <meta property="article:modified_time" content="2026-12-21T08:33:29.690975+00:00">
         <meta property="article:section" content="Technology">
         <meta property="og:type" content="article">
         <meta property="og:title" content="Settlement vs clearing: backend engineer&#39;s guide">
@@ -63,9 +63,9 @@
       "headline": "Settlement vs clearing: backend engineer's guide",
       "description": "Why payment ledgers drift: model clearing obligations and settlement money as two ledgers, reconcile them, and enforce finality in your schema.",
       "datePublished": "2026-09-28T04:25:56+00:00",
-      "dateModified": "2026-11-30T12:47:49+00:00",
-      "wordCount": 2845,
-      "timeRequired": "PT14M",
+      "dateModified": "2026-12-21T08:33:29+00:00",
+      "wordCount": 3077,
+      "timeRequired": "PT15M",
       "articleSection": "Technology",
       "inLanguage": "en-US",
       "author": {
@@ -252,10 +252,10 @@
                         <a href="/about/">More about the author →</a>
                     </p>
                     <p class="author-meta" style="margin:0.4rem 0 0;font-size:0.82rem;color:#888;">
-                        14 min read
-                        &nbsp;·&nbsp; 2845 words
+                        15 min read
+                        &nbsp;·&nbsp; 3077 words
                         
-                        &nbsp;·&nbsp; Updated 2026-11-30
+                        &nbsp;·&nbsp; Updated 2026-12-21
                         
                         &nbsp;·&nbsp; <span title="Drafted by AI, topic-selected by the author — see the AI content policy">AI-assisted</span>
                     </p>
@@ -471,6 +471,37 @@ def reconcile(clearing_ledger, settlement_ledger, as_of: datetime.date):
 <li><strong>UPI (India):</strong> Instant retail payments with deferred net settlement.</li>
 </ul>
 <p>Check current operating hours against the operator's documentation before relying on them; they change.</p>
+<!-- experiment:start -->
+<h2 id="measured-payouts-from-cleared-vs-settled-balances">Measured: payouts from cleared vs settled balances</h2>
+<p>40 merchants, 20 business days, settlement one day after the sale, net of refunds (4% of sales, refunded the next day) and a 1.5% fee. Merchants withdraw their full available balance every evening. Amounts in minor units; seeded and deterministic.</p>
+<table>
+<thead>
+<tr>
+<th>Design</th>
+<th>Peak paid out before money arrived</th>
+<th>Merchant-days with negative balance</th>
+<th>Owed back by merchants (end)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>one ledger: pay out cleared</td>
+<td>26,712,925</td>
+<td>800</td>
+<td>1,471,631</td>
+</tr>
+<tr>
+<td>two ledgers: pay out settled</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>Paying out cleared balances meant the platform was, at its peak, 26,712,925 minor units ahead of the money it had actually received, and merchants went negative on 800 merchant-days (every merchant, every settlement day: the fee alone guarantees it) once refunds and fees settled. 1,471,631 minor units ended up paid out that the platform never received. Paying out only settled money kept all three at zero.</p>
+<p><em>How this was measured: <a href="https://github.com/kubaik/kubaik.github.io/blob/main/experiments/settlement-vs-clearing-backend-engineers-guide/experiment.py"><code>experiments/settlement-vs-clearing-backend-engineers-guide/experiment.py</code></a> simulates the client-side logic above against a local mock provider, not a live payment API, so the failure rates are inputs, not observations of any real provider. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.</em></p>
+<!-- experiment:end -->
+
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
 <p><strong>What is the difference between clearing and settlement in payments?</strong></p>
 <p>Clearing is the process of matching transactions, calculating net obligations, and confirming what each party owes. Settlement is the actual transfer of funds that discharges those obligations. Clearing produces an obligation; settlement produces a change in account balances. They are separate steps because netting reduces liquidity needs and because settlement involves external systems that can fail independently.</p>
@@ -506,7 +537,7 @@ def reconcile(clearing_ledger, settlement_ledger, as_of: datetime.date):
                     <strong>How this article was made:</strong> Drafted with AI assistance
                     under <a href="/about/#editorial">Kubai Kevin's editorial rules</a>
                     and published by an automated pipeline without line-by-line human editing.
-                    It cites 2 primary-source
+                    It cites 3 primary-source
                     domains; before publishing it passed
                     automated checks for topical scope, near-duplicate content, unsupported
                     claims and broken links. Verify figures against the linked sources before
@@ -524,19 +555,19 @@ def reconcile(clearing_ledger, settlement_ledger, as_of: datetime.date):
                     <a class="related-card" href="/saga-pattern-orchestration-vs-choreography-in-payments/">
                         <h3>Saga pattern: orchestration vs choreography in payments</h3>
                         <p>How orchestration and choreography differ for payment sagas, where each fails, and a checklist for choosing between a central coordinator and events.</p>
-                        <span class="related-meta">16 min read · 10 November 2026</span>
+                        <span class="related-meta">17 min read · 10 November 2026</span>
                     </a>
                     
                     <a class="related-card" href="/reconciling-mobile-money-edge-cases-banks-ignore/">
                         <h3>Reconciling mobile money: edge cases banks ignore</h3>
                         <p>Why provider webhooks are only approximate signals, and how to reconcile them against MNO ledgers with tolerance windows, dedup keys and batch jobs.</p>
-                        <span class="related-meta">17 min read · 12 June 2026</span>
+                        <span class="related-meta">18 min read · 12 June 2026</span>
                     </a>
                     
-                    <a class="related-card" href="/iso-20022-where-payment-rails-actually-break/">
-                        <h3>ISO 20022: where payment rails actually break</h3>
-                        <p>Why ISO 20022 migrations fail on semantics, not syntax: layered validation, mapping policy, reference data versioning, and how to measure rejection rates.</p>
-                        <span class="related-meta">16 min read · 24 October 2026</span>
+                    <a class="related-card" href="/ai-payments-break-in-m-pesa-first/">
+                        <h3>AI payments break in M-Pesa first</h3>
+                        <p>Payment APIs confirm success, not failure semantics. Build deduplication, reconciliation, and error normalization before AI features trust provider state.</p>
+                        <span class="related-meta">15 min read · 23 August 2026</span>
                     </a>
                     
                 </div>

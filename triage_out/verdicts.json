@@ -153,7 +153,7 @@
     "reasons": [
       "Tags absent from body: Distributed Systems, Messaging"
     ],
-    "words": 2261
+    "words": 2453
   },
   "ai-revives-unloved-legacy-codebases": {
     "verdict": "IMPROVE",
@@ -320,9 +320,9 @@
   "currency-switch-fails-in-ghana-one-config-file-to-rule": {
     "verdict": "IMPROVE",
     "reasons": [
-      "Tags absent from body: API Design, Fintech, Payments"
+      "Tags absent from body: API Design, Fintech"
     ],
-    "words": 2061
+    "words": 2291
   },
   "dead-letter-queues-stop-poison-messages": {
     "verdict": "KEEP",
@@ -507,7 +507,7 @@
     "reasons": [
       "Tags absent from body: Fintech, Messaging"
     ],
-    "words": 3520
+    "words": 3749
   },
   "local-llm-agents-vllm-vs-ollama-for-fintech": {
     "verdict": "IMPROVE",
@@ -521,7 +521,7 @@
     "reasons": [
       "Tags absent from body: Mobile Money, API Design, Identity & Access"
     ],
-    "words": 2093
+    "words": 2312
   },
   "map-legacy-code-with-ai-before-it-breaks": {
     "verdict": "KEEP",
@@ -543,7 +543,7 @@
   "merge-three-payment-apis-into-one-system": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2713
+    "words": 2959
   },
   "mobile-first-ai-fails-you-didnt-plan": {
     "verdict": "IMPROVE",
@@ -562,7 +562,7 @@
   "mobile-money-agents-when-m-pesa-api-fails": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2488
+    "words": 2707
   },
   "monolith-to-services-without-a-rewrite": {
     "verdict": "KEEP",
@@ -666,7 +666,7 @@
     "reasons": [
       "Tags absent from body: Distributed Systems, Messaging"
     ],
-    "words": 3293
+    "words": 3528
   },
   "red-teaming-agents-without-killing-velocity": {
     "verdict": "IMPROVE",
@@ -713,7 +713,7 @@
     "reasons": [
       "Tags absent from body: Distributed Systems, Engineering Careers, Identity & Access"
     ],
-    "words": 3035
+    "words": 3269
   },
   "scope-agent-permissions-per-task": {
     "verdict": "KEEP",
@@ -745,7 +745,7 @@
   "settlement-vs-clearing-backend-engineers-guide": {
     "verdict": "KEEP",
     "reasons": [],
-    "words": 2642
+    "words": 2895
   },
   "ship-evals-before-your-agent-ships": {
     "verdict": "IMPROVE",
@@ -783,7 +783,7 @@
     "reasons": [
       "Tags absent from body: Mobile Money, API Design"
     ],
-    "words": 2104
+    "words": 2343
   },
   "stop-the-writes-zero-downtime-db-migrations": {
     "verdict": "IMPROVE",

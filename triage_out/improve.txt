@@ -32,7 +32,7 @@ docs/claude-code-after-a-year-daily-wins/	Tags absent from body: CI/CD, Identity
 docs/commit-ownership-in-ai-pair-coding/	Tags absent from body: Containers, LLMs, AI Agents, Africa Tech
 docs/contract-testing-is-not-optional/	Tags absent from body: API Design, AI Agents
 docs/core-web-vitals-what-actually-moves-the-needle/	Tags absent from body: Containers, LLMs
-docs/currency-switch-fails-in-ghana-one-config-file-to-rule/	Tags absent from body: API Design, Fintech, Payments
+docs/currency-switch-fails-in-ghana-one-config-file-to-rule/	Tags absent from body: API Design, Fintech
 docs/debug-ai-agent-failures-differently/	Tags absent from body: LLMs, Reliability, Observability
 docs/dependency-confusion-npm-vs-pypi-defenses/	Tags absent from body: Distributed Systems, Security, Containers
 docs/detecting-silent-agent-failures/	Tags absent from body: AI Agents, LLMs, Observability
