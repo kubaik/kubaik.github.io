@@ -1943,5 +1943,485 @@
     "removed_at": "2026-12-01T08:55:21.215600+00:00",
     "reason": "Could not be sourced after 3 automated rewrites",
     "source": "delete_posts.py"
+  },
+  "2026-ai-stack-solo-saas-cost-showdown": {
+    "removed_at": "2026-12-21T07:59:06.619964+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-18)",
+    "source": "delete_posts.py"
+  },
+  "3-llm-context-techniques-when-each-fails": {
+    "removed_at": "2026-12-21T07:59:06.627536+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-15)",
+    "source": "delete_posts.py"
+  },
+  "5-ways-to-find-hidden-latency-before-production": {
+    "removed_at": "2026-12-21T07:59:06.630675+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-17)",
+    "source": "delete_posts.py"
+  },
+  "7-adr-traps-that-cause-stale-decisions": {
+    "removed_at": "2026-12-21T07:59:06.633221+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-11-18)",
+    "source": "delete_posts.py"
+  },
+  "7-guardrails-for-safer-llm-apps": {
+    "removed_at": "2026-12-21T07:59:06.635385+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-15)",
+    "source": "delete_posts.py"
+  },
+  "7-patterns-for-systems-that-wont-die-when-networks": {
+    "removed_at": "2026-12-21T07:59:06.637698+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-19)",
+    "source": "delete_posts.py"
+  },
+  "9-vibe-coding-traps-that-break-production-code": {
+    "removed_at": "2026-12-21T07:59:06.640028+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-18)",
+    "source": "delete_posts.py"
+  },
+  "african-devs-ai-tools-that-work-now-2026": {
+    "removed_at": "2026-12-21T07:59:06.642531+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-17)",
+    "source": "delete_posts.py"
+  },
+  "agent-auth-the-silent-deployment-killer": {
+    "removed_at": "2026-12-21T07:59:06.644899+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-15)",
+    "source": "delete_posts.py"
+  },
+  "agent-auth-where-the-docs-ended-up-lying": {
+    "removed_at": "2026-12-21T07:59:06.647128+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-14)",
+    "source": "delete_posts.py"
+  },
+  "agent-drift-the-failure-mode-you-didnt-log": {
+    "removed_at": "2026-12-21T07:59:06.649300+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-12)",
+    "source": "delete_posts.py"
+  },
+  "agent-frameworks-stop-rewriting-the-same-glue-code": {
+    "removed_at": "2026-12-21T07:59:06.652277+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-13)",
+    "source": "delete_posts.py"
+  },
+  "agent-permissions-the-mistake-that-breaks-production": {
+    "removed_at": "2026-12-21T07:59:06.654772+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-15)",
+    "source": "delete_posts.py"
+  },
+  "agent-platform-abstractions-a-case-study": {
+    "removed_at": "2026-12-21T07:59:06.656938+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-16)",
+    "source": "delete_posts.py"
+  },
+  "agent-tracing-when-logs-lie-and-metrics-mislead": {
+    "removed_at": "2026-12-21T07:59:06.659166+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-16)",
+    "source": "delete_posts.py"
+  },
+  "agentic-ai-cost-control-7-tools-one-backfire": {
+    "removed_at": "2026-12-21T07:59:06.661734+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-12)",
+    "source": "delete_posts.py"
+  },
+  "agentic-systems-architecture-principles-that-hold": {
+    "removed_at": "2026-12-21T07:59:06.664018+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-13)",
+    "source": "delete_posts.py"
+  },
+  "agentic-workflows-surviving-network-partitions": {
+    "removed_at": "2026-12-21T07:59:06.666358+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-12)",
+    "source": "delete_posts.py"
+  },
+  "agents-keep-breaking-prod-3-boundary-rules-you-still-need": {
+    "removed_at": "2026-12-21T07:59:06.668419+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-19)",
+    "source": "delete_posts.py"
+  },
+  "ai-agents-circuit-breakers-are-not-optional": {
+    "removed_at": "2026-12-21T07:59:06.670400+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-09)",
+    "source": "delete_posts.py"
+  },
+  "ai-experimentation-guardrails-not-gates": {
+    "removed_at": "2026-12-21T07:59:06.673030+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-19)",
+    "source": "delete_posts.py"
+  },
+  "ai-features-as-tech-debt-or-golden-paths": {
+    "removed_at": "2026-12-21T07:59:06.675373+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-19)",
+    "source": "delete_posts.py"
+  },
+  "ai-glue-code-3-ways-to-avoid-duct-taping-models": {
+    "removed_at": "2026-12-21T07:59:06.677742+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-15)",
+    "source": "delete_posts.py"
+  },
+  "ai-in-slow-networks-why-models-flop-where-data-costs-rise": {
+    "removed_at": "2026-12-21T07:59:06.680259+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-19)",
+    "source": "delete_posts.py"
+  },
+  "ai-observability-isnt-monitoring-heres-why": {
+    "removed_at": "2026-12-21T07:59:06.682232+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-17)",
+    "source": "delete_posts.py"
+  },
+  "ai-ops-pagerduty-vs-opsgenie-which-burns-your-team": {
+    "removed_at": "2026-12-21T07:59:06.684528+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-09)",
+    "source": "delete_posts.py"
+  },
+  "ai-ui-tools-promise-vs-production": {
+    "removed_at": "2026-12-21T07:59:06.686891+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-18)",
+    "source": "delete_posts.py"
+  },
+  "alerts-2026-ai-turns-false-alarms-to-silence": {
+    "removed_at": "2026-12-21T07:59:06.689158+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-17)",
+    "source": "delete_posts.py"
+  },
+  "audit-trails-for-ai-agents-what-breaks-first": {
+    "removed_at": "2026-12-21T07:59:06.691695+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-13)",
+    "source": "delete_posts.py"
+  },
+  "big-model-api-vs-fine-tune-the-2026-math": {
+    "removed_at": "2026-12-21T07:59:06.694278+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-17)",
+    "source": "delete_posts.py"
+  },
+  "build-a-search-system-in-2026-semantic-keyword": {
+    "removed_at": "2026-12-21T07:59:06.696960+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-16)",
+    "source": "delete_posts.py"
+  },
+  "build-agent-workflows-that-survive-restarts": {
+    "removed_at": "2026-12-21T07:59:06.699642+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-11)",
+    "source": "delete_posts.py"
+  },
+  "built-a-multi-agent-system-without-langgraph": {
+    "removed_at": "2026-12-21T07:59:06.701505+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-11)",
+    "source": "delete_posts.py"
+  },
+  "cache-stampedes-the-patterns-that-scale-and-the-ones": {
+    "removed_at": "2026-12-21T07:59:06.703821+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-19)",
+    "source": "delete_posts.py"
+  },
+  "cicd-for-ai-code-test-secure-rollback-fast": {
+    "removed_at": "2026-12-21T07:59:06.707626+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-16)",
+    "source": "delete_posts.py"
+  },
+  "compare-kafka-redpanda-nats-for-event-driven-systems": {
+    "removed_at": "2026-12-21T07:59:06.711149+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-18)",
+    "source": "delete_posts.py"
+  },
+  "csrf-and-samesite-cookies-what-breaks": {
+    "removed_at": "2026-12-21T07:59:06.714704+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-16)",
+    "source": "delete_posts.py"
+  },
+  "debug-ai-agents-failures-arent-just-bugs": {
+    "removed_at": "2026-12-21T07:59:06.718790+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-09)",
+    "source": "delete_posts.py"
+  },
+  "debugging-techniques-that-outlast-any-framework": {
+    "removed_at": "2026-12-21T07:59:06.721858+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-16)",
+    "source": "delete_posts.py"
+  },
+  "drift-detection-the-plan-that-lies": {
+    "removed_at": "2026-12-21T07:59:06.724591+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-18)",
+    "source": "delete_posts.py"
+  },
+  "ebpf-observability-in-2026-what-actually-works": {
+    "removed_at": "2026-12-21T07:59:06.727614+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-17)",
+    "source": "delete_posts.py"
+  },
+  "edge-agents-vs-cloud-round-trips-in-2026": {
+    "removed_at": "2026-12-21T07:59:06.730768+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-08)",
+    "source": "delete_posts.py"
+  },
+  "evaluate-agents-with-spark-vs-custom-harness": {
+    "removed_at": "2026-12-21T07:59:06.737634+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-12)",
+    "source": "delete_posts.py"
+  },
+  "event-sourcing-pay-the-complexity-tax-only-here": {
+    "removed_at": "2026-12-21T07:59:06.743459+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-09)",
+    "source": "delete_posts.py"
+  },
+  "evolve-your-monolith-without-rewriting-in-2026": {
+    "removed_at": "2026-12-21T07:59:06.752957+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-18)",
+    "source": "delete_posts.py"
+  },
+  "fastapi-vs-django-vs-flask-api-picks-for-2026": {
+    "removed_at": "2026-12-21T07:59:06.757374+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-07)",
+    "source": "delete_posts.py"
+  },
+  "global-state-is-the-wrong-tool-for-ai-features": {
+    "removed_at": "2026-12-21T07:59:06.762391+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-07)",
+    "source": "delete_posts.py"
+  },
+  "graceful-shutdown-sigkill-is-not-the-enemy": {
+    "removed_at": "2026-12-21T07:59:06.765694+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-07)",
+    "source": "delete_posts.py"
+  },
+  "hpa-vs-keda-vs-karpenter-autoscaling-traps": {
+    "removed_at": "2026-12-21T07:59:06.768265+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-17)",
+    "source": "delete_posts.py"
+  },
+  "hybrid-cloud-routing-cost-speed-balance-for-sea": {
+    "removed_at": "2026-12-21T07:59:06.771980+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-19)",
+    "source": "delete_posts.py"
+  },
+  "k6-vs-locust-traffic-models-that-lie": {
+    "removed_at": "2026-12-21T07:59:06.775117+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-08)",
+    "source": "delete_posts.py"
+  },
+  "latency-trade-offs-nairobi-teams-beat-global-ai-providers": {
+    "removed_at": "2026-12-21T07:59:06.778451+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-07)",
+    "source": "delete_posts.py"
+  },
+  "least-privilege-for-agents-the-config-line-nobody-writes": {
+    "removed_at": "2026-12-21T07:59:06.781532+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-11)",
+    "source": "delete_posts.py"
+  },
+  "llm-agents-why-monoliths-win": {
+    "removed_at": "2026-12-21T07:59:06.785563+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-11)",
+    "source": "delete_posts.py"
+  },
+  "llm-drift-the-silent-quality-drop-metrics-miss": {
+    "removed_at": "2026-12-21T07:59:06.789725+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-13)",
+    "source": "delete_posts.py"
+  },
+  "llm-eval-drift-that-users-notice-first": {
+    "removed_at": "2026-12-21T07:59:06.793137+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-13)",
+    "source": "delete_posts.py"
+  },
+  "llm-evals-langsmith-vs-promptfoo-in-prod": {
+    "removed_at": "2026-12-21T07:59:06.796215+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-13)",
+    "source": "delete_posts.py"
+  },
+  "llm-metrics-that-stop-wasting-time": {
+    "removed_at": "2026-12-21T07:59:06.799115+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-11)",
+    "source": "delete_posts.py"
+  },
+  "llm-risks-underestimated-in-owasp-top-10": {
+    "removed_at": "2026-12-21T07:59:06.801476+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-09)",
+    "source": "delete_posts.py"
+  },
+  "llmops-2026-evaluation-stack-that-replaced-rag-dashboards": {
+    "removed_at": "2026-12-21T07:59:06.804492+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-11)",
+    "source": "delete_posts.py"
+  },
+  "model-evals-the-gaps-that-let-drift-slip-through": {
+    "removed_at": "2026-12-21T07:59:06.808032+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-07)",
+    "source": "delete_posts.py"
+  },
+  "multi-agent-systems-why-failures-hide": {
+    "removed_at": "2026-12-21T07:59:06.810464+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-08)",
+    "source": "delete_posts.py"
+  },
+  "multi-region-active-active-the-hidden-costs": {
+    "removed_at": "2026-12-21T07:59:06.812652+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-08)",
+    "source": "delete_posts.py"
+  },
+  "nextjs-15-vs-remix-vs-sveltekit-2026-choices": {
+    "removed_at": "2026-12-21T07:59:06.815111+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-17)",
+    "source": "delete_posts.py"
+  },
+  "oauth-21-migration-what-breaks-in-existing-integrations": {
+    "removed_at": "2026-12-21T07:59:06.817414+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-19)",
+    "source": "delete_posts.py"
+  },
+  "object-storage-lifecycle-policies-explained": {
+    "removed_at": "2026-12-21T07:59:06.819434+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-11)",
+    "source": "delete_posts.py"
+  },
+  "offline-agents-local-first-sync-patterns": {
+    "removed_at": "2026-12-21T07:59:06.822430+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-16)",
+    "source": "delete_posts.py"
+  },
+  "on-call-without-derailing-projects": {
+    "removed_at": "2026-12-21T07:59:06.825081+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-09)",
+    "source": "delete_posts.py"
+  },
+  "pagination-for-large-datasets-offset-vs-cursor": {
+    "removed_at": "2026-12-21T07:59:06.827340+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-07)",
+    "source": "delete_posts.py"
+  },
+  "platform-engineering-roi-metrics-that-fund-teams": {
+    "removed_at": "2026-12-21T07:59:06.829720+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-18)",
+    "source": "delete_posts.py"
+  },
+  "platform-teams-in-2026-docs-vs-production-reality": {
+    "removed_at": "2026-12-21T07:59:06.832136+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-18)",
+    "source": "delete_posts.py"
+  },
+  "postgres-17-swallowed-redis-kafka-timescale": {
+    "removed_at": "2026-12-21T07:59:06.834709+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-11)",
+    "source": "delete_posts.py"
+  },
+  "prompt-injection-what-breaks-first-in-prod": {
+    "removed_at": "2026-12-21T07:59:06.837236+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-19)",
+    "source": "delete_posts.py"
+  },
+  "purpose-built-beats-general-ai-tools": {
+    "removed_at": "2026-12-21T07:59:06.839127+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-18)",
+    "source": "delete_posts.py"
+  },
+  "python-deps-uv-vs-poetry-vs-pip-tools": {
+    "removed_at": "2026-12-21T07:59:06.841606+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-08)",
+    "source": "delete_posts.py"
+  },
+  "queueing-theory-for-backend-capacity": {
+    "removed_at": "2026-12-21T07:59:06.843725+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-18)",
+    "source": "delete_posts.py"
+  },
+  "rag-in-prod-what-tutorials-wont-tell-you": {
+    "removed_at": "2026-12-21T07:59:06.845704+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-14)",
+    "source": "delete_posts.py"
+  },
+  "rag-is-not-enough-hybrid-search-reranking-in-2026": {
+    "removed_at": "2026-12-21T07:59:06.848197+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-08)",
+    "source": "delete_posts.py"
+  },
+  "rate-limiters-burst-vs-abuse-two-designs": {
+    "removed_at": "2026-12-21T07:59:06.850458+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-11-18)",
+    "source": "delete_posts.py"
+  },
+  "rbac-vs-abac-pick-by-blast-radius": {
+    "removed_at": "2026-12-21T07:59:06.852871+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-19)",
+    "source": "delete_posts.py"
+  },
+  "redis-vs-valkey-vs-dragonfly-which-in-memory-store": {
+    "removed_at": "2026-12-21T07:59:06.855111+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-13)",
+    "source": "delete_posts.py"
+  },
+  "run-apis-in-50-spots-what-breaks-first": {
+    "removed_at": "2026-12-21T07:59:06.857509+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-18)",
+    "source": "delete_posts.py"
+  },
+  "rust-sdk-vs-fastapi-for-llm-ops-trust-in-2026": {
+    "removed_at": "2026-12-21T07:59:06.859886+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-16)",
+    "source": "delete_posts.py"
+  },
+  "sbom-attestation-that-gets-used": {
+    "removed_at": "2026-12-21T07:59:06.862362+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-07)",
+    "source": "delete_posts.py"
+  },
+  "self-service-is-broken-without-ai-ops": {
+    "removed_at": "2026-12-21T07:59:06.864232+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-11-18)",
+    "source": "delete_posts.py"
+  },
+  "stop-putting-llm-keys-in-env": {
+    "removed_at": "2026-12-21T07:59:06.866857+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-13)",
+    "source": "delete_posts.py"
+  },
+  "structured-logging-searchable-at-scale": {
+    "removed_at": "2026-12-21T07:59:06.869223+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-16)",
+    "source": "delete_posts.py"
+  },
+  "supervisor-vs-swarm-vs-debate-vs-pipeline": {
+    "removed_at": "2026-12-21T07:59:06.871103+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-16)",
+    "source": "delete_posts.py"
+  },
+  "tool-calls-under-load-async-batch-vs-fire-and-forget": {
+    "removed_at": "2026-12-21T07:59:06.873394+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-17)",
+    "source": "delete_posts.py"
+  },
+  "track-ai-agent-costs-in-fractal-workflows": {
+    "removed_at": "2026-12-21T07:59:06.875887+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-11-18)",
+    "source": "delete_posts.py"
+  },
+  "use-feature-flags-to-deploy-ai-models-safely": {
+    "removed_at": "2026-12-21T07:59:06.878567+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-16)",
+    "source": "delete_posts.py"
+  },
+  "vibe-coding-mvp-gem-prod-albatross": {
+    "removed_at": "2026-12-21T07:59:06.880859+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-16)",
+    "source": "delete_posts.py"
+  },
+  "waf-and-bot-management-what-they-miss": {
+    "removed_at": "2026-12-21T07:59:06.883224+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-09)",
+    "source": "delete_posts.py"
+  },
+  "when-flags-become-experiments": {
+    "removed_at": "2026-12-21T07:59:06.885441+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-09)",
+    "source": "delete_posts.py"
+  },
+  "which-agent-stack-survives-3g": {
+    "removed_at": "2026-12-21T07:59:06.888817+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-11)",
+    "source": "delete_posts.py"
+  },
+  "zig-vs-rust-vs-go-compile-errors-compared": {
+    "removed_at": "2026-12-21T07:59:06.891239+00:00",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-16)",
+    "source": "delete_posts.py"
   }
 }

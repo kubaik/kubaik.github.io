@@ -1,1 +1,1 @@
-posts=266 DELETE=0 IMPROVE=266 (indexed=126, noindex probation=140)
+posts=151 DELETE=0 IMPROVE=151 (indexed=151, noindex probation=0)

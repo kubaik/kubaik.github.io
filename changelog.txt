@@ -215,3 +215,16 @@ Hidden-post leak via regeneration queue (2026-12-01)
 * velocity_controller: "Hidden (noindex)" now counts probation + quarantine
   (the probation-only ratio showed 0% while 79 posts were hidden).
 * Build on a copy: 0 quarantined live posts, sitemap 254 URLs, hygiene 0 errors.
+
+Search Console prune (prepared 2026-12-21, NOT applied)
+-------------------------------------------------------
+* Dec 18 GSC data: 120 indexed, 110 crawled-not-indexed (107 kept posts, 94 of
+  them re-crawled after the rewrites), 24 discovered-not-crawled; impressions
+  0-3/day since Nov 24. Requested posts: 0/99 indexed. Indexed and rejected posts
+  have identical median sources/code/length -> site-level judgment.
+* adsense_recovery/gsc_prune_delete.txt: 96 crawled-not-indexed posts to delete.
+* adsense_recovery/gsc_prune_review_fintech.txt: 11 fintech/payments posts in the
+  same bucket, set aside for the author (core expertise; candidates for adding
+  first-hand experience).
+* Simulated on a copy: 247 -> 151 posts, 25 links repaired, 0 live references to
+  pruned posts, build OK, sitemap 158 URLs, hygiene 0 errors, triage DELETE=0.

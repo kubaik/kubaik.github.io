@@ -1,0 +1,11 @@
+docs/ai-payments-break-in-m-pesa-first/index.html	fintech: crawled, not indexed — your decision
+docs/currency-switch-fails-in-ghana-one-config-file-to-rule/index.html	fintech: crawled, not indexed — your decision
+docs/kyc-integrations-the-data-you-shouldnt-store/index.html	fintech: crawled, not indexed — your decision
+docs/local-llm-agents-vllm-vs-ollama-for-fintech/index.html	fintech: crawled, not indexed — your decision
+docs/m-pesa-daraja-20-your-2026-migration-checklist/index.html	fintech: crawled, not indexed — your decision
+docs/merge-three-payment-apis-into-one-system/index.html	fintech: crawled, not indexed — your decision
+docs/mobile-money-agents-when-m-pesa-api-fails/index.html	fintech: crawled, not indexed — your decision
+docs/reconciling-mobile-money-edge-cases-banks-ignore/index.html	fintech: crawled, not indexed — your decision
+docs/saga-pattern-orchestration-vs-choreography-in-payments/index.html	fintech: crawled, not indexed — your decision
+docs/settlement-vs-clearing-backend-engineers-guide/index.html	fintech: crawled, not indexed — your decision
+docs/stop-assuming-payment-apis-never-fail/index.html	fintech: crawled, not indexed — your decision

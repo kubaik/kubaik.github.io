@@ -1930,5 +1930,581 @@
     "title": "AI fixes legacy code nobody owns",
     "reason": "Could not be sourced after 3 automated rewrites",
     "deleted_at": "2026-12-01T08:55:21.215600+00:00"
+  },
+  {
+    "slug": "2026-ai-stack-solo-saas-cost-showdown",
+    "title": "Choosing an AI-first or hand-written SaaS stack",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-18)",
+    "deleted_at": "2026-12-21T07:59:06.619964+00:00"
+  },
+  {
+    "slug": "3-llm-context-techniques-when-each-fails",
+    "title": "3 LLM context techniques: when each fails",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-15)",
+    "deleted_at": "2026-12-21T07:59:06.627536+00:00"
+  },
+  {
+    "slug": "5-ways-to-find-hidden-latency-before-production",
+    "title": "Finding Latency Regressions Before They Reach Production",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-17)",
+    "deleted_at": "2026-12-21T07:59:06.630675+00:00"
+  },
+  {
+    "slug": "7-adr-traps-that-cause-stale-decisions",
+    "title": "Architecture decision records: seven failure modes and fixes",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-11-18)",
+    "deleted_at": "2026-12-21T07:59:06.633221+00:00"
+  },
+  {
+    "slug": "7-guardrails-for-safer-llm-apps",
+    "title": "7 guardrails for safer LLM apps",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-15)",
+    "deleted_at": "2026-12-21T07:59:06.635385+00:00"
+  },
+  {
+    "slug": "7-patterns-for-systems-that-wont-die-when-networks",
+    "title": "7 patterns for systems that won’t die when networks",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-19)",
+    "deleted_at": "2026-12-21T07:59:06.637698+00:00"
+  },
+  {
+    "slug": "9-vibe-coding-traps-that-break-production-code",
+    "title": "Common failure modes when AI-generated code reaches production",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-18)",
+    "deleted_at": "2026-12-21T07:59:06.640028+00:00"
+  },
+  {
+    "slug": "african-devs-ai-tools-that-work-now-2026",
+    "title": "African devs: AI tools that work now (2026)",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-17)",
+    "deleted_at": "2026-12-21T07:59:06.642531+00:00"
+  },
+  {
+    "slug": "agent-auth-the-silent-deployment-killer",
+    "title": "Agent auth: the silent deployment killer",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-15)",
+    "deleted_at": "2026-12-21T07:59:06.644899+00:00"
+  },
+  {
+    "slug": "agent-auth-where-the-docs-ended-up-lying",
+    "title": "Agent auth: where the docs ended up lying",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-14)",
+    "deleted_at": "2026-12-21T07:59:06.647128+00:00"
+  },
+  {
+    "slug": "agent-drift-the-failure-mode-you-didnt-log",
+    "title": "Agent drift: the failure mode you didn't log",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-12)",
+    "deleted_at": "2026-12-21T07:59:06.649300+00:00"
+  },
+  {
+    "slug": "agent-frameworks-stop-rewriting-the-same-glue-code",
+    "title": "Agent frameworks: stop rewriting the same glue code",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-13)",
+    "deleted_at": "2026-12-21T07:59:06.652277+00:00"
+  },
+  {
+    "slug": "agent-permissions-the-mistake-that-breaks-production",
+    "title": "Agent permissions: the mistake that breaks production",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-15)",
+    "deleted_at": "2026-12-21T07:59:06.654772+00:00"
+  },
+  {
+    "slug": "agent-platform-abstractions-a-case-study",
+    "title": "Agent platform abstractions: a case study",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-16)",
+    "deleted_at": "2026-12-21T07:59:06.656938+00:00"
+  },
+  {
+    "slug": "agent-tracing-when-logs-lie-and-metrics-mislead",
+    "title": "Tracing background agents without misleading spans",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-16)",
+    "deleted_at": "2026-12-21T07:59:06.659166+00:00"
+  },
+  {
+    "slug": "agentic-ai-cost-control-7-tools-one-backfire",
+    "title": "Agentic AI cost control: 7 tools, one backfire",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-12)",
+    "deleted_at": "2026-12-21T07:59:06.661734+00:00"
+  },
+  {
+    "slug": "agentic-systems-architecture-principles-that-hold",
+    "title": "Agentic systems: architecture principles that hold",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-13)",
+    "deleted_at": "2026-12-21T07:59:06.664018+00:00"
+  },
+  {
+    "slug": "agentic-workflows-surviving-network-partitions",
+    "title": "Agentic workflows: surviving network partitions",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-12)",
+    "deleted_at": "2026-12-21T07:59:06.666358+00:00"
+  },
+  {
+    "slug": "agents-keep-breaking-prod-3-boundary-rules-you-still-need",
+    "title": "Agents keep breaking prod: 3 boundary rules you still need",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-19)",
+    "deleted_at": "2026-12-21T07:59:06.668419+00:00"
+  },
+  {
+    "slug": "ai-agents-circuit-breakers-are-not-optional",
+    "title": "AI agents: circuit breakers are not optional",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-09)",
+    "deleted_at": "2026-12-21T07:59:06.670400+00:00"
+  },
+  {
+    "slug": "ai-experimentation-guardrails-not-gates",
+    "title": "AI Experimentation: Guardrails, Not Gates",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-19)",
+    "deleted_at": "2026-12-21T07:59:06.673030+00:00"
+  },
+  {
+    "slug": "ai-features-as-tech-debt-or-golden-paths",
+    "title": "AI features as tech debt or golden paths",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-19)",
+    "deleted_at": "2026-12-21T07:59:06.675373+00:00"
+  },
+  {
+    "slug": "ai-glue-code-3-ways-to-avoid-duct-taping-models",
+    "title": "AI glue code: 3 ways to avoid duct-taping models",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-15)",
+    "deleted_at": "2026-12-21T07:59:06.677742+00:00"
+  },
+  {
+    "slug": "ai-in-slow-networks-why-models-flop-where-data-costs-rise",
+    "title": "AI in slow networks: why models flop where data costs rise",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-19)",
+    "deleted_at": "2026-12-21T07:59:06.680259+00:00"
+  },
+  {
+    "slug": "ai-observability-isnt-monitoring-heres-why",
+    "title": "AI observability isn’t monitoring — here’s why",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-17)",
+    "deleted_at": "2026-12-21T07:59:06.682232+00:00"
+  },
+  {
+    "slug": "ai-ops-pagerduty-vs-opsgenie-which-burns-your-team",
+    "title": "AI ops: PagerDuty vs Opsgenie — which burns your team",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-09)",
+    "deleted_at": "2026-12-21T07:59:06.684528+00:00"
+  },
+  {
+    "slug": "ai-ui-tools-promise-vs-production",
+    "title": "AI UI tools: promise vs. production",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-18)",
+    "deleted_at": "2026-12-21T07:59:06.686891+00:00"
+  },
+  {
+    "slug": "alerts-2026-ai-turns-false-alarms-to-silence",
+    "title": "Alerts 2026: AI turns false alarms to silence",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-17)",
+    "deleted_at": "2026-12-21T07:59:06.689158+00:00"
+  },
+  {
+    "slug": "audit-trails-for-ai-agents-what-breaks-first",
+    "title": "Audit trails for AI agents: what breaks first",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-13)",
+    "deleted_at": "2026-12-21T07:59:06.691695+00:00"
+  },
+  {
+    "slug": "big-model-api-vs-fine-tune-the-2026-math",
+    "title": "Big model API vs fine-tune: the 2026 math",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-17)",
+    "deleted_at": "2026-12-21T07:59:06.694278+00:00"
+  },
+  {
+    "slug": "build-a-search-system-in-2026-semantic-keyword",
+    "title": "Build a search system in 2026: semantic, keyword",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-16)",
+    "deleted_at": "2026-12-21T07:59:06.696960+00:00"
+  },
+  {
+    "slug": "build-agent-workflows-that-survive-restarts",
+    "title": "Build agent workflows that survive restarts",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-11)",
+    "deleted_at": "2026-12-21T07:59:06.699642+00:00"
+  },
+  {
+    "slug": "built-a-multi-agent-system-without-langgraph",
+    "title": "Built a multi-agent system without LangGraph",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-11)",
+    "deleted_at": "2026-12-21T07:59:06.701505+00:00"
+  },
+  {
+    "slug": "cache-stampedes-the-patterns-that-scale-and-the-ones",
+    "title": "Cache stampedes: the patterns that scale and the ones…",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-19)",
+    "deleted_at": "2026-12-21T07:59:06.703821+00:00"
+  },
+  {
+    "slug": "cicd-for-ai-code-test-secure-rollback-fast",
+    "title": "CI/CD for AI code: test, secure, rollback fast",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-16)",
+    "deleted_at": "2026-12-21T07:59:06.707626+00:00"
+  },
+  {
+    "slug": "compare-kafka-redpanda-nats-for-event-driven-systems",
+    "title": "Compare Kafka, Redpanda, NATS for event-driven systems",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-18)",
+    "deleted_at": "2026-12-21T07:59:06.711149+00:00"
+  },
+  {
+    "slug": "csrf-and-samesite-cookies-what-breaks",
+    "title": "CSRF and SameSite cookies: what breaks",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-16)",
+    "deleted_at": "2026-12-21T07:59:06.714704+00:00"
+  },
+  {
+    "slug": "debug-ai-agents-failures-arent-just-bugs",
+    "title": "Debug AI agents: failures aren't just bugs",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-09)",
+    "deleted_at": "2026-12-21T07:59:06.718790+00:00"
+  },
+  {
+    "slug": "debugging-techniques-that-outlast-any-framework",
+    "title": "Debugging techniques that outlast any framework",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-16)",
+    "deleted_at": "2026-12-21T07:59:06.721858+00:00"
+  },
+  {
+    "slug": "drift-detection-the-plan-that-lies",
+    "title": "Terraform Drift Detection: Separating Observation from Remediation",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-18)",
+    "deleted_at": "2026-12-21T07:59:06.724591+00:00"
+  },
+  {
+    "slug": "ebpf-observability-in-2026-what-actually-works",
+    "title": "Writing eBPF Programs That Pass the Verifier",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-17)",
+    "deleted_at": "2026-12-21T07:59:06.727614+00:00"
+  },
+  {
+    "slug": "edge-agents-vs-cloud-round-trips-in-2026",
+    "title": "Edge agents vs cloud round-trips in 2026",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-08)",
+    "deleted_at": "2026-12-21T07:59:06.730768+00:00"
+  },
+  {
+    "slug": "evaluate-agents-with-spark-vs-custom-harness",
+    "title": "Evaluate agents with Spark vs custom harness",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-12)",
+    "deleted_at": "2026-12-21T07:59:06.737634+00:00"
+  },
+  {
+    "slug": "event-sourcing-pay-the-complexity-tax-only-here",
+    "title": "Event sourcing: pay the complexity tax only here",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-09)",
+    "deleted_at": "2026-12-21T07:59:06.743459+00:00"
+  },
+  {
+    "slug": "evolve-your-monolith-without-rewriting-in-2026",
+    "title": "Evolve your monolith without rewriting in 2026",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-18)",
+    "deleted_at": "2026-12-21T07:59:06.752957+00:00"
+  },
+  {
+    "slug": "fastapi-vs-django-vs-flask-api-picks-for-2026",
+    "title": "FastAPI vs Django vs Flask: API picks for 2026",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-07)",
+    "deleted_at": "2026-12-21T07:59:06.757374+00:00"
+  },
+  {
+    "slug": "global-state-is-the-wrong-tool-for-ai-features",
+    "title": "Global state is the wrong tool for AI features",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-07)",
+    "deleted_at": "2026-12-21T07:59:06.762391+00:00"
+  },
+  {
+    "slug": "graceful-shutdown-sigkill-is-not-the-enemy",
+    "title": "Graceful shutdown: SIGKILL is not the enemy",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-07)",
+    "deleted_at": "2026-12-21T07:59:06.765694+00:00"
+  },
+  {
+    "slug": "hpa-vs-keda-vs-karpenter-autoscaling-traps",
+    "title": "Choosing HPA, KEDA, and Karpenter for Kubernetes scaling",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-17)",
+    "deleted_at": "2026-12-21T07:59:06.768265+00:00"
+  },
+  {
+    "slug": "hybrid-cloud-routing-cost-speed-balance-for-sea",
+    "title": "Hybrid Cloud Routing: Cost-Speed Balance for SEA",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-19)",
+    "deleted_at": "2026-12-21T07:59:06.771980+00:00"
+  },
+  {
+    "slug": "k6-vs-locust-traffic-models-that-lie",
+    "title": "k6 vs Locust: choosing an honest traffic model",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-08)",
+    "deleted_at": "2026-12-21T07:59:06.775117+00:00"
+  },
+  {
+    "slug": "latency-trade-offs-nairobi-teams-beat-global-ai-providers",
+    "title": "Latency trade-offs: Nairobi teams beat global AI providers",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-07)",
+    "deleted_at": "2026-12-21T07:59:06.778451+00:00"
+  },
+  {
+    "slug": "least-privilege-for-agents-the-config-line-nobody-writes",
+    "title": "Least privilege for AI agents: runtime policy, not manifests",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-11)",
+    "deleted_at": "2026-12-21T07:59:06.781532+00:00"
+  },
+  {
+    "slug": "llm-agents-why-monoliths-win",
+    "title": "LLM agents: why monoliths win",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-11)",
+    "deleted_at": "2026-12-21T07:59:06.785563+00:00"
+  },
+  {
+    "slug": "llm-drift-the-silent-quality-drop-metrics-miss",
+    "title": "LLM drift: the silent quality drop metrics miss",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-13)",
+    "deleted_at": "2026-12-21T07:59:06.789725+00:00"
+  },
+  {
+    "slug": "llm-eval-drift-that-users-notice-first",
+    "title": "LLM eval drift that users notice first",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-13)",
+    "deleted_at": "2026-12-21T07:59:06.793137+00:00"
+  },
+  {
+    "slug": "llm-evals-langsmith-vs-promptfoo-in-prod",
+    "title": "LLM evals: LangSmith vs Promptfoo in prod",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-13)",
+    "deleted_at": "2026-12-21T07:59:06.796215+00:00"
+  },
+  {
+    "slug": "llm-metrics-that-stop-wasting-time",
+    "title": "LLM metrics that stop wasting time",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-11)",
+    "deleted_at": "2026-12-21T07:59:06.799115+00:00"
+  },
+  {
+    "slug": "llm-risks-underestimated-in-owasp-top-10",
+    "title": "LLM risks underestimated in OWASP Top 10",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-09)",
+    "deleted_at": "2026-12-21T07:59:06.801476+00:00"
+  },
+  {
+    "slug": "llmops-2026-evaluation-stack-that-replaced-rag-dashboards",
+    "title": "LLMOps 2026: evaluation stack that replaced RAG dashboards",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-11)",
+    "deleted_at": "2026-12-21T07:59:06.804492+00:00"
+  },
+  {
+    "slug": "model-evals-the-gaps-that-let-drift-slip-through",
+    "title": "Model evals: the gaps that let drift slip through",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-07)",
+    "deleted_at": "2026-12-21T07:59:06.808032+00:00"
+  },
+  {
+    "slug": "multi-agent-systems-why-failures-hide",
+    "title": "Multi-agent systems: why failures hide",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-08)",
+    "deleted_at": "2026-12-21T07:59:06.810464+00:00"
+  },
+  {
+    "slug": "multi-region-active-active-the-hidden-costs",
+    "title": "Designing multi-region active-active systems: costs and trade-offs",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-08)",
+    "deleted_at": "2026-12-21T07:59:06.812652+00:00"
+  },
+  {
+    "slug": "nextjs-15-vs-remix-vs-sveltekit-2026-choices",
+    "title": "Next.js 15 vs Remix vs SvelteKit: 2026 choices",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-17)",
+    "deleted_at": "2026-12-21T07:59:06.815111+00:00"
+  },
+  {
+    "slug": "oauth-21-migration-what-breaks-in-existing-integrations",
+    "title": "OAuth 2.1 migration: what breaks in existing integrations",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-19)",
+    "deleted_at": "2026-12-21T07:59:06.817414+00:00"
+  },
+  {
+    "slug": "object-storage-lifecycle-policies-explained",
+    "title": "Object storage lifecycle policies explained",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-11)",
+    "deleted_at": "2026-12-21T07:59:06.819434+00:00"
+  },
+  {
+    "slug": "offline-agents-local-first-sync-patterns",
+    "title": "Offline Agents: Local-First Sync Patterns",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-16)",
+    "deleted_at": "2026-12-21T07:59:06.822430+00:00"
+  },
+  {
+    "slug": "on-call-without-derailing-projects",
+    "title": "On-call without derailing projects",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-09)",
+    "deleted_at": "2026-12-21T07:59:06.825081+00:00"
+  },
+  {
+    "slug": "pagination-for-large-datasets-offset-vs-cursor",
+    "title": "Pagination for large datasets: offset vs cursor",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-07)",
+    "deleted_at": "2026-12-21T07:59:06.827340+00:00"
+  },
+  {
+    "slug": "platform-engineering-roi-metrics-that-fund-teams",
+    "title": "Platform engineering ROI: metrics that fund teams",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-18)",
+    "deleted_at": "2026-12-21T07:59:06.829720+00:00"
+  },
+  {
+    "slug": "platform-teams-in-2026-docs-vs-production-reality",
+    "title": "Platform teams in 2026: Docs vs. production reality",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-18)",
+    "deleted_at": "2026-12-21T07:59:06.832136+00:00"
+  },
+  {
+    "slug": "postgres-17-swallowed-redis-kafka-timescale",
+    "title": "Postgres 17 swallowed Redis, Kafka, Timescale",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-11)",
+    "deleted_at": "2026-12-21T07:59:06.834709+00:00"
+  },
+  {
+    "slug": "prompt-injection-what-breaks-first-in-prod",
+    "title": "Prompt injection: what breaks first in prod",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-19)",
+    "deleted_at": "2026-12-21T07:59:06.837236+00:00"
+  },
+  {
+    "slug": "purpose-built-beats-general-ai-tools",
+    "title": "Purpose-built beats general AI tools",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-18)",
+    "deleted_at": "2026-12-21T07:59:06.839127+00:00"
+  },
+  {
+    "slug": "python-deps-uv-vs-poetry-vs-pip-tools",
+    "title": "Python deps: uv vs Poetry vs pip-tools",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-08)",
+    "deleted_at": "2026-12-21T07:59:06.841606+00:00"
+  },
+  {
+    "slug": "queueing-theory-for-backend-capacity",
+    "title": "Queueing theory for backend capacity",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-18)",
+    "deleted_at": "2026-12-21T07:59:06.843725+00:00"
+  },
+  {
+    "slug": "rag-in-prod-what-tutorials-wont-tell-you",
+    "title": "RAG in prod: what tutorials won’t tell you",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-14)",
+    "deleted_at": "2026-12-21T07:59:06.845704+00:00"
+  },
+  {
+    "slug": "rag-is-not-enough-hybrid-search-reranking-in-2026",
+    "title": "RAG is not enough: hybrid search + reranking in 2026",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-08)",
+    "deleted_at": "2026-12-21T07:59:06.848197+00:00"
+  },
+  {
+    "slug": "rate-limiters-burst-vs-abuse-two-designs",
+    "title": "Rate limiters: burst vs abuse, two designs",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-11-18)",
+    "deleted_at": "2026-12-21T07:59:06.850458+00:00"
+  },
+  {
+    "slug": "rbac-vs-abac-pick-by-blast-radius",
+    "title": "RBAC vs ABAC: pick by blast radius",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-19)",
+    "deleted_at": "2026-12-21T07:59:06.852871+00:00"
+  },
+  {
+    "slug": "redis-vs-valkey-vs-dragonfly-which-in-memory-store",
+    "title": "Redis vs Valkey vs Dragonfly: which in-memory store?",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-13)",
+    "deleted_at": "2026-12-21T07:59:06.855111+00:00"
+  },
+  {
+    "slug": "run-apis-in-50-spots-what-breaks-first",
+    "title": "Run APIs in 50 spots: what breaks first",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-18)",
+    "deleted_at": "2026-12-21T07:59:06.857509+00:00"
+  },
+  {
+    "slug": "rust-sdk-vs-fastapi-for-llm-ops-trust-in-2026",
+    "title": "Rust SDK vs FastAPI for LLM ops: trust in 2026",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-16)",
+    "deleted_at": "2026-12-21T07:59:06.859886+00:00"
+  },
+  {
+    "slug": "sbom-attestation-that-gets-used",
+    "title": "SBOM + attestation that gets used",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-07)",
+    "deleted_at": "2026-12-21T07:59:06.862362+00:00"
+  },
+  {
+    "slug": "self-service-is-broken-without-ai-ops",
+    "title": "Self-service is broken without AI ops",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-11-18)",
+    "deleted_at": "2026-12-21T07:59:06.864232+00:00"
+  },
+  {
+    "slug": "stop-putting-llm-keys-in-env",
+    "title": "Stop Putting LLM Keys in .env",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-13)",
+    "deleted_at": "2026-12-21T07:59:06.866857+00:00"
+  },
+  {
+    "slug": "structured-logging-searchable-at-scale",
+    "title": "Structured logging: searchable at scale",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-16)",
+    "deleted_at": "2026-12-21T07:59:06.869223+00:00"
+  },
+  {
+    "slug": "supervisor-vs-swarm-vs-debate-vs-pipeline",
+    "title": "Supervisor vs swarm vs debate vs pipeline",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-16)",
+    "deleted_at": "2026-12-21T07:59:06.871103+00:00"
+  },
+  {
+    "slug": "tool-calls-under-load-async-batch-vs-fire-and-forget",
+    "title": "Tool calls under load: async batch vs fire-and-forget",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-17)",
+    "deleted_at": "2026-12-21T07:59:06.873394+00:00"
+  },
+  {
+    "slug": "track-ai-agent-costs-in-fractal-workflows",
+    "title": "Track AI agent costs in fractal workflows",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-11-18)",
+    "deleted_at": "2026-12-21T07:59:06.875887+00:00"
+  },
+  {
+    "slug": "use-feature-flags-to-deploy-ai-models-safely",
+    "title": "Use feature flags to deploy AI models safely",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-16)",
+    "deleted_at": "2026-12-21T07:59:06.878567+00:00"
+  },
+  {
+    "slug": "vibe-coding-mvp-gem-prod-albatross",
+    "title": "Vibe coding: MVP gem, prod albatross",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-16)",
+    "deleted_at": "2026-12-21T07:59:06.880859+00:00"
+  },
+  {
+    "slug": "waf-and-bot-management-what-they-miss",
+    "title": "WAF and bot management: what they miss",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-09)",
+    "deleted_at": "2026-12-21T07:59:06.883224+00:00"
+  },
+  {
+    "slug": "when-flags-become-experiments",
+    "title": "When flags become experiments",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-09)",
+    "deleted_at": "2026-12-21T07:59:06.885441+00:00"
+  },
+  {
+    "slug": "which-agent-stack-survives-3g",
+    "title": "Which agent stack survives 3G?",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-11)",
+    "deleted_at": "2026-12-21T07:59:06.888817+00:00"
+  },
+  {
+    "slug": "zig-vs-rust-vs-go-compile-errors-compared",
+    "title": "Zig vs Rust vs Go: compile errors compared",
+    "reason": "Google crawled and declined to index (Search Console, Dec 18 data; last crawled 2026-12-16)",
+    "deleted_at": "2026-12-21T07:59:06.891239+00:00"
   }
 ]
