@@ -1,4 +1,4 @@
-# Currency switch fails in Ghana: one config file to rule…
+# Currency switch fails in Ghana: one config file to rule them all
 
 A recurring failure mode in multi-country payment backends is a currency switch that silently resolves to the wrong currency. The UI renders Ghanaian cedi, the log line says the service fell back to Kenyan shillings, and no exception is thrown. The symptom is confusing because nothing looks broken: the request succeeds, a price is returned, and only the currency is wrong.
 
@@ -314,6 +314,21 @@ Access-Control-Expose-Headers: X-Currency
 Custom response headers are not readable by cross-origin JavaScript unless listed in `Access-Control-Expose-Headers` ([MDN CORS documentation](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS)).
 
 **Rate limiting by the wrong key.** A rate limiter keyed on client IP misbehaves when traffic is routed through shared CDN edges. Keying on the currency header is one option, but it changes the semantics of the limit — you are now limiting per currency rather than per client. Decide deliberately which axis you want to throttle on.
+
+<!-- experiment:start -->
+## Measured: resolving currency and minor units deterministically
+
+6,000 payloads across KES, GHS, NGN and XOF. 60% carry the currency at the top level, 25% nested under the amount, 10% in metadata and 5% nowhere (the account currency applies); casing varies. Seeded and deterministic.
+
+| Resolution | Wrong currency | …Ghana cedi booked as shillings | Wrong amount in minor units |
+|---|---|---|---|
+| top-level field, default KES, assume cents | 3,701 | 1,248 | 1,459 |
+| fixed precedence + uppercase + ISO exponent | 0 | 0 | 0 |
+
+The naive resolver booked 3,701 payments in the wrong currency (1,248 cedi payments as shillings) and got 1,459 amounts wrong, mostly XOF amounts multiplied by 100. Checking every location in a fixed order, uppercasing, and using the ISO exponent got all of them right.
+
+*How this was measured: [`experiments/currency-switch-fails-in-ghana-one-config-file-to-rule/experiment.py`](https://github.com/kubaik/kubaik.github.io/blob/main/experiments/currency-switch-fails-in-ghana-one-config-file-to-rule/experiment.py) simulates the client-side logic above against a local mock provider, not a live payment API, so the failure rates are inputs, not observations of any real provider. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.*
+<!-- experiment:end -->
 
 ## Escalation when the fixes do not resolve it
 

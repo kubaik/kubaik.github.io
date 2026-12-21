@@ -143,6 +143,22 @@ Rather than relying on intuition, instrument the flow and compare over a defined
 
 Run the same queries against both designs if a migration is under consideration; the comparison, not the architecture diagram, is the evidence. For the event-driven side, the transactional outbox pattern is the standard way to make "publish event" atomic with "write local state"; the relational-database implementation of an outbox and relay is documented in the [Debezium connector documentation](https://debezium.io/documentation/reference/stable/transformations/outbox-event-router.html), and a queue-based alternative is described in the [AWS transactional outbox pattern page](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html).
 
+<!-- experiment:start -->
+## Measured: stalled sagas when messages get lost
+
+5,000 orders through reserve → charge → ship, with 5% of shipments failing (compensated by refund and release) and 0.5% of messages lost. The watchdog and the orchestrator retry a step up to 3 times on timeout; steps are idempotent. Seeded and deterministic.
+
+| Design | Customers charged, order unresolved | …that no component noticed | Messages sent |
+|---|---|---|---|
+| choreography | 26 | 26 | 15,440 |
+| choreography + timeout watchdog | 0 | 0 | 15,593 |
+| orchestrator with persisted state | 0 | 0 | 15,593 |
+
+With pure choreography, 26 customers were charged for orders that neither shipped nor got refunded, and nothing in the system knew. Adding timeouts and retries, either as a watchdog next to the services or inside an orchestrator, brought that to 0. The difference that matters is who owns the timeout, not the messaging style.
+
+*How this was measured: [`experiments/saga-pattern-orchestration-vs-choreography-in-payments/experiment.py`](https://github.com/kubaik/kubaik.github.io/blob/main/experiments/saga-pattern-orchestration-vs-choreography-in-payments/experiment.py) simulates the client-side logic above against a local mock provider, not a live payment API, so the failure rates are inputs, not observations of any real provider. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.*
+<!-- experiment:end -->
+
 ## Frequently Asked Questions
 
 **How do I choose between orchestration and choreography for a payment saga?**

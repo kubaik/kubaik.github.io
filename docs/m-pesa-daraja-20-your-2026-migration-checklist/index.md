@@ -430,6 +430,22 @@ Run the migration in this order. Each step is a gate.
 7. **Canary.** Route a small percentage of traffic to the new path and watch the 4xx rate. Roll forward only when it is stable.
 8. **Retire the old path.** Remove the dual-shape accessors once the old endpoint is decommissioned, so the code does not accumulate dead branches.
 
+<!-- experiment:start -->
+## Measured: access-token caching and the expiry boundary
+
+8 hours of traffic (one request every 2s on average, 0.2-1.5s in flight) against a mock API with a 3600s token lifetime. Seeded and deterministic.
+
+| Strategy | API requests | Token requests | 401s from expired tokens | Latency added by token handling (min, total) |
+|---|---|---|---|---|
+| new token per request | 14,456 | 14,456 | 0 | 409.40 |
+| cache until expiry | 14,456 | 8 | 3 | 0.30 |
+| cache + refresh margin | 14,456 | 9 | 0 | 0.30 |
+
+Caching cuts token requests from 14,456 to 9. Caching right up to `expires_in` still produced 3 requests that left with a valid token and arrived with an expired one; refreshing 60s early removed all of them.
+
+*How this was measured: [`experiments/m-pesa-daraja-20-your-2026-migration-checklist/experiment.py`](https://github.com/kubaik/kubaik.github.io/blob/main/experiments/m-pesa-daraja-20-your-2026-migration-checklist/experiment.py) simulates the client-side logic above against a local mock provider, not a live payment API, so the failure rates are inputs, not observations of any real provider. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.*
+<!-- experiment:end -->
+
 ## FAQ
 
 **Should I cache the access token?**
@@ -450,3 +466,32 @@ During a canary period, yes. Keep the two code paths separate and route by confi
 ## Action for the next 30 minutes
 
 Open your integration's HTTP client code and find every place it reads a field from an M-Pesa response by direct index — `response["access_token"]`, `payload["Body"]["stkCallback"]`, and so on. For each one, replace it with a defensive accessor that logs the full response body when the expected path is missing, and add a test that asserts the accessor handles both the old and new shapes. That single change converts your next schema surprise from a production incident into a log line.
+
+## Related reading
+
+- Skip M-Pesa: build one API for 3 African markets
+- M-Pesa failures cost us 40 hours
+- [Webhooks done right: retries that don’t explode in 2026](https://kubailabs.com/webhooks-done-right-retries-that-dont-explode-in-2026/)
+
+## Official documentation
+
+- [Redis documentation](https://redis.io/docs/)
+- [OpenTelemetry documentation](https://opentelemetry.io/docs/)
+- [OAuth 2.0 resources](https://oauth.net/2/)
+- [Safaricom Daraja API](https://developer.safaricom.co.ke/)
+- [Stripe: idempotent requests](https://docs.stripe.com/api/idempotent_requests)
+
+---
+
+### About this article
+
+**Written by:** [Kubai Kevin](/about/), software developer based in Nairobi, Kenya.
+
+**How this article was produced:** This article was drafted by an automated LLM pipeline and passed automated checks (length, uniqueness, citation and claim filters). It has not been individually reviewed or edited line by line by a human before publication. Figures, benchmarks and scenarios are illustrative unless a source is linked; verify against official documentation before relying on them in production. See the [AI content policy](/ai-content-policy/).
+
+**Corrections:** Report errors via the [contact page](/contact/).
+
+**Last generated:** July 2026
+
+<!-- enhanced:v1 -->
+

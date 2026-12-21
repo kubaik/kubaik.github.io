@@ -302,6 +302,22 @@ It is also the wrong choice if your P99 budget is very tight. Deduplication and 
 
 Finally, it is the wrong choice if your team has no relational database experience. The reconciliation logic is the kind of code where a single bug corrupts balances. If your team is more comfortable with a document store, consider a simpler pattern that tracks only the latest provider event and treats the provider as the source of truth for balances.
 
+<!-- experiment:start -->
+## Measured: duplicate and contradictory callbacks
+
+2,000 top-ups, 2,142 callbacks delivered (142 more than transactions): 6% of callbacks repeated and 1% of successful transactions followed by a stray late "failed" callback. Seeded and deterministic.
+
+| Handler | Wallets credited twice | Final status wrong | Credits issued |
+|---|---|---|---|
+| naive | 107 | 26 | 1,901 |
+| dedupe by id | 0 | 26 | 1,794 |
+| state machine | 0 | 0 | 1,794 |
+
+Deduplicating on the transaction id stops double credits but still lets a late contradictory callback overwrite a settled transaction (26 wrong). Treating the first terminal status as final fixes both.
+
+*How this was measured: [`experiments/ai-payments-break-in-m-pesa-first/experiment.py`](https://github.com/kubaik/kubaik.github.io/blob/main/experiments/ai-payments-break-in-m-pesa-first/experiment.py) simulates the client-side logic above against a local mock provider, not a live payment API, so the failure rates are inputs, not observations of any real provider. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.*
+<!-- experiment:end -->
+
 ## FAQ
 
 **Why not use the provider's official SDK for retries?**

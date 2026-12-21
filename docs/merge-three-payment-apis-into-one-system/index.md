@@ -389,6 +389,22 @@ If you are building across multiple markets with multiple providers, a gateway w
 
 The most valuable first step is not to rewrite anything. It is to measure the connection pools and provider error rates you already have.
 
+<!-- experiment:start -->
+## Measured: dedup keys and status mapping across three providers
+
+9,000 payments across three mock providers (9,442 webhooks including redeliveries). Two providers number their references sequentially from the same starting point, so references are unique per provider but repeat across them; one sends a status the gateway was never configured for. Seeded and deterministic.
+
+| Dedup key | Status mapping | Real payments dropped as duplicates | Marked paid but not paid | Sent to review |
+|---|---|---|---|---|
+| bare ref | anything not failed = paid | 3,120 | 1 | 0 |
+| provider:ref | anything not failed = paid | 0 | 31 | 0 |
+| provider:ref | explicit map, unknown → review | 0 | 0 | 31 |
+
+Keying dedup on the bare reference silently discarded 3,120 real payments whose references collided across providers. A permissive status mapping treated 31 reversed payments as paid; an explicit map that routes unknown statuses to review marked none of them paid and flagged 31 for a human.
+
+*How this was measured: [`experiments/merge-three-payment-apis-into-one-system/experiment.py`](https://github.com/kubaik/kubaik.github.io/blob/main/experiments/merge-three-payment-apis-into-one-system/experiment.py) simulates the client-side logic above against a local mock provider, not a live payment API, so the failure rates are inputs, not observations of any real provider. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.*
+<!-- experiment:end -->
+
 ## Do this in the next 30 minutes
 
 Pick one provider in your current integration and answer three questions with data:
@@ -398,3 +414,30 @@ Pick one provider in your current integration and answer three questions with da
 3. How many connections does your service hold to it at peak?
 
 If you do not have those numbers, add the instrumentation first. A single histogram and a single counter per provider is enough to start. Everything else in this article depends on being able to see those three numbers.
+
+## Related reading
+
+- Skip M-Pesa: build one API for 3 African markets
+- One payment stack for Kenya, Nigeria, Ghana
+- [Reconciling mobile money: edge cases banks ignore](https://kubailabs.com/reconciling-mobile-money-edge-cases-banks-ignore/)
+
+## Official documentation
+
+- [Stripe: idempotent requests](https://docs.stripe.com/api/idempotent_requests)
+- [The Rust Programming Language](https://doc.rust-lang.org/book/)
+- [Go documentation](https://go.dev/doc/)
+
+---
+
+### About this article
+
+**Written by:** [Kubai Kevin](/about/), software developer based in Nairobi, Kenya.
+
+**How this article was produced:** This article was drafted by an automated LLM pipeline and passed automated checks (length, uniqueness, citation and claim filters). It has not been individually reviewed or edited line by line by a human before publication. Figures, benchmarks and scenarios are illustrative unless a source is linked; verify against official documentation before relying on them in production. See the [AI content policy](/ai-content-policy/).
+
+**Corrections:** Report errors via the [contact page](/contact/).
+
+**Last generated:** June 2026
+
+<!-- enhanced:v1 -->
+

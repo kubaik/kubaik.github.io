@@ -227,6 +227,22 @@ Once you fix the callback issue, you'll likely encounter these related problems:
 
 - **"Rate limit exceeded"** — you're polling too aggressively. Providers typically limit status checks per transaction per minute. Fix: back off exponentially. Start with 5-second intervals, then 10, 20, 40.
 
+<!-- experiment:start -->
+## Measured: handling pending mobile-money payments
+
+3,000 payment requests accepted as pending. Settlement times follow a long-tailed distribution (123 of them, 4.1%, settle after the client's 60s wait) and 3% of callbacks never arrive. Seeded and deterministic.
+
+| Strategy | Customers charged twice | Outcome never known | Status queries made |
+|---|---|---|---|
+| timeout = failed, resubmit | 192 | 0 | 0 |
+| wait for callback only | 0 | 100 | 0 |
+| callback + status query, no resubmit | 0 | 0 | 578 |
+
+Treating a slow or silent payment as failed and resubmitting charged 192 customers twice. Waiting only for callbacks left 100 payments in limbo. Querying status with backoff for anything still pending after 60s resolved every payment with no duplicates, at a cost of 578 status queries.
+
+*How this was measured: [`experiments/mobile-money-agents-when-m-pesa-api-fails/experiment.py`](https://github.com/kubaik/kubaik.github.io/blob/main/experiments/mobile-money-agents-when-m-pesa-api-fails/experiment.py) simulates the client-side logic above against a local mock provider, not a live payment API, so the failure rates are inputs, not observations of any real provider. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.*
+<!-- experiment:end -->
+
 ## When none of these work: escalation path
 
 If you've implemented polling, idempotent callbacks, and verified your endpoint is reachable, but transactions still fail, you've likely hit a provider-specific issue. Here's your escalation path:
@@ -253,3 +269,32 @@ If you've implemented polling, idempotent callbacks, and verified your endpoint 
 - [ ] Callback arrival rate and end-to-end latency are instrumented and alerted on.
 
 **Your next step:** Open your production database and run a query to count transactions stuck in `pending` for more than 10 minutes. If that number is greater than zero, you have orphaned payments. Pick one of those transaction IDs and trace it through your logs and the provider's dashboard. That single investigation will tell you whether your problem is callback delivery, idempotency, or provider outage — and that determines which fix to apply first.
+
+## Related reading
+
+- AI features: M-Pesa, Paystack, Flutterwave traps
+- Agents keep breaking prod: 3 boundary rules you still need
+- [Mobile money agent fees: why your bot keeps failing](https://kubailabs.com/mobile-money-agent-fees-why-your-bot-keeps-failing/)
+
+## Official documentation
+
+- [PostgreSQL documentation](https://www.postgresql.org/docs/)
+- [AWS Lambda Developer Guide](https://docs.aws.amazon.com/lambda/)
+- [FastAPI documentation](https://fastapi.tiangolo.com/)
+- [Safaricom Daraja API](https://developer.safaricom.co.ke/)
+- [Flutterwave documentation](https://developer.flutterwave.com/docs)
+
+---
+
+### About this article
+
+**Written by:** [Kubai Kevin](/about/), software developer based in Nairobi, Kenya.
+
+**How this article was produced:** This article was drafted by an automated LLM pipeline and passed automated checks (length, uniqueness, citation and claim filters). It has not been individually reviewed or edited line by line by a human before publication. Figures, benchmarks and scenarios are illustrative unless a source is linked; verify against official documentation before relying on them in production. See the [AI content policy](/ai-content-policy/).
+
+**Corrections:** Report errors via the [contact page](/contact/).
+
+**Last generated:** September 2026
+
+<!-- enhanced:v1 -->
+

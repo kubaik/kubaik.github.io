@@ -204,6 +204,21 @@ The following table lists metrics worth instrumenting and how to compute each on
 
 Track the false variance rate explicitly. A high variance rate that turns out to be mostly false positives is worse than a low variance rate, because it trains the team to ignore alerts.
 
+<!-- experiment:start -->
+## Measured: same-day matching vs two-stage reconciliation
+
+5,000 statement lines for one month; the webhook ledger has 5,029 rows. Injected: 1.0% duplicated webhooks, 0.4% missing webhooks, 0.2% amount mismatches, and 3% of transactions recorded a day late (harmless). 91 transactions have a real problem. Seeded and deterministic.
+
+| Approach | Exceptions raised | Real problems found | False alarms | Real problems missed |
+|---|---|---|---|---|
+| same-day exact match | 221 | 91 | 130 | 0 |
+| two-stage, ±1 day window | 91 | 91 | 0 | 0 |
+
+Same-day matching buries the 91 real problems under 130 false alarms from timing alone. Matching on the provider reference with a one-day window finds all 91 and raises 0 false alarms. The window here matches the one-day delay injected above; size yours from the delays you actually observe between transaction and webhook.
+
+*How this was measured: [`experiments/reconciling-mobile-money-edge-cases-banks-ignore/experiment.py`](https://github.com/kubaik/kubaik.github.io/blob/main/experiments/reconciling-mobile-money-edge-cases-banks-ignore/experiment.py) simulates the client-side logic above against a local mock provider, not a live payment API, so the failure rates are inputs, not observations of any real provider. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.*
+<!-- experiment:end -->
+
 ## A decision checklist
 
 Before shipping a reconciliation layer, work through these questions:
@@ -249,3 +264,30 @@ The boring solution — batch processing, fuzzy matching, tolerance windows, and
 ## Do this in the next 30 minutes
 
 Pick one provider you integrate with and pull the last 1,000 webhook payloads for it. Group them by `(phone, amount)` and compute the distribution of time gaps between rows in each group. That single histogram tells you whether your current dedup window is too narrow (duplicates slipping through) or too wide (legitimate transfers being collapsed), and it costs you one query and a few minutes of interpretation.
+
+## Related reading
+
+- AI features: M-Pesa, Paystack, Flutterwave traps
+- [Mobile money agents: when M-Pesa API fails](https://kubailabs.com/mobile-money-agents-when-m-pesa-api-fails/)
+- [Double-entry ledger: concurrent write errors](https://kubailabs.com/double-entry-ledger-concurrent-write-errors/)
+
+## Official documentation
+
+- [PostgreSQL documentation](https://www.postgresql.org/docs/)
+- [Safaricom Daraja API](https://developer.safaricom.co.ke/)
+- [Flutterwave documentation](https://developer.flutterwave.com/docs)
+- [Stripe: idempotent requests](https://docs.stripe.com/api/idempotent_requests)
+
+---
+
+### About this article
+
+**Written by:** [Kubai Kevin](/about/), software developer based in Nairobi, Kenya.
+
+**How this article was produced:** This article was drafted by an automated LLM pipeline and passed automated checks (length, uniqueness, citation and claim filters). It has not been individually reviewed or edited line by line by a human before publication. Figures, benchmarks and scenarios are illustrative unless a source is linked; verify against official documentation before relying on them in production. See the [AI content policy](/ai-content-policy/).
+
+**Corrections:** Report errors via the [contact page](/contact/).
+
+**Last generated:** June 2026
+
+<!-- enhanced:v1 -->

@@ -190,6 +190,21 @@ Claims about data minimisation are only worth what can be measured. There are a 
 
 **Record the decision.** For each persisted field, write down the answer to the three questions above, the owner, and the review date. A short table in the repository next to the schema is enough. The value is not the document itself but the fact that a future engineer adding a column has to confront the question.
 
+<!-- experiment:start -->
+## Measured: what survives a KYC deletion request
+
+2,000 verifications of synthetic users; 198 of them then request deletion. The deletion job removes the user's row; a scanner then searches every store for the deleted users' national ID numbers. Seeded and deterministic.
+
+| Design | Identity fields kept per user | Records still holding deleted users' data | Found in |
+|---|---|---|---|
+| store the provider's full response | 3 | 396 | application logs, response cache |
+| store decision + reference only | 0 | 0 | none |
+
+Deleting the user's row looked complete, but the scan found 396 records in logs and caches still holding the deleted users' ID numbers, names and dates of birth. Keeping only the decision and the provider's reference left nothing to find, and the scan is the cheap way to prove it in CI.
+
+*How this was measured: [`experiments/kyc-integrations-the-data-you-shouldnt-store/experiment.py`](https://github.com/kubaik/kubaik.github.io/blob/main/experiments/kyc-integrations-the-data-you-shouldnt-store/experiment.py) simulates the client-side logic above against a local mock provider, not a live payment API, so the failure rates are inputs, not observations of any real provider. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.*
+<!-- experiment:end -->
+
 ## What to check in the next 30 minutes
 
 Open the verification integration's webhook handler and the sidecar's request logging configuration, and search the codebase for every place the vendor's response body is written to a table, a log, or an error tracker. If there is a `raw_response` column or a `logger.info(response.json())` on the verification path, that is the first fix: replace it with an allow-list extraction like the one above, and add a scheduled deletion job for any historical rows that already contain raw identity data. That single change moves the system from "identity documents are stored and we hope" to "a decision and a pointer are stored", which is the architectural position every other compliance control depends on.

@@ -228,3 +228,19 @@ Search Console prune (prepared 2026-12-21, NOT applied)
   first-hand experience).
 * Simulated on a copy: 247 -> 151 posts, 25 links repaired, 0 live references to
   pruned posts, build OK, sitemap 158 URLs, hygiene 0 errors, triage DELETE=0.
+
+Measured experiments for fintech posts (2026-12-21)
+---------------------------------------------------
+* Search Console (Dec 18 data): Google recrawled the rewritten posts and still
+  declined 107 of them; indexed and declined posts had the same sources/code/
+  length, i.e. a site-level "nothing new here" judgment. 96 were pruned; the 11
+  fintech posts were kept for this.
+* experiments/: 10 seeded, stdlib-only simulations (mock providers), one per
+  fintech post, each asserting the post's claim. vLLM-vs-Ollama skipped (needs
+  GPUs; nothing honest to measure in CI).
+* scripts/run_experiments.py --apply embeds a labelled "Measured: ..." section
+  (results table + "How this was measured" note linking to the code) before the
+  post's FAQ/next-steps; idempotent; result.json tracks hash + change date.
+* Workflow: experiments run before the rebuild on every run; a failed claim fails
+  the build. tests/test_experiments.py checks run + determinism (identical on
+  Python 3.10/3.11/3.12).

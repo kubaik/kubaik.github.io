@@ -311,6 +311,22 @@ For high-value transactions, a Step Functions state machine that separates infer
 
 Some teams store a transaction hash in DynamoDB with a conditional write (`ConditionExpression = attribute_not_exists(pk)`). This removes the Redis dependency but adds write latency per attempt and requires careful handling of the conditional-check failure path.
 
+<!-- experiment:start -->
+## Measured: what retries do to duplicate charges
+
+1,000 checkouts against a local mock payment API configured to rate-limit 2% of calls, return a 5xx before charging 3%, and time out after charging 5%. Seeded, so every run prints the same numbers.
+
+| Strategy | Checkouts failed | …of which actually charged | Customers charged twice+ | Extra charges | API calls |
+|---|---|---|---|---|---|
+| no retry | 92 | 49 | 0 | 0 | 1,000 |
+| naive retry (no key) | 0 | 0 | 53 | 55 | 1,102 |
+| retry + key + backoff | 0 | 0 | 0 | 0 | 1,099 |
+
+With no retry, 49 of the 92 failed checkouts had in fact been charged: the customer saw an error but was charged anyway. Retrying cut failed checkouts from 92 to 0. Without an idempotency key the same retries charged 53 customers more than once; with the key the provider replayed the original charge and nobody was charged twice.
+
+*How this was measured: [`experiments/stop-assuming-payment-apis-never-fail/experiment.py`](https://github.com/kubaik/kubaik.github.io/blob/main/experiments/stop-assuming-payment-apis-never-fail/experiment.py) simulates the client-side logic above against a local mock provider, not a live payment API, so the failure rates are inputs, not observations of any real provider. It uses only the Python standard library, runs on every build of this site in GitHub Actions, and fails the build if the result stops supporting this article. Results last changed 2026-12-21.*
+<!-- experiment:end -->
+
 ## Frequently Asked Questions
 
 **How can I test payment provider failures locally?**
@@ -349,3 +365,32 @@ for key in r.scan_iter('fallback:*'):
 ```
 
 The skeleton above is deliberately incomplete: the real value is in reusing the same idempotency key and error-mapping logic from `handler.py`, so that a reconciled retry behaves identically to a first attempt.
+
+## Related reading
+
+- AI features: M-Pesa, Paystack, Flutterwave traps
+- [Prevent ownership drift when velocity explodes](https://kubailabs.com/prevent-ownership-drift-when-velocity-explodes/)
+- [AWS CloudWatch Synthetics for AI pipelines](https://kubailabs.com/aws-cloudwatch-synthetics-for-ai-pipelines/)
+
+## Official documentation
+
+- [Redis documentation](https://redis.io/docs/)
+- [AWS Lambda Developer Guide](https://docs.aws.amazon.com/lambda/)
+- [FastAPI documentation](https://fastapi.tiangolo.com/)
+- [Safaricom Daraja API](https://developer.safaricom.co.ke/)
+- [Flutterwave documentation](https://developer.flutterwave.com/docs)
+
+---
+
+### About this article
+
+**Written by:** [Kubai Kevin](/about/), software developer based in Nairobi, Kenya.
+
+**How this article was produced:** This article was drafted by an automated LLM pipeline and passed automated checks (length, uniqueness, citation and claim filters). It has not been individually reviewed or edited line by line by a human before publication. Figures, benchmarks and scenarios are illustrative unless a source is linked; verify against official documentation before relying on them in production. See the [AI content policy](/ai-content-policy/).
+
+**Corrections:** Report errors via the [contact page](/contact/).
+
+**Last generated:** September 2026
+
+<!-- enhanced:v1 -->
+
